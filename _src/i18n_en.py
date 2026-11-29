@@ -281,8 +281,6 @@ JS = [
     ("'teherbíró réteg'", "'bearing stratum'"),
     ("lab(446, GY + 30, 'alapsík', '#1b1d20');", "lab(552, GY + 46, 'foundation level', '#1b1d20', 'end');"),
     ("'talpfeszültség'", "'contact pressure'"),
-    ("'palást'", "'shaft'"),
-    ("'talp'", "'base'"),
     ("'lemez +'", "'raft +'"),
     ("'cölöpök'", "'piles'"),
     ('>Részletesen:</span>', '>In detail:</span>'),
