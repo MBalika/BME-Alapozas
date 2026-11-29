@@ -97,6 +97,7 @@ HTML = [
     ('>agyag</text>', '>clay</text>'),
     ('>kőzeten</text>', '>on rock</text>'),
     ('>talajon</text>', '>on soil</text>'),
+    ('>süllyed</text>', '>settles</text>'),
     ('aria-label="A talaj keletkezésének lépései"', 'aria-label="How soil forms, step by step"'),
     ('<i>1</i>Kőzet</button><button data-v="2" role="tab"><i>2</i>Aprózódás</button><button data-v="3" role="tab"><i>3</i>Lerakódás</button><button data-v="4" role="tab"><i>4</i>Talaj</button>',
      '<i>1</i>Rock</button><button data-v="2" role="tab"><i>2</i>Weathering</button><button data-v="3" role="tab"><i>3</i>Deposition</button><button data-v="4" role="tab"><i>4</i>Soil</button>'),

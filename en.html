@@ -226,7 +226,7 @@ section{position:relative}
 .rk-rain path{stroke:#4f93c4; stroke-width:2; stroke-linecap:round}
 .rk-snow path{stroke:var(--ink2); stroke-width:1.6; stroke-linecap:round; fill:none}
 .rk-lead{fill:none; stroke:var(--muted); stroke-width:1.2; stroke-dasharray:3 3}
-.rk-river{fill:none; stroke:#4f93c4; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; opacity:.9}
+.rk-river{fill:none; stroke:#4f93c4; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; opacity:.9}
 .rk-gr circle{stroke:rgba(0,0,0,.35); stroke-width:.8}
 .rk-t{font:600 15px/1 var(--fb); fill:var(--ink); paint-order:stroke; stroke:var(--rk-sky); stroke-width:4px; stroke-linejoin:round}
 .rk-t.w, .rk-lab text{fill:#fff; stroke:rgba(0,0,0,.45); stroke-width:3px}
@@ -278,7 +278,7 @@ input[type=range]{width:100%; accent-color:var(--accent); height:28px}
 .vs{display:grid; grid-template-columns:200px 1fr 1fr; border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--card); box-shadow:var(--shadow)}
 .vs > div{padding:16px 18px; border-bottom:1px solid var(--line); font-size:15.5px; line-height:1.55}
 .vs > div:nth-last-child(-n+3){border-bottom:0}
-.vs .vh{font:700 13px/1.2 var(--fm); letter-spacing:.06em; text-transform:uppercase; background:var(--paper2); display:flex; align-items:center; gap:10px}
+.vs .vh{font:700 13px/1.2 var(--fm); letter-spacing:.06em; text-transform:uppercase; background:var(--paper2); display:flex; align-items:center; gap:10px; justify-content:center; text-align:center}
 .vs .vq{font:700 15px/1.3 var(--fb); background:var(--paper2); color:var(--ink2)}
 .vs .vs-s{border-left:1px solid var(--line)}
 .vs .vs-t{border-left:1px solid var(--line); background:color-mix(in srgb, var(--c1) 7%, var(--card))}
@@ -660,6 +660,19 @@ a.lsi:hover{padding-left:6px}
 .rk-sky{fill:url(#rkSkyG)}
 .rk-g0{stop-color:color-mix(in srgb, #6fa3cf 46%, var(--card))} .rk-g1{stop-color:var(--rk-sky)}
 .rk-cl path{fill:#fff; opacity:.6}
+.rk-far{fill:color-mix(in srgb, #7f9ab5 34%, var(--card))} .rk-far2{fill:color-mix(in srgb, #6d8aa6 52%, var(--card))}
+.rk-fl{fill:#fff; opacity:.13; pointer-events:none} .rk-fd{fill:#000; opacity:.14; pointer-events:none}
+.rk-snowcap{fill:#fff; stroke:rgba(0,0,0,.18); stroke-width:.8; stroke-linejoin:round}
+.rk-storm{fill:color-mix(in srgb, #5b6876 80%, var(--card))}
+.rk-refl{fill:none; stroke:rgba(255,255,255,.38); stroke-width:1.6; stroke-linecap:round}
+.rk-bed{fill:none; stroke:rgba(0,0,0,.28); stroke-width:1}
+.rk-plume{fill:#dcc28a; opacity:.45}
+.rk-river2{fill:none; stroke:rgba(255,255,255,.55); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:5 8}
+.rk-delta{fill:#dcc28a; stroke:rgba(0,0,0,.3); stroke-width:.8; stroke-linejoin:round}
+.rk-tree path{stroke:#6b5136; stroke-width:2.4; stroke-linecap:round} .rk-tree circle{fill:#5f8f45; stroke:rgba(0,0,0,.25); stroke-width:.8}
+.rk-dent{fill:#8d7359} .rk-orig{fill:none; stroke:var(--ink); stroke-width:1.2; stroke-dasharray:4 3; opacity:.7}
+.rk-set path{fill:none; stroke:#d63a2f; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+.rk-t.s{font-size:13px; fill:#d63a2f}
 .rk-wv{fill:none; stroke:rgba(255,255,255,.55); stroke-width:1.4; stroke-linecap:round}
 .rk-sun{filter:drop-shadow(0 0 6px rgba(242,184,75,.8))}
 .rk-ray{transform-box:fill-box; transform-origin:50% 50%}
@@ -680,6 +693,7 @@ a.lsi:hover{padding-left:6px}
   .rk-rain{animation:rain 1.1s linear infinite}
   .rk-cl{animation:drift 26s ease-in-out infinite alternate}
   .rk-wv{animation:wv 3.2s ease-in-out infinite alternate}
+  .rk-river2{animation:flow 1.2s linear infinite}
   .ft-a{animation:ftup 1.5s ease-in-out infinite alternate; animation-delay:var(--fd0, 0s)}
   .ft-a.dn{animation-name:ftdn}
 }
@@ -869,30 +883,44 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
                   <radialGradient id="rkSunG"><stop offset=".25" stop-color="#ffe7a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
                 </defs>
                 <rect class="rk-sky" width="560" height="340"/>
+                <circle cx="470" cy="150" r="120" fill="url(#rkSunG)" opacity=".5"/>
                 <g class="rk-cl" aria-hidden="true"><path d="M252 34c2-9 15-11 20-4 6-5 17-1 16 7 7 1 7 10 0 10h-36c-8 0-8-12 0-13z"/><path d="M398 82c1-6 10-8 14-3 4-3 12-1 11 5 5 1 5 7 0 7h-25c-6 0-6-8 0-9z"/></g>
+                <!-- távoli hegyvonulatok -->
+                <path class="rk-far" d="M120 214L176 150L204 170L250 116L290 150L330 128L372 164L420 138L470 172L520 150L560 176V214Z"/>
+                <path class="rk-far2" d="M200 214L262 168L300 186L352 152L400 184L452 166L506 192L560 180V214Z"/>
                 <!-- időjárás (2.) -->
                 <g data-s="2"><circle cx="500" cy="50" r="46" fill="url(#rkSunG)"/><circle class="rk-sun" cx="500" cy="50" r="17"/><g class="rk-ray"><path d="M500 22v-9M500 87v-9M472 50h-9M537 50h-9M480 30l-6-6M526 76l-6-6M520 30l6-6M474 76l6-6"/></g>
-                  <g class="rk-rain"><path d="M48 18l-6 14M74 12l-6 14M100 20l-6 14M126 14l-6 14M152 22l-6 14M62 38l-5 11M114 40l-5 11M140 44l-5 11"/></g>
-                  <g class="rk-snow"><path d="M196 30h14M203 23v14M198 25l10 10M208 25l-10 10"/><path d="M24 50h10M29 45v10M25.5 46.5l7 7M32.5 46.5l-7 7"/></g>
+                  <path class="rk-storm" d="M28 20c-12 0-13-15-2-17 3-9 18-10 23-2 7-7 22-3 22 7 9 0 10 12 0 12z M112 24c-10 0-11-13-2-15 3-8 16-9 20-2 6-6 19-2 19 6 8 0 9 11 0 11z"/>
+                  <g class="rk-rain"><path d="M38 26l-6 14M58 26l-6 14M120 30l-6 14M140 30l-6 14M48 46l-5 11M130 50l-5 11M72 40l-5 11M152 46l-5 11"/></g>
+                  <g class="rk-snow"><path d="M196 30h14M203 23v14M198 25l10 10M208 25l-10 10"/><path d="M88 38h10M93 33v10M89.5 34.500l7 7M96.5 34.500l-7 7"/></g>
                   <text class="rk-t" x="336" y="56" text-anchor="middle">frost · heat · water</text></g>
                 <!-- tó (1–3.) -->
-                <g data-s="123"><rect class="rk-water" x="200" y="210" width="360" height="130"/><rect x="200" y="210" width="360" height="130" fill="url(#rkWG)"/><path class="rk-wv" d="M236 216q10-4 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0"/></g>
+                <g data-s="123"><rect class="rk-water" x="200" y="210" width="360" height="130"/><rect x="200" y="210" width="360" height="130" fill="url(#rkWG)"/>
+                  <path class="rk-refl" d="M330 222h46M352 230h30M420 220h60M446 228h36M500 236h40M300 240h22"/>
+                  <path class="rk-wv" d="M236 216q10-4 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0"/></g>
                 <!-- üledékrétegek -->
                 <g class="rk-sd" data-s="34" style="--d:0s"><rect x="200" y="278" width="360" height="62" fill="#a99a83"/><rect x="200" y="278" width="360" height="62" fill="url(#rkPk)"/></g>
                 <g class="rk-sd" data-s="34" style="--d:.45s"><rect x="200" y="250" width="360" height="28" fill="#dcc28a"/><rect x="200" y="250" width="360" height="28" fill="url(#rkPh)"/></g>
                 <g class="rk-sd" data-s="34" style="--d:.9s"><rect x="200" y="228" width="360" height="22" fill="#b79f7c"/><rect x="200" y="228" width="360" height="22" fill="url(#rkPi)"/></g>
-                <g class="rk-sd" data-s="4" style="--d:.2s"><rect x="200" y="210" width="360" height="18" fill="#8d7359"/><rect x="200" y="210" width="360" height="18" fill="url(#rkPa)"/><rect x="200" y="207" width="360" height="4" fill="#6f9a4c"/></g>
+                <g class="rk-sd" data-s="4" style="--d:.2s"><rect x="200" y="210" width="360" height="18" fill="#8d7359"/><rect x="200" y="210" width="360" height="18" fill="url(#rkPa)"/><rect x="200" y="206" width="360" height="5" fill="#6f9a4c"/></g>
+                <path data-s="34" class="rk-bed" d="M200 278H560M200 250H560M200 228H560"/>
                 <rect data-s="34" x="200" y="207" width="360" height="133" fill="url(#rkLG)" pointer-events="none"/>
                 <!-- kőzet: hegy és medencealjzat -->
                 <path class="rk-rock" d="M0 340V168L30 140L60 104L84 80L96 68H128L146 88L170 118L196 150L218 184L232 204C300 262 370 320 440 326C490 330 530 318 560 312V340Z"/>
                 <path d="M0 340V168L30 140L60 104L84 80L96 68H128L146 88L170 118L196 150L218 184L232 204C300 262 370 320 440 326C490 330 530 318 560 312V340Z" fill="url(#rkShG)" pointer-events="none"/>
-                <g class="rk-jt"><path d="M20 190l26 18 8 30M64 150l18 22-6 26M110 96l-4 30 16 22M150 132l-14 26 10 24M96 240l30-14 22 18M40 280l26 12M170 250l24-12 20 14M300 300l26 10M380 330l22-8M500 330l18-10"/></g>
-                <g class="rk-crk" data-s="234"><path d="M110 70l-6 26 14 20-8 22M146 90l-10 18 8 16M176 124l-12 14 4 20M84 82l8 22-10 18M202 158l-14 10"/></g>
-                <!-- leváló tömbök (2–4.) -->
-                <g class="rk-scree" data-s="234"><path d="M206 176l12-4 6 9-10 6z"/><path d="M222 192l9-3 5 7-8 5z"/><path d="M190 168l7-5 6 6-6 6z"/><path d="M232 200l6 1 1 6-7 1z"/></g>
+                <path class="rk-fl" d="M96 68L84 80L60 104L30 140L0 168V236L44 178L84 122L112 80Z"/>
+                <path class="rk-fd" d="M128 68L146 88L170 118L196 150L218 184L232 204L204 206L168 160L138 112L118 82Z"/>
+                <path class="rk-fl" d="M112 80L84 122L96 176L138 112Z" opacity=".5"/>
+                <g class="rk-jt"><path d="M20 190l26 18 8 30M64 150l18 22-6 26M110 96l-4 30 16 22M150 132l-14 26 10 24M96 240l30-14 22 18M40 280l26 12M170 250l24-12 20 14M300 300l26 10M380 330l22-8M500 330l18-10M0 300l60 14 70-8 80 20M150 290l60 30"/></g>
+                <path class="rk-snowcap" data-s="123" d="M96 68H128L142 84L132 82L126 92L116 82L108 94L100 84L90 92L84 80Z"/>
+                <g class="rk-crk" data-s="234"><path d="M110 70l-6 26 14 20-8 22M146 90l-10 18 8 16M176 124l-12 14 4 20M84 82l8 22-10 18M202 158l-14 10M58 108l10 20-8 16"/></g>
+                <!-- leváló tömbök, törmeléklejtő (2–4.) -->
+                <g class="rk-scree" data-s="234"><path d="M206 176l12-4 6 9-10 6z"/><path d="M222 192l9-3 5 7-8 5z"/><path d="M190 168l7-5 6 6-6 6z"/><path d="M232 200l6 1 1 6-7 1z"/><path d="M212 190l7-2 3 6-7 3z"/><path d="M178 146l8-4 5 7-8 5z"/><path d="M238 206l10 0 3 5-11 2z"/><path d="M200 182l5-3 4 4-5 4z"/></g>
                 <g data-s="2"><path class="rk-lead" d="M240 186L286 164"/><text class="rk-t" x="290" y="162">detaching blocks</text></g>
-                <!-- folyó és szállítás (3.) -->
-                <g data-s="3"><path class="rk-river" d="M140 84L166 116L192 150L214 182L234 206L262 212"/>
+                <!-- folyó, hordalékkúp és szállítás (3.) -->
+                <g data-s="3"><path class="rk-plume" d="M236 212C300 214 380 222 440 250C380 246 300 244 244 226Z"/>
+                  <path class="rk-river" d="M140 84L166 116L192 150L214 182L234 206L262 212"/><path class="rk-river2" d="M140 84L166 116L192 150L214 182L234 206L262 212"/>
+                  <path class="rk-delta" d="M228 202L272 211L300 216L250 220L232 212Z"/>
                   <g class="rk-gr" id="rkGr"></g>
                   <text class="rk-t" x="206" y="118">transport</text><text class="rk-t" x="300" y="196">deposition</text></g>
                 <!-- címkék -->
@@ -900,14 +928,17 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
                 <g data-s="12"><text class="rk-t w" x="400" y="264" text-anchor="middle">lake · basin</text></g>
                 <g class="rk-lab" data-s="34"><text x="470" y="309" text-anchor="middle">gravel</text><text x="470" y="269" text-anchor="middle">sand</text><text x="470" y="244" text-anchor="middle">silt</text></g>
                 <g class="rk-lab" data-s="4"><text x="470" y="223" text-anchor="middle">clay</text></g>
-                <!-- építmények (4.) -->
+                <!-- táj és építmények (4.) -->
                 <g data-s="4">
-                  <g class="rk-bld"><rect x="99" y="42" width="26" height="26"/><path d="M95 44L112 30L129 44Z"/></g>
+                  <g class="rk-tree"><path d="M262 206v-12M456 206v-14M528 206v-11M300 206v-9"/><circle cx="262" cy="188" r="9"/><circle cx="456" cy="185" r="11"/><circle cx="528" cy="189" r="9"/><circle cx="300" cy="193" r="6"/></g>
+                  <g class="rk-bld"><rect x="99" y="42" width="26" height="26"/><path d="M95 44L112 30L129 44Z"/><g class="rk-win"><path d="M104 50h6v7h-6zM114 50h6v7h-6z"/></g></g>
                   <text class="rk-t" x="112" y="22" text-anchor="middle">on rock</text>
-                  <g class="rk-bld"><rect x="340" y="112" width="52" height="98"/><g class="rk-win"><path d="M348 124h8v8h-8zM362 124h8v8h-8zM376 124h8v8h-8zM348 142h8v8h-8zM362 142h8v8h-8zM376 142h8v8h-8zM348 160h8v8h-8zM362 160h8v8h-8zM376 160h8v8h-8zM348 178h8v8h-8zM362 178h8v8h-8zM376 178h8v8h-8z"/></g></g>
-                  <rect class="rk-fnd" x="332" y="206" width="68" height="12"/>
-                  <g class="rk-bulb"><path d="M332 218C334 246 398 246 400 218"/><path d="M322 218C324 268 408 268 410 218"/><path d="M312 218C314 290 418 290 420 218"/></g>
-                  <text class="rk-t" x="366" y="100" text-anchor="middle">on soil</text>
+                  <path class="rk-dent" d="M320 206C340 206 336 211 366 211S392 206 412 206V214H320Z"/>
+                  <g class="rk-bld"><rect x="340" y="116" width="52" height="98"/><g class="rk-win"><path d="M348 128h8v8h-8zM362 128h8v8h-8zM376 128h8v8h-8zM348 146h8v8h-8zM362 146h8v8h-8zM376 146h8v8h-8zM348 164h8v8h-8zM362 164h8v8h-8zM376 164h8v8h-8zM348 182h8v8h-8zM362 182h8v8h-8zM376 182h8v8h-8z"/></g></g>
+                  <rect class="rk-fnd" x="332" y="210" width="68" height="11"/>
+                  <path class="rk-orig" d="M316 206H416"/>
+                  <g class="rk-set"><path d="M410 178v24M405 196l5 8 5-8"/></g>
+                  <text class="rk-t" x="366" y="104" text-anchor="middle">on soil</text><text class="rk-t s" x="418" y="186">settles</text>
                 </g>
               </svg>
           <div class="rk-side">
