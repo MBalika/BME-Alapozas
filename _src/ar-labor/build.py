@@ -43,7 +43,7 @@ HU = {
                 'ql': ['Nézz a padlóra vagy egy asztalra, és mozgasd lassan a telefont.', 'A modell leül az első felismert felületre, egy ujjal odébb húzhatod.', 'Két ujjal nagyíthatod és forgathatod, el is távolodhatsz tőle, és körbejárhatod.']},
     'xr': {'scan': 'Mozgasd lassan a telefont, és nézz a padlóra vagy egy asztalra', 'aim': 'Koppints: ide kerül a modell', 'placed': 'Két ujjal nagyíts és forgass · járd körbe!', 'loading': 'Betöltés…', 'loadErr': 'A modell nem töltődött be', 'dec': ','},
   },
-  'BSC': {'ut': {'n': 'A tárgy útja', 'd': 'öt előadás és az esettanulmány'}},
+  'BSC': {'ut': {'n': 'A tárgy felépítése', 'd': 'öt előadás és az esettanulmány'}},
   'SPECS': {
     '3': {'k': '3. előadás', 'n': 'Síkalapok tervezése és teherbírás­számítása', 'short': '3 · Síkalapok', 'b': 'ut', 'd': 'Milyen alap kell, és milyen mélyre? Alaptípusok, az alapsík felvétele és a talajtörés mechanizmusa – majd a teherbírás számítása.'},
     '5': {'k': '5. előadás', 'n': 'Síkalapok süllyedés­számítása', 'short': '5 · Süllyedés', 'b': 'ut', 'd': 'Mennyit és mennyire egyenlőtlenül süllyed? Feszültségeloszlás az alap alatt, határmélység és rétegenkénti összenyomódás.'},
@@ -127,7 +127,7 @@ EN_T = {'all': 'All', 'qrK': 'Printable', 'qrT': 'QR sheet for class', 'qrS': 'T
     'arSteps': {'xr': ['Point the phone at the floor or a table and move it slowly.', 'A glowing frame appears: that is where the model goes and how big it will be. Tap when the spot is right.', 'Pinch to zoom and twist to rotate, step back from it and walk around it.'],
                 'ql': ['Point the phone at the floor or a table and move it slowly.', 'The model sits down on the first surface found; drag it with one finger to move it.', 'Pinch to zoom and twist to rotate, step back from it and walk around it.']},
     'xr': {'scan': 'Move the phone slowly and look at the floor or a table', 'aim': 'Tap: the model goes here', 'placed': 'Pinch to zoom, twist to rotate · walk around it!', 'loading': 'Loading…', 'loadErr': 'The model could not be loaded', 'dec': '.'}}
-EN_BSC = {'ut': {'n': 'The route of the course', 'd': 'five lectures and the case study'}}
+EN_BSC = {'ut': {'n': 'The course structure', 'd': 'five lectures and the case study'}}
 EN_SPECS = {
     '3': {'k': 'Lecture 3', 'n': 'Design and bearing resistance of shallow foundations', 'short': '3 · Shallow foundations', 'b': 'ut', 'd': 'What kind of foundation, and how deep? Foundation types, choosing the founding level and the mechanism of bearing failure – then the bearing resistance calculation.'},
     '5': {'k': 'Lecture 5', 'n': 'Settlement of shallow foundations', 'short': '5 · Settlement', 'b': 'ut', 'd': 'How much does it settle, and how unevenly? Stress distribution beneath the footing, the depth of influence and the compression of each layer.'},

@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Az Alapozás tárgy nyitóoldala: bevezetés, a tárgy felépítése kilenc állomásban, és átjárás az összes interaktív tananyaghoz.">
 <meta name="theme-color" content="#0c1015">
-<meta property="og:title" content="Alapozás – a tárgy útja">
+<meta property="og:title" content="Alapozás – a tárgy felépítése">
 <meta property="og:description" content="Bevezetés és tananyagtérkép: kilenc állomás a talajtól az épületig.">
 <meta property="og:image" content="img/poster-bevezeto.jpg?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1015'/%3E%3Crect x='14' y='14' width='36' height='18' rx='2' fill='%23f2a531'/%3E%3Crect x='8' y='36' width='48' height='7' fill='%23cfae74'/%3E%3Crect x='8' y='45' width='48' height='5' fill='%238a7f6e'/%3E%3Crect x='8' y='52' width='48' height='4' fill='%235d5046'/%3E%3C/svg%3E">
@@ -445,8 +445,6 @@ a.lsi:hover b{text-decoration:underline; text-underline-offset:3px}
 .ac .acd{margin:6px 0 0; font-size:14.5px; line-height:1.5; color:var(--ink2)}
 
 /* ===== videó-szakasz ===== */
-.vsec .vgrid{display:grid; grid-template-columns:1.3fr .7fr; gap:40px; align-items:center}
-.vsec .vgrid p{color:#c9cdd2}
 .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
 .chip{font:600 12px/1 var(--fm); padding:8px 10px; border-radius:999px; background:rgba(255,255,255,.07); color:#dfe2e5; border:1px solid var(--nline)}
 
@@ -491,7 +489,7 @@ footer .fb{max-width:46ch}
 @media (max-width: 880px){
   .nav{display:none}
   .menu-btn{display:grid; margin-left:auto}
-  .cols, .cols.r55, .pisa, .vsec .vgrid, footer .fg, .rk-b, .ksh-b, .ft-b, .duo, .ls{grid-template-columns:1fr}
+  .cols, .cols.r55, .pisa, footer .fg, .rk-b, .ksh-b, .ft-b, .duo, .ls{grid-template-columns:1fr}
   .prose.two{columns:1}
   .ls .lsg:first-child{grid-row:auto}
   .why{grid-template-columns:1fr}
@@ -625,8 +623,6 @@ html[lang^=en] .h-cs{column-gap:36px}
 .vcard .play{z-index:1}
 .vcard .vcap{z-index:1}
 .vcard .play::before, .vcard .play::after{content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--accent-2); opacity:0; pointer-events:none}
-.vsec{overflow:hidden; isolation:isolate}
-.vsec::before{content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(45% 60% at 12% 20%, rgba(46,115,201,.2), transparent 70%), radial-gradient(40% 55% at 90% 85%, rgba(232,149,42,.16), transparent 70%)}
 /* görgetési sáv a fejléc alján */
 .sprog{position:absolute; left:0; right:0; bottom:-3px; height:3px; pointer-events:none; overflow:hidden}
 .sprog i{display:block; height:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6), var(--c7), var(--c8), var(--c9)); will-change:transform}
@@ -722,12 +718,6 @@ a.lsi:hover{padding-left:6px}
 .pisa .pc > b{text-align:center} .pisa .guess{justify-content:center} .pisa .pc > div:has(> #pgGo){text-align:center}
 .answer > b{display:block; text-align:center}
 @media (max-width: 640px){ .ac.wide .tx > b, .ac.wide .tx > span, .ac.wide .tx > em, .ac.here .tx > b, .ac.here .tx > span, .ac.here .tx > em{text-align:center} }
-.ac.acv .im img{object-position:50% 50%}
-.ac.wide.acv{grid-column:1 / -1}   /* a bevezető videó kártyája a gyűjtőrács végén teljes szélességű: a széles kártyák száma páratlan, így nem marad félig üres sor */
-@media (min-width: 1101px){ .ac.wide.acv .tx{justify-content:center; align-items:center; text-align:center; padding:28px 44px; gap:8px} .ac.wide.acv .tx b{font-size:24px} .ac.wide.acv .tx .acd{font-size:16.5px; line-height:1.55; text-align:center; margin:6px 0 0} .ac.wide.acv .tx em{margin-top:14px; padding:11px 20px; border-radius:999px; background:var(--accent); color:#1b1206; font-size:14px} }
-.ac.acv .im i{font-size:12.5px; letter-spacing:.02em}
-.ac.acv .im::before{content:""; position:absolute; left:50%; top:50%; width:58px; height:58px; margin:-29px 0 0 -29px; border-radius:50%; background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l12-7z' fill='%231b1206'/%3E%3C/svg%3E") 54% 50% / 26px no-repeat; box-shadow:0 0 0 8px rgba(232,149,42,.22), 0 10px 24px rgba(0,0,0,.45); z-index:1; transition:transform .25s}
-.ac.acv:hover .im::before{transform:scale(1.1)}
 .route{overflow:hidden; overflow:clip}
 .app.here{text-align:center} .app.here em{justify-content:center}
 @media (max-width: 980px){ .arb-t{text-align:center} .arb .kick{justify-content:center} }
@@ -760,9 +750,8 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
     </a>
     <nav class="nav" aria-label="Fő menü">
       <a href="#top">Bevezetés</a>
-      <a href="#utvonal">A tárgy útja</a>
+      <a href="#utvonal">A tárgy felépítése</a>
       <a href="#temakorok">Tananyagok</a>
-      <a href="#video">Videó</a>
       <a class="nav-ar" href="https://bme-alapozas.vercel.app/ar-labor/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>AR labor</a>
     </nav>
     <a class="ar-tb" href="https://bme-alapozas.vercel.app/ar-labor/" target="_blank" rel="noopener" aria-label="Alapozás AR labor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>AR</a>
@@ -1064,7 +1053,7 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
   <div class="wrap">
     <div class="shead">
       <div class="num">1→9</div>
-      <div class="kick">A tárgy útja</div>
+      <div class="kick">A tárgy felépítése</div>
       <h2>A semmiből az épületig</h2>
     </div>
     <p class="lead" style="margin:-20px 0 0">A témakörök egymásra épülnek: mindegyik arra a tudásra támaszkodik, amelyet az előzőkben szereztél. Görgess végig rajtuk – a metszet közben lépésről lépésre felépül, és minden állomásról egy kattintással átléphetsz a tananyagába.</p>
@@ -1092,23 +1081,6 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
     </div>
     <p class="lead" style="margin:-20px 0 30px">Ha már ismered az utat, innen egyenesen a tananyagokhoz ugorhatsz. Mindegyik új lapon nyílik, és ugyanígy épül fel: magyarázat, interaktív ábrák és szimulátorok, videók, a végén kvíz és önellenőrzés.</p>
     <div class="grid-apps" id="gridApps"></div>
-  </div>
-</section>
-
-<!-- ================= VIDEÓ ================= -->
-<section class="sec dark vsec" id="video">
-  <div class="wrap vgrid">
-    <div class="vglow"><button class="vcard" data-video aria-label="A bevezető animáció lejátszása">
-      <img src="img/poster-alt.jpg?v=2" alt="A bevezető animáció nyitóképe: a kész folyóparti telek a két épülettel" width="1600" height="900" loading="lazy">
-      <span class="play"><svg viewBox="0 0 24 24" fill="#1b1206"><path d="M6 4v16l14-8z"/></svg></span>
-      <span class="vcap"><span><b>A tárgy felépítése – bevezető&nbsp;animáció</b><span>Hogyan jutunk el a&nbsp;talaj felderítésétől a&nbsp;kész épületig</span></span><i>3:10</i></span>
-    </button></div>
-    <div>
-      <div class="kick">Bevezető animáció</div>
-      <h2 style="font:700 clamp(26px,3vw,38px)/1.15 var(--fd); margin:10px 0 14px">A tárgy felépítése három percben</h2>
-      <p>Egy kitalált telken, a semmiből indulunk: először nem tudjuk, mi van a lábunk alatt. Lépésről lépésre feltárjuk a talajt, megtervezzük az alapokat, ellenőrizzük az állékonyságot és a süllyedést, megismerjük a kedvezőtlen talajokat és a külső hatásokat – a végén pedig cölöpökön és résfalas munkagödörben felépül a második ház is.</p>
-      <div class="chips"><span class="chip">9 lépés</span><span class="chip">saját zene</span><span class="chip">Esc: bezárás</span></div>
-    </div>
   </div>
 </section>
 </main>
@@ -1171,7 +1143,7 @@ const toggleTheme = () => {
 };
 $('#themeBtn').addEventListener('click', toggleTheme);
 { const d = $('#drawer'), b = $('#menuBtn');
-  const items = [['#top', 'Bevezetés'], ['#utvonal', 'A tárgy útja'], ['#temakorok', 'Minden tananyag'], ['#video', 'Bevezető videó']];
+  const items = [['#top', 'Bevezetés'], ['#utvonal', 'A tárgy felépítése'], ['#temakorok', 'Minden tananyag']];
   items.forEach(([hh, t]) => el('a', { href: hh }, d, `<i style="background:#2b3440">→</i>${t}`));
   el('a', { cls: 'd-ar', href: U('bme-alapozas.vercel.app/ar-labor/'), target: '_blank', rel: 'noopener' }, d, `<i>AR</i>Alapozás AR labor ↗`);
   S.forEach(s => { const a = s.apps.find(x => !x.here); el('a', { href: a ? AU(a) : '#bevezetes', ...(a ? { target: '_blank', rel: 'noopener' } : {}) }, d, `<i style="background:${cv(s.n)}">${s.n}</i>${s.title}${a ? ' ↗' : ''}`); });
@@ -2094,8 +2066,7 @@ const XS = (() => {
     { t: 'Alapozás AR labor', u: 'bme-alapozas.vercel.app/ar-labor', img: 'ar-labor3', lab: '1–9', d: 'Tizenegy mozgó 3D-modell kiterjesztett valóságban – talajtörés, feszültséghagyma és határmélység, a pisai torony, rázóasztal, CFA-cölöp, munkagödör, a kész telek és négy valós helyszín a MOL Campustól a Néprajzi Múzeumig. Telefonon az asztalra vagy a padlóra tehetők, körbejárhatók.' },
   ];
   X.forEach(a => { el('a', { cls: 'ac wide', href: AU(a), target: '_blank', rel: 'noopener', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/apps/${a.img}.jpg" alt="${a.t} – nyitókép" loading="lazy" width="960" height="600"><i>${a.lab}</i></span><span class="tx"><b>${a.t}</b><span>${AT(a)}</span><p class="acd">${a.d}</p><em>Megnyitás ↗</em></span>`);
-    el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); });
-  el('a', { cls: 'ac wide acv', href: '#video', 'data-video': '', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/poster-alt.jpg?v=2" alt="A bevezető animáció nyitóképe" loading="lazy" width="1600" height="900"><i>▶ 3:10</i></span><span class="tx"><b>A tárgy felépítése – bevezető animáció</b><span>animációs videó · saját zene</span><p class="acd">Három perc alatt az egész félév: egy kitalált telken a talaj feltárásától a síkalapon álló házon át a cölöpökön és résfalas munkagödörben épülő toronyig.</p><em>Lejátszás ▶</em></span>`); }
+    el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); }); }
 
 /* ================= VIDEÓ ================= */
 { const m = $('#vmodal'), f = $('#vmFrame'); let last = null;
