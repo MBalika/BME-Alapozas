@@ -1383,11 +1383,11 @@ $('#themeBtn').addEventListener('click', toggleTheme);
     if (t === 0) { h('rect', { x: bx0 - 6, y: GY, width: bx1 - bx0 + 12, height: 26, rx: 1.5, fill: concS, stroke: cs }, svg); h('line', { x1: 120, y1: GY + 26, x2: 440, y2: GY + 26, stroke: '#1b1d20', 'stroke-dasharray': '6 5' }, svg); lab(446, GY + 30, 'alapsík', '#1b1d20');
       for (let i = 0; i <= 10; i++) up(bx0 - 2 + i * ((bx1 - bx0 + 4) / 10), GY + 52, 24, '#2f9d62'); lab(280, GY + 72, 'talpfeszültség', '#1d5c39', 'middle'); }
     if (t === 1) { h('rect', { x: bx0 - 6, y: GY, width: bx1 - bx0 + 12, height: 13, rx: 1.5, fill: concS, stroke: cs }, svg);
-      for (const x of [222, 338]) { h('rect', { x: x - 9, y: GY + 13, width: 18, height: 157, fill: conc, stroke: cs }, svg); for (let k = 0; k < 6; k++) { up(x - 16, GY + 52 + k * 20, 14, '#2f9d62'); up(x + 16, GY + 52 + k * 20, 14, '#2f9d62'); } up(x, GY + 198, 24, '#e8952a'); }
+      for (const x of [205, 255, 305, 355]) { h('rect', { x: x - 7, y: GY + 13, width: 14, height: 157, fill: conc, stroke: cs }, svg); for (let k = 0; k < 6; k++) { up(x - 13, GY + 52 + k * 20, 13, '#2f9d62'); up(x + 13, GY + 52 + k * 20, 13, '#2f9d62'); } up(x, GY + 198, 24, '#e8952a'); }
  }
     if (t === 2) { h('rect', { x: bx0 - 6, y: GY, width: bx1 - bx0 + 12, height: 13, rx: 1.5, fill: concS, stroke: cs }, svg);
       for (let i = 0; i <= 10; i++) up(bx0 - 2 + i * ((bx1 - bx0 + 4) / 10), GY + 35, 18, '#2f9d62');
-      for (const x of [205, 255, 305, 355]) { h('rect', { x: x - 7, y: GY + 13, width: 14, height: 125, fill: conc, stroke: cs }, svg); for (let k = 0; k < 4; k++) up(x + 13, GY + 66 + k * 20, 12, '#2f9d62'); up(x, GY + 160, 18, '#e8952a'); }
+      for (const x of [202, 280, 358]) { h('rect', { x: x - 7, y: GY + 13, width: 14, height: 125, fill: conc, stroke: cs }, svg); for (let k = 0; k < 4; k++) up(x + 13, GY + 66 + k * 20, 12, '#2f9d62'); up(x, GY + 160, 18, '#e8952a'); }
       lab(bx1 + 44, GY + 58, 'lemez +', '#f1ece2'); lab(bx1 + 44, GY + 76, 'cölöpök', '#f1ece2'); }
     $('#ftTxt').textContent = TX[t]; const go = $('#ftGo'); go.innerHTML = '<span class="mut" style="font:600 13px/2 var(--fb); margin-right:4px">Részletesen:</span>';
     GO[t].forEach(n => el('a', { cls: 'pill', href: '#st' + n, style: `--c:${cv(n)}` }, go, `<i>${n}</i>${S[n - 1].rail.replace('\u00AD', '')}`));
