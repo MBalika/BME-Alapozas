@@ -1380,13 +1380,13 @@ $('#themeBtn').addEventListener('click', toggleTheme);
     h('rect', { x: bx0 - 4, y: 14, width: bx1 - bx0 + 8, height: 6, rx: 1.5, fill: '#b9ae97', stroke: '#8d8576', 'stroke-width': .8 }, svg);
     for (let r = 0; r < 2; r++) for (let j = 0; j < 6; j++) { const wx = bx0 + 14 + j * 28, wy = 30 + r * 28; h('rect', { x: wx, y: wy, width: 14, height: 12, rx: 1, fill: (r * 6 + j) % 5 === 1 ? '#ffd98a' : 'url(#ftGl)', stroke: '#6f6a5e', 'stroke-width': .7 }, svg); h('path', { d: `M${wx + 7} ${wy}v12`, stroke: 'rgba(255,255,255,.55)', 'stroke-width': .8 }, svg); }
     for (const x of [205, 280, 355]) { const g = h('g', { class: 'ft-a dn', style: `--fd0:${(-x / 300).toFixed(2)}s` }, svg); h('path', { d: `M${x} 1 v13`, stroke: '#e8952a', 'stroke-width': 3 }, g); h('path', { d: `M${x - 5} 12 l5 7 l5 -7z`, fill: '#e8952a' }, g); }
-    if (t === 0) { h('rect', { x: bx0 - 18, y: GY, width: bx1 - bx0 + 36, height: 26, rx: 1.5, fill: concS, stroke: cs }, svg); h('line', { x1: 120, y1: GY + 26, x2: 440, y2: GY + 26, stroke: '#1b1d20', 'stroke-dasharray': '6 5' }, svg); lab(446, GY + 30, 'alapsík', '#1b1d20');
-      for (let i = 0; i <= 10; i++) up(bx0 - 14 + i * ((bx1 - bx0 + 28) / 10), GY + 52, 24, '#2f9d62'); lab(280, GY + 72, 'talpfeszültség', '#1d5c39', 'middle'); }
+    if (t === 0) { h('rect', { x: bx0 - 6, y: GY, width: bx1 - bx0 + 12, height: 26, rx: 1.5, fill: concS, stroke: cs }, svg); h('line', { x1: 120, y1: GY + 26, x2: 440, y2: GY + 26, stroke: '#1b1d20', 'stroke-dasharray': '6 5' }, svg); lab(446, GY + 30, 'alapsík', '#1b1d20');
+      for (let i = 0; i <= 10; i++) up(bx0 - 2 + i * ((bx1 - bx0 + 4) / 10), GY + 52, 24, '#2f9d62'); lab(280, GY + 72, 'talpfeszültség', '#1d5c39', 'middle'); }
     if (t === 1) { h('rect', { x: bx0 + 10, y: GY - 2, width: bx1 - bx0 - 20, height: 22, rx: 1.5, fill: concS, stroke: cs }, svg);
       for (const x of [222, 338]) { h('rect', { x: x - 9, y: GY + 20, width: 18, height: 150, fill: conc, stroke: cs }, svg); for (let k = 0; k < 6; k++) { up(x - 16, GY + 52 + k * 20, 14, '#2f9d62'); up(x + 16, GY + 52 + k * 20, 14, '#2f9d62'); } up(x, GY + 198, 24, '#e8952a'); }
       lab(160, GY + 92, 'palást', '#e6f4ec', 'end'); lab(338 + 26, GY + 196, 'talp', '#4a2c05'); }
-    if (t === 2) { h('rect', { x: bx0 - 30, y: GY, width: bx1 - bx0 + 60, height: 20, rx: 1.5, fill: concS, stroke: cs }, svg);
-      for (let i = 0; i <= 12; i++) up(bx0 - 26 + i * ((bx1 - bx0 + 52) / 12), GY + 42, 18, '#2f9d62');
+    if (t === 2) { h('rect', { x: bx0 - 6, y: GY, width: bx1 - bx0 + 12, height: 20, rx: 1.5, fill: concS, stroke: cs }, svg);
+      for (let i = 0; i <= 10; i++) up(bx0 - 2 + i * ((bx1 - bx0 + 4) / 10), GY + 42, 18, '#2f9d62');
       for (const x of [205, 255, 305, 355]) { h('rect', { x: x - 7, y: GY + 20, width: 14, height: 118, fill: conc, stroke: cs }, svg); for (let k = 0; k < 4; k++) up(x + 13, GY + 66 + k * 20, 12, '#2f9d62'); up(x, GY + 160, 18, '#e8952a'); }
       lab(bx1 + 44, GY + 58, 'lemez +', '#f1ece2'); lab(bx1 + 44, GY + 76, 'cölöpök', '#f1ece2'); }
     $('#ftTxt').textContent = TX[t]; const go = $('#ftGo'); go.innerHTML = '<span class="mut" style="font:600 13px/2 var(--fb); margin-right:4px">Részletesen:</span>';
