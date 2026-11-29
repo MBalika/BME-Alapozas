@@ -53,9 +53,9 @@ HTML = [
     ('<b>50+</b><span>animációs videó</span>', '<b>50+</b><span>animated videos</span>'),
     ('<b>400+</b><span>kvízkérdés és állítás</span>', '<b>400+</b><span>quiz questions and statements</span>'),
     # útvonal
-    ('<div class="kick">Az útvonal</div><h2 id="routeH">Kilenc állomás, egy irányba</h2>', '<div class="kick">The route</div><h2 id="routeH">Nine stations, one direction</h2>'),
+    ('<div class="kick">Az útvonal</div><h2 id="routeH">Kilenc állomás, egy félév</h2>', '<div class="kick">The route</div><h2 id="routeH">Nine stations, one semester</h2>'),
     ('<p>Kattints egy állomásra: a leírásához ugrasz,<br>onnan pedig a tananyagához.</p>', '<p>Click a station to jump to its description,<br>and from there to its learning module.</p>'),
-    ('<span>Indulás: a talaj</span><span>Cél: a kész épület</span>', '<span>Start: the ground</span><span>Finish: the completed building</span>'),
+    ('<span>Indulás: a szűz telek</span><span>Cél: a kész mélyépítés</span>', '<span>Start: the untouched site</span><span>Finish: the completed groundworks</span>'),
     # AR labor és extrák
     ('<span class="new">Új</span>Kiterjesztett valóság', '<span class="new">New</span>Augmented reality'),
     ('<h2 id="arH">Alapozás AR labor</h2>', '<h2 id="arH">Foundation Engineering AR lab</h2>'),
