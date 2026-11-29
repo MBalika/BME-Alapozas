@@ -188,7 +188,8 @@ HTML = [
      'If you already know the route, you can jump straight to the modules from here. Each opens in a new tab and follows the same structure: explanation, interactive figures and simulators, videos, and a quiz and self-test at the end. Most modules are still in Hungarian; English versions are being added one by one.'),
     # lábléc, videóablak
     ('<b>Alapozás</b> (BMEEOGTMAT45)', '<b>Foundation Engineering</b> (BMEEOGTMAT45)'),
-    ('Budapesti Műszaki és Gazdaságtudományi Egyetem, Építőmérnöki Kar, Geotechnika és Mérnökgeológia Tanszék', 'Budapest University of Technology and Economics, Faculty of Civil Engineering, Department of Engineering Geology and Geotechnics'),
+    ('Budapesti Műszaki és Gazdaságtudományi Egyetem<br>Építőmérnöki Kar<br>Geotechnika és Mérnökgeológia Tanszék', 'Budapest University of Technology and Economics<br>Faculty of Civil Engineering<br>Department of Engineering Geology and Geotechnics'),
+    ('Készítette: Dr.&nbsp;Móczár Balázs', 'Created by Dr&nbsp;Balázs Móczár'),
     ('>Interaktív tananyag-sorozat</p>', '>Interactive learning series</p>'),
     ('<b>Az állomások tananyagai</b>', '<b>Modules by station</b>'),
     ('aria-label="Bevezető animáció"', 'aria-label="Introductory animation"'),
