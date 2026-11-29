@@ -1540,7 +1540,7 @@ const XS = (() => {
   const gwY = (x) => x >= -30 ? -3 : x > -45 ? Math.min(ysurf(x) - 0.25, lerpx(-3, WL, sm((-30 - x) / 15))) : WL;
   const inPeat = (x, y) => (x - 19) ** 2 / 110 + (y + 4.3) ** 2 / 2.4 < 1;
   // nézetek állomásonként: [x0, x1, y_felső] – a képarány 16:10
-  const VIEWS = { 1: [-50, 6, 15], 2: [-46, 30, 17.5], 3: [-40, -2, 8], 4: [-50, 34, 22], 5: [-43, -3, 12.6], 6: [-4, 50, 30], 7: [-51.9, 9.1, 16.5], 8: [-6, 46, 12], 9: [-12, 50, 14] };
+  const VIEWS = { 1: [-50, 6, 15], 2: [-46, 30, 17.5], 3: [-40, -2, 8], 4: [-50, 34, 22], 5: [-43, -3, 12.6], 6: [-4, 50, 30], 7: [-52.4, 6.6, 16.5], 8: [-6, 46, 12], 9: [-12, 50, 14] };
   const vb = (n) => { const [x0, x1, yt] = VIEWS[n]; const w = (x1 - x0) * U; return [X(x0), Y(yt), w, w * 0.625]; };
   const KF = (n) => (VIEWS[n][1] - VIEWS[n][0]) / 116;                               // az állomás léptéke: a rárajzolt elemek ehhez igazodnak
   const C = { amber: '#f2a531', red: '#ef5a43', blue: '#5cc2f2', sky: '#9fd8ff', green: '#62d394', yel: '#ffd36b', holo: '#8ff0ff', conc: '#cfcac0', concD: '#8d8a83', steel: '#77818c', ink: '#0d1117',
@@ -1882,7 +1882,7 @@ const XS = (() => {
       lbl(g6, x0 + 1.0, yt - 2.0, TX.n6[i], '#fff', 'start'); }); }
   // ================= 7: külső hatások – gyors apadás és kimosás, beszakadt pince, fagy, cölöpverés rezgése, földrengés =================
   const g7 = G(7, 8);
-  { const WL7 = -7.2, FL = -2.8, gw7 = (x) => x >= -28 ? -3 : -3 - 3.4 * ((-28 - x) / 17.93) ** 2;
+  { const WL7 = -7.2, FL = -1.0, sm = (t) => t * t * (3 - 2 * t), /* árvíz után a partban magasabban marad a talajvíz (a házon túl −3), és a folyó felé meredeken esik */ gw7 = (x) => x >= -24 ? -3 : x >= -33 ? -1.95 - 1.05 * sm((x + 33) / 9) : -1.95 - 4.45 * Math.pow((-33 - x) / 12.93, 1.6);
     // földrengés: hullámfrontok a mélyből, a ház kilengése
     { const q = sub(g7, { 'clip-path': 'url(#xsSoil)' }); [77, 82, 87].forEach((r, i) => circ(q, -28, -96, r, { fill: 'none', stroke: C.yel, 'stroke-width': W(g7, 2.4), 'stroke-dasharray': dash(g7, 9), opacity: (.25 + i * .12).toFixed(2), class: 'pulse', style: `animation-delay:${(-i * 0.5).toFixed(1)}s` }));
       for (const x of [-44, -12]) arr(q, x, -19.9, x, -17.4, C.yel, 1.8, { opacity: .7 });
@@ -1890,19 +1890,18 @@ const XS = (() => {
       dim(g7, -24.5, 13.5, -16.5, 13.5, C.yel); }
     // a folyó az árvíz után gyorsan leapad: a talajvíz a part felé áramlik
     river(g7, WL7); line(g7, [[-45.4, -5.6], [-46.47, WL7]], { stroke: 'rgba(20,30,40,.5)', 'stroke-width': 0.3 * U, 'stroke-linecap': 'round' });
-    line(g7, [[-66, FL], [-40.2, FL]], { stroke: C.sky, 'stroke-width': W(g7, 1.3), 'stroke-dasharray': dash(g7, 6), opacity: .8 });
+    line(g7, [[-66, FL], [-37.6, FL]], { stroke: C.sky, 'stroke-width': W(g7, 1.3), 'stroke-dasharray': dash(g7, 6), opacity: .8 });
     lbl(g7, -48.4, FL + 0.55, TX.flood, C.sky, 'start', .85); arr(g7, -50.2, FL - 0.35, -50.2, WL7 + 0.3, C.blue, 3.2);
-    { const pts = gwPts(gw7, -45, 66); pts.unshift([-45.93, -6.4]); gwLine(g7, pts); gwMark(g7, -1.9, -3, 1.0); }
-    for (const s of [[[-29, -4.1], [-34, -4.5], [-39, -5.3], [-43, -6.2], [-46.0, -6.85]], [[-29, -5.6], [-35, -5.9], [-40, -6.5], [-44, -7.2], [-46.5, -7.65]], [[-29, -7.3], [-36, -7.6], [-42, -8.1], [-46.2, -8.55], [-48.2, -8.08]]]) { line(g7, s.slice(0, -1), { stroke: C.blue, 'stroke-width': W(g7, 1.6), class: 'flow', opacity: .8, 'stroke-linejoin': 'round' }); arr(g7, ...s[s.length - 2], ...s[s.length - 1], C.blue, 1.6); }
-    // kimosás: a szemcséket vivő járat a parttól hátrafelé halad, az alaptest alatt üreg nyílik
-    { const ch = [[-45.93, -6.4], [-43.6, -5.75], [-41, -5.0], [-38.4, -4.3], [-36.2, -3.75], [-34.2, -3.4]];
-      ell(g7, -33.5, -2.9, 2.3, 1.75, { fill: 'rgba(239,90,67,.16)', stroke: C.red, 'stroke-width': W(g7, 1.2), 'stroke-dasharray': dash(g7, 4), opacity: .9 });
-      line(g7, ch, { stroke: '#1a130c', 'stroke-width': 0.46 * U, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); line(g7, ch, { stroke: '#8fd6ff', 'stroke-width': W(g7, 1.4), class: 'flow', 'stroke-linejoin': 'round' });
-      poly(g7, [[-34.25, -1.8], [-32.3, -1.8], [-32.0, -2.5], [-32.5, -3.3], [-33.6, -3.75], [-34.6, -3.45], [-34.95, -2.6]], { fill: '#10161d', stroke: 'rgba(0,0,0,.5)', 'stroke-width': 0.05 * U });
-      for (const [x, y] of [[-33.9, -3.3], [-33.2, -3.0], [-36.9, -3.95], [-39.6, -4.65], [-42.2, -5.4], [-44.6, -6.05]]) circ(g7, x, y, 0.11, { fill: '#e9c77d', class: 'pulse' });
+    { const pts = gwPts(gw7, -45, 66); pts.unshift([-45.93, -6.4]); gwLine(g7, pts); gwMark(g7, 3.4, -3, 1.0); }
+    // kimosás: az áramló víz a finom szemcséket viszi magával az alaptest alól a folyó felé – üreg nem nyílik, a talaj fellazul
+    { const ST = [[[-32.2, -2.5], [-35.5, -3.0], [-39, -4.1], [-42.5, -5.4], [-45.6, -6.3]], [[-33.6, -3.4], [-36.5, -4.2], [-40, -5.4], [-43.5, -6.6], [-46.3, -7.3]], [[-31, -4.6], [-35, -5.6], [-40, -6.9], [-44, -7.9], [-46.4, -8.5], [-48.2, -8.08]]];
+      ell(g7, -33.3, -2.9, 2.5, 1.5, { fill: 'rgba(255,244,214,.34)', stroke: C.red, 'stroke-width': W(g7, 1.2), 'stroke-dasharray': dash(g7, 4), opacity: .95 });
+      for (const [x, y] of [[-34.4, -2.5], [-33.6, -2.2], [-32.6, -2.6], [-33.9, -3.3], [-32.9, -3.5], [-31.9, -3.1], [-34.9, -3.1], [-33.2, -2.9]]) circ(g7, x, y, 0.09, { fill: 'rgba(40,28,14,.55)' });
+      for (const st of ST) { line(g7, st.slice(0, -1), { stroke: C.blue, 'stroke-width': W(g7, 1.7), class: 'flow', opacity: .9, 'stroke-linejoin': 'round' }); arr(g7, ...st[st.length - 2], ...st[st.length - 1], C.blue, 1.9); }
+      if (!reduce) ST.forEach((st, i) => { const d = st.map(([x, y], k) => (k ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1)).join(''); for (let j = 0; j < 4; j++) { const c = h('circle', { r: (0.1 * U).toFixed(2), fill: '#f1d48f', stroke: 'rgba(60,40,10,.6)', 'stroke-width': 0.02 * U }, g7), am = h('animateMotion', { path: d, dur: (5 + i * 0.6) + 's', repeatCount: 'indefinite', begin: (-(j * 1.3 + i * 0.5)).toFixed(1) + 's' }, c); } });
       poly(g7, [[-45.93, -6.3], [-46.5, -7.2], [-47.5, -7.95], [-50.0, -8.0], [-48.4, -7.65], [-47.2, -7.05]], { fill: '#e2c488', opacity: .95 });
       for (const c of [[[-33.2, 0.6], [-32.7, 1.3], [-33.0, 1.7], [-32.2, 2.9], [-32.5, 3.4], [-31.9, 4.3]], [[-33.9, 4.4], [-33.4, 5.0], [-33.6, 5.4], [-33.0, 6.3]]]) line(g7, c, { stroke: '#7a1f12', 'stroke-width': W(g7, 1.8), 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
-      arr(g7, -35.7, 4.2, -35.7, 1.2, C.red, 2.6); }
+      arr(g7, -35.7, 4.2, -35.7, 1.2, C.red, 2.6); lbl(g7, -9.6, -5.3, TX.sand, '#fff'); }
     // beszakadt pince a ház alatt: a boltozat közepe beomlott, a szakadólapok az üreg alsó sarkaiból 45° + φ/2 alatt futnak a terepig
     { const c0 = -23.4, c1 = -19.4, fl = -2.85, sp = -1.6, cm = -21.4, t60 = 2.85 / Math.tan(Math.PI / 3), cone = [[cm - 1.9, fl], [cm - 0.6, fl + 0.95], [cm + 0.3, fl + 1.05], [cm + 1.8, fl]];
       poly(g7, [[c0 - 0.35, fl], [c0 - 0.35 - t60, 0], [c1 + 0.35 + t60, 0], [c1 + 0.35, fl]], { fill: 'rgba(239,90,67,.15)' });
@@ -1933,18 +1932,18 @@ const XS = (() => {
       circ(cd, bx, by, R, { fill: 'none', stroke: C.sky, 'stroke-width': W(g7, 1.6) });
       tag(cd, bx, by + R - 0.15, TX.fheave, C.sky); lbl(cd, bx, by - R - 0.25, TX.ice, '#e6f6ff', 'middle', .85); }
     // cölöpverés: vert vasbeton cölöp, verőgép kezelővel; a rezgés a talajban terjed a ház felé
-    { const px = 0.8, tip = -7.5, top = 4.4, rg = sub(g7, { transform: `translate(${0.8 * U} 0)` }), vr = sub(rg, { 'clip-path': 'url(#xsSoil)' });
+    { const px = 0.8, tip = -7.5, top = 4.4, rg = sub(g7, { transform: `translate(${-3.2 * U} 0)` }), vr = sub(rg, { 'clip-path': 'url(#xsSoil)' });
       [3.5, 7, 10.5, 14, 17.5].forEach((r, i) => circ(vr, px, tip, r, { fill: 'none', stroke: C.yel, 'stroke-width': W(rg, 1.8), opacity: (.75 - i * .12).toFixed(2), class: 'wv', style: `animation-delay:${(-i * 0.52).toFixed(2)}s` }));
       rect(rg, px - 0.2, px + 0.2, tip + 0.45, top, { fill: 'url(#xsConc)', stroke: '#5d5a54', 'stroke-width': 0.04 * U }); poly(rg, [[px - 0.2, tip + 0.45], [px + 0.2, tip + 0.45], [px, tip]], { fill: '#8d8a83' });
       lattice(rg, 1.3, 1.9, 0.25, 13.4, '#f2b01e', 1.0, 0.06); rect(rg, 1.1, 2.1, 13.4, 13.75, { fill: '#c8452b' }); rect(rg, 1.15, 2.05, 0, 0.25, { fill: '#59616a' });
       rect(rg, px - 0.4, px + 0.4, top, top + 0.35, { fill: '#3a3f46' });
       { const hm = sub(rg, { class: 'hit' }); rect(hm, px - 0.5, px + 0.5, top + 0.35, top + 2.35, { fill: '#c8452b', rx: .1 * U }); rect(hm, px - 0.5, px + 0.5, top + 1.2, top + 1.4, { fill: 'rgba(0,0,0,.25)' }); rect(hm, px + 0.5, 1.35, top + 0.6, top + 2.1, { fill: '#3a3f46' }); }
       crawler(rg, 2.7, 7.7, 0, '#e3a81c', -1); rect(rg, 1.9, 2.95, 0.95, 1.25, { fill: '#59616a' }); line(rg, [[1.9, 10.6], [6.9, 2.7]], { stroke: '#e3a81c', 'stroke-width': 0.14 * U }); line(rg, [[1.9, 6.4], [4.9, 2.7]], { stroke: '#c9ced4', 'stroke-width': 0.1 * U });
-      man(g7, -0.2, 0, { dir: 1, arm: 1.2 });
+      man(g7, -4.6, 0, { dir: 1, arm: 1.2 });
       for (const [dx, dy] of [[-1, 0.25], [1, 0.25], [-1, -0.25]]) line(rg, [[px + dx * 0.75, top + 0.2 + dy], [px + dx * 1.6, top + 0.2 + dy * 2.6]], { stroke: C.yel, 'stroke-width': W(rg, 1.4), 'stroke-linecap': 'round', class: 'pulse' });
-      tag(g7, 8.7, 15.2, TX.pdrive, C.yel, { a: 'end' }); lbl(g7, -5.8, -9.9, TX.vib, C.yel); }
-    tag(g7, -51.4, 1.3, TX.drawdown, C.blue, { a: 'start' }); lead(g7, -50.2, 0.3, -50.2, -2.2, C.blue);
-    tag(g7, -40.6, -11.3, TX.erosion, C.red); lead(g7, -40.6, -10.3, -40.3, -5.0, C.red); tag(g7, -28, -19.4, TX.quake, C.yel); }
+      tag(g7, 6.2, 15.2, TX.pdrive, C.yel, { a: 'end' }); lbl(g7, -5.8, -9.9, TX.vib, C.yel); }
+    tag(g7, -51.9, 2.6, TX.drawdown, C.blue, { a: 'start' }); lead(g7, -50.2, 1.6, -50.2, -1.2, C.blue);
+    tag(g7, -40.6, -11.3, TX.erosion, C.red); lead(g7, -40.6, -10.3, -40.2, -7.05, C.red); tag(g7, -28, -19.4, TX.quake, C.yel); }
 
   // ================= 8: mélyalapozás – cölöpök a gyenge rétegeken át a teherbíró kavicsba; CFA-cölöpfúró, vasalás, palást- és talpellenállás, a két cölöpcsalád =================
   const PX = [10.6, 14.8, 19, 23.2, 27.4], PT = -8.4, PB = -17, PR = 0.4;
