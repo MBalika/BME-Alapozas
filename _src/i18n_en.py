@@ -176,7 +176,7 @@ HTML = [
     ('<b>kb. 3,9 m</b>', '<b>approx. 3.9 m</b>'),
     ('<h3>Villámkör: síkalap vagy mélyalap?</h3>', '<h3>Quick-fire round: shallow or deep foundation?</h3>'),
     # a tárgy útja
-    ('<div class="kick">A tárgy felépítése</div>\n      <h2>A semmiből az épületig</h2>', '<div class="kick">The course structure</div>\n      <h2>From nothing to a building</h2>'),
+    ('<div class="kick">A tárgy felépítése</div>\n      <h2>A telektől a kész mélyépítési szerkezetekig</h2>', '<div class="kick">The course structure</div>\n      <h2>From the site to the completed groundworks</h2>'),
     ('A témakörök egymásra épülnek: mindegyik arra a tudásra támaszkodik, amelyet az előzőkben szereztél. Görgess végig rajtuk – a metszet közben lépésről lépésre felépül, és minden állomásról egy kattintással átléphetsz a tananyagába.',
      'The topics build on each other: each relies on what you learnt in the previous ones. Scroll through them – the cross-section builds up step by step as you go, and from every station one click takes you to its learning module.'),
     ('aria-label="Metszet: a telek és a két épület, állomásról állomásra felépülve"', 'aria-label="Cross-section: the site and the two buildings, built up station by station"'),
