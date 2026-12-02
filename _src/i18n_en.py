@@ -66,7 +66,7 @@ HTML = [
     ('<span><i>5</i>Feszültséghagyma</span>', '<span><i>5</i>Pressure bulb</span>'),
     ('<span><i>8</i>CFA-cölöp</span>', '<span><i>8</i>CFA pile</span>'),
     ('<span><i>9</i>Munkagödör</span>', '<span><i>9</i>Excavation</span>'),
-    ('<div class="kick">Az egész félévet átfogó extrák</div>', '<div class="kick">Extras for the whole semester</div>'),
+    ('<div class="kick" id="xrH">Az egész félévet átfogó extrák</div>', '<div class="kick" id="xrH">Extras for the whole semester</div>'),
     ('<b>Egy telek, egy félév</b><span>Te vagy a geotechnikus: kilenc feladat egyetlen telken.</span>', '<b>One site, one semester</b><span>You are the geotechnical engineer: nine tasks on a single site.</span>'),
     ('<a class="xt" href="https://bme-alapozas.vercel.app/telek/" target="_blank" rel="noopener"><img src="img/apps/telek.jpg"', '<a class="xt" href="https://bme-alapozas.vercel.app/telek/en" target="_blank" rel="noopener"><img src="img/apps/telek-en.jpg"'),
     ('<a class="xt" href="https://bme-alapozas.vercel.app/helyszinelok/" target="_blank" rel="noopener"><img src="img/apps/helyszinelok.jpg"', '<a class="xt" href="https://bme-alapozas.vercel.app/helyszinelok/en" target="_blank" rel="noopener"><img src="img/apps/helyszinelok-en.jpg"'),

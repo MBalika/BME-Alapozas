@@ -550,6 +550,10 @@ footer .fb{max-width:46ch}
 .arb-m span{position:absolute; left:8px; bottom:8px; display:inline-flex; align-items:center; gap:7px; padding:5px 10px 5px 5px; border-radius:999px; background:rgba(9,14,19,.86); color:#fff; font:700 12.5px/1 var(--fb); white-space:nowrap}
 .arb-m span i{width:20px; height:20px; border-radius:50%; display:grid; place-items:center; background:var(--holo); color:#06222b; font:800 11px/1 var(--fd); font-style:normal}
 .xr-h{margin:34px 0 14px}
+#extrak .xr-h{margin-top:0}
+/* az AR labor saját sávja a villámkör alatt, közvetlenül A tárgy felépítése (sötét) szakasz előtt */
+.xtra.arsec{padding:84px 0 0}
+@media (max-width: 760px){ .xtra.arsec{padding:60px 0 0} }
 .xr-h .kick{color:var(--accent-2)}
 .xr{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
 .xt{display:flex; flex-direction:column; border-radius:16px; overflow:hidden; background:var(--night2); border:1px solid var(--nline); text-decoration:none; color:var(--nink); transition:transform .2s, border-color .2s}

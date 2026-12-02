@@ -573,6 +573,10 @@ footer .fb{max-width:46ch}
 .arb-m span{position:absolute; left:8px; bottom:8px; display:inline-flex; align-items:center; gap:7px; padding:5px 10px 5px 5px; border-radius:999px; background:rgba(9,14,19,.86); color:#fff; font:700 12.5px/1 var(--fb); white-space:nowrap}
 .arb-m span i{width:20px; height:20px; border-radius:50%; display:grid; place-items:center; background:var(--holo); color:#06222b; font:800 11px/1 var(--fd); font-style:normal}
 .xr-h{margin:34px 0 14px}
+#extrak .xr-h{margin-top:0}
+/* az AR labor saját sávja a villámkör alatt, közvetlenül A tárgy felépítése (sötét) szakasz előtt */
+.xtra.arsec{padding:84px 0 0}
+@media (max-width: 760px){ .xtra.arsec{padding:60px 0 0} }
 .xr-h .kick{color:var(--accent-2)}
 .xr{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
 .xt{display:flex; flex-direction:column; border-radius:16px; overflow:hidden; background:var(--night2); border:1px solid var(--nline); text-decoration:none; color:var(--nink); transition:transform .2s, border-color .2s}
@@ -827,24 +831,10 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
   </div>
 </section>
 
-<!-- ================= EXTRÁK: AR LABOR + AZ EGÉSZ FÉLÉVES TANANYAGOK ================= -->
-<section class="xtra" id="extrak" aria-labelledby="arH">
+<!-- ================= EXTRÁK: AZ EGÉSZ FÉLÉVET ÁTFOGÓ TANANYAGOK ================= -->
+<section class="xtra" id="extrak" aria-labelledby="xrH">
   <div class="wrap">
-    <div class="arb">
-      <div class="arb-t">
-        <div class="kick"><span class="new">New</span>Augmented reality</div>
-        <h2 id="arH">Foundation Engineering AR lab</h2>
-        <p class="lead">Eleven moving 3D models from the course in one place: bearing failure, the pressure bulb and the influence depth, the Leaning Tower of Pisa with its soil profile, an earthquake on the shaking table, a CFA pile, an anchored excavation, the finished site – and four real sites, from MOL Campus to the Museum of Ethnography. On a phone, the AR button lets you place them on a table or the floor and walk around them.</p>
-        <a class="btn holo" href="https://bme-alapozas.vercel.app/ar-labor/en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>Open the AR lab ↗</a>
-      </div>
-      <div class="arb-m">
-        <a href="https://bme-alapozas.vercel.app/ar-labor/en#tores" target="_blank" rel="noopener"><img src="ar-labor/img/talajtores.jpg" alt="" width="560" height="350" loading="lazy"><span><i>3</i>Bearing failure</span></a>
-        <a href="https://bme-alapozas.vercel.app/ar-labor/en#hagyma" target="_blank" rel="noopener"><img src="ar-labor/img/feszultseghagyma.jpg" alt="" width="560" height="350" loading="lazy"><span><i>5</i>Pressure bulb</span></a>
-        <a href="https://bme-alapozas.vercel.app/ar-labor/en#cfa" target="_blank" rel="noopener"><img src="ar-labor/img/cfa-makett.jpg" alt="" width="560" height="350" loading="lazy"><span><i>8</i>CFA pile</span></a>
-        <a href="https://bme-alapozas.vercel.app/ar-labor/en#godor" target="_blank" rel="noopener"><img src="ar-labor/img/munkagodor.jpg" alt="" width="560" height="350" loading="lazy"><span><i>9</i>Excavation</span></a>
-      </div>
-    </div>
-    <div class="xr-h"><div class="kick">Extras for the whole semester</div></div>
+    <div class="xr-h"><div class="kick" id="xrH">Extras for the whole semester</div></div>
     <div class="xr">
       <a class="xt" href="https://bme-alapozas.vercel.app/telek/en" target="_blank" rel="noopener"><img src="img/apps/telek-en.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>One site, one semester</b><span>You are the geotechnical engineer: nine tasks on a single site.</span></span></a>
       <a class="xt" href="https://bme-alapozas.vercel.app/helyszinelok/en" target="_blank" rel="noopener"><img src="img/apps/helyszinelok-en.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Geotechnical CSI</b><span>Foundation failure cases: work out from the clues what happened.</span></span></a>
@@ -1077,6 +1067,26 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
       <div class="qz" id="qz"></div>
     </div>
 
+  </div>
+</section>
+
+<!-- ================= ALAPOZÁS AR LABOR (a villámkör alatt, A tárgy felépítése előtt) ================= -->
+<section class="xtra arsec" id="arlabor" aria-labelledby="arH">
+  <div class="wrap">
+    <div class="arb">
+      <div class="arb-t">
+        <div class="kick"><span class="new">New</span>Augmented reality</div>
+        <h2 id="arH">Foundation Engineering AR lab</h2>
+        <p class="lead">Eleven moving 3D models from the course in one place: bearing failure, the pressure bulb and the influence depth, the Leaning Tower of Pisa with its soil profile, an earthquake on the shaking table, a CFA pile, an anchored excavation, the finished site – and four real sites, from MOL Campus to the Museum of Ethnography. On a phone, the AR button lets you place them on a table or the floor and walk around them.</p>
+        <a class="btn holo" href="https://bme-alapozas.vercel.app/ar-labor/en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>Open the AR lab ↗</a>
+      </div>
+      <div class="arb-m">
+        <a href="https://bme-alapozas.vercel.app/ar-labor/en#tores" target="_blank" rel="noopener"><img src="ar-labor/img/talajtores.jpg" alt="" width="560" height="350" loading="lazy"><span><i>3</i>Bearing failure</span></a>
+        <a href="https://bme-alapozas.vercel.app/ar-labor/en#hagyma" target="_blank" rel="noopener"><img src="ar-labor/img/feszultseghagyma.jpg" alt="" width="560" height="350" loading="lazy"><span><i>5</i>Pressure bulb</span></a>
+        <a href="https://bme-alapozas.vercel.app/ar-labor/en#cfa" target="_blank" rel="noopener"><img src="ar-labor/img/cfa-makett.jpg" alt="" width="560" height="350" loading="lazy"><span><i>8</i>CFA pile</span></a>
+        <a href="https://bme-alapozas.vercel.app/ar-labor/en#godor" target="_blank" rel="noopener"><img src="ar-labor/img/munkagodor.jpg" alt="" width="560" height="350" loading="lazy"><span><i>9</i>Excavation</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
