@@ -30,8 +30,7 @@ HU = {
     'models_h': 'Válassz <em>modellt!</em>',
     'qr_t': 'Nézd meg térben', 'qr_s': 'Olvasd be a telefonoddal: a modell megjelenik előtted az asztalon vagy a padlón, és körbejárhatod.',
     'specs_h': 'Melyik <em>előadáshoz?</em>',
-    'foot': 'BME Geotechnika és Mérnökgeológia Tanszék · Alapozás · AR labor. A modellek oktatási célú, egyszerűsített makettek.',
-    'foot_link': 'Vissza az Alapozás nyitóoldalára',
+    'foot': 'A modellek oktatási célú, egyszerűsített makettek.',
     'langsw': '<span class="lang"><span>HU</span><a href="/ar-labor/en" id="langLink" hreflang="en">EN</a></span>',
   },
   'T': {
@@ -116,8 +115,7 @@ EN_S = {
     'models_h': 'Pick a <em>model!</em>',
     'qr_t': 'See it in AR', 'qr_s': 'Scan it with your phone: the model appears in front of you on the table or the floor, and you can walk around it.',
     'specs_h': 'Which <em>lecture?</em>',
-    'foot': 'BME Department of Engineering Geology and Geotechnics · Foundation Engineering · AR lab. The models are simplified, for teaching purposes.',
-    'foot_link': 'Back to the course home page',
+    'foot': 'The models are simplified, for teaching purposes.',
     'langsw': '<span class="lang"><a href="/ar-labor" id="langLink" hreflang="hu">HU</a><span>EN</span></span>',
 }
 EN_T = {'all': 'All', 'qrK': 'Printable', 'qrT': 'QR sheet for class', 'qrS': 'The codes of all the models on one sheet: print it and put it up in the classroom.', 'qrU': 'qr-en', 'soon': 'Coming soon', 'learn': 'the course material for this model', 'open': 'Open the course material', 'play': 'Play', 'pause': 'Pause',
