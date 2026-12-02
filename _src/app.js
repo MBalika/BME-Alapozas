@@ -431,7 +431,7 @@ $('#themeBtn').addEventListener('click', toggleTheme);
   // megjelenés görgetésre: a blokkok alulról úsznak be, a rácsok elemei egymás után
   const heads = $$('.shead');
   if (reduce || !('IntersectionObserver' in window)) heads.forEach(e => e.classList.add('seen'));
-  else { const SEL = '.route-h, .rail, .arb, .xr-h, .xt, .shead, .blk > .bh, .blk > .lead, .blk > .prose, .blk > .wg, .vs, .duo > *, .tile, .lsg, .why .card, .harder > *, .q, #temakorok .lead, .ac, .vgrid > *, footer .fg > *';
+  else { const SEL = '.route-h, .rail, .xbox-h, .arb, .xt, .shead, .blk > .bh, .blk > .lead, .blk > .prose, .blk > .wg, .vs, .duo > *, .tile, .lsg, .why .card, .harder > *, .q, #temakorok .lead, .ac, .vgrid > *, footer .fg > *';
     const vh = innerHeight, items = $$(SEL).filter(e => e.getBoundingClientRect().top > vh * .92);   // ami betöltéskor már látszik, az marad
     heads.forEach(e => { if (!items.includes(e)) e.classList.add('seen'); });
     const io = new IntersectionObserver((es) => { const now = es.filter(e => e.isIntersecting).map(e => e.target); if (!now.length) return;
