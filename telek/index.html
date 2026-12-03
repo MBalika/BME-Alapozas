@@ -791,7 +791,7 @@ const S = [
     sit: ['A szél vízszintes erőt ad a pillér alapra, a B ház mélypincéje pedig a talajvízbe nyúlik majd. A telek bal szélén 5 m magas, 1 : 1,5 hajlású rézsű van.'],
     tasks: [
       { id: '4a', type: 'num', q: 'Elcsúszás: mekkora a 2,0 m-es alap talpán a tervezési csúszási ellenállás (R<sub>d</sub>), ha a szélteher H<sub>k</sub> = 40 kN?', ans: RD_SL, rel: 0.03, unit: 'kN',
-        hint: 'Drénezett esetben R<sub>d</sub> = V′<sub>k</sub> · tg δ<sub>k</sub> / γ<sub>R;h</sub>. V′<sub>k</sub> csak az állandó teher (896,4 kN), helyszíni betonnál δ<sub>k</sub> = φ′<sub>k</sub> = 32°, γ<sub>R;h</sub> = 1,1.',
+        hint: 'Drénezett esetben R<sub>d</sub> = V′<sub>k</sub> · tg δ<sub>k</sub> / γ<sub>R;h</sub>. V′<sub>k</sub> csak az állandó teher (896,4 kN), helyszíni betonnál δ<sub>k</sub> = φ′<sub>cv;k</sub> (itt a megadott φ′<sub>k</sub> = 32°), γ<sub>R;h</sub> = 1,1.',
         sol: [`R<sub>d</sub> = 896,4 · tg 32° / 1,1 = 896,4 · 0,625 / 1,1 = ${fmt(RD_SL, 1)} kN`, `H<sub>d</sub> = 1,5 · 40 = 60 kN ≤ ${fmt(RD_SL, 0)} kN – megfelel (Λ = ${fmt(60 / RD_SL, 2)})`] },
       { id: '4b', type: 'num', q: 'Felúszás: a B ház alaplemezének alsó síkja −7,6 m-en lesz. Mekkora ott a víznyomás?', ans: 46, rel: 0.02, unit: 'kPa', hint: 'u = γ<sub>w</sub> · h<sub>w</sub>, ahol h<sub>w</sub> a lemez alsó síkja fölötti vízoszlop. A talajvíz −3,0 m-en áll.', sol: ['u = 10 · (7,6 − 3,0) = 46 kPa'] },
       { id: '4c', type: 'num', q: 'Építés közben a pince szerkezete (alaplemez és két födém) 40 kPa önsúlyú. Hány kPa állandó teher hiányzik a felúszás elleni biztonsághoz, karakterisztikus értékben?', ans: 46 / 0.9 - 40, abs: 0.3, unit: 'kPa',

@@ -106,7 +106,7 @@ f418e31	Drag the slider and watch the utilisation: Λ ≤ 1 is required.
 bdde057	Will it slide or overturn?
 ed750e8	Wind applies a horizontal force to the pad footing, and the deep basement of Building B will reach into the groundwater. On the left edge of the site there is a 5 m high slope with a gradient of 1 : 1.5.
 7ffcf57	Sliding: what is the design sliding resistance (R<sub>d</sub>) at the base of the 2.0 m footing if the wind load is H<sub>k</sub> = 40 kN?
-4f34305	In drained conditions R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / γ<sub>R;h</sub>. V′<sub>k</sub> is only the permanent load (896.4 kN); for cast-in-place concrete δ<sub>k</sub> = φ′<sub>k</sub> = 32°, γ<sub>R;h</sub> = 1.1.
+0544755	In drained conditions R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / γ<sub>R;h</sub>. V′<sub>k</sub> is only the permanent load (896.4 kN); for cast-in-place concrete δ<sub>k</sub> = φ′<sub>cv;k</sub> (here the given φ′<sub>k</sub> = 32°), γ<sub>R;h</sub> = 1.1.
 baf1d0f	H<sub>d</sub> = 1.5 · 40 = 60 kN ≤ ${fmt(RD_SL, 0)} kN – OK (Λ = ${fmt(60 / RD_SL, 2)})
 caec31f	Uplift: the underside of the base slab of Building B will be at −7.6 m. What is the water pressure there?
 15b037e	u = γ<sub>w</sub> · h<sub>w</sub>, where h<sub>w</sub> is the water column above the underside of the slab. The groundwater is at −3.0 m.
