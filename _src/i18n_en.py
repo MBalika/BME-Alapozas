@@ -242,7 +242,7 @@ JS = [
     ("meta: ['3D cölöpépítő', '13 BME bemutató videó', 'magyarázó animációk']", "meta: ['3D pile builder', '13 BME demonstration videos', 'explanatory animations']"),
     ("title: 'Munkatér\\u00ADhatárolások', rail: 'Munkatér\\u00ADhatárolás', q: 'Hogyan jutunk le biztonságosan?', p: 'Minden pince, mélygarázs és közműárok úgy kezdődik, hogy a talajt ki kell emelni – és a gödör falát meg kell tartani. A dúcolástól a szádfalon, a résfalon és a talajhorgonyon át a fagyasztott falig.', li: ['dúcolások, szádfalak, cölöpfalak', 'talajszegezés, talajhorgonyok', 'támaszfödém, víz alatti alaplemez'], apps: [{ t: 'Munkatérhatárolások',",
      "title: 'Excavation support', rail: 'Excavation support', q: 'How do we get down safely?', p: 'Every basement, underground car park and utility trench begins with digging out the ground – and the sides of the excavation have to be held up. From strutting through sheet piles, diaphragm walls and ground anchors to ground freezing.', li: ['strutting, sheet pile walls, pile walls', 'soil nailing, ground anchors', 'top-down slabs, underwater base slabs'], apps: [{ t: 'Excavation support',"),
-    ("meta: ['13 animációs videó', '3D gödörtervező', '100+ kérdés és állítás']", "meta: ['13 animated videos', '3D excavation designer', '100+ questions and statements']"),
+    ("meta: ['11 animációs videó', '3D gödörtervező', '100+ kérdés és állítás']", "meta: ['11 animated videos', '3D excavation designer', '100+ questions and statements']"),
     # menü
     ("const items = [['#top', 'Bevezetés'], ['#utvonal', 'A tárgy felépítése'], ['#temakorok', 'Minden tananyag']];",
      "const items = [['#top', 'Introduction'], ['#utvonal', 'Course structure'], ['#temakorok', 'All modules']];"),
