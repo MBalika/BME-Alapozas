@@ -416,5 +416,247 @@
    "dur": "",
    "a": "tipusok"
   }
+ ],
+ "tf": [
+  {
+   "s": "The bearing stratum of a shallow foundation is typically within 1–2 m of the surface.",
+   "a": 1,
+   "e": "For a building with a basement, close to the superstructure – the basement floor.",
+   "chk": "ok"
+  },
+  {
+   "s": "For the bearing resistance of a deepened shallow foundation, the shaft resistance is also taken into account.",
+   "a": 0,
+   "e": "We use the assumptions made for shallow foundations, i.e. the shaft resistance is neglected.",
+   "chk": "ok"
+  },
+  {
+   "s": "A piled raft is a mixed (hybrid) foundation system.",
+   "a": 1,
+   "e": "It combines the techniques of shallow and deep foundations.",
+   "chk": "ok"
+  },
+  {
+   "s": "If the near-surface layer is weak and there is nothing better deeper down, a deep foundation must always be designed.",
+   "a": 0,
+   "e": "Not necessarily: a raft foundation may also be considered, which spreads the weight of the building over a large area.",
+   "chk": "ok"
+  },
+  {
+   "s": "At bridge piers in a river, the risk of scour argues for a deep foundation.",
+   "a": 1,
+   "e": "Water can scour and undermine the ground beneath a shallow foundation.",
+   "chk": "ok"
+  },
+  {
+   "s": "The steps of a brick strip footing are formed horizontally by whole multiples of the brick length.",
+   "a": 0,
+   "e": "By whole multiples of half a brick.",
+   "chk": "ok"
+  },
+  {
+   "s": "For practical reasons, the width and depth of a strip footing are at least 50 cm.",
+   "a": 1,
+   "e": "A rule of thumb, for reasons of construction.",
+   "chk": "ok"
+  },
+  {
+   "s": "In a rubble-concrete strip footing, the stones are distributed evenly over the full depth of the footing.",
+   "a": 0,
+   "e": "The rubble stone can be used in a band of about half the depth of the footing.",
+   "chk": "ok"
+  },
+  {
+   "s": "Mass-concrete strip footings are typically built with formwork today.",
+   "a": 0,
+   "e": "Against the trench sides; formwork is needed only if near-vertical trench sides do not stand in the granular soil.",
+   "chk": "ok"
+  },
+  {
+   "s": "For the same footing width, a reinforced concrete strip footing can be shallower than an unreinforced one.",
+   "a": 1,
+   "e": "That is why it is advantageous when the footing depth is limited.",
+   "chk": "ok"
+  },
+  {
+   "s": "Partition walls do not need separate foundations, because they carry only themselves.",
+   "a": 0,
+   "e": "They do need foundations: a separate strip footing, a thickened floor slab or a reinforced concrete beam.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a pad foundation, the side ratio L/B is usually between 1 and 3.5.",
+   "a": 1,
+   "e": "Most often it is square in plan.",
+   "chk": "ok"
+  },
+  {
+   "s": "The holding-down bolts of a steel column serve to transfer any tensile forces.",
+   "a": 1,
+   "e": "They can also provide a moment-resisting connection in one or two directions.",
+   "chk": "ok"
+  },
+  {
+   "s": "A continuous beam foundation reduces differential settlements in both directions.",
+   "a": 0,
+   "e": "Only in one direction; in both directions it is the beam-grid foundation.",
+   "chk": "ok"
+  },
+  {
+   "s": "Because they are relatively thin, raft foundations are usually very stiff.",
+   "a": 0,
+   "e": "Quite the opposite: they are relatively flexible, so they can be stiffened with ribs.",
+   "chk": "ok"
+  },
+  {
+   "s": "A mushroom (flat-slab) type raft serves to prevent punching.",
+   "a": 1,
+   "e": "In framed buildings, with larger loads.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a ground-bearing raft, the underside of the slab may stay above the frost depth.",
+   "a": 1,
+   "e": "It is placed on a well-compacted granular bedding layer at least 50–60 cm thick.",
+   "chk": "ok"
+  },
+  {
+   "s": "Shell foundations are still often used today because they save material.",
+   "a": 0,
+   "e": "They need a lot of labour and time and did not prove economical – they are no longer used.",
+   "chk": "ok"
+  },
+  {
+   "s": "Structurally, a box foundation can be regarded as a box girder.",
+   "a": 1,
+   "e": "The base slab, the basement walls and the floor form a monolithic whole.",
+   "chk": "ok"
+  },
+  {
+   "s": "Before designing the foundations, it has to be checked whether the ground investigation report is adequate.",
+   "a": 1,
+   "e": "This is the first step.",
+   "chk": "ok"
+  },
+  {
+   "s": "In the design process, the settlement check comes before sizing the foundation area.",
+   "a": 0,
+   "e": "It comes after: the stresses and settlements are calculated from the chosen dimensions.",
+   "chk": "ok"
+  },
+  {
+   "s": "Structural design (concrete grade, reinforcement) is the last step of the design process.",
+   "a": 1,
+   "e": "Before it, stability and uplift are also checked.",
+   "chk": "ok"
+  },
+  {
+   "s": "The depth of foundation is the vertical distance between the foundation level and the original ground surface.",
+   "a": 0,
+   "e": "It is the distance between the final ground surface and the foundation level.",
+   "chk": "ok"
+  },
+  {
+   "s": "In cohesive soil above 500 m above sea level, the frost depth is 1.0 m.",
+   "a": 1,
+   "e": "0.8 m below 500 m a.s.l.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a foundation on solid rock, the frost depth is 0.8 m.",
+   "a": 0,
+   "e": "0.5 m.",
+   "chk": "ok"
+  },
+  {
+   "s": "In granular soil the frost depth is always 0.8 m; it cannot be varied.",
+   "a": 0,
+   "e": "Below 500 m above sea level it can be reduced to 0.5 m if the winter groundwater comes no closer than 2.0 m to the foundation level.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ice lenses need frost-susceptible soil, a supply of water and a descending frost front.",
+   "a": 1,
+   "e": "If any of them is missing, no significant frost heave develops.",
+   "chk": "ok"
+  },
+  {
+   "s": "The foundation level should preferably be designed below the groundwater level, because the soil is denser there.",
+   "a": 0,
+   "e": "Preferably above the groundwater – dewatering is expensive.",
+   "chk": "ok"
+  },
+  {
+   "s": "On clay that changes volume, the foundation level must be designed below the desiccation depth (about 2 m).",
+   "a": 1,
+   "e": "Seasonal shrinkage and swelling act above this depth.",
+   "chk": "ok"
+  },
+  {
+   "s": "In stepped deepening, the line joining the corners may be at most 45°.",
+   "a": 0,
+   "e": "At most 30°.",
+   "chk": "ok"
+  },
+  {
+   "s": "On sloping ground an inclined foundation level may be designed if the slope is small.",
+   "a": 0,
+   "e": "Never design an inclined foundation level; it must always be stepped.",
+   "chk": "ok"
+  },
+  {
+   "s": "On sloping ground, a single step should be no higher than 50 cm.",
+   "a": 1,
+   "e": "What is more, the line joining the corner points of the steps may be at most 30°.",
+   "chk": "ok"
+  },
+  {
+   "s": "The foundation level of the new building may be above that of the neighbour’s old building if the new building is lighter.",
+   "a": 0,
+   "e": "It must not be above the old one; it has to be deepened if necessary.",
+   "chk": "ok"
+  },
+  {
+   "s": "Bearing failure beneath the foundation is a GEO ultimate limit state.",
+   "a": 1,
+   "e": "The resistance is governed by the strength of the ground.",
+   "chk": "ok"
+  },
+  {
+   "s": "Unacceptable vibration is an ultimate limit state.",
+   "a": 0,
+   "e": "It is a serviceability limit state.",
+   "chk": "ok"
+  },
+  {
+   "s": "For shallow foundations, the GEO and STR limit states are the ones most often checked.",
+   "a": 1,
+   "e": "Bearing failure and the structural adequacy of the footing.",
+   "chk": "ok"
+  },
+  {
+   "s": "The risk of uplift (UPL) arises mainly for heavy structures above the groundwater.",
+   "a": 0,
+   "e": "For light structures reaching well below the groundwater.",
+   "chk": "ok"
+  },
+  {
+   "s": "The indirect method estimates the bearing resistance, for example, from penetration test results with an empirical formula.",
+   "a": 1,
+   "e": "Its advantage is less calculation.",
+   "chk": "ok"
+  },
+  {
+   "s": "In general shear failure the slip surface runs out to the surface and the ground heaves.",
+   "a": 1,
+   "e": "Typically on one side of the footing.",
+   "chk": "ok"
+  },
+  {
+   "s": "In punching shear failure there is a distinct peak on the load–settlement curve.",
+   "a": 0,
+   "e": "There is no peak there; the curve continues ever more steeply.",
+   "chk": "ok"
+  }
  ]
 }

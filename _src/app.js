@@ -36,6 +36,7 @@ $('#themeBtn').addEventListener('click', toggleTheme);
 { const d = $('#drawer'), b = $('#menuBtn');
   const items = [['#top', 'Bevezetés'], ['#utvonal', 'A tárgy felépítése'], ['#temakorok', 'Minden tananyag']];
   el('a', { cls: 'd-k', href: EN ? 'kereso/en' : 'kereso' }, d, `<i>${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'}</i>Kereső és fogalomtár`);
+  el('a', { cls: 'd-k', href: EN ? 'napi10/en' : 'napi10' }, d, `<i>10</i>Napi 10 kérdés`);
   items.forEach(([hh, t]) => el('a', { href: hh }, d, `<i style="background:#2b3440">→</i>${t}`));
   el('a', { cls: 'd-ar', href: U('bme-alapozas.vercel.app/ar-labor/'), target: '_blank', rel: 'noopener' }, d, `<i>AR</i>Alapozás AR labor ↗`);
   S.forEach(s => { const a = s.apps.find(x => !x.here); el('a', { href: a ? AU(a) : '#bevezetes', ...(a ? { target: '_blank', rel: 'noopener' } : {}) }, d, `<i style="background:${cv(s.n)}">${s.n}</i>${s.title}${a ? ' ↗' : ''}`); });
@@ -378,10 +379,16 @@ $('#themeBtn').addEventListener('click', toggleTheme);
     { t: 'Geotechnikai helyszínelők', u: 'bme-alapozas.vercel.app/helyszinelok', en: 'bme-alapozas.vercel.app/helyszinelok/en', img: 'helyszinelok', lab: '3–9', d: 'Valós és tipikus alapozási kárügyek: a nyomokból kell kideríteni, mi történt, és mi előzte volna meg. Rangokkal, pontokkal és repedésolvasó játékkal.' },
     { t: 'Tippelj, aztán számolj', u: 'bme-alapozas.vercel.app/tippelj', en: 'bme-alapozas.vercel.app/tippelj/en', img: 'tippelj', lab: '1–9', d: 'Becslős kérdések minden előadáshoz: előbb tippelsz egy logaritmikus skálán, aztán megnézed a számítást. Előadáson kivetítő módban, QR-kóddal.' },
     { t: 'Alapozás AR labor', u: 'bme-alapozas.vercel.app/ar-labor', img: 'ar-labor3', lab: '1–9', d: 'Tizenegy mozgó 3D-modell kiterjesztett valóságban – talajtörés, feszültséghagyma és határmélység, a pisai torony, rázóasztal, CFA-cölöp, munkagödör, a kész telek és négy valós helyszín a MOL Campustól a Néprajzi Múzeumig. Telefonon az asztalra vagy a padlóra tehetők, körbejárhatók.' },
+    { t: 'Napi 10 kérdés', u: 'bme-alapozas.vercel.app/napi10', en: 'bme-alapozas.vercel.app/napi10/en', img: 'napi10', lab: '1–9', d: 'Naponta tíz igaz–hamis állítás mind a tíz tananyagból, vegyesen, telefonra szabva. Amit elrontasz, az másnap visszajön, amit tudsz, az egyre ritkábban – napi öt perc a zárthelyi és a vizsga előtt.' },
+    { t: 'Kereső és fogalomtár', u: 'bme-alapozas.vercel.app/kereso', en: 'bme-alapozas.vercel.app/kereso/en', img: 'kereso', lab: '1–9', d: 'Egyetlen keresőből az egész tárgy: közel ötszáz fogalom, a teljes tartalomjegyzék és az animációs videók – a találatról a tananyag megfelelő helyére ugrasz. Telepíthető, és net nélkül is működik.' },
   ];
   X.forEach(a => { el('a', { cls: 'ac wide', href: AU(a), target: '_blank', rel: 'noopener', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/apps/${a.img}.jpg" alt="${a.t} – nyitókép" loading="lazy" width="960" height="600"><i>${a.lab}</i></span><span class="tx"><b>${a.t}</b><span>${AT(a)}</span><p class="acd">${a.d}</p><em>Megnyitás ↗</em></span>`);
     el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); });
-  el('li', {}, fl, `<i>1–9</i><a href="${EN ? 'kereso/en' : 'kereso'}">Kereső és fogalomtár</a>`); }
+}
+
+/* a hős „Napi 10” gombja: ha van élő napi sorozat, a száma a gombon is látszik (az adat a Napi 10 oldalé, ebben a böngészőben) */
+{ const e = $('#hn10s'); if (e) { try { const s = JSON.parse(localStorage.getItem('alap-n10-v1') || 'null'), d = new Date(), t = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+  if (s && s.streak && s.streak.n > 0 && s.streak.last >= t - 1) { e.innerHTML = '<svg viewBox="0 0 24 30" fill="currentColor" aria-hidden="true"><path d="M12 0c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1-5 3-7 0 3 1 4 2 4 1-4 0-8 2-13z"/></svg>' + s.streak.n; e.hidden = false; } } catch (err) {} } }
 
 /* a hős keresőmezője: keskeny kijelzőn rövid felirat, hogy a „Keresés” gomb ne vágja le a szöveg végét */
 { const i = $('.hsearch input'); if (i) { const long = i.placeholder, mq = matchMedia('(max-width: 640px)'); const set = () => { i.placeholder = mq.matches ? 'Keresés a tárgyban' : long; }; set(); if (mq.addEventListener) mq.addEventListener('change', set); else if (mq.addListener) mq.addListener(set); } }

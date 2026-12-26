@@ -953,5 +953,247 @@
    "chid": "page-teszt"
   }
  ],
- "vids": []
+ "vids": [],
+ "tf": [
+  {
+   "s": "Collapse, shrinkage and swelling generally cannot be calculated in advance.",
+   "a": 1,
+   "e": "They must be avoided by structural design and measures; what can be calculated is compaction under static load and lateral strain.",
+   "chk": "ok"
+  },
+  {
+   "s": "If the structure is damaged as a result of settlement, it is an ultimate limit state.",
+   "a": 1,
+   "e": "If only serviceability is restricted (cracks, tilt, malfunction), it is a serviceability limit state.",
+   "chk": "ok"
+  },
+  {
+   "s": "On granular soil most of the settlement affects the finished building.",
+   "a": 0,
+   "e": "In granular soil the pore water drains quickly and the settlement takes place practically during construction; it is on cohesive soil that it affects the finished building.",
+   "chk": "ok"
+  },
+  {
+   "s": "With two-way drainage the drainage path is half the layer thickness.",
+   "a": 1,
+   "e": "In t = T<sub>v</sub> · h² / c<sub>v</sub> the square means this cuts the consolidation time to a quarter.",
+   "chk": "ok"
+  },
+  {
+   "s": "Below a foundation the state of stress is the same, laterally confined one as in the oedometer.",
+   "a": 0,
+   "e": "Below a foundation the soil can also move sideways, and plastic zones start from the edges; the calculation works because the working load stays well below the failure load.",
+   "chk": "ok"
+  },
+  {
+   "s": "Settlement is calculated with characteristic, permanent loads and a factor of γ = 1.0.",
+   "a": 1,
+   "e": "Serviceability limit state (SLS); of the variable load only the part relevant to settlement counts.",
+   "chk": "ok"
+  },
+  {
+   "s": "Wind load is taken at its full value in the settlement calculation.",
+   "a": 0,
+   "e": "Only the part of the variable load relevant to settlement counts, and wind load acts only briefly.",
+   "chk": "ok"
+  },
+  {
+   "s": "Settlement is caused by the full contact pressure.",
+   "a": 0,
+   "e": "Only the additional stress: σ<sub>z,0</sub> = σ<sub>base</sub> − σ<sub>g</sub>; the soil has already carried its natural overburden stress.",
+   "chk": "ok"
+  },
+  {
+   "s": "The Steinbrenner formula gives the stress below the corner of a rectangular load.",
+   "a": 1,
+   "e": "For any other point, the area is divided at the point into four rectangles and the corner effects are added.",
+   "chk": "ok"
+  },
+  {
+   "s": "Below the corner, at the surface, the influence factor I is 1.0.",
+   "a": 0,
+   "e": "I = 0.25: the corner would be the common corner of four identical rectangles, which together would give the full q.",
+   "chk": "ok"
+  },
+  {
+   "s": "A rigid foundation settles most below its centre.",
+   "a": 0,
+   "e": "A rigid foundation stays plane and settles uniformly; it is the flexible foundation that settles most at the centre.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a rectangle the characteristic point lies 0.37 · B and 0.37 · L from the centre lines.",
+   "a": 1,
+   "e": "At this point the settlement of a flexible foundation is exactly equal to that of a rigid one; for a circular footing it lies 0.85 · r from the centre.",
+   "chk": "ok"
+  },
+  {
+   "s": "In the Kany table, B is the larger foundation dimension.",
+   "a": 0,
+   "e": "B is the smaller foundation width; the row is given by z/B, the column by B/L (0 for a strip footing, 1 for a square footing).",
+   "chk": "ok"
+  },
+  {
+   "s": "The Kögler method assumes uniform stress within the spreading zone.",
+   "a": 1,
+   "e": "In Hungarian practice α = 45°; it is simple but a rough approximation, and on its own it gives no influence depth.",
+   "chk": "ok"
+  },
+  {
+   "s": "According to Jáky, the influence depth of a square pad footing is 2B.",
+   "a": 0,
+   "e": "m<sub>0</sub> = 2 · B · (1 − B/(2L)): 2B for a strip footing, B for a square footing.",
+   "chk": "ok"
+  },
+  {
+   "s": "The oedometer modulus is always greater than the modulus of elasticity.",
+   "a": 1,
+   "e": "In the oedometer the specimen cannot move sideways; at ν = 0.3 E<sub>oed</sub> is about 1.35 times E.",
+   "chk": "ok"
+  },
+  {
+   "s": "On the compression curve the strain for the stress increment is read from zero stress.",
+   "a": 0,
+   "e": "We always start from the initial stress of the layer: Δε = ε(σ<sub>z0</sub> + Δσ<sub>z</sub>) − ε(σ<sub>z0</sub>).",
+   "chk": "ok"
+  },
+  {
+   "s": "The additional settlement from collapse must be added to the static settlement.",
+   "a": 1,
+   "e": "s<sub>r</sub> = Δε<sub>r</sub> · h; it comes from a change in water content, so the static calculation does not show it.",
+   "chk": "ok"
+  },
+  {
+   "s": "In Hungarian practice the stress from the load at the influence depth is 20 % of the overburden stress.",
+   "a": 1,
+   "e": "n = 5: σ<sub>z</sub> = σ<sub>g</sub> / 5; German and American practice uses n = 10.",
+   "chk": "ok"
+  },
+  {
+   "s": "The explicit formula (s = p · B · F / E<sub>oed</sub>) is reliable on strongly layered ground as well.",
+   "a": 0,
+   "e": "It is meant for homogeneous, linearly behaving ground; on layered or nonlinear clayey ground the layer-by-layer calculation is reliable.",
+   "chk": "ok"
+  },
+  {
+   "s": "Isobars connect points of equal settlement.",
+   "a": 0,
+   "e": "An isobar is the locus of points of equal Δσ<sub>z</sub>; lines of equal settlement are drawn when evaluating the monitoring results.",
+   "chk": "ok"
+  },
+  {
+   "s": "At equal contact pressure the bulb of the wider foundation reaches deeper.",
+   "a": 1,
+   "e": "The wider foundation also loads deeper layers, so overall it settles more.",
+   "chk": "ok"
+  },
+  {
+   "s": "Fröhlich’s concentration factor is the same as the n of the n = 5 influence depth rule.",
+   "a": 0,
+   "e": "The two n’s are different: Fröhlich’s n = 3 is the Boussinesq solution, and a larger n concentrates the stress along the axis.",
+   "chk": "ok"
+  },
+  {
+   "s": "The final stress does not depend on the construction sequence.",
+   "a": 1,
+   "e": "The additional settlement, however, is always suffered by the house built earlier, which tilts towards its neighbour.",
+   "chk": "ok"
+  },
+  {
+   "s": "When a new house is built next to an old one, the old house tilts away from the new one.",
+   "a": 0,
+   "e": "The old house tilts towards the new one, because the additional stress is larger below its nearer edge.",
+   "chk": "ok"
+  },
+  {
+   "s": "In most cases it is not the absolute but the differential settlement that damages a building.",
+   "a": 1,
+   "e": "Differential settlement causes tilting, sagging and additional internal forces: the building distorts and cracks appear.",
+   "chk": "ok"
+  },
+  {
+   "s": "Statically determinate structures are the most sensitive to settlement.",
+   "a": 0,
+   "e": "Statically indeterminate ones (continuous beams, frames, arches) are; for statically determinate frame structures the relative rotation limit is 0.0050 instead of 0.0020.",
+   "chk": "ok"
+  },
+  {
+   "s": "The relative rotation is the rotation of adjacent points in addition to the rigid-body tilt.",
+   "a": 1,
+   "e": "β = θ − ω; 1/500 is generally acceptable structurally, 1/150 may already cause failure.",
+   "chk": "ok"
+  },
+  {
+   "s": "Smaller, lower buildings are more sensitive to differential settlement.",
+   "a": 1,
+   "e": "Their structural stiffness is smaller; most damaged buildings in Hungary have 1–3 storeys.",
+   "chk": "ok"
+  },
+  {
+   "s": "A larger differential settlement is acceptable on sand than on clay.",
+   "a": 0,
+   "e": "The other way round: on clay about one and a half times as much is acceptable, because building materials cope better with slow consolidation.",
+   "chk": "ok"
+  },
+  {
+   "s": "Cracks rise towards the place of smaller settlement.",
+   "a": 0,
+   "e": "Towards the place of greater settlement – more precisely, towards the part that ends up lower after the movement.",
+   "chk": "ok"
+  },
+  {
+   "s": "The baseline measurement is made after the foundation is completed, before loading.",
+   "a": 1,
+   "e": "If it is made later, the settlement up to then is missed.",
+   "chk": "ok"
+  },
+  {
+   "s": "The benchmark must be placed at a corner of the settling building.",
+   "a": 0,
+   "e": "Outside the settlement trough and the zone of influence of the excavation, in a stable place; at least two or three, so that they check each other.",
+   "chk": "ok"
+  },
+  {
+   "s": "In a subsequent investigation, the once-horizontal lines also give the absolute settlement.",
+   "a": 0,
+   "e": "Only the differential settlement since construction; the absolute settlement and its course before monitoring are unknown.",
+   "chk": "ok"
+  },
+  {
+   "s": "If the plaster pad placed over the crack stays intact, the movement has stopped.",
+   "a": 1,
+   "e": "If the movement continues the pad cracks; it is worth monitoring for at least a year, because cracks also move with the seasons.",
+   "chk": "ok"
+  },
+  {
+   "s": "Radar satellite data can reveal, even retrospectively, when the movement started.",
+   "a": 1,
+   "e": "The Sentinel‑1 satellites have been imaging every 6–12 days since 2014; the movement of well-reflecting points can be followed to millimetre accuracy.",
+   "chk": "ok"
+  },
+  {
+   "s": "In WE3 doubling the load exactly doubles the settlement.",
+   "a": 0,
+   "e": "To 2.15 times (16.9 → 36.4 mm): the geostatic stress is unchanged, so σ<sub>z,0</sub> more than doubles.",
+   "chk": "ok"
+  },
+  {
+   "s": "In WE4 the settlement of the narrower foundation hardly differs from that in WE3.",
+   "a": 1,
+   "e": "σ<sub>z,0</sub> is larger but m<sub>0</sub> is smaller: the two effects almost cancel out (35.9 and 36.4 mm).",
+   "chk": "ok"
+  },
+  {
+   "s": "In WE15 the soft layer below the influence depth gives most of the settlement.",
+   "a": 0,
+   "e": "Δz<sub>LB</sub> = 3.0 m &gt; m<sub>0</sub> = 2.52 m: the soft layer does not enter the calculation, s = 11.7 mm.",
+   "chk": "ok"
+  },
+  {
+   "s": "Below an extensive fill the stress increment does not decrease with depth.",
+   "a": 1,
+   "e": "Δσ = q at every depth, so in WE16 the limit is not the influence depth but the soil profile explored down to the rock.",
+   "chk": "ok"
+  }
+ ]
 }

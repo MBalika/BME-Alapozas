@@ -583,7 +583,8 @@ footer .fb{max-width:46ch}
 .arb-m img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover}
 .arb-m span{position:absolute; left:8px; bottom:8px; display:inline-flex; align-items:center; gap:7px; padding:5px 10px 5px 5px; border-radius:999px; background:rgba(9,14,19,.86); color:#fff; font:700 12.5px/1 var(--fb); white-space:nowrap}
 .arb-m span i{width:20px; height:20px; border-radius:50%; display:grid; place-items:center; background:var(--holo); color:#06222b; font:800 11px/1 var(--fd); font-style:normal}
-.xr{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.xr{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px}
+@media (max-width: 1100px) and (min-width: 641px){ .xr{grid-template-columns:repeat(2, minmax(0,1fr))} }
 .xt{display:flex; flex-direction:column; border-radius:16px; overflow:hidden; background:var(--night2); border:1px solid var(--nline); text-decoration:none; color:var(--nink); transition:transform .2s, border-color .2s}
 .xt:hover{transform:translateY(-2px); border-color:var(--accent)}
 .xt img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:top left}
@@ -797,6 +798,23 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
 @media (max-width: 980px){ .kbx{grid-template-columns:minmax(0,1fr); gap:24px} .kbx-t{text-align:center} .kbx .kick{justify-content:center} .kbx-b{justify-content:center} .kbx-ios{text-align:center!important} }
 @media (max-width: 640px){ .hsearch input{height:56px; border-radius:16px; padding:0 104px 0 46px; font-size:16px} .hsearch > svg{left:15px; width:20px; height:20px} .hsearch button{height:42px; padding:0 14px; font-size:14.5px} .kbx{padding:20px 18px; border-radius:18px} .kbx .lead{font-size:15.5px} .kbx .btn{width:100%; justify-content:center} .kbx .alf-off{padding:16px 14px} }
 
+/* ===== Napi 10 kérdés: gomb a hős keresőmezője mellett (2026-12-26) ===== */
+.hrow{grid-area:s; display:flex; align-items:stretch; gap:12px; min-width:0}
+.hrow .hsearch{flex:1 1 auto; min-width:0}
+@media (min-width: 1101px){ .hrow{padding-top:26px; border-top:1px solid var(--nline)} .hrow .hsearch{padding-top:0; border-top:0} }
+.hn10{flex:none; display:flex; align-items:center; gap:12px; height:60px; padding:0 20px 0 9px; border-radius:18px; text-decoration:none; color:#1b1206; background:linear-gradient(135deg, #f6c56e, #e8952a); box-shadow:0 16px 44px -22px rgba(232,149,42,.9); transition:transform .15s, filter .2s}
+.hn10:hover{transform:translateY(-1px); filter:brightness(1.06)}
+.hn10 > i{font:800 17px/1 var(--fd); font-style:normal; width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:#1b1206; color:#f6c56e; transform:rotate(-4deg); flex:none}
+.hn10 span{display:flex; flex-direction:column; gap:4px}
+.hn10 b{font:800 15.5px/1.1 var(--fb); white-space:nowrap}
+.hn10 small{font:600 12px/1.1 var(--fb); opacity:.78; white-space:nowrap}
+.hn10 em{font:700 12.5px/1 var(--fm); font-style:normal; display:inline-flex; align-items:center; gap:4px; background:rgba(27,18,6,.15); border-radius:999px; padding:6px 9px}
+.hn10 em[hidden]{display:none}
+.hn10 em svg{width:10px; height:13px}
+.nav a.nav-n svg{width:11px; height:14px}
+@media (max-width: 1240px){ .nav a.nav-n{display:none} }   /* keskenyebb fejlécben a hős gombja és a lenyíló menü viszi a Napi 10-et */
+@media (max-width: 640px){ .hrow{flex-direction:column; gap:10px} .hn10{height:56px; border-radius:16px; justify-content:center} }
+
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -814,6 +832,7 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
       <a href="#utvonal">A tárgy felépítése</a>
       <a href="#temakorok">Tananyagok</a>
       <a class="nav-k" href="kereso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Kereső</a>
+      <a class="nav-k nav-n" href="napi10"><svg viewBox="0 0 24 30" fill="currentColor" aria-hidden="true"><path d="M12 0c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1-5 3-7 0 3 1 4 2 4 1-4 0-8 2-13z"/></svg>Napi 10</a>
       <a class="nav-ar" href="https://bme-alapozas.vercel.app/ar-labor/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>AR labor</a>
     </nav>
     <a class="ar-tb" href="https://bme-alapozas.vercel.app/ar-labor/" target="_blank" rel="noopener" aria-label="Alapozás AR labor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>AR</a>
@@ -846,7 +865,10 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
       <p class="hero-lead">Ez az oldal bemutatja, miről is szól a tárgy. Innen indul az út a talaj megismerésétől (felderítésétől) a síkalapokon és a mélyalapokon át a munkagödrökig – kilenc, egymásra épülő állomáson. Minden állomáshoz önálló, interaktív tananyag tartozik: 3D szimulátorokkal, animációs videókkal, kalkulátorokkal és kvízekkel.</p>
       <p class="hero-lead">A tárgy elsősorban a síkalapozásokra fókuszál, a mélyalapozásokról és a munkagödör-határolásokról részletesebben majd a „Földalatti műtárgyak, mélyalapozás” c.&nbsp;tárgyban hallhattok – aki olyan specializációt választ.</p>
     </div>
-    <form class="hsearch" action="kereso" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" name="q" placeholder="Keresés az egész tárgyban: fogalom, fejezet, videó" aria-label="Keresés az összes tananyagban" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit">Keresés</button></form>
+    <div class="hrow">
+      <form class="hsearch" action="kereso" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" name="q" placeholder="Keresés az egész tárgyban: fogalom, fejezet, videó" aria-label="Keresés az összes tananyagban" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit">Keresés</button></form>
+      <a class="hn10" href="napi10"><i aria-hidden="true">10</i><span><b>Napi 10 kérdés</b><small>Öt perc naponta</small></span><em id="hn10s" hidden></em></a>
+    </div>
     <div class="h-cs">
       <div class="ctas">
         <button class="btn pri" data-video><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>A tárgy 3 percben</button>
@@ -1106,8 +1128,9 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
 <section class="sec xsec" id="extrak" aria-label="Extrák és AR labor">
   <div class="wrap">
     <div class="xbox" role="region" aria-labelledby="xrH">
-      <div class="xbox-h"><div class="kick">Esettanulmány · nyomozás · becslés</div><h2 id="xrH">Az egész félévet átfogó extrák</h2></div>
+      <div class="xbox-h"><div class="kick">Napi kvíz · esettanulmány · nyomozás · becslés</div><h2 id="xrH">Az egész félévet átfogó extrák</h2></div>
       <div class="xr">
+        <a class="xt" href="napi10"><img src="img/apps/napi10.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Napi 10 kérdés</b><span>Tíz állítás naponta; a hibák visszajönnek.</span></span></a>
         <a class="xt" href="https://bme-alapozas.vercel.app/telek/" target="_blank" rel="noopener"><img src="img/apps/telek.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Egy telek, egy félév</b><span>Te vagy a geotechnikus: kilenc feladat egyetlen telken.</span></span></a>
         <a class="xt" href="https://bme-alapozas.vercel.app/helyszinelok/" target="_blank" rel="noopener"><img src="img/apps/helyszinelok.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Geotechnikai helyszínelők</b><span>Alapozási kárügyek: a nyomokból kell kideríteni, mi történt.</span></span></a>
         <a class="xt" href="https://bme-alapozas.vercel.app/tippelj/" target="_blank" rel="noopener"><img src="img/apps/tippelj.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Tippelj, aztán számolj</b><span>Előbb becsülsz, aztán megnézed a számítást.</span></span></a>
@@ -1241,6 +1264,7 @@ $('#themeBtn').addEventListener('click', toggleTheme);
 { const d = $('#drawer'), b = $('#menuBtn');
   const items = [['#top', 'Bevezetés'], ['#utvonal', 'A tárgy felépítése'], ['#temakorok', 'Minden tananyag']];
   el('a', { cls: 'd-k', href: EN ? 'kereso/en' : 'kereso' }, d, `<i>${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'}</i>Kereső és fogalomtár`);
+  el('a', { cls: 'd-k', href: EN ? 'napi10/en' : 'napi10' }, d, `<i>10</i>Napi 10 kérdés`);
   items.forEach(([hh, t]) => el('a', { href: hh }, d, `<i style="background:#2b3440">→</i>${t}`));
   el('a', { cls: 'd-ar', href: U('bme-alapozas.vercel.app/ar-labor/'), target: '_blank', rel: 'noopener' }, d, `<i>AR</i>Alapozás AR labor ↗`);
   S.forEach(s => { const a = s.apps.find(x => !x.here); el('a', { href: a ? AU(a) : '#bevezetes', ...(a ? { target: '_blank', rel: 'noopener' } : {}) }, d, `<i style="background:${cv(s.n)}">${s.n}</i>${s.title}${a ? ' ↗' : ''}`); });
@@ -2160,10 +2184,16 @@ const XS = (() => {
     { t: 'Geotechnikai helyszínelők', u: 'bme-alapozas.vercel.app/helyszinelok', en: 'bme-alapozas.vercel.app/helyszinelok/en', img: 'helyszinelok', lab: '3–9', d: 'Valós és tipikus alapozási kárügyek: a nyomokból kell kideríteni, mi történt, és mi előzte volna meg. Rangokkal, pontokkal és repedésolvasó játékkal.' },
     { t: 'Tippelj, aztán számolj', u: 'bme-alapozas.vercel.app/tippelj', en: 'bme-alapozas.vercel.app/tippelj/en', img: 'tippelj', lab: '1–9', d: 'Becslős kérdések minden előadáshoz: előbb tippelsz egy logaritmikus skálán, aztán megnézed a számítást. Előadáson kivetítő módban, QR-kóddal.' },
     { t: 'Alapozás AR labor', u: 'bme-alapozas.vercel.app/ar-labor', img: 'ar-labor3', lab: '1–9', d: 'Tizenegy mozgó 3D-modell kiterjesztett valóságban – talajtörés, feszültséghagyma és határmélység, a pisai torony, rázóasztal, CFA-cölöp, munkagödör, a kész telek és négy valós helyszín a MOL Campustól a Néprajzi Múzeumig. Telefonon az asztalra vagy a padlóra tehetők, körbejárhatók.' },
+    { t: 'Napi 10 kérdés', u: 'bme-alapozas.vercel.app/napi10', en: 'bme-alapozas.vercel.app/napi10/en', img: 'napi10', lab: '1–9', d: 'Naponta tíz igaz–hamis állítás mind a tíz tananyagból, vegyesen, telefonra szabva. Amit elrontasz, az másnap visszajön, amit tudsz, az egyre ritkábban – napi öt perc a zárthelyi és a vizsga előtt.' },
+    { t: 'Kereső és fogalomtár', u: 'bme-alapozas.vercel.app/kereso', en: 'bme-alapozas.vercel.app/kereso/en', img: 'kereso', lab: '1–9', d: 'Egyetlen keresőből az egész tárgy: közel ötszáz fogalom, a teljes tartalomjegyzék és az animációs videók – a találatról a tananyag megfelelő helyére ugrasz. Telepíthető, és net nélkül is működik.' },
   ];
   X.forEach(a => { el('a', { cls: 'ac wide', href: AU(a), target: '_blank', rel: 'noopener', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/apps/${a.img}.jpg" alt="${a.t} – nyitókép" loading="lazy" width="960" height="600"><i>${a.lab}</i></span><span class="tx"><b>${a.t}</b><span>${AT(a)}</span><p class="acd">${a.d}</p><em>Megnyitás ↗</em></span>`);
     el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); });
-  el('li', {}, fl, `<i>1–9</i><a href="${EN ? 'kereso/en' : 'kereso'}">Kereső és fogalomtár</a>`); }
+}
+
+/* a hős „Napi 10” gombja: ha van élő napi sorozat, a száma a gombon is látszik (az adat a Napi 10 oldalé, ebben a böngészőben) */
+{ const e = $('#hn10s'); if (e) { try { const s = JSON.parse(localStorage.getItem('alap-n10-v1') || 'null'), d = new Date(), t = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+  if (s && s.streak && s.streak.n > 0 && s.streak.last >= t - 1) { e.innerHTML = '<svg viewBox="0 0 24 30" fill="currentColor" aria-hidden="true"><path d="M12 0c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1-5 3-7 0 3 1 4 2 4 1-4 0-8 2-13z"/></svg>' + s.streak.n; e.hidden = false; } } catch (err) {} } }
 
 /* a hős keresőmezője: keskeny kijelzőn rövid felirat, hogy a „Keresés” gomb ne vágja le a szöveg végét */
 { const i = $('.hsearch input'); if (i) { const long = i.placeholder, mq = matchMedia('(max-width: 640px)'); const set = () => { i.placeholder = mq.matches ? 'Keresés a tárgyban' : long; }; set(); if (mq.addEventListener) mq.addEventListener('change', set); else if (mq.addListener) mq.addListener(set); } }

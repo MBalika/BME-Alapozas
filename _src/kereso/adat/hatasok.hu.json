@@ -642,5 +642,247 @@
    "dur": "2:46",
    "a": "osszegzes"
   }
+ ],
+ "tf": [
+  {
+   "s": "A statikus teher okozta süllyedés viszonylag pontosan számítható, a rezgés, az üreg, a kimosás és a fagy okozta mozgás viszont ritkán.",
+   "a": 1,
+   "e": "Ezeket a hatásokat felismeréssel, kialakítással és intézkedésekkel kell megelőzni.",
+   "chk": "ok"
+  },
+  {
+   "s": "A dinamikus hatások jellemzően hosszú ideig, állandó nagysággal hatnak.",
+   "a": 0,
+   "e": "Jellemzően rövid ideig, ciklikusan működnek.",
+   "chk": "ok"
+  },
+  {
+   "s": "A vízzel telített, egyenletes szemeloszlású finom homok különösen érzékeny a rezgésre.",
+   "a": 1,
+   "e": "A meredek szemeloszlású, finom szemcsés talajok a legérzékenyebbek, főleg telítve.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kötött talajok érzékenyebbek a rezgésre, mint a laza homokok.",
+   "a": 0,
+   "e": "A kötött és a durva szemcsés talajok kevésbé érzékenyek.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a gerjesztő rezgésszám az önrezgésszám környezetébe esik, hirtelen, roskadásszerű süllyedés léphet fel.",
+   "a": 1,
+   "e": "Rezonancia – ezért a talajösszlet önrezgésszáma nem egyezhet meg a gerjesztő rezgésszámmal.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kivitelezés közbeni rezgések (cölöpözés, szádfalazás) jellemzően legfeljebb 20–30 m‑re terjednek.",
+   "a": 1,
+   "e": "Ezen a hatászónán belül a szomszédos épületekre is kihatnak.",
+   "chk": "ok"
+  },
+  {
+   "s": "A DIN 4150‑3 szerint a lakóépületekre és az ipari épületekre ugyanaz a rezgéshatárérték vonatkozik.",
+   "a": 0,
+   "e": "Lakóépületre 10 Hz alatt 5 mm/s, ipari épületre 20 mm/s, érzékeny épületre 3 mm/s a rövid idejű határérték.",
+   "chk": "ok"
+  },
+  {
+   "s": "A rezgés kárt okozhat közvetlenül a felszerkezetben és az altalaj tömörödése révén is.",
+   "a": 1,
+   "e": "A második gyakran veszélyesebb: laza homokon kis rezgés is maradó süllyedést okoz.",
+   "chk": "ok"
+  },
+  {
+   "s": "A gépalapot mereven össze kell építeni az épület padlójával, hogy a rezgés szétoszoljon.",
+   "a": 0,
+   "e": "Éppen ellenkezőleg: dilatációval el kell választani, hogy a rezgés ne terjedjen át.",
+   "chk": "ok"
+  },
+  {
+   "s": "Laza homokba vert cölöp körül a süllyedési kráter sugara durván 3·<i>D</i> + <i>L</i>/2.",
+   "a": 1,
+   "e": "A tömörödés kb. 3·<i>D</i> sugarú zónában lép fel, a felszíni kráter ennél jóval szélesebb.",
+   "chk": "ok"
+  },
+  {
+   "s": "A földrengés fészke (hipocentruma) a felszínen, az epicentrum a mélyben van.",
+   "a": 0,
+   "e": "Fordítva: a hipocentrum a mélyben, az epicentrum fölötte, a felszínen.",
+   "chk": "ok"
+  },
+  {
+   "s": "A földrengések döntő többségének fészekmélysége legfeljebb 30 km.",
+   "a": 1,
+   "e": "A fészekmélység néhány km-től 600–700 km‑ig terjedhet, de a legtöbb rengés sekély.",
+   "chk": "ok"
+  },
+  {
+   "s": "Egy rengésnek egyetlen intenzitása van, amely mindenhol ugyanakkora.",
+   "a": 0,
+   "e": "Egy magnitúdója van; az intenzitás helyenként más, a fészektől távolodva csökken.",
+   "chk": "ok"
+  },
+  {
+   "s": "Egy egységnyi magnitúdó-növekedés tízszeres energiát jelent.",
+   "a": 0,
+   "e": "Tízszeres a kitérés; az energia kb. 32‑szeres (10<sup>1,5</sup> ≈ 32).",
+   "chk": "ok"
+  },
+  {
+   "s": "Az EMS‑98 az intenzitás fokozatát a hatás alapján határozza meg: emberre, tárgyakra és természetre, épületekre.",
+   "a": 1,
+   "e": "A skála 12 fokozatú: I. nem érezhető … XII. teljesen megsemmisítő.",
+   "chk": "ok"
+  },
+  {
+   "s": "Magyarországon soha nem volt kárt okozó földrengés.",
+   "a": 0,
+   "e": "A komáromi (1763), az érmelléki (1834), a kecskeméti (1911), a dunaharaszti (1956) és a berhidai (1985) rengés mind súlyos károkat okozott.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az 1763‑as komáromi rengésben a város házainak több mint fele összedőlt vagy megrongálódott.",
+   "a": 1,
+   "e": "Az 1169 házból 279 teljesen, 353 részben dőlt össze; a viszonylag kevés áldozatot a könnyű, vertfalú házak magyarázzák.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az EC8 szerinti tervezési rengés 50 év alatt 50 % valószínűséggel következik be.",
+   "a": 0,
+   "e": "10 % valószínűséggel – ez kb. 475 éves visszatérési időnek felel meg; rendkívüli hatásként kezeljük.",
+   "chk": "ok"
+  },
+  {
+   "s": "A magyarországi referencia-talajgyorsulás 0,5–1,0 g között van.",
+   "a": 0,
+   "e": "A hazai térkép 0,08 és 0,15 g közötti értékeket ad.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az EC8 altalajosztályait a felső 30 m nyíróhullám-sebessége, az <i>N</i><sub>SPT</sub> ütésszám és a <i>c</i><sub>u</sub> nyírószilárdság alapján jelöljük ki.",
+   "a": 1,
+   "e": "Hét osztály van: A, B, C, D, E, S<sub>1</sub> és S<sub>2</sub>; itthon főleg C és D.",
+   "chk": "ok"
+  },
+  {
+   "s": "A puha talaj csillapítja a földrengést, ezért kisebb a rázás, mint sziklán.",
+   "a": 0,
+   "e": "A puha talaj felerősíti a rezgést (D osztályban S = 1,35); Mexikóvárosban 4–5‑szörös volt az erősítés.",
+   "chk": "ok"
+  },
+  {
+   "s": "A folyósodáshoz laza, telített homok és ciklikus nyírás kell.",
+   "a": 1,
+   "e": "A megnövekedett pórusvíznyomás miatt a hatékony feszültség nullára csökken, és a talaj elveszíti a nyírószilárdságát.",
+   "chk": "ok"
+  },
+  {
+   "s": "Niigatában 1964‑ben sok ház úgy dőlt meg, hogy a felszerkezete ép maradt.",
+   "a": 1,
+   "e": "A több mint 300 megdőlt vagy megsüllyedt vasbeton épület mintegy kétharmadának szerkezete ép maradt – az alapozás alatt folyósodott el a talaj.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az üregnyitás nem változtatja meg a talaj eredeti feszültségállapotát.",
+   "a": 0,
+   "e": "Megváltoztatja: a felette és oldalt lévő földtömegek az üreg felé mozdulnak.",
+   "chk": "ok"
+  },
+  {
+   "s": "Minél mélyebben van az üreg és minél szilárdabb a talaj, annál kisebb és annál később jelentkező az elmozdulás.",
+   "a": 1,
+   "e": "A mély, szilárd talajban az üreg fölött boltozat alakul ki.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az üreg fölötti teknő szakadólapja kb. 45° − φ/2 szögben fut a vízszinteshez képest.",
+   "a": 0,
+   "e": "45° + φ/2 szögben fut fel az üreg alsó sarkából a felszínig.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az üreg fölötti süllyedés nagysága az üregbe benyomódott talajtömegből becsülhető.",
+   "a": 1,
+   "e": "A felszíni teknő térfogata közelítőleg megegyezik a benyomódott talaj térfogatával.",
+   "chk": "ok"
+  },
+  {
+   "s": "Egerben mindössze néhány kilométernyi pince van a város alatt.",
+   "a": 0,
+   "e": "Egerben 130–150 km feltárt pince van, Pécs belvárosa alatt 50–65 km.",
+   "chk": "ok"
+  },
+  {
+   "s": "A pince tufafala átázva is megtartja a szilárdságát.",
+   "a": 0,
+   "e": "A riodácittufa szilárdsága átázva harmadára-ötödére csökken – ezért kell az üreget szárazon tartani.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az alagút fölötti Gauss-teknő inflexiós pontjában a legmeredekebb a felszín.",
+   "a": 1,
+   "e": "Itt a legnagyobb a dőlés és a megnyúlás; az ide eső épület a legveszélyeztetettebb.",
+   "chk": "ok"
+  },
+  {
+   "s": "Gyors apadáskor a part alatti talajvíz gyorsabban süllyed, mint a folyó vízszintje.",
+   "a": 0,
+   "e": "Lassabban: magasabban marad, ezért indul erős áramlás a folyó felé.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kritikus hidraulikus gradiens felfelé áramlásnál kb. 1.",
+   "a": 1,
+   "e": "<i>i</i><sub>kr</sub> = γ′/γ<sub>w</sub> ≈ 1: ekkor a hatékony feszültség nulla, kialakul a buzgár.",
+   "chk": "ok"
+  },
+  {
+   "s": "A zsompból szivattyúzott zavaros, homokos víz azt jelzi, hogy a talajt is kiszívják.",
+   "a": 1,
+   "e": "Folyós homokban ez üregekhez és jelentős süllyedéshez vezet; szűrőzött kutak kellenek.",
+   "chk": "ok"
+  },
+  {
+   "s": "A jó szűrőréteg minél finomabb, annál jobb.",
+   "a": 0,
+   "e": "Két feltétel kell: visszatartsa a talajt, de jól át is engedje a vizet (Terzaghi szűrőszabálya).",
+   "chk": "ok"
+  },
+  {
+   "s": "A hídleomlások leggyakoribb oka a pillérek alámosása.",
+   "a": 1,
+   "e": "Egy amerikai összesítés szerint a dokumentált leomlások kb. 60 %‑a.",
+   "chk": "ok"
+  },
+  {
+   "s": "A fagyemelést elsősorban a víz megfagyásakor fellépő 9 %‑os térfogat-növekedés okozza.",
+   "a": 0,
+   "e": "A nagy emelést a vízutánpótlásból növő jéglencsék okozzák.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az iszap fagyérzékenyebb, mint a homokos kavics.",
+   "a": 1,
+   "e": "Az iszapok a legveszélyesebb (F4) osztályba tartoznak, a tiszta kavics nem fagyérzékeny.",
+   "chk": "ok"
+  },
+  {
+   "s": "A hazai gyakorlatban a fagyhatár általában 0,8 m.",
+   "a": 1,
+   "e": "Szemcsés talajban 500 mBf alatt 0,5 m‑re csökkenthető, ha a téli talajvíz legalább 2,0 m‑rel az alapsík alatt marad; kötött talajban 500 mBf fölött 1,0 m.",
+   "chk": "ok"
+  },
+  {
+   "s": "Hűtőház alatt a talaj legfeljebb fél méter mélyen fagyhat át, akármilyen rossz a szigetelés.",
+   "a": 0,
+   "e": "Rossz szigetelésnél akár 6–12 m mélyen is átfagyhat: a nullizoterma addig hatol lefelé, amíg a Föld belseje felől áramló hő nem pótolja a veszteséget.",
+   "chk": "ok"
+  },
+  {
+   "s": "A hűtőház alatti fagy ellen elegendő a padló vasbeton lemezét megvastagítani.",
+   "a": 0,
+   "e": "Hőszigetelés és padlófűtés kell; a vastagabb beton nem állítja meg a fagyot.",
+   "chk": "ok"
+  }
  ]
 }

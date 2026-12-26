@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<script>
+/* keep-pos: frissítéskor (és vissza/előre lépéskor) az oldal ugyanott marad, ahol volt.
+   A helyzetet a fejléc alatti sorban álló elemhez kötve menti (a legközelebbi azonosítós őstől induló útvonallal
+   és eltolással, nem csak képpontban), és betöltés után néhány másodpercig oda igazít, amíg a lustán betöltődő
+   tartalmak (widgetek, képek, betűk) a helyükre kerülnek. Görgetés, kattintás vagy billentyű leállítja az
+   igazítást. Közös az Alapozás-appokban. */
+(function () {
+  if (window.__keepPos) return;
+  var KP = (window.__keepPos = { restoring: false });
+  var KEY = 'keep-pos:' + location.pathname;
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+  var type = nav ? nav.type : (performance.navigation && performance.navigation.type === 1 ? 'reload' : 'navigate');
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { }
+
+  function fixedish(n) { for (; n && n !== document.body; n = n.parentElement) { var p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return true; } return false; }
+  function headerLine() {
+    if (!document.body) return 0;
+    // egymás alatti ragadós sávok (fejléc + fejezetsáv, igazolólap stb.) együttes alja
+    var y = 0;
+    for (var k = 0; k < 5 && document.elementsFromPoint; k++) {
+      var els = document.elementsFromPoint(innerWidth / 2, y + 2), nb = y;
+      for (var i = 0; i < els.length; i++) {
+        var p = getComputedStyle(els[i]).position;
+        if (p === 'fixed' || p === 'sticky') nb = Math.max(nb, els[i].getBoundingClientRect().bottom);
+      }
+      if (nb <= y + 0.5) break;
+      y = nb;
+    }
+    return Math.max(0, Math.min(y, innerHeight * 0.4));
+  }
+  // a fejléc alatti sorban (L + 2 px) álló, nem rögzített legmélyebb elem; SVG-n belül maga az svg
+  function pick(L) {
+    var xs = [0.5, 0.35, 0.65, 0.2, 0.8];
+    for (var k = 0; k < xs.length; k++) {
+      var st = document.elementsFromPoint(innerWidth * xs[k], Math.min(innerHeight - 1, L + 2));
+      for (var i = 0; i < st.length; i++) {
+        var n = st[i]; if (n === document.documentElement || n === document.body) break;
+        if (fixedish(n)) continue;
+        var s = n.closest && n.closest('svg'); if (s) { while (s.parentElement && s.parentElement.closest('svg')) s = s.parentElement.closest('svg'); n = s; }
+        return n;
+      }
+    }
+    return null;
+  }
+  function state() {
+    var L = headerLine(), el = pick(L), chain = [], n = el;
+    while (n && n !== document.body) { chain.push(n); if (n.id && !n.closest('svg')) break; n = n.parentElement; }
+    var base = chain.length && chain[chain.length - 1].id ? chain.pop() : document.body;
+    chain.reverse();
+    var path = [], offs = [L - base.getBoundingClientRect().top];
+    for (var i = 0; i < chain.length; i++) { path.push(Array.prototype.indexOf.call(chain[i].parentElement.children, chain[i])); offs.push(L - chain[i].getBoundingClientRect().top); }
+    return { id: base === document.body ? '' : base.id, path: path, offs: offs, y: Math.round(scrollY), t: Date.now() };
+  }
+  var timer = 0;
+  function save() {
+    if (KP.restoring || !document.body) return;
+    try { sessionStorage.setItem(KEY, JSON.stringify(state())); } catch (e) { }
+  }
+  addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(save, 250); }, { passive: true });
+  addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
+
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { }
+  if (!saved || !saved.offs || (type !== 'reload' && type !== 'back_forward')) {
+    // új megnyitás: a böngésző (és a #horgony) dönt; a mentés innentől fut
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'auto'; } catch (e) { }
+    return;
+  }
+  KP.restoring = true;
+  var root = document.documentElement, sb = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';               // a CSS „smooth” görgetés ne lassítsa a visszaállást
+  var t0 = performance.now(), last = -1, still = 0;
+  var EV = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+  function stop() { if (!KP.restoring) return; KP.restoring = false; root.style.scrollBehavior = sb; EV.forEach(function (e) { removeEventListener(e, stop, true); }); }
+  EV.forEach(function (e) { addEventListener(e, stop, { passive: true, capture: true }); });
+  function target() {
+    var node = saved.id ? document.getElementById(saved.id) : document.body;
+    if (!node) return saved.y;
+    var off = saved.offs[0], i = 0;
+    for (; i < saved.path.length; i++) { var c = node.children[saved.path[i]]; if (!c) break; node = c; off = saved.offs[i + 1]; }
+    var r = node.getBoundingClientRect();
+    KP.full = i === saved.path.length;
+    // ha a mentett elem még nem létezik (lusta widget), a szülőjét hozzuk a képbe, hogy a widget kirajzolódjon
+    if (!KP.full) off = Math.max(0, Math.min(off, r.height - 1));
+    return r.top + scrollY - headerLine() + off;
+  }
+  function tick() {
+    if (!KP.restoring) return;
+    var y = Math.max(0, Math.round(target()));
+    if (Math.abs(scrollY - y) > 1) scrollTo(0, y);
+    still = KP.full && Math.abs(y - last) < 1 && Math.abs(scrollY - y) <= 1 ? still + 1 : 0; last = y;
+    var dt = performance.now() - t0;
+    // legalább 1,5 s-ig, legfeljebb 8 s-ig igazít; kész, ha az oldal betöltött és a cél kb. 1 s óta nem mozdul
+    if (dt < 8000 && (dt < 1500 || still < 60 || document.readyState !== 'complete')) requestAnimationFrame(tick);
+    else stop();
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Napi 10 kérdés – Alapozás</title>
+<meta name="description" content="Napi tíz igaz–hamis állítás az Alapozás tárgy mind a tíz tananyagából, telefonra szabva. Amit elrontasz, az másnap visszajön – így a zárthelyire és a vizsgára apránként, de biztosan készülsz fel.">
+<meta name="theme-color" content="#0c1015">
+<meta property="og:title" content="Napi 10 kérdés – Alapozás">
+<meta property="og:description" content="Napi tíz igaz–hamis állítás az Alapozás tárgy mind a tíz tananyagából, telefonra szabva. Amit elrontasz, az másnap visszajön – így a zárthelyire és a vizsgára apránként, de biztosan készülsz fel.">
+<meta property="og:image" content="https://bme-alapozas.vercel.app/img/apps/napi10.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1015'/%3E%3Crect x='14' y='14' width='36' height='18' rx='2' fill='%23f2a531'/%3E%3Crect x='8' y='36' width='48' height='7' fill='%23cfae74'/%3E%3Crect x='8' y='45' width='48' height='5' fill='%238a7f6e'/%3E%3Crect x='8' y='52' width='48' height='4' fill='%235d5046'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<link rel="alternate" hreflang="hu" href="https://bme-alapozas.vercel.app/napi10">
+<link rel="alternate" hreflang="en" href="https://bme-alapozas.vercel.app/napi10/en">
+<link rel="alternate" hreflang="x-default" href="https://bme-alapozas.vercel.app/napi10">
+<script>/*nyelv*/try{if(localStorage.getItem('alap-lang')==='en'&&!/[?&]hu\b/.test(location.search))location.replace('/napi10/en'+location.search+location.hash)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('alap-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/vendor/hyphenopoly/Hyphenopoly_Loader.js"></script>
+<script>Hyphenopoly.config({ require: { "hu": "FORCEHYPHENOPOLY" }, setup: { hide: "none", selectors: { ".hyphenate": { minWordLength: 6, compound: "auto" } } } });</script>
+<style>
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/unbounded-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/unbounded-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/unbounded-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/unbounded-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/unbounded-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/unbounded-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/manrope-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/manrope-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/manrope-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/manrope-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JBMono';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JBMono';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/jetbrains-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JBMono';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JBMono';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/jetbrains-mono-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --paper:#f4f0e6; --paper2:#ebe5d6; --card:#fffdf7; --ink:#15181c; --ink2:#363c44; --muted:#5f666e; --line:rgba(21,24,28,.13); --line2:rgba(21,24,28,.22);
+  --night:#0c1015; --night2:#121820; --night3:#19212b; --nink:#eeeae1; --nmuted:#a6adb5; --nline:rgba(255,255,255,.11);
+  --accent:#e8952a; --accent-2:#f2b354; --accent-ink:#8a4f08; --ok:#2f9d62; --bad:#d4483a; --water:#3d9ad6; --holo:#5fe3ff;
+  --c1:#f2a531; --c2:#ee7a33; --c3:#e4553f; --c4:#d23c6a; --c5:#b23a93; --c6:#8446b8; --c7:#5552c9; --c8:#2e73c9; --c9:#158e9c;
+  --r:16px; --w:1200px; --pad:28px; --hh:64px;
+  --fd:'Unbounded', 'Arial Black', system-ui, sans-serif; --fb:'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif; --fm:'JBMono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --shadow:0 1px 2px rgba(0,0,0,.06), 0 8px 28px rgba(18,20,24,.08);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#10151b; --paper2:#151c23; --card:#18202a; --ink:#ebe7de; --ink2:#cdc8be; --muted:#9aa2aa; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.2);
+  --accent-ink:#f5c06e; --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  --c6:#9a63d9; --c7:#7673e6; --c8:#4b8fe0; --c9:#22a9b8; color-scheme: dark; } }
+:root[data-theme="dark"]{
+  --paper:#10151b; --paper2:#151c23; --card:#18202a; --ink:#ebe7de; --ink2:#cdc8be; --muted:#9aa2aa; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.2);
+  --accent-ink:#f5c06e; --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  --c6:#9a63d9; --c7:#7673e6; --c8:#4b8fe0; --c9:#22a9b8; color-scheme: dark; }
+
+/* ===== Napi 10 kérdés (a nyitóoldal arculatával; a betűk és a színek a nyitóoldal style.css-éből jönnek) ===== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(var(--hh) + 14px); -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--paper); color:var(--ink); font:400 17px/1.62 var(--fb); overflow-x:clip}
+a{color:inherit}
+button{font:inherit; color:inherit}
+.wrap{max-width:var(--w); margin:0 auto; padding-block:0; padding-left:max(var(--pad), env(safe-area-inset-left, 0px)); padding-right:max(var(--pad), env(safe-area-inset-right, 0px))}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:60; background:var(--night)}
+.sr{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.nw{white-space:nowrap; hyphens:none}
+sub, sup{font-size:.72em; line-height:0}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px}
+main p, .nlead, footer p{ text-align:justify; text-justify:inter-word; hyphens:manual; -webkit-hyphens:manual; text-wrap:pretty }
+h1,h2,h3,h4,label,button,.kick,.mono{hyphens:none; -webkit-hyphens:none}
+
+/* ===== fejléc ===== */
+.top{position:sticky; top:env(safe-area-inset-top, 0px); z-index:50; height:var(--hh); background:rgba(12,16,21,.9); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--nline); color:var(--nink)}
+.top .wrap{height:100%; display:flex; align-items:center; gap:14px}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--nink); min-width:0}
+.brand svg{width:34px; height:34px; flex:none}
+.brand span{display:flex; flex-direction:column; min-width:0}
+.brand small{font:500 10.5px/1.2 var(--fm); color:var(--nmuted); letter-spacing:.08em; text-transform:uppercase}
+.brand b{font:800 16px/1.15 var(--fd); letter-spacing:.01em; white-space:nowrap; margin-top:3px}
+.hlink{margin-left:auto; font:600 14px/1 var(--fb); color:var(--nmuted); text-decoration:none; padding:9px 13px; border-radius:999px; white-space:nowrap; transition:.2s}
+.hlink:hover{color:var(--nink); background:rgba(255,255,255,.07)}
+.tbtn{width:40px; height:40px; border-radius:999px; border:1px solid var(--nline); background:rgba(255,255,255,.04); display:grid; place-items:center; cursor:pointer; color:var(--nink); flex:none}
+.tbtn:hover{background:rgba(255,255,255,.1)}
+.tbtn svg{width:19px; height:19px}
+.lang{display:inline-flex; align-items:stretch; height:36px; padding:3px; gap:2px; border-radius:999px; border:1px solid var(--nline); background:rgba(255,255,255,.04); text-decoration:none; flex:none; font:800 11.5px/1 var(--fd); letter-spacing:.05em}
+.lang b, .lang span{display:grid; place-items:center; padding:0 9px; border-radius:999px; font:inherit}
+.lang b{background:var(--accent); color:#1a1206}
+.lang span{color:var(--nmuted); transition:.2s}
+.lang:hover span, .lang:focus-visible span{color:var(--nink); background:rgba(255,255,255,.1)}
+
+/* ===== hős: cím és a négy szám ===== */
+.nhero{position:relative; background:radial-gradient(820px 400px at 88% -20%, rgba(232,149,42,.24), transparent 62%), radial-gradient(640px 360px at 0% 120%, rgba(47,157,98,.18), transparent 60%), var(--night); color:var(--nink); overflow:hidden}
+.nhero::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size:44px 44px; mask-image:linear-gradient(180deg, #000, transparent 88%); -webkit-mask-image:linear-gradient(180deg, #000, transparent 88%)}
+.nhero .wrap{position:relative; z-index:1; display:grid; grid-template-columns:minmax(0, 1.55fr) minmax(0, 1fr); gap:22px; align-items:center; padding-block:clamp(24px, 3.2vw, 38px)}
+.kick{font:500 12px/1.4 var(--fm); letter-spacing:.09em; text-transform:uppercase; color:var(--accent-2)}
+.nhero h1{font:800 clamp(34px, 4.3vw, 56px)/1.05 var(--fd); letter-spacing:-.015em; margin:12px 0 0; color:#fff; white-space:nowrap}
+:lang(en) .nhero h1{font-size:clamp(22px, 3.6vw, 46px)}
+@media (max-width: 980px){ :lang(en) .nhero h1{font-size:clamp(22px, 6.4vw, 46px)} }
+.nhero h1 em{font-style:normal; color:#1b1206; background:linear-gradient(135deg, #f6c56e, #e8952a); border-radius:.22em; padding:0 .16em .04em; display:inline-block; transform:rotate(-3deg); box-shadow:0 10px 30px -12px rgba(232,149,42,.9)}
+.nlead{margin:16px 0 0; color:#cdd3da; font-size:clamp(15.5px, 1.5vw, 17.5px)}
+.nstats{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px}
+.nst{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:6px; min-height:86px; padding:14px 12px; border:1px solid var(--nline); border-radius:18px; background:rgba(255,255,255,.045)}
+.nst b{font:800 clamp(24px, 2.6vw, 32px)/1 var(--fd); color:#fff; display:flex; align-items:baseline; gap:2px}
+.nst b small{font:700 .42em/1 var(--fm); color:var(--nmuted); letter-spacing:.02em}
+.nst span{font:500 11px/1.35 var(--fm); letter-spacing:.05em; text-transform:uppercase; color:var(--nmuted)}
+.nst.fire b{color:var(--accent-2)}
+.nst.fire b::before{content:""; width:.62em; height:.78em; margin-right:.14em; align-self:center; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 0c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1-5 3-7 0 3 1 4 2 4 1-4 0-8 2-13z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 0c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1-5 3-7 0 3 1 4 2 4 1-4 0-8 2-13z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ===== törzs: balra a kérdéskártya, jobbra a haladás állomásonként ===== */
+.nbody .wrap{display:grid; grid-template-columns:minmax(0, 1.55fr) minmax(0, 1fr); gap:22px; align-items:stretch; padding-block:26px 76px}
+#stage{display:flex; flex-direction:column; min-width:0}
+#stage > .ncard{flex:1 1 auto}
+.ncard.start{justify-content:flex-start}
+@media (min-width: 981px){ .nbody .wrap.is-sum{align-items:start} .nbody .wrap.is-sum .npanel{position:sticky; top:calc(var(--hh) + 14px)} }
+#stageTop{grid-column:1 / -1; height:0}
+.ncard{position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; background:var(--card); border:1px solid var(--line); border-top:5px solid var(--c, var(--accent)); border-radius:22px; padding:clamp(18px, 3vw, 34px); box-shadow:var(--shadow)}
+@media (prefers-reduced-motion: no-preference){ .ncard{animation:nin .38s cubic-bezier(.2,.7,.2,1)} @keyframes nin{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}} }
+.kick2{font:700 12px/1.3 var(--fm); letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink)}
+.ncard h2{margin:10px 0 0; font:800 clamp(22px, 3vw, 34px)/1.1 var(--fd); letter-spacing:-.01em; text-wrap:balance}
+.ncard p, .npanel > p, .nnote{text-align:justify; text-align-last:center}
+/* a közös utóellenőrző (fmtjust) balra zárt utolsó sora helyett dobozban középre zárt utolsó sor */
+html body .ncard p.fj.fj.fj.fj.fj-l, html body .npanel > p.fj.fj.fj.fj.fj-l, html body .nnote.fj.fj.fj.fj.fj-l{text-align-last:center!important}
+.ncard p.few.few, .npanel > p.few.few, .nnote.few.few{text-align:center!important; text-wrap:balance!important; hyphens:none!important; -webkit-hyphens:none!important}
+.n-p{margin:14px 0 0; width:100%; color:var(--ink2)}
+.n-hint{margin:16px 0 0; width:100%; font-size:14px; color:var(--muted)}
+.mix{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:18px 0 0}
+.mix i{font:700 11px/1 var(--fm); font-style:normal; min-width:30px; height:30px; padding:0 4px; border-radius:999px; display:grid; place-items:center; background:var(--c); color:#fff}
+.mix i.ok{box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--ok)} .mix i.bad{box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--bad)}
+.wk{margin:auto 0; padding:22px 0 0; display:flex; flex-direction:column; align-items:center; gap:10px; width:100%}
+.wk-h{font:700 11px/1.3 var(--fm); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.wk-d{display:grid; grid-template-columns:repeat(7, minmax(0, 46px)); gap:8px; justify-content:center; width:100%}
+.wk-d span{display:flex; flex-direction:column; align-items:center; gap:6px}
+.wk-d i{width:100%; max-width:38px; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; border:2px solid var(--line2); color:#fff; font-style:normal}
+.wk-d i svg{width:52%; height:52%}
+.wk-d .on i{background:var(--ok); border-color:var(--ok)}
+.wk-d .td i{border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent)}
+.wk-d .td.on i{border-color:var(--ok); box-shadow:0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent)}
+.wk-d small{font:600 11px/1 var(--fm); color:var(--muted); text-transform:uppercase; letter-spacing:.03em}
+.wk-d .td small{color:var(--ink); font-weight:700}
+.how{margin-top:0; padding-top:24px; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; width:100%}
+.how div{display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:8px; text-align:center; border:1px solid var(--line); border-radius:14px; background:var(--paper); padding:13px 10px 14px}
+.how b{font:700 11.5px/1 var(--fm); width:26px; height:26px; border-radius:50%; display:grid; place-items:center; background:color-mix(in srgb, var(--accent) 22%, transparent); color:var(--accent-ink); flex:none}
+.how span{font:600 13.5px/1.35 var(--fb); color:var(--ink2); text-wrap:balance}
+.q-keys{margin-top:auto; padding-top:20px; font:500 11.5px/1.4 var(--fm); color:var(--muted); letter-spacing:.02em; text-align:center}
+@media (max-width: 980px), (hover: none){ .q-keys{display:none} }
+.nbtn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:13px 22px; border-radius:999px; font:700 15.5px/1 var(--fb); text-decoration:none; cursor:pointer; border:1px solid transparent; transition:transform .15s, background .2s, border-color .2s; white-space:nowrap}
+.nbtn:hover{transform:translateY(-1px)}
+.nbtn svg{width:16px; height:16px; flex:none}
+.nbtn.pri{background:var(--accent); color:#1b1206; box-shadow:0 10px 26px -12px rgba(232,149,42,.9)}
+.nbtn.pri:hover{background:var(--accent-2)}
+.nbtn.line{border-color:var(--line2); color:var(--ink); background:transparent}
+.nbtn.line:hover{background:var(--paper2)}
+.nbtn.big{margin-top:22px; padding:18px 30px; font-size:17.5px}
+.stc{display:inline-flex; align-items:center; gap:6px; background:color-mix(in srgb, var(--c) 13%, transparent); color:var(--ink2); border-radius:999px; padding:3px 11px 3px 3px; font:600 12.5px/1 var(--fb); white-space:nowrap}
+.stc i{font:700 10.5px/1 var(--fm); font-style:normal; min-width:21px; height:21px; padding:0 4px; border-radius:999px; display:grid; place-items:center; background:var(--c); color:#fff}
+
+/* kérdés */
+.dots{display:flex; gap:6px; width:100%; margin:0 0 16px}
+.dots i{flex:1; height:7px; border-radius:99px; background:var(--paper2); transition:background .25s}
+.dots i.ok{background:var(--ok)} .dots i.bad{background:var(--bad)} .dots i.cur{background:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
+.q-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; width:100%}
+.q-tag{font:700 10.5px/1 var(--fm); letter-spacing:.07em; text-transform:uppercase; border-radius:6px; padding:5px 7px 4px}
+.q-tag.new{background:color-mix(in srgb, var(--water) 16%, transparent); color:var(--water)}
+.q-tag.rev{background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent-ink)}
+.q-no{font:700 12px/1 var(--fm); color:var(--muted)}
+.q-s{margin:20px 0 22px; width:100%; font:700 clamp(19px, 2.1vw, 25px)/1.42 var(--fb); color:var(--ink); text-align:justify; text-align-last:center; hyphens:manual; -webkit-hyphens:manual}
+.q-s.md{font-size:clamp(18px, 1.85vw, 22px)} .q-s.lg{font-size:clamp(17px, 1.6vw, 20px)}
+.q-btns{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; width:100%}
+.qb{position:relative; display:flex; align-items:center; justify-content:center; gap:10px; min-height:66px; border-radius:18px; border:2px solid var(--line2); background:var(--paper); font:800 19px/1 var(--fb); cursor:pointer; transition:transform .12s, background .2s, border-color .2s, opacity .2s}
+.qb b{display:grid; place-items:center; width:30px; height:30px; border-radius:50%; color:#fff; flex:none}
+.qb b svg{width:16px; height:16px}
+.qb.t{border-color:color-mix(in srgb, var(--ok) 55%, transparent)} .qb.t b{background:var(--ok)}
+.qb.f{border-color:color-mix(in srgb, var(--bad) 55%, transparent)} .qb.f b{background:var(--bad)}
+.qb:not(:disabled):hover{transform:translateY(-2px)}
+.qb.t:not(:disabled):hover{background:color-mix(in srgb, var(--ok) 12%, var(--paper))}
+.qb.f:not(:disabled):hover{background:color-mix(in srgb, var(--bad) 12%, var(--paper))}
+.qb kbd{position:absolute; right:12px; top:50%; transform:translateY(-50%); font:700 11px/1 var(--fm); color:var(--muted); border:1px solid var(--line2); border-radius:6px; padding:4px 6px 3px; background:var(--card)}
+.qb:disabled{cursor:default}
+.qb.dim{opacity:.42}
+.qb.right{opacity:1; background:color-mix(in srgb, var(--ok) 16%, var(--paper)); border-color:var(--ok)}
+.qb.right b{background:var(--ok)}
+.qb.wrong{opacity:1; background:color-mix(in srgb, var(--bad) 14%, var(--paper)); border-color:var(--bad); text-decoration:line-through; text-decoration-thickness:2px}
+.q-fb{width:100%; margin-top:18px}
+.q-fb[hidden]{display:none}
+.q-v{display:flex; align-items:center; justify-content:center; gap:10px; font:800 17px/1.25 var(--fb)}
+.q-v b{display:grid; place-items:center; width:28px; height:28px; border-radius:50%; color:#fff; flex:none}
+.q-v b svg{width:15px; height:15px}
+.q-v.ok{color:var(--ok)} .q-v.ok b{background:var(--ok)}
+.q-v.bad{color:var(--bad)} .q-v.bad b{background:var(--bad)}
+.q-e{margin:10px 0 0; width:100%; font-size:16px; line-height:1.58; color:var(--ink2); text-align:justify; text-align-last:center; hyphens:manual; -webkit-hyphens:manual}
+.q-back{margin:10px 0 0; width:100%; font-size:13.5px; color:var(--muted)}
+.q-act{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin-top:18px}
+.q-go{display:inline-flex; align-items:center; gap:7px; text-decoration:none; font:700 13.5px/1 var(--fb); color:var(--accent-ink); border:1px solid color-mix(in srgb, var(--accent) 50%, transparent); border-radius:999px; padding:11px 15px; white-space:nowrap; transition:.15s}
+.q-go:hover{background:var(--accent); border-color:var(--accent); color:#1b1206}
+.q-go svg{width:14px; height:14px; flex:none}
+@media (prefers-reduced-motion: no-preference){ .ncard.is-bad{animation:shake .32s} @keyframes shake{25%{transform:translateX(-5px)} 50%{transform:translateX(5px)} 75%{transform:translateX(-3px)}} .q-fb{animation:nin .3s} }
+
+/* összesítő */
+.ring{position:relative; width:148px; height:148px; margin:14px 0 4px}
+.ring svg{width:100%; height:100%; transform:rotate(-90deg)}
+.ring circle{fill:none; stroke-width:11}
+.ring .rb{stroke:var(--paper2)}
+.ring .rf{stroke:var(--ok); stroke-linecap:round; transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+.ring span{position:absolute; inset:0; display:flex; align-items:baseline; justify-content:center; gap:4px; padding-top:48px}
+.ring span b{font:800 46px/1 var(--fd)}
+.ring span small{font:700 14px/1 var(--fm); color:var(--muted)}
+.sum-f{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; width:100%; margin:18px 0 0}
+.sum-f span{display:flex; flex-direction:column; align-items:center; gap:5px; padding:12px 8px; border-radius:14px; background:var(--paper); border:1px solid var(--line); font:500 11px/1.3 var(--fm); letter-spacing:.04em; text-transform:uppercase; color:var(--muted); text-align:center}
+.sum-f span b{font:800 24px/1 var(--fd); color:var(--ink); letter-spacing:0}
+.sum-b{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:20px}
+.ms-h{margin:28px 0 12px; font:800 17px/1.2 var(--fd); width:100%}
+.ms{display:flex; flex-direction:column; gap:12px; width:100%}
+.msc{display:flex; flex-direction:column; align-items:center; text-align:center; border:1px solid var(--line); border-left:4px solid var(--c); border-radius:14px; background:var(--paper); padding:14px 16px}
+.ms-s{margin:10px 0 0; width:100%; font-weight:700; font-size:16px; line-height:1.45; text-align:justify; text-align-last:center}
+.ms-v{margin:8px 0 0; width:100%; color:var(--bad); font-size:14.5px}
+.ms-e{margin:6px 0 12px; width:100%; font-size:15px; color:var(--ink2); text-align:justify; text-align-last:center}
+
+/* haladás állomásonként – egyben az állomásválasztó */
+.npanel{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:18px 16px 14px; box-shadow:var(--shadow)}
+.npanel h2{margin:0 0 4px; font:800 17px/1.2 var(--fd); text-align:center}
+.npanel > p{margin:0 0 12px; font-size:13.5px; line-height:1.45; color:var(--muted)}
+.prs{display:flex; flex-direction:column; gap:6px}
+.npanel{display:flex; flex-direction:column}
+.prs{flex:1 1 auto; justify-content:space-between}
+.pr{display:grid; grid-template-columns:auto minmax(0, 1fr) auto auto; grid-template-areas:"i n c x" "i b b x"; column-gap:10px; row-gap:6px; align-items:center; width:100%; text-align:left; border:1px solid var(--line); border-radius:13px; background:transparent; padding:8px 10px; cursor:pointer; opacity:.5; transition:opacity .2s, border-color .2s, background .2s}
+.pr.on{opacity:1; background:color-mix(in srgb, var(--c) 7%, transparent); border-color:color-mix(in srgb, var(--c) 45%, transparent)}
+.pr:hover{border-color:var(--c)}
+.pr > i{grid-area:i; font:700 11.5px/1 var(--fm); font-style:normal; min-width:28px; height:28px; padding:0 5px; border-radius:999px; display:grid; place-items:center; background:var(--c); color:#fff}
+.pr-n{grid-area:n; font:700 13.5px/1.2 var(--fb); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pr-b{grid-area:b; position:relative; height:6px; border-radius:99px; background:var(--paper2); overflow:hidden}
+.pr-b u, .pr-b s{position:absolute; left:0; top:0; bottom:0; border-radius:99px; text-decoration:none}
+.pr-b u{background:color-mix(in srgb, var(--c) 35%, transparent)}
+.pr-b s{background:var(--c)}
+.pr-c{grid-area:c; display:flex; align-items:center; gap:7px; font:500 11px/1.2 var(--fm); color:var(--muted); white-space:nowrap}
+.pr-c small{font:inherit}
+.pr-c em{font-style:normal; display:inline-flex; align-items:center; gap:3px; color:var(--bad); order:-1}
+.pr-c em svg{width:11px; height:11px}
+@media (min-width: 981px){ .pr-c small{display:none} }
+@media (max-width: 980px){ .pr{grid-template-columns:auto minmax(0, 1fr) auto; grid-template-areas:"i n x" "i b x" "i c x"; row-gap:4px} .pr-n{font-size:14px} .pr-c em{order:0} }
+.pr-x{grid-area:x; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; border:2px solid var(--line2); color:transparent}
+.pr-x svg{width:12px; height:12px}
+.pr.on .pr-x{background:var(--c); border-color:var(--c); color:#fff}
+.pfoot{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:12px}
+.pfoot button{border:1px solid var(--line2); background:transparent; border-radius:999px; padding:8px 13px; font:600 12.5px/1 var(--fb); color:var(--ink2); cursor:pointer}
+.pfoot button:hover{background:var(--paper2)}
+.pfoot button[hidden]{display:none}
+.nnote{grid-column:1 / -1; margin:8px 0 0; font-size:13.5px; color:var(--muted)}
+
+/* keskenyebb kártyán a három lépés egymás alatt, sorban áll (három oszlopban háromsoros, középre zárt szöveg lenne) */
+@media (max-width: 1180px){ .how{grid-template-columns:minmax(0, 1fr); gap:8px; padding-top:20px} .how div{flex-direction:row; text-align:left; padding:10px 12px; gap:11px; align-items:center} .how span{text-wrap:wrap} }
+@media (max-width: 980px){
+  .nhero .wrap{grid-template-columns:minmax(0, 1fr)}
+  .nstats{grid-template-columns:repeat(4, minmax(0, 1fr))}
+  .nbody .wrap{grid-template-columns:minmax(0, 1fr)}
+}
+@media (max-width: 880px){ :root{--pad:22px} .hlink{display:none} .lang{margin-left:auto} }
+@media (max-width: 640px){
+  :root{--pad:16px; --hh:58px}
+  body{font-size:16px}
+  .top .wrap{gap:8px}
+  .brand svg{width:30px; height:30px}
+  .brand b{font-size:14.5px}
+  .brand small{font-size:9.5px}
+  .lang{width:40px; height:40px; padding:0; justify-content:center}
+  .lang b{display:none}
+  .lang span{padding:0; width:100%; color:var(--nink); font-size:12px}
+  .nstats{grid-template-columns:repeat(4, minmax(0, 1fr)); gap:7px}
+  .nst{min-height:70px; padding:10px 3px 9px; border-radius:14px; gap:5px}
+  .nst b{font-size:21px}
+  .nst span{font-size:9px; letter-spacing:.02em; line-height:1.25}
+  .nhero .wrap{padding-block:20px 22px; gap:16px}
+  .nlead{margin-top:12px; font-size:15px; line-height:1.5}
+  .nhero h1{font-size:clamp(26px, 9vw, 36px)}
+  .q-s{font-size:18px} .q-s.md{font-size:17.5px} .q-s.lg{font-size:16.5px}
+  .nbody .wrap{padding-block:18px 60px; gap:16px}
+  .ncard{border-radius:18px}
+  .q-s{margin:16px 0 18px; min-height:0}
+  .qb{min-height:62px; font-size:18px; border-radius:16px}
+  .qb kbd{display:none}
+  .q-act{flex-direction:column-reverse}
+  .q-act .nbtn{width:100%}
+  .nbtn.big{width:100%}
+  .sum-b .nbtn{width:100%}
+  .msc{padding:12px 12px 14px} .ms-s{font-size:15.5px} .ms-e{font-size:14.5px}
+  .mix{gap:5px} .mix i{min-width:27px; height:27px; font-size:10.5px}
+  .ring{width:128px; height:128px} .ring span{padding-top:40px} .ring span b{font-size:40px}
+}
+@media (hover: none){ .qb kbd{display:none} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .nbtn, .qb, .pr{transition:none} }
+
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="sr" href="#stage">Ugrás a kérdésekhez</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Alapozás – nyitóoldal">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#151c24"/><rect x="18" y="10" width="28" height="22" rx="2" fill="none" stroke="#f2a531" stroke-width="3"/><rect x="14" y="32" width="36" height="5" fill="#f2a531"/><rect x="8" y="39" width="48" height="6" fill="#cfae74"/><rect x="8" y="47" width="48" height="5" fill="#8a7f6e"/><rect x="8" y="54" width="48" height="4" fill="#5d5046"/></svg>
+      <span><small>Alapozás</small><b>Napi 10 kérdés</b></span>
+    </a>
+    <a class="hlink" href="/">← Nyitóoldal</a>
+    <a class="lang" id="langSw" href="/napi10/en" hreflang="en" lang="en" aria-label="English version"><b>HU</b><span>EN</span></a>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Világos vagy sötét téma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="nhero">
+  <div class="wrap">
+    <div class="n-t">
+      <div class="kick">BME Alapozás · napi felkészülés</div>
+      <h1>Napi <em>10</em> kérdés</h1>
+      <p class="nlead">Naponta tíz igaz–hamis állítás a tárgy mind a tíz tananyagából, vegyesen. Amit elrontasz, az másnap visszajön, amit tudsz, az egyre ritkábban – öt perc naponta, és a félév végére az egész anyagon végigértél.</p>
+    </div>
+    <div class="nstats">
+      <div class="nst fire"><b id="stStreak">0</b><span>napos sorozat</span></div>
+      <div class="nst"><b id="stSeen">0</b><span>megismert állítás</span></div>
+      <div class="nst"><b id="stAcc">–</b><span>találati arány</span></div>
+      <div class="nst"><b id="stDue">0</b><span>ma ismétlendő</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="nbody">
+  <div class="wrap">
+    <div id="stageTop"></div>
+    <div id="stage"></div>
+    <aside class="npanel" aria-labelledby="prH">
+      <h2 id="prH">Miből kérdezzen?</h2>
+      <p>Koppints egy tananyagra a ki- vagy bekapcsolásához. A sáv és a szám azt mutatja, hány állítását tudod már biztosan.</p>
+      <div class="prs" id="prog"></div>
+      <div class="pfoot"><button type="button" id="progAll" hidden>Mind a tíz tananyag</button><button type="button" id="resetBtn">Haladás törlése</button></div>
+    </aside>
+    <p class="nnote">A haladásod csak ezen az eszközön, ebben a böngészőben tárolódik – bejelentkezés nincs, adat nem megy sehova. Az állítások a tananyagok igaz–hamis tesztjeiből valók, ott fejezetenként is gyakorolhatod őket.</p>
+  </div>
+</section>
+</main>
+
+<footer class="alf" data-app="napi10" style="--alf-w:1200px; --alf-pad:28px"></footer>
+<script src="https://bme-alapozas.vercel.app/alapozas-lablec.js" defer></script>
+
+<script src="/napi10/adat-hu.js?v=5c6e28ef"></script>
+<script>
+(() => {
+'use strict';
+const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const TX = {"open": "A tananyag megnyitása", "prC": "biztos", "prW": "ismétlendő", "mixA": "A mai kör tananyagai", "dots": "{i}. kérdés a {n}-ből", "todayK": "Mai kör", "sumK": "A kör vége", "startH": "Tíz állítás, öt perc", "startP": "Ma {due} visszatérő és {nw} új állítás vár rád.", "startPR": "Ma {n} visszatérő állítás vár rád – kiderül, mi maradt meg belőlük.", "startP0": "Ma {n} új állítás vár rád a kiválasztott tananyagok {tot} állításából.", "startB": "Kezdjük", "contH": "Folytasd, ahol abbahagytad", "contP": "A mai körből {i} állítás megvan a {n}-ből.", "contB": "Folytatás {a} {i}. kérdéstől", "pickHint": "Minden válasz után rövid magyarázatot kapsz.", "weekH": "Az elmúlt hét", "how1": "Naponta tíz állítás, vegyesen", "how2": "Amit elrontasz, másnap visszajön", "how3": "Amit tudsz, egyre ritkábban jön", "keys": "Billentyűk: I = igaz · H = hamis · Enter = következő", "tagNew": "Új", "tagRev": "Ismétlés", "yes": "Igaz", "no": "Hamis", "keyT": "I", "keyF": "H", "vOk": "Helyes!", "vBad": "Nem talált.", "isTrue": "Az állítás igaz.", "isFalse": "Az állítás hamis.", "back": "Holnap újra megkapod ezt az állítást.", "next": "Következő", "toSum": "Eredmény", "s10": "Hibátlan kör!", "s8": "Szép munka!", "s5": "Jó úton jársz", "s0": "Ezt még ismételni kell", "fStreak": "napos sorozat", "fTom": "holnap visszajön", "fSeen": "megismert a {N} közül", "again": "Még 10 kérdés", "search": "Kereső és fogalomtár", "searchU": "/kereso", "missH": "Amit most elrontottál ({n})", "noMiss": "Egyet sem rontottál el – holnap tíz újabb állítás vár.", "reset": "Haladás törlése", "resetSure": "Biztos? Koppints újra"};
+const GUARD = (() => {
+  const NB = '\u00A0', WJ = '\u2060', NNB = '\u202F', NBH = '\u2011';
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'CODE', 'PRE', 'svg', 'SVG', 'CANVAS', 'SELECT', 'OPTION']);
+  const BLOCK = 'main p, main h2, main h3, .nlead, footer p, footer li';
+  const HYPH = 'main p, .nlead, footer p';
+  const NOHY = 'sub, sup, code, button, label, output, td, th, .nw, h1, h2, h3, h4, h5, .kick, .kick2, .mono, .stc, .q-go, .nbtn, .nst, .pr, .q-v, .q-top, .sum-f';
+  const TERMS = ['talaj és szerkezet', 'teherbíró réteg', 'talajvíz-viszonyok', 'egyenlőtlen süllyedés', 'egyenlőtlen süllyedések', 'általános állékonyság', 'teherbírási határállapot', 'használhatósági határállapot', 'puha lencse', 'szerves talaj', 'szerves agyag', 'roskadékony lösz', 'térfogatváltozó agyag', 'kút- és szekrényalapok', 'cölöppel gyámolított lemezalap', 'mélyített síkalap', 'házi feladat', 'pisai torony'];
+  const termRx = new RegExp('(' + TERMS.sort((a, b) => b.length - a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '[ \\u00A0]')).join('|') + ')', 'giu');
+  const MULT_SYM = /^(tg|ctg|sin|cos|tan|exp|ln|log)\b/;
+  const NUMW = EN ? /(^|[\s(\u00A0\u2060“])((?:[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|[Ss]ix|[Ss]even|[Ee]ight|[Nn]ine|[Tt]en|[Ff]ourteen|[Ff]irst|[Ss]econd|[Tt]hird|[Ff]ourth|[Bb]oth|[Aa]ll|[Ss]everal|[Aa] few))(?=\s\S)\s/g : /(^|[\s(\u00A0\u2060„])((?:[Kk]ét|[Hh]árom|[Nn]égy|[Öö]t|[Hh]at|[Hh]ét|[Nn]yolc|[Kk]ilenc|[Tt]íz|[Tt]izennégy|[Ee]lső|[Mm]ásodik|[Hh]armadik|[Nn]egyedik|[Mm]indkét|[Mm]indhárom|[Nn]éhány|[Ee]gyik))(?=\s\S)\s/g;
+  function textPass(s) {
+    if (!/[ \-–·]/.test(s)) return s;
+    s = s.replace(/(^|[^\d,.])(\d{1,3}) (\d{3})(?!\d)/g, '$1$2' + NNB + '$3');
+    s = s.replace(/ ([=≤≥≈→←×±<>⇒↔]) /g, NB + '$1' + NB);
+    s = s.replace(/([\p{N}\p{L})\]′″°²³]) ([+−]) (?=[\p{N}\p{L}(])/gu, '$1' + NB + '$2' + NB);
+    s = s.replace(/(^|[(\[„])([=≤≥≈<>±~]) (?=\S)/g, '$1$2' + NB);
+    s = s.replace(/ · (?=(\S+))/g, (m, nxt) => { const w = nxt.replace(/^[(„"]/, ''); if (/^\p{L}{3,}/u.test(w) && !MULT_SYM.test(w)) return m; return NB + '·' + NB; });
+    s = s.replace(/(\d)-(\d)/g, '$1' + NBH + '$2');
+    s = s.replace(/\b([A-Z]{2,5})-(\d)/g, '$1' + NBH + '$2');
+    s = s.replace(/([^\s\u2060])–([^\s\u2060])/g, '$1' + WJ + '–' + WJ + '$2');
+    s = s.replace(/(\S) ([–—]) /g, '$1' + NB + '$2 ');   // a gondolatjel nem kezdhet sort
+    s = s.replace(/(^|[\s(\u00A0])(pl\.|kb\.|ill\.|ún\.|max\.|min\.|Dr\.|e\.g\.|i\.e\.|approx\.|cf\.|No\.) (?=\S)/g, '$1$2' + NB);
+    s = s.replace(/(^|[\s(\u00A0\u2060~≈≤≥=<>−+])(\d+(?:[,.]\d+)?\.?%?) (?=\S)/g, '$1$2' + NB);
+    s = s.replace(/(^|[\s(\u00A0\u2060~≈≤≥=<>−+])(\d+(?:[,.]\d+)?\.?%?) (?=\S)/g, '$1$2' + NB);
+    for (let i = 0; i < 2; i++) s = s.replace(EN ? /(^|[\s(\u00A0\u2060“‘])(a|an|the|A|An|The|&) (?=\S)/g : /(^|[\s(\u00A0\u2060„])(a|az|A|Az|s|e|egy|Egy|és|És) (?=\S)/g, '$1$2' + NB);
+    s = s.replace(NUMW, '$1$2' + NB);
+    s = s.replace(/([\d°′″%)\]\p{Lu}])-(\p{Ll}{1,6})(?=$|[\s.,;:!?)”\u00A0\u2060])/gu, '$1' + NBH + '$2');
+    s = s.replace(/(\d[\u00A0 ](?:mm|cm|m|kPa|MPa|kN|m²|m³))-(\p{Ll}{1,7})(?=$|[\s.,;:!?)”\u00A0\u2060])/gu, '$1' + NBH + '$2');
+    return s;
+  }
+  const SHORTEND = EN ? new RegExp('(^|[\\s(\u00A0\u2060“‘])(a|an|the|A|An|The|e\\.g\\.|i\\.e\\.|approx\\.|\\d+(?:[,.]\\d+)?\\.?%?) $') : new RegExp('(^|[\\s(\u00A0\u2060„])(a|az|A|Az|s|e|egy|Egy|és|És|pl\\.|kb\\.|ill\\.|ún\\.|\\d+(?:[,.]\\d+)?\\.?%?) $');
+  function crossPass(nodes) { for (let i = 0; i < nodes.length - 1; i++) { const a = nodes[i], b = nodes[i + 1]; const av = a.nodeValue, bv = b.nodeValue; if (!av || !bv) continue;
+    if (av.endsWith(' ') && /^\S/.test(bv) && SHORTEND.test(av)) a.nodeValue = av.slice(0, -1) + NB;
+    const ms = /^ ([=≤≥≈→←×±<>⇒+−/]) /.exec(b.nodeValue); if (ms && /\S$/.test(a.nodeValue)) b.nodeValue = NB + ms[1] + NB + b.nodeValue.slice(3);
+    const me = / ([=≤≥≈→←×±<>⇒+−/]) $/.exec(a.nodeValue); if (me && /^\S/.test(b.nodeValue)) a.nodeValue = a.nodeValue.slice(0, -3) + NB + me[1] + NB; } }
+  function bindPositions(full, cpl = 70) {
+    const bind = new Set(); const segMax = Math.max(14, Math.min(38, 0.42 * cpl)), parMax = Math.max(10, Math.min(24, 0.30 * cpl));
+    const mark = (a, b) => { for (let i = a; i < b; i++) if (full[i] === ' ') bind.add(i); };
+    const sepRx = / · |; | – /g; let last = 0, m, lastSep = ''; const segs = [];
+    while ((m = sepRx.exec(full))) { segs.push([last, m.index, lastSep, m[0]]); last = m.index + m[0].length; lastSep = m[0]; } segs.push([last, full.length, lastSep, '']);
+    if (segs.length > 1) for (const [a, b, before, after] of segs) { const t = full.slice(a, b).replace(/[\u2060\u00AD]/g, '').trim(); const dashOnly = (before === ' – ' || before === '') && (after === ' – ' || after === '') && (before || after); const lim = dashOnly ? Math.min(22, segMax) : segMax; if (t.length > 0 && t.length < lim) mark(a, b); }
+    const pr = /\(([^()]{1,30})\)/g; while ((m = pr.exec(full))) { if (m[0].replace(/[\u2060\u00AD]/g, '').length <= parMax) mark(m.index, m.index + m[0].length); }
+    termRx.lastIndex = 0; while ((m = termRx.exec(full))) mark(m.index, m.index + m[0].length);
+    return bind;
+  }
+  function textNodes(root) { const out = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(n) { let p = n.parentNode; while (p && p !== root) { if (SKIP.has(p.nodeName)) return NodeFilter.FILTER_REJECT; p = p.parentNode; } return NodeFilter.FILTER_ACCEPT; } }); let n; while ((n = w.nextNode())) out.push(n); return out; }
+  let hyph = null; const done = new WeakMap();
+  function processBlock(el) {
+    if (!el.isConnected) return; if (el.closest('svg')) return; const cur = el.textContent; if (done.get(el) === cur) return;
+    const nodes = textNodes(el); for (const n of nodes) { const v = textPass(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } crossPass(nodes);
+    const full = nodes.map(n => n.nodeValue).join(''); const fs = parseFloat(getComputedStyle(el).fontSize) || 16; const cpl = el.clientWidth > 40 ? el.clientWidth / (fs * 0.52) : 70;
+    const bind = bindPositions(full, cpl);
+    if (bind.size) { let off = 0; for (const n of nodes) { const v = n.nodeValue; let o = '', ch = false; for (let i = 0; i < v.length; i++) { if (v[i] === ' ' && bind.has(off + i)) { o += NB + WJ; ch = true; } else o += v[i]; } off += v.length; if (ch) n.nodeValue = o; } }
+    if (hyph && el.matches(HYPH)) { for (const n of textNodes(el)) { if (n.parentElement && n.parentElement.closest(NOHY) && n.parentElement.closest(NOHY) !== el) continue; const parts = n.nodeValue.split(/( )/); let ch = false;
+      for (let i = 0; i < parts.length; i += 2) { const t = parts[i]; if (!t || !/\p{L}{6,}/u.test(t)) continue; const clean = t.replace(/[\u00AD\u200B]/g, ''); let hh;
+        if (t.includes(WJ)) { const vis = clean.replace(/[\u2060]/g, ''); if (vis.length <= 16 || /^\(.*\)[.,;:!?]*$/.test(vis)) continue; const k = Math.max(clean.lastIndexOf('\u00A0'), clean.lastIndexOf(WJ)); const tail = clean.slice(k + 1); if (!/\p{L}{6,}/u.test(tail)) continue; hh = clean.slice(0, k + 1) + hyph(tail); } else hh = hyph(clean);
+        hh = hh.replace(/\u200B/g, ''); if (hh !== t) { parts[i] = hh; ch = true; } } if (ch) n.nodeValue = parts.join(''); } }
+    done.set(el, el.textContent);
+  }
+  let obs = null, pend = new Set(), sched = false;
+  function observe() { obs.observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  function run(root = document.body) { const set = new Set(); if (root.matches && root.matches(BLOCK)) set.add(root); $$(BLOCK, root).forEach(e => set.add(e)); if (obs) obs.disconnect(); set.forEach(processBlock); if (obs) { obs.takeRecords(); observe(); } }
+  function flush() { sched = false; const roots = Array.from(pend); pend.clear(); if (obs) obs.disconnect(); for (const r of roots) { if (!r.isConnected) continue; const blk = r.closest ? r.closest(BLOCK) : null; if (blk) processBlock(blk); if (r.querySelectorAll) $$(BLOCK, r).forEach(processBlock); } if (obs) { obs.takeRecords(); observe(); } }
+  function start() { run(); obs = new MutationObserver(recs => { for (const r of recs) { const t = r.type === 'characterData' ? r.target.parentElement : r.target; if (t && !(t.closest && t.closest('svg'))) pend.add(t); } if (pend.size && !sched) { sched = true; requestAnimationFrame(flush); } }); observe();
+    const H = window.Hyphenopoly, HK = EN ? 'en-gb' : 'hu'; if (H && H.hyphenators && H.hyphenators[HK]) H.hyphenators[HK].then(fn => { hyph = s => fn(s); $$(HYPH).forEach(e => done.delete(e)); run(); window.__fmtHyphReady = true; }).catch(() => {}); }
+  return { start, run };
+})();
+
+/* RAG3 – lyukas sorkizárt blokk tartaléka (formázás skill): (1) ha a szép tördelés (text-wrap: pretty) lyukas,
+   előbb sima tördeléssel (text-wrap: wrap, .twr) próbálja – a blokk sorkizárt marad; (2) csak ha így is lyukas,
+   balra zárt lesz (.rag). Az összetartozó egységek (NBSP/U+2060 kötések) érintetlenek maradnak.
+   Idempotens: a döntést szélesség + szöveg szerint megjegyzi, ismételt futáskor nem mér újra. */
+const RAG3 = (() => {
+  try { const st = document.createElement('style'); st.textContent = '.twr{text-wrap:wrap!important}'; document.head.appendChild(st); } catch (e) {}
+  const memo = new WeakMap();
+  const sig = (el) => el.textContent;   // a teljes szöveg (az elválasztás után is újramér)
+  function bad(el, strict) {
+    const fs = parseFloat(getComputedStyle(el).fontSize) || 16; const all = document.createRange(); all.selectNodeContents(el); const rs = all.getClientRects(); if (rs.length < 2) return false;
+    let lastTop = -1e9; for (const r of rs) if (r.width && r.top > lastTop) lastTop = r.top; let big = 0, mid = 0;
+    // sima tördelésnél (strict): egy nem utolsó, nagyon rövid sor (pl. hosszú, nem törhető képlet előtt) is rossz – a sorokat
+    // függőleges átfedés szerint vonjuk össze, így az alsó/felső index nem számít külön sornak; <br>-es blokknál nem vizsgáljuk
+    if (strict && !el.querySelector('br')) { const L = []; for (const r of rs) { if (!r.width || !r.height) continue; let l = L.find((q) => Math.min(q.b, r.bottom) - Math.max(q.t, r.top) > 0.5 * Math.min(q.b - q.t, r.height));
+      if (!l) L.push({ t: r.top, b: r.bottom, l: r.left, r: r.right }); else { l.t = Math.min(l.t, r.top); l.b = Math.max(l.b, r.bottom); l.l = Math.min(l.l, r.left); l.r = Math.max(l.r, r.right); } }
+      L.sort((a, b) => a.t - b.t); for (let i = 0; i < L.length - 1; i++) if (L[i].r - L[i].l < el.clientWidth * 0.35) return true; }
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const t = n.nodeValue; for (let i = 0; i < t.length; i++) { const c = t[i]; if (c !== ' ' && c !== '\u00A0') continue; const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); if (!b.width || b.top >= lastTop - 2) continue; if (b.width > fs * 1.15) big++; else if (b.width > fs * 0.9) mid++; } }
+    return big > 0 || mid >= 2;
+  }
+  function check(el) {
+    if (!el || !el.isConnected || !el.offsetParent) return;
+    const w = el.clientWidth, s = sig(el), m = memo.get(el);
+    if (m && m.w === w && m.s === s) { el.classList.toggle('twr', m.res === 'twr'); el.classList.toggle('rag', m.res === 'rag'); return; }
+    el.classList.remove('rag', 'twr'); let res = 'ok';
+    if (getComputedStyle(el).textAlign === 'justify' && bad(el)) { el.classList.add('twr'); res = 'twr'; if (bad(el, true)) { el.classList.remove('twr'); el.classList.add('rag'); res = 'rag'; } }
+    memo.set(el, { w, s, res });
+  }
+  return { check };
+})();
+
+/* a formázó őr indítása; dobozban az egy-két soros szöveg középre zárt (.few), a hosszabb sorkizárt, az utolsó sora középen */
+const RAG = (() => {
+  const SEL = 'main p, .nlead, footer p';
+  const BOX = '.ncard p, .npanel > p, .nnote';
+  const lines = (e) => Math.round(e.getBoundingClientRect().height / (parseFloat(getComputedStyle(e).lineHeight) || 24));
+  // a rövid (.few) szöveg elválasztás nélkül, kiegyenlített sorokkal áll középen; ha így három sor lenne, marad sorkizárt
+  const few = (e) => { if (!e.matches(BOX)) return; if (lines(e) > 2) return; e.classList.add('few'); if (lines(e) > 2) e.classList.remove('few'); };
+  const run = () => $$(SEL).forEach((e) => { if (!e.offsetParent) return; e.classList.remove('few'); RAG3.check(e); few(e); });
+  let tm = 0; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(run, 250); });
+  return { run };
+})();
+window.__kfmt = { rag: () => { RAG.run(); requestAnimationFrame(() => requestAnimationFrame(() => RAG.run())); } };
+GUARD.start();
+setTimeout(() => RAG.run(), 400);
+{ const iv = setInterval(() => { if (window.__fmtHyphReady) { clearInterval(iv); requestAnimationFrame(() => { RAG.run(); window.__ragDone = true; }); } }, 100); setTimeout(() => clearInterval(iv), 8000); }
+
+/* ===== Napi 10 kérdés – működés =====
+   Adat: window.NAPI10 (adat-hu.js / adat-en.js, a build.py írja):
+     apps: { kulcs: { n: állomás, c: színsorszám, name, sh: rövid név, u: cím } }, order: [kulcsok],
+     q: [ [azonosító, app, állítás (HTML), helyes válasz (1 = igaz, 0 = hamis), magyarázat (HTML)], … ]
+   Állapot: csak ebben a böngészőben, localStorage 'alap-n10-v1':
+     it: { azonosító: [doboz 1–6, esedékesség (napsorszám), hányszor látta, hányszor rontotta] }
+     day: { d: nap, ids: a kör állításai, res: [1/0 …], k: hányadik kör aznap }, streak: { n, last, best }, apps: [kiválasztott állomások] | null, tot: { ok, bad },
+     hist: { nap: aznap befejezett körök száma } (az utolsó 60 nap)
+   Ismétlés (Leitner-dobozok): rossz válasz → 1. doboz, másnap visszajön; jó válasz → eggyel feljebb,
+   a dobozok közei 1, 3, 7, 16, 35, 90 nap. Az elsőre tudott állítás 7 nap múlva kerül elő újra.
+   Egy kör: a korábban elrontott esedékesek (legfeljebb 8), a már tudott esedékesekkel együtt legfeljebb 5 ismétlés, a többi új állítás –
+   az újak a tananyagok között felváltva, a legkevesebbet látott tananyaggal kezdve. */
+const D = window.NAPI10 || { apps: {}, order: [], q: [] };
+const AP = D.apps;
+const Q = D.q.map((e) => ({ id: e[0], app: e[1], s: e[2], a: e[3], e: e[4] }));
+const QI = new Map(Q.map((q) => [q.id, q]));
+const KEY = 'alap-n10-v1', N = 10, IV = [0, 1, 3, 7, 16, 35, 90];
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+const cvar = (c) => 'var(--c' + c + ')';
+const az = (n) => (n === 1 || /^5/.test(String(n)) ? 'az' : 'a');   // magyar névelő a szám előtt (1–99)
+const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>';
+const REDO = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13.4 2.4v3h-3"/></svg>';
+const CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
+
+/* ---------- állapot ---------- */
+function fresh() { return { v: 1, it: {}, day: null, streak: { n: 0, last: 0, best: 0 }, apps: null, tot: { ok: 0, bad: 0 }, hist: {} }; }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.v === 1 && s.it && s.streak && s.tot) { if (!s.hist) s.hist = {}; return s; } } catch (e) {} return fresh(); }
+let S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const selApps = () => { const a = (S.apps || []).filter((k) => AP[k]); return a.length ? a : D.order.slice(); };
+const pool = () => { const a = selApps(); return Q.filter((q) => a.includes(q.app)); };
+// véletlen, de a naphoz kötött sorrend (újratöltve ugyanaz a kör marad)
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function pickRound(k) {
+  const t = today(), P = pool(), r = rng(t * 7919 + k * 104729 + 17);
+  const due = P.filter((q) => S.it[q.id] && S.it[q.id][1] <= t).sort((a, b) => S.it[a.id][0] - S.it[b.id][0] || S.it[a.id][1] - S.it[b.id][1]);
+  // új állítások: állomásonként felváltva, a legkevesebbet látott állomással kezdve; állomáson belül véletlen sorrendben
+  const by = {}; shuffle(P.filter((q) => !S.it[q.id]), r).forEach((q) => { (by[q.app] = by[q.app] || []).push(q); });
+  const seen = {}; P.forEach((q) => { if (S.it[q.id]) seen[q.app] = (seen[q.app] || 0) + 1; });
+  const order = shuffle(Object.keys(by), r).sort((a, b) => (seen[a] || 0) - (seen[b] || 0));
+  const nw = []; for (let i = 0; ; i++) { let any = false; for (const a of order) if (by[a][i]) { nw.push(by[a][i]); any = true; } if (!any) break; }
+  // visszatérők: előbb a korábban elrontottak (1–2. doboz, legfeljebb 8), aztán a már tudottak – de ezekkel együtt legfeljebb 5,
+  // hogy amíg van új állítás, minden körbe jusson belőle (a korábban elrontott mindig elsőbbséget kap)
+  const weak = due.filter((q) => S.it[q.id][0] <= 2), known = due.filter((q) => S.it[q.id][0] > 2);
+  const pw = weak.slice(0, 8), pk = known.slice(0, Math.max(0, 5 - pw.length));
+  let out = pw.concat(pk, nw.slice(0, N - pw.length - pk.length));
+  if (out.length < N) out = out.concat(due.filter((q) => !out.includes(q)).slice(0, N - out.length));   // ha elfogyott az új: további esedékesek
+  if (out.length < N) { const rest = P.filter((q) => !out.includes(q)).sort((a, b) => (S.it[a.id] ? S.it[a.id][1] : 0) - (S.it[b.id] ? S.it[b.id][1] : 0)); out = out.concat(rest.slice(0, N - out.length)); }
+  return shuffle(out, r).map((q) => q.id);
+}
+function round() {   // a mai, folyamatban lévő vagy befejezett kör (ha van)
+  const t = today(); if (!S.day || S.day.d !== t) return null;
+  S.day.ids = S.day.ids.filter((id) => QI.has(id)); return S.day;
+}
+function startRound() {
+  const t = today(), prev = round(); const k = prev ? (prev.k || 0) + 1 : 0;
+  S.day = { d: t, ids: pickRound(k), res: [], k }; save();
+}
+function answer(q, val) {
+  const t = today(), ok = val === q.a; let st = S.it[q.id];
+  if (!st) st = S.it[q.id] = ok ? [3, t + IV[3], 1, 0] : [1, t + IV[1], 1, 1];
+  else { st[2]++; if (ok) st[0] = Math.min(6, st[0] + 1); else { st[0] = 1; st[3]++; } st[1] = t + IV[st[0]]; }
+  S.tot[ok ? 'ok' : 'bad']++; S.day.res.push(ok ? 1 : 0);
+  if (S.day.res.length >= S.day.ids.length) { const s = S.streak; if (s.last !== t) { s.n = s.last === t - 1 ? s.n + 1 : 1; s.last = t; s.best = Math.max(s.best || 0, s.n); }
+    S.hist[t] = (S.hist[t] || 0) + 1; for (const d in S.hist) if (+d < t - 60) delete S.hist[d]; }
+  save(); return ok;
+}
+const streakNow = () => (S.streak.last >= today() - 1 ? S.streak.n : 0);
+const dueCount = () => { const t = today(); return pool().filter((q) => S.it[q.id] && S.it[q.id][1] <= t).length; };
+
+/* ---------- kirajzolás ---------- */
+const stage = $('#stage'), wrapEl = stage.parentElement;
+const setWrap = (c) => { wrapEl.classList.toggle('is-q', c === 'q'); wrapEl.classList.toggle('is-sum', c === 'sum'); };
+const chip = (app, extra) => { const A = AP[app]; return '<span class="stc" style="--c:' + cvar(A.c) + '"><i>' + A.n + '</i>' + esc(A.sh) + (extra || '') + '</span>'; };
+const openLink = (app) => '<a class="q-go" href="' + esc(AP[app].u) + '" target="_blank" rel="noopener">' + TX.open + ARROW + '</a>';
+let setHTMLmemo = new WeakMap();
+function setHTML(el, h) { if (setHTMLmemo.get(el) === h) return; setHTMLmemo.set(el, h); el.innerHTML = h; }
+function after() { if (window.__kfmt) window.__kfmt.rag(); }
+
+function stats() {
+  const seenIds = Object.keys(S.it).filter((id) => QI.has(id)), tot = S.tot.ok + S.tot.bad;
+  setHTML($('#stStreak'), String(streakNow()));
+  setHTML($('#stSeen'), seenIds.length + '<small> / ' + Q.length + '</small>');
+  setHTML($('#stAcc'), tot ? Math.round(100 * S.tot.ok / tot) + '<small> %</small>' : '–');
+  setHTML($('#stDue'), String(dueCount()));
+}
+function progress() {
+  const a = selApps(); let h = '';
+  for (const k of D.order) {
+    const A = AP[k], qs = Q.filter((q) => q.app === k), seen = qs.filter((q) => S.it[q.id]), sure = seen.filter((q) => S.it[q.id][0] >= 3), weak = seen.filter((q) => S.it[q.id][0] <= 1);
+    const on = a.includes(k);
+    h += '<button type="button" class="pr' + (on ? ' on' : '') + '" data-app="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" style="--c:' + cvar(A.c) + '"><i>' + A.n + '</i><span class="pr-n">' + esc(A.sh) + '</span><span class="pr-b" aria-hidden="true"><u style="width:' + (100 * seen.length / qs.length).toFixed(1) + '%"></u><s style="width:' + (100 * sure.length / qs.length).toFixed(1) + '%"></s></span><span class="pr-c"><span>' + sure.length + ' / ' + qs.length + '<small> ' + esc(TX.prC) + '</small></span>' + (weak.length ? '<em title="' + esc(TX.prW) + '">' + REDO + weak.length + '<small> ' + esc(TX.prW) + '</small></em>' : '') + '</span><b class="pr-x" aria-hidden="true">' + CHECK + '</b></button>';
+  }
+  setHTML($('#prog'), h);
+  $('#progAll').hidden = a.length === D.order.length;
+}
+function dots(R, cur) { let h = ''; for (let i = 0; i < R.ids.length; i++) h += '<i class="' + (i < R.res.length ? (R.res[i] ? 'ok' : 'bad') : i === cur ? 'cur' : '') + '"></i>'; return '<div class="dots" role="img" aria-label="' + esc(fmt(TX.dots, { i: Math.min(R.ids.length, cur + 1), n: R.ids.length })) + '">' + h + '</div>'; }
+
+function mix(R) { let h = ''; R.ids.forEach((id, i) => { const A = AP[QI.get(id).app]; h += '<i class="' + (i < R.res.length ? (R.res[i] ? 'ok' : 'bad') : '') + '" style="--c:' + cvar(A.c) + '" title="' + esc(A.sh) + '">' + A.n + '</i>'; }); return '<div class="mix" role="img" aria-label="' + esc(TX.mixA) + '">' + h + '</div>'; }
+const WD = (() => { try { const f = new Intl.DateTimeFormat(EN ? 'en-GB' : 'hu', { weekday: 'short', timeZone: 'UTC' }); return (d) => f.format(new Date(d * 86400000)).replace('.', ''); } catch (e) { return () => ''; } })();
+function week() { const t = today(); let h = ''; for (let d = t - 6; d <= t; d++) h += '<span class="' + (S.hist[d] ? 'on' : '') + (d === t ? ' td' : '') + '"><i>' + (S.hist[d] ? CHECK : '') + '</i><small>' + esc(WD(d)) + '</small></span>'; return '<div class="wk"><div class="wk-h">' + esc(TX.weekH) + '</div><div class="wk-d">' + h + '</div></div>'; }
+function viewStart() {
+  let R = round(); if (!R || !R.ids.length) { startRound(); R = round(); }
+  const mid = R.res.length > 0 && R.res.length < R.ids.length;
+  const nd = mid ? 0 : R.ids.filter((id) => S.it[id]).length, nn = R.ids.length - nd;
+  let h = '<div class="ncard start"><div class="kick2">' + esc(TX.todayK) + '</div><h2>' + esc(mid ? TX.contH : TX.startH) + '</h2>';
+  h += '<p class="n-p">' + esc(mid ? fmt(TX.contP, { i: R.res.length, n: R.ids.length }) : fmt(nd ? (nn ? TX.startP : TX.startPR) : TX.startP0, { due: nd, nw: nn, n: R.ids.length, tot: pool().length })) + '</p>';
+  h += mix(R);
+  h += '<button type="button" class="nbtn pri big" data-act="' + (mid ? 'cont' : 'start') + '">' + esc(mid ? fmt(TX.contB, { i: R.res.length + 1, a: az(R.res.length + 1) }) : TX.startB) + ARROW + '</button>';
+  h += '<p class="n-hint">' + esc(TX.pickHint) + '</p>' + week();
+  h += '<div class="how">' + [TX.how1, TX.how2, TX.how3].map((t, i) => '<div><b>' + (i + 1) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div></div>';
+  setWrap(''); stage.innerHTML = h; after();
+}
+let answered = null;
+function viewQuestion() {
+  const R = round(); if (!R) return viewStart(); const i = R.res.length; if (i >= R.ids.length) return viewSummary();
+  const q = QI.get(R.ids[i]), st = S.it[q.id]; answered = null;
+  let h = '<div class="ncard q" style="--c:' + cvar(AP[q.app].c) + '">' + dots(R, i) + '<div class="q-top">' + chip(q.app) + '<span class="q-tag ' + (st ? 'rev' : 'new') + '">' + esc(st ? TX.tagRev : TX.tagNew) + '</span><span class="q-no">' + (i + 1) + ' / ' + R.ids.length + '</span></div>';
+  const len = q.s.replace(/<[^>]+>/g, '').length;
+  h += '<p class="q-s' + (len > 125 ? ' lg' : len > 85 ? ' md' : '') + '" id="qS">' + q.s + '</p>';
+  h += '<div class="q-btns"><button type="button" class="qb t" data-v="1"><b>' + CHECK + '</b>' + esc(TX.yes) + '<kbd>' + TX.keyT + '</kbd></button><button type="button" class="qb f" data-v="0"><b>' + CROSS + '</b>' + esc(TX.no) + '<kbd>' + TX.keyF + '</kbd></button></div>';
+  h += '<div class="q-fb" id="qFb" aria-live="polite" hidden></div><div class="q-keys" aria-hidden="true">' + esc(TX.keys) + '</div></div>';
+  setWrap('q'); stage.innerHTML = h; after();
+}
+function showFeedback(q, val, ok) {
+  const R = round(), last = R.res.length >= R.ids.length, card = $('.ncard.q');
+  card.classList.add(ok ? 'is-ok' : 'is-bad');
+  $$('.qb', card).forEach((b) => { const v = +b.dataset.v; b.disabled = true; b.classList.add(v === q.a ? 'right' : 'dim'); if (v === val && !ok) b.classList.add('wrong'); });
+  const dd = $('.dots', card); if (dd) dd.outerHTML = dots(R, -1);
+  const fb = $('#qFb');
+  fb.innerHTML = '<div class="q-v ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? CHECK : CROSS) + '</b><span>' + esc(ok ? TX.vOk : TX.vBad) + ' ' + esc(q.a ? TX.isTrue : TX.isFalse) + '</span></div><p class="q-e">' + q.e + '</p>' +
+    (ok ? '' : '<p class="q-back">' + esc(TX.back) + '</p>') +
+    '<div class="q-act">' + openLink(q.app) + '<button type="button" class="nbtn pri" data-act="next" id="qNext">' + esc(last ? TX.toSum : TX.next) + ARROW + '</button></div>';
+  fb.hidden = false; after();
+  const nx = $('#qNext'); if (nx) { try { nx.focus({ preventScroll: true }); } catch (e) {} }
+  // telefonon a magyarázat és a „Következő” gomb kerüljön a képbe
+  requestAnimationFrame(() => { const r = fb.getBoundingClientRect(); if (r.bottom > innerHeight - 8) scrollBy({ top: Math.min(r.bottom - innerHeight + 16, r.top - 90), behavior: 'smooth' }); });
+}
+function viewSummary() {
+  const R = round(); if (!R) return viewStart();
+  const ok = R.res.reduce((a, b) => a + b, 0), n = R.ids.length, t = today();
+  const miss = R.ids.filter((id, i) => !R.res[i]).map((id) => QI.get(id));
+  const tomorrow = pool().filter((q) => S.it[q.id] && S.it[q.id][1] === t + 1).length;
+  const head = ok === n ? TX.s10 : ok >= n * 0.8 ? TX.s8 : ok >= n * 0.5 ? TX.s5 : TX.s0;
+  const C = 2 * Math.PI * 52;
+  let h = '<div class="ncard sum"><div class="kick2">' + esc(TX.sumK) + '</div>';
+  h += '<div class="ring" role="img" aria-label="' + ok + ' / ' + n + '"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rb"/><circle cx="60" cy="60" r="52" class="rf" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - ok / n)).toFixed(1) + '"/></svg><span><b>' + ok + '</b><small>/ ' + n + '</small></span></div>';
+  h += '<h2>' + esc(head) + '</h2>';
+  h += '<div class="sum-f"><span><b>' + streakNow() + '</b>' + esc(TX.fStreak) + '</span><span><b>' + tomorrow + '</b>' + esc(TX.fTom) + '</span><span><b>' + Object.keys(S.it).filter((id) => QI.has(id)).length + '</b>' + esc(fmt(TX.fSeen, { N: Q.length })) + '</span></div>';
+  h += '<div class="sum-b"><button type="button" class="nbtn pri" data-act="again">' + esc(TX.again) + ARROW + '</button><a class="nbtn line" href="' + esc(TX.searchU) + '">' + esc(TX.search) + '</a></div>';
+  if (miss.length) {
+    h += '<h3 class="ms-h">' + esc(fmt(TX.missH, { n: miss.length })) + '</h3><div class="ms">';
+    for (const q of miss) h += '<article class="msc" style="--c:' + cvar(AP[q.app].c) + '">' + chip(q.app) + '<p class="ms-s">' + q.s + '</p><p class="ms-v"><b>' + esc(q.a ? TX.isTrue : TX.isFalse) + '</b></p><p class="ms-e">' + q.e + '</p>' + openLink(q.app) + '</article>';
+    h += '</div>';
+  } else h += '<p class="n-hint">' + esc(TX.noMiss) + '</p>';
+  h += '</div>';
+  setWrap('sum'); stage.innerHTML = h; after();
+}
+function view() { const R = round(); stats(); progress(); if (!R || !R.res.length) return viewStart(); if (R.res.length >= R.ids.length) return viewSummary(); return viewStart(); }
+function toStage() { const y = $('#stageTop').getBoundingClientRect().top + scrollY - $('.top').offsetHeight - 12; if (scrollY > y + 4 || innerWidth < 900) scrollTo({ top: Math.max(0, y), behavior: 'auto' }); }
+
+/* ---------- események ---------- */
+function act(a) {
+  if (a === 'start' || a === 'again') { const R = round(); if (!R || !R.ids.length || R.res.length >= R.ids.length) startRound(); stats(); viewQuestion(); toStage(); }
+  else if (a === 'cont') { viewQuestion(); toStage(); }
+  else if (a === 'next') { const R = round(); stats(); progress(); if (R && R.res.length >= R.ids.length) viewSummary(); else viewQuestion(); toStage(); }
+}
+function give(val) { const R = round(); if (!R) { view(); return; } if (answered !== null) return; const q = QI.get(R.ids[R.res.length]); if (!q) return; answered = val; const ok = answer(q, val); showFeedback(q, val, ok); stats(); progress(); }
+stage.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) { act(b.dataset.act); return; } const v = e.target.closest('.qb'); if (v && !v.disabled) give(+v.dataset.v); });
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) return; const k = e.key.toLowerCase();
+  if ($('.ncard.q') && answered === null) { if (k === TX.keyT.toLowerCase() || k === 'arrowleft') { e.preventDefault(); give(1); } else if (k === TX.keyF.toLowerCase() || k === 'arrowright') { e.preventDefault(); give(0); } }
+  else if ($('#qNext') && (k === 'enter' || k === ' ' || k === 'arrowright') && document.activeElement !== $('#qNext')) { e.preventDefault(); act('next'); }
+});
+// állomásválasztó: legalább egy állomás marad; a mai, még el nem kezdett kör az új választással indul
+$('#prog').addEventListener('click', (e) => {
+  const b = e.target.closest('.pr'); if (!b) return; let a = selApps(); const k = b.dataset.app;
+  if (a.includes(k)) { if (a.length === 1) return; a = a.filter((x) => x !== k); } else a = D.order.filter((x) => a.includes(x) || x === k);
+  S.apps = a.length === D.order.length ? null : a; const R = round(); if (R && !R.res.length) S.day = null; save(); stats(); progress(); if (!$('.ncard.q') && !$('.ncard.sum')) viewStart();
+});
+$('#progAll').addEventListener('click', () => { S.apps = null; const R = round(); if (R && !R.res.length) S.day = null; save(); stats(); progress(); if (!$('.ncard.q') && !$('.ncard.sum')) viewStart(); });
+{ const rb = $('#resetBtn'); let armed = 0; rb.addEventListener('click', () => { if (Date.now() - armed < 4000) { S = fresh(); save(); armed = 0; rb.textContent = TX.reset; view(); } else { armed = Date.now(); rb.textContent = TX.resetSure; setTimeout(() => { if (armed && Date.now() - armed >= 3900) { armed = 0; rb.textContent = TX.reset; } }, 4000); } }); }
+$('#themeBtn').addEventListener('click', () => { const r = document.documentElement; const cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const nx = cur === 'dark' ? 'light' : 'dark'; r.dataset.theme = nx; try { localStorage.setItem('alap-theme', nx); } catch (e) {} });
+$('#langSw').addEventListener('click', () => { try { localStorage.setItem('alap-lang', EN ? 'hu' : 'en'); } catch (e) {} });
+// másik lapon vagy másnap visszatérve az állapot frissül
+let seenDay = today();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible' || $('.ncard.q')) return; const n = load(), t = today(); if (JSON.stringify(n) === JSON.stringify(S) && t === seenDay) return; S = n; seenDay = t; view(); });
+view();
+
+})();
+</script>
+<script>
+/* fmtjust 2026-12-04: (1) a legalabb haromsoros szovegblokk mindig sorkizart, (2) a relaciojel az ertekehez tapad, (3) a szavak kozotti nyillanc a nyil elott torhet */
+(function () {
+  if (typeof window === 'undefined' || window.__fmtJust) return; window.__fmtJust = 1;
+  var NB = ' ', SHY = '­', doc = document;
+  var st = doc.createElement('style');
+  st.textContent = 'html body .fj.fj.fj.fj.fj{text-align:justify!important;hyphens:manual;-webkit-hyphens:manual}html body .fj.fj.fj.fj.fj-c{text-align-last:center!important}html body .fj.fj.fj.fj.fj-l{text-align-last:auto!important}html body .fj.fj.fj.fj>.fj-kc{text-align:center!important;text-align-last:center!important}html body .fj.fj.fj.fj>.fj-kl{text-align:left!important;text-align-last:auto!important}';
+  (doc.head || doc.documentElement).appendChild(st);
+  var SKIP = 'svg,math,.f,script,style,button,select,option,textarea,input,code,pre,table,nav,h1,h2,h3,h4,h5,h6,summary,label,.nojust,[contenteditable]';
+  var RE_REL = /(^|[\s( „])([≤≥≈<>~±]) (?=[\p{N}\p{L}(])/gu;
+  var RE_ARR = /([\p{L}­]{3}[)”]?)[  ]→[  ](?=[(„]?[\p{L}­]{3})/gu;
+  var RE_WORD = /^[(„]?[\p{L}]{6,}[.,;:!?)”]*$/u;
+  var hy = null, memo = new WeakMap(), busy = false, dirty = false, timer = 0, lastW = 0;
+  function root() { return doc.body; }
+  function fixText(n) {
+    var s = n.nodeValue, o = s;
+    if (/[≤≥≈<>~±] /.test(s)) s = s.replace(RE_REL, '$1$2' + NB);
+    if (s.indexOf('→') >= 0) s = s.replace(RE_ARR, '$1 →' + NB);
+    if (s !== o) n.nodeValue = s;
+  }
+  function lines(el, cap) {
+    var r = doc.createRange(); r.selectNodeContents(el); var rs = r.getClientRects(), tops = [];
+    for (var i = 0; i < rs.length; i++) { var q = rs[i]; if (!q.width || !q.height) continue; var f = false; for (var j = 0; j < tops.length; j++) if (Math.abs(tops[j] - q.top) < q.height * 0.6) { f = true; break; } if (!f) { tops.push(q.top); if (tops.length >= (cap || 3)) return tops.length; } }
+    return tops.length;
+  }
+  function glue(el) {
+    var w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var s = n.nodeValue, o = s; if (s.indexOf(' ') < 0) continue;
+      s = s.replace(/ ([=\u2264\u2265\u2248\u00D7\u00B1<>]) (?=\S)/g, NB + '$1' + NB).replace(/(\d) (?=[a-zA-Z\u00B5\u00B0%\u2030][\p{L}\u00B2\u00B3\/%]{0,4}(?![\p{L}]))/gu, '$1' + NB);
+      if (s !== o) n.nodeValue = s; }
+  }
+  function hyphenate(el) {
+    if (!hy || el.textContent.indexOf(SHY) >= 0) return;
+    var w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (n) {
+      var p = n.parentElement; if (!p || p.closest('sub,sup,code,.nb,.nw,.f,.formula') || getComputedStyle(p).whiteSpace.indexOf('nowrap') >= 0) return;
+      var parts = n.nodeValue.split(' '), ch = false;
+      for (var i = 0; i < parts.length; i++) if (RE_WORD.test(parts[i])) { var h = hy(parts[i]); if (h && h !== parts[i]) { parts[i] = h; ch = true; } }
+      if (ch) n.nodeValue = parts.join(' ');
+    });
+  }
+  function check(el) {
+    if (el.closest(SKIP) || !el.offsetParent) return;
+    if (el.closest('.formula,.eq') && /[=\u2264\u2265\u2248]/.test(el.textContent)) return;   /* keplet: marad kozepen */
+    var w = el.clientWidth, len = el.textContent.length, m = memo.get(el);
+    if (m && m[0] === w && m[1] === len) return; memo.set(el, [w, len]);
+    var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize) || 16, lh = parseFloat(cs.lineHeight) || fs * 1.4;
+    if (el.offsetHeight < lh * 2.5) { if (el.classList.contains('fj') && lines(el) < 2) el.classList.remove('fj', 'fj-c', 'fj-l'); return; }
+    if (el.classList.contains('fj')) return;
+    var ta = cs.textAlign; if (ta === 'justify' && !el.classList.contains('rag')) return;
+    if (parseInt(cs.fontWeight, 10) >= 600 || fs >= 22 || cs.whiteSpace.indexOf('pre') === 0 || cs.whiteSpace === 'nowrap') return;
+    var kids = [], kl = 0;
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) { if (c.tagName === 'BR') continue; var kc = getComputedStyle(c), d = kc.display; if (d.indexOf('inline') === 0 || d === 'contents' || d === 'none') continue; if (kc.position === 'absolute' || kc.position === 'fixed') continue; if (d !== 'block' && d !== 'list-item') return; var k = lines(c, 3); if (k >= 3) return; kl += k; kids.push([c, kc.textAlign]); }
+    if (kids.length > 3) return;
+    if (lines(el, 3 + kl) < 3 + kl) return;
+    kids.forEach(function (q) { q[0].classList.add(q[1].indexOf('center') >= 0 ? 'fj-kc' : q[1] === 'justify' ? 'fj-kj' : 'fj-kl'); });
+    el.classList.add('fj', ta.indexOf('center') >= 0 ? 'fj-c' : 'fj-l'); glue(el); hyphenate(el);
+  }
+  function scan() {
+    if (busy) { dirty = true; return; } busy = true; dirty = false; window.__fmtJustBusy = 1;
+    var W = doc.documentElement.clientWidth;
+    if (lastW && W !== lastW) { memo = new WeakMap(); doc.querySelectorAll('.fj').forEach(function (e) { e.classList.remove('fj', 'fj-c', 'fj-l'); }); }
+    lastW = W;
+    var w = doc.createTreeWalker(root(), NodeFilter.SHOW_TEXT), seen = new Set(), disp = new Map();
+    function isInline(e) { var d = disp.get(e); if (d === undefined) { d = getComputedStyle(e).display.indexOf('inline') === 0; disp.set(e, d); } return d; }
+    function step() {
+      var t0 = performance.now(), n;
+      while ((n = w.nextNode())) {
+        if (n.nodeValue.length > 2 && n.nodeValue.trim()) {
+          var el = n.parentElement;
+          if (el && !el.closest('svg,script,style,textarea,code,pre')) {
+            fixText(n);
+            while (el && el !== doc.body && isInline(el)) el = el.parentElement;
+            if (el && !seen.has(el)) { seen.add(el); check(el); }
+          }
+        }
+        if (performance.now() - t0 > 10) { setTimeout(step, 0); return; }
+      }
+      busy = false; window.__fmtJustBusy = 0; if (dirty) later(200);
+    }
+    step();
+  }
+  function later(ms) { clearTimeout(timer); timer = setTimeout(scan, ms || 250); }
+  function start() {
+    scan();
+    var H = window.Hyphenopoly;
+    if (H && H.hyphenators) { var en = (doc.documentElement.lang || 'hu').toLowerCase().indexOf('en') === 0; var pr = H.hyphenators[en ? 'en-gb' : 'hu'] || H.hyphenators[en ? 'en-us' : 'hu']; if (pr && pr.then) pr.then(function (f) { hy = function (s) { return f(s); }; doc.querySelectorAll('.fj').forEach(hyphenate); }).catch(function () {}); }
+    try { new MutationObserver(function (recs) {
+      var ch = false;
+      for (var a = 0; a < recs.length; a++) { var r0 = recs[a]; if (r0.type !== 'attributes') { ch = true; continue; } var t0 = r0.target; if (t0.classList && t0.classList.contains('rag') && !t0.classList.contains('fj')) { memo.delete(t0); check(t0); } }
+      if (!ch) return;
+      if (busy || recs.length > 40) { later(300); return; }
+      var seen = new Set(), k = 0;
+      for (var i = 0; i < recs.length; i++) {
+        if (recs[i].type === 'attributes') continue; var t = recs[i].target, e = t.nodeType === 1 ? t : t.parentElement; if (!e || !e.isConnected || e.closest('svg,script,style,textarea,code,pre')) continue;
+        var w = doc.createTreeWalker(t, NodeFilter.SHOW_TEXT), n = t.nodeType === 3 ? t : w.nextNode();
+        while (n) { if (++k > 300) { later(300); return; } if (n.nodeValue.length > 2 && n.nodeValue.trim()) { fixText(n); var el = n.parentElement; while (el && el !== doc.body && getComputedStyle(el).display.indexOf('inline') === 0) el = el.parentElement; if (el && !seen.has(el)) { seen.add(el); check(el); } } n = t.nodeType === 3 ? null : w.nextNode(); }
+      }
+    }).observe(root(), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    addEventListener('resize', function () { later(250); });
+    addEventListener('load', function () { later(300); });
+    doc.addEventListener('click', function () { later(450); }, true);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { memo = new WeakMap(); later(100); });
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
+})();
+/* /fmtjust */
+
+</script>
+</body>
+</html>

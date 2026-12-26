@@ -35,6 +35,7 @@ EXTRA = [
     ('1–9', 1, 'Egy telek, egy félév', 'One site, one semester', 'Esettanulmány: egy kitalált telek a kilenc állomáson át, lépésről lépésre épülő 3D-makettel.', 'Case study: one fictional site through the nine stations, with a 3D model that grows step by step.', B + '/telek', B + '/telek/en'),
     ('3–9', 4, 'Geotechnikai helyszínelők', 'Geotechnical CSI', 'Kárügyek nyomozása: mi okozta a repedést, a süllyedést vagy a dőlést?', 'Investigating damage cases: what caused the cracks, the settlement or the tilt?', B + '/helyszinelok', B + '/helyszinelok/en'),
     ('1–9', 3, 'Tippelj, aztán számolj', 'Guess, then calculate', 'Becslős kérdések minden előadáshoz: előbb tippelsz, aztán megnézed a számítást.', 'Estimation questions for every lecture: guess first, then check the calculation.', B + '/tippelj', B + '/tippelj/en'),
+    ('1–9', 5, 'Napi 10 kérdés', 'Daily 10 questions', 'Naponta tíz igaz–hamis állítás mind a tíz tananyagból; amit elrontasz, másnap visszajön.', 'Ten true-or-false statements a day from all ten modules; what you get wrong comes back the next day.', B + '/napi10', B + '/napi10/en'),
     ('1–9', 9, 'Alapozás AR labor', 'Foundation Engineering AR lab', '3D-modellek kiterjesztett valóságban: a telefonoddal az asztalra teheted őket.', '3D models in augmented reality: place them on your desk with your phone.', B + '/ar-labor', B + '/ar-labor/en'),
 ]
 # horgonyok, amelyeket az app érkezéskor nem tud megnyitni – a legközelebbi, megnyitható szakaszra mutatnak

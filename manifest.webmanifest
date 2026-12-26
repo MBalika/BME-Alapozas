@@ -1,7 +1,7 @@
 {
   "name": "BME Alapozás",
   "short_name": "Alapozás",
-  "description": "Az Alapozás tárgy interaktív tananyagai: kilenc állomás, kereső és fogalomtár – net nélkül is.",
+  "description": "Az Alapozás tárgy interaktív tananyagai: kilenc állomás, napi 10 kérdés, kereső és fogalomtár – net nélkül is.",
   "lang": "hu",
   "id": "/",
   "start_url": "/",
@@ -15,6 +15,7 @@
     { "src": "/img/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
+    { "name": "Napi 10 kérdés", "short_name": "Napi 10", "url": "/napi10", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
     { "name": "Kereső és fogalomtár", "short_name": "Kereső", "url": "/kereso", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
     { "name": "Alapozás AR labor", "short_name": "AR labor", "url": "/ar-labor", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
     { "name": "Tippelj, aztán számolj", "short_name": "Tippelj", "url": "/tippelj", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] }

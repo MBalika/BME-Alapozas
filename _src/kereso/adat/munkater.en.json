@@ -882,5 +882,265 @@
    "dur": "2:39",
    "a": "kulonleges"
   }
+ ],
+ "tf": [
+  {
+   "s": "A trench is a narrow excavation whose width is typically at most 1–3 m, made mostly for linear works (e.g. utilities).",
+   "a": 1,
+   "e": "Temporary: it is backfilled once the utility is complete.",
+   "chk": "ok"
+  },
+  {
+   "s": "In coarse-grained, cohesionless soil a vertical soil face temporarily stands without support down to 1–2 m.",
+   "a": 0,
+   "e": "In coarse-grained soil (without apparent cohesion) m₀ = 0 – so pre-driven (steel) planking is needed there.",
+   "chk": "ok"
+  },
+  {
+   "s": "In cohesionless granular soil the slope angle cannot be greater than the angle of internal friction of the soil.",
+   "a": 1,
+   "e": "For a higher slope (above 3–5 m) it is also advisable to build a berm.",
+   "chk": "ok"
+  },
+  {
+   "s": "Above the slope, within the failure plane, we can safely stockpile the excavated soil, since a surface load of 10 kPa is assumed in design anyway.",
+   "a": 0,
+   "e": "It is advisable to specify that nothing is stockpiled within the failure plane; the minimum 10 kPa load only covers the usual variable load.",
+   "chk": "ok"
+  },
+  {
+   "s": "Shoring means “bracing one side against the other”: the pressure of the two opposite soil faces is taken by struts in compression.",
+   "a": 1,
+   "e": "So as the excavation gets wider, the buckling length of the struts – and the danger of buckling – grows.",
+   "chk": "ok"
+  },
+  {
+   "s": "In traditional timber shoring the struts were typically round timbers 30–40 cm in diameter.",
+   "a": 0,
+   "e": "The struts were round timbers 12–16 cm in diameter, the planks were 2 inches (48 mm) thick, and the walings were beams of 12–24 cm side length.",
+   "chk": "ok"
+  },
+  {
+   "s": "In hard clay, for occupational safety, shoring is needed from a depth of 0.5 m.",
+   "a": 0,
+   "e": "Shoring is needed for H &gt; 0.5 m in fine sand, H &gt; 1.0 m in intermediate soil and H &gt; 2.0 m in hard clay.",
+   "chk": "ok"
+  },
+  {
+   "s": "If m₀ &gt; H, vertical planking can be used: the excavation is dug to full depth, then the faces are lined and strutted.",
+   "a": 1,
+   "e": "If H &gt; m₀: stepwise driven planking; if H ≫ m₀: horizontal planking with excavation in steps; if m₀ = 0: pre-driven planking.",
+   "chk": "ok"
+  },
+  {
+   "s": "In pre-driven planking timber planks can also be used, since they are driven before excavation.",
+   "a": 0,
+   "e": "Pre-driven planking is made of steel only – the sheets are driven or vibrated in, and only then is the soil dug out.",
+   "chk": "ok"
+  },
+  {
+   "s": "The advantage of horizontal planking is that the length of the planks is not limited, and they are not damaged during installation, since they do not have to be driven.",
+   "a": 1,
+   "e": "It is used when H ≫ m₀, and m₀ is only of the order of decimetres.",
+   "chk": "ok"
+  },
+  {
+   "s": "Because of soil arching in a narrow trench, the earth pressure may be reduced in the calculation without separate justification.",
+   "a": 0,
+   "e": "The geometry of a narrow trench does not by itself justify reducing the earth pressure: the favourable effect of arching may only be taken into account with a properly substantiated calculation model.",
+   "chk": "ok"
+  },
+  {
+   "s": "In an excavation wider than about 3 m, buckling of the struts already has to be considered.",
+   "a": 1,
+   "e": "Then bracing in several directions, raking struts or large-diameter steel tubular struts are needed.",
+   "chk": "ok"
+  },
+  {
+   "s": "With two intermediate columns and ties, the critical force of the long strut in a wide pit triples.",
+   "a": 0,
+   "e": "It becomes nine times greater: the buckling length becomes L/3 in both planes, and the critical force is inversely proportional to the square of the length.",
+   "chk": "ok"
+  },
+  {
+   "s": "In a wide excavation the raking struts can also bear on the inner part of the base slab built in advance.",
+   "a": 1,
+   "e": "At the edge a sloping soil support (earth berm) is then left, which is later removed in sections.",
+   "chk": "ok"
+  },
+  {
+   "s": "The soldier pile wall is watertight, so it is an economical solution even with high groundwater.",
+   "a": 0,
+   "e": "A solution for dry excavations without groundwater: water seeps through between the planks.",
+   "chk": "ok"
+  },
+  {
+   "s": "The steel soldiers of a soldier pile wall are typically placed 4–6 m apart.",
+   "a": 0,
+   "e": "They are placed close together, every 1.5–2.5 m; a closer spacing may be justified by higher loads.",
+   "chk": "ok"
+  },
+  {
+   "s": "If the spacing of the jet columns is 10–20 cm smaller than their diameter, the wall can be quasi-watertight.",
+   "a": 1,
+   "e": "This is its great advantage over the traditional soldier pile wall.",
+   "chk": "ok"
+  },
+  {
+   "s": "In a jet grout wall the size of the steel member can be increased at will, in proportion to the diameter of the jet column.",
+   "a": 0,
+   "e": "The fresh jetted soil is a dense fluid: only the vertical line passed through by the drill rod and its 15–20 cm surroundings will accept the steel member.",
+   "chk": "ok"
+  },
+  {
+   "s": "In the reinforced self-hardening slurry wall, after grab excavation and placing the steel beams, concrete replaces the slurry.",
+   "a": 0,
+   "e": "No concrete replaces the slurry: the cement-bearing slurry itself hardens and gives the wall its watertightness.",
+   "chk": "ok"
+  },
+  {
+   "s": "The 28‑day compressive strength of self-hardening slurry is typically 0.5–1.4 MPa.",
+   "a": 1,
+   "e": "The load is carried by steel sections placed every 1–2 m; by arching, the slurry transfers the earth and water pressure to them.",
+   "chk": "ok"
+  },
+  {
+   "s": "Thanks to the interlocks of steel sheet piles a watertight wall can be made, and for a temporary wall the piles can be extracted.",
+   "a": 1,
+   "e": "A sheet pile wall can be a permanent or a temporary structure; for permanent use corrosion protection is needed: a thicker section and hot-dip galvanising.",
+   "chk": "ok"
+  },
+  {
+   "s": "The vibrations from driving sheet piles reach only 2–3 m, so they need not be considered in built-up areas.",
+   "a": 0,
+   "e": "The vibrations can reach as far as 20–30 m – it has to be checked whether they could damage the surrounding buildings.",
+   "chk": "ok"
+  },
+  {
+   "s": "Reinforced concrete sheet piles are used mainly for temporary excavations, because they are easy to extract.",
+   "a": 0,
+   "e": "It is used for permanent purposes next to watercourses, as a river wall. It is heavy, interlocks poorly and is hard to drive: it is driven with a diesel hammer, aided by water jetting.",
+   "chk": "ok"
+  },
+  {
+   "s": "In a spaced pile wall the gap between piles is typically 20–60 cm, but at most equal to the pile diameter.",
+   "a": 1,
+   "e": "The acceptable gap depends on the stability of the soil and its ability to arch.",
+   "chk": "ok"
+  },
+  {
+   "s": "In a secant pile wall every pile is reinforced, and the reinforced piles are made first.",
+   "a": 0,
+   "e": "Only every second pile is reinforced. First the unreinforced (primary) piles are made, then the reinforced ones between them, cutting about 10–12 cm into them.",
+   "chk": "ok"
+  },
+  {
+   "s": "In Hungary pile walls are popular mainly as non-watertight excavation support walls above the groundwater level.",
+   "a": 1,
+   "e": "They are most often made with CFA technology; in Hungary mainly the spaced form has spread.",
+   "chk": "ok"
+  },
+  {
+   "s": "Cantilever excavation supports (without other support) are typically stable only to an excavation depth of about 4–6 m.",
+   "a": 1,
+   "e": "And only if there is no structure right beside them. For a deeper excavation they have to be supported at one or more levels.",
+   "chk": "ok"
+  },
+  {
+   "s": "Like a soil nail, a ground anchor transfers the force to the soil along its whole length.",
+   "a": 0,
+   "e": "The anchor transfers force only along its fixed (grouted) length; the free length only carries it between the head and the fixed length.",
+   "chk": "ok"
+  },
+  {
+   "s": "A permanent ground anchor can also be assembled on site.",
+   "a": 0,
+   "e": "Only temporary anchors may be assembled on site; a permanent anchor is a factory-made product in a corrugated sheath along its full length.",
+   "chk": "ok"
+  },
+  {
+   "s": "Mechanical (“umbrella”) and expander body anchors are held by passive earth resistance, not by shaft friction.",
+   "a": 1,
+   "e": "An anchor with a grouted fixed length, by contrast, transfers the force by shaft friction – favourable in dense granular soil and hard clay.",
+   "chk": "ok"
+  },
+  {
+   "s": "A strand anchor is generally made for a larger load than a bar anchor.",
+   "a": 1,
+   "e": "The strand anchor is the general solution for large loads; the threaded bar suits smaller loads.",
+   "chk": "ok"
+  },
+  {
+   "s": "The fixed length of a ground anchor has to extend beyond the active slip surface.",
+   "a": 1,
+   "e": "Otherwise the anchor would move together with the sliding soil mass.",
+   "chk": "ok"
+  },
+  {
+   "s": "In Hungary drilled, grouted ground anchors are typically permanent structures designed for the service life of the building.",
+   "a": 0,
+   "e": "They are almost always temporary, for a service life of at most 2 years. A permanent anchor needs stricter corrosion protection, inspectability and the possibility of re-stressing.",
+   "chk": "ok"
+  },
+  {
+   "s": "The shortest ground anchor is about 8 m long, because both the free and the fixed length are at least 4 m.",
+   "a": 1,
+   "e": "Typical inclination 15–30°, length at most 25–30 m, fixed length 4–9 m, 3–7 strands.",
+   "chk": "ok"
+  },
+  {
+   "s": "After hardening, anchors are prestressed to 120–130% of the design load.",
+   "a": 0,
+   "e": "After hardening (8–12 days) they are prestressed to 80–90% of the design load, and a test load record is made for every anchor.",
+   "chk": "ok"
+  },
+  {
+   "s": "In a passive tieback, because there is no prestress, the movements of the wall are larger, typically a few centimetres.",
+   "a": 1,
+   "e": "The wall is tied to a structure (a wall or a row of piles) located far enough behind the retained soil mass.",
+   "chk": "ok"
+  },
+  {
+   "s": "For steel tubular struts longer than 10–15 m, the axial compressive forces from thermal expansion already govern.",
+   "a": 1,
+   "e": "The strut has to be designed for them too; the tubes are typically made of S235–S355 steel, 30–150 cm in diameter.",
+   "chk": "ok"
+  },
+  {
+   "s": "In top-down construction the excavation takes place above the completed supporting slab, in the open air.",
+   "a": 0,
+   "e": "The excavation proceeds under the supporting slab, in a confined space – ventilation and lighting have to be provided.",
+   "chk": "ok"
+  },
+  {
+   "s": "In the top-down (Milan) method the slabs can be cast on the ground, without falsework.",
+   "a": 1,
+   "e": "Further advantages are the great stiffness of the slab supports and the shorter construction time.",
+   "chk": "ok"
+  },
+  {
+   "s": "The required length of soil nails is typically 0.1–0.3 times the excavation depth.",
+   "a": 0,
+   "e": "For an excavation of depth H, the nail length is 0.6–1.2·H depending on the soil; the grid is typically 0.5–1.0 (1.5) m.",
+   "chk": "ok"
+  },
+  {
+   "s": "In soil nailing the excavation is deepened in vertical sections of 90–180 cm, depending on the stability of the soil.",
+   "a": 1,
+   "e": "In each lift: nails, steel mesh, shotcrete – then excavation of the next section.",
+   "chk": "ok"
+  },
+  {
+   "s": "Soil nailing can also be used well in soft, plastic clay and organic soil.",
+   "a": 0,
+   "e": "It cannot be used in soft, plastic clay, organic soil, rubble fill or bouldery soil.",
+   "chk": "ok"
+  },
+  {
+   "s": "A frozen wall forms faster with liquid nitrogen than with brine cooling.",
+   "a": 1,
+   "e": "With nitrogen (−196 °C) about 1–3 weeks, with brine (about −30 °C) about 4–8 weeks – but nitrogen is expensive, so the wall is often maintained with brine.",
+   "chk": "ok"
+  }
  ]
 }

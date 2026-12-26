@@ -542,5 +542,247 @@
    "dur": "2:14",
    "a": "tervezoi"
   }
+ ],
+ "tf": [
+  {
+   "s": "The methods of protection can be combined with each other.",
+   "a": 1,
+   "e": "For example, soil replacement together with a lower contact pressure, or preloading with vertical drains.",
+   "chk": "ok"
+  },
+  {
+   "s": "Reducing the contact pressure always reduces the settlement proportionally.",
+   "a": 0,
+   "e": "A wider foundation is heavier, and the stresses reach deeper below it – the influence depth increases.",
+   "chk": "ok"
+  },
+  {
+   "s": "If there is sand below the soft clay, a wider foundation passes part of the stress on to the sand.",
+   "a": 1,
+   "e": "This is case A – here reducing the contact pressure is effective.",
+   "chk": "ok"
+  },
+  {
+   "s": "If there is soft clay below the sand, widening may even increase the settlement.",
+   "a": 1,
+   "e": "Case B: the soft clay layer lower down receives more stress – “exactly the opposite of what we wanted”.",
+   "chk": "ok"
+  },
+  {
+   "s": "The influence depth is smaller below a wider foundation.",
+   "a": 0,
+   "e": "Greater: the depth of the effect is set by the width of the foundation.",
+   "chk": "ok"
+  },
+  {
+   "s": "A strip footing can economically be taken as deep as 4–5 m.",
+   "a": 0,
+   "e": "A strip footing deeper than 2–2.5 m is no longer economical – in that case pad footings with ground beams or caisson foundations are advisable.",
+   "chk": "ok"
+  },
+  {
+   "s": "Deepening the foundation level increases the embedment, and so the safety against bearing failure increases.",
+   "a": 1,
+   "e": "So the foundation width can also be reduced.",
+   "chk": "ok"
+  },
+  {
+   "s": "If the weight of the excavated soil is greater than that of the structure, with a rigid raft the structure can be practically immobile.",
+   "a": 1,
+   "e": "The resultant of the effective stresses transferred to the subsoil is “negative” – this is the principle of the compensated foundation.",
+   "chk": "ok"
+  },
+  {
+   "s": "Replacement soil can be compacted well below the water table.",
+   "a": 0,
+   "e": "Soil replacement can generally be done only above the water table.",
+   "chk": "ok"
+  },
+  {
+   "s": "The usual thickness of soil replacement is 50–80 cm.",
+   "a": 1,
+   "e": "Partial replacement is usually sufficient.",
+   "chk": "ok"
+  },
+  {
+   "s": "Soil replacement need not be widened laterally.",
+   "a": 0,
+   "e": "It must be widened on both sides in proportion to the thickness of the replacement layer (v·tanϑ).",
+   "chk": "ok"
+  },
+  {
+   "s": "For soil replacement it is enough to verify the safety against bearing failure below the foundation level.",
+   "a": 0,
+   "e": "It must also be verified on the soil below the base of the replacement.",
+   "chk": "ok"
+  },
+  {
+   "s": "Soil replacement is a costly solution, today typically used for rafts at ground level.",
+   "a": 1,
+   "e": "It requires a lot of earthworks and haulage.",
+   "chk": "ok"
+  },
+  {
+   "s": "In vibroflotation, the descent is assisted by water jetting (flushing).",
+   "a": 1,
+   "e": "A crane-mounted deep vibrator 25–40 cm in diameter.",
+   "chk": "ok"
+  },
+  {
+   "s": "Deep compaction is most effective in cohesive, clayey soils.",
+   "a": 0,
+   "e": "It is for compacting loose granular soils and fills – in cohesive soil a gravel pile may be considered.",
+   "chk": "ok"
+  },
+  {
+   "s": "In dynamic compaction, a 6–30 t pounder is dropped from a height of 10–30 m.",
+   "a": 1,
+   "e": "The pounder weighs 6–30 t and the drop height is 10–30 m; the effect extends to a depth of max. 6–8 m.",
+   "chk": "ok"
+  },
+  {
+   "s": "Dynamic compaction is effective to a depth of 20–30 m.",
+   "a": 0,
+   "e": "Effective to a depth of max. 6–8 m.",
+   "chk": "ok"
+  },
+  {
+   "s": "Dynamic compaction can be used without problems right next to existing buildings.",
+   "a": 0,
+   "e": "It causes strong vibrations, so it cannot be used next to buildings.",
+   "chk": "ok"
+  },
+  {
+   "s": "In dynamic compaction, rest periods are used between the phases.",
+   "a": 1,
+   "e": "The design parameters include the duration of the rest periods.",
+   "chk": "ok"
+  },
+  {
+   "s": "Stone pillars are effective in cohesive and organic soils.",
+   "a": 1,
+   "e": "The pounding rig “works” the granular material into the very soft subsoil.",
+   "chk": "ok"
+  },
+  {
+   "s": "A gravel pile has a larger diameter than a stone pillar.",
+   "a": 0,
+   "e": "Smaller-diameter columns of granular material are formed.",
+   "chk": "ok"
+  },
+  {
+   "s": "Stone columns also act as vertical drains.",
+   "a": 1,
+   "e": "The granular columns shorten the drainage path of the pore water, which speeds up consolidation.",
+   "chk": "ok"
+  },
+  {
+   "s": "Fine sand and silt can also be grouted well with cement grout.",
+   "a": 0,
+   "e": "Only sand-gravel coarser than 0.8–1 mm, or fissured cohesive soil.",
+   "chk": "ok"
+  },
+  {
+   "s": "In cement grouting the perforated pipes are placed every 50–100 cm, at a pressure of 7–10 atm.",
+   "a": 1,
+   "e": "Through them the cement grout or cement-sand mortar is injected, from the bottom upwards as the pipe is withdrawn.",
+   "chk": "ok"
+  },
+  {
+   "s": "In permeation grouting the void volume of the soil does not change; only the voids are filled.",
+   "a": 1,
+   "e": "The grains stay in place; the grout fills the voids at low pressure without disturbing the soil structure.",
+   "chk": "ok"
+  },
+  {
+   "s": "In compaction grouting the mortar penetrates the pores and fills the voids.",
+   "a": 0,
+   "e": "The stiff mortar bulbs do not penetrate the pores but displace and compact the surrounding soil – so it can also be used in silty and clayey soil.",
+   "chk": "ok"
+  },
+  {
+   "s": "Two-component resin grouting is most effective in clay.",
+   "a": 0,
+   "e": "It works in sandy and silty soil, not in clay; it expands and forms a hard geocomposite with the soil – it is used for retrofit strengthening.",
+   "chk": "ok"
+  },
+  {
+   "s": "Fracture/compensation grouting is most often used in tunnelling.",
+   "a": 1,
+   "e": "For settlement compensation and lifting buildings back: the grout sheets formed in the cracks forced open under high pressure lift the soil.",
+   "chk": "ok"
+  },
+  {
+   "s": "Mass stabilisation is started from the middle of the soft, unstable area.",
+   "a": 0,
+   "e": "It starts from a stable area and advances from there.",
+   "chk": "ok"
+  },
+  {
+   "s": "The mixing head of mass stabilisation covers an area of about 1.2 m² per step.",
+   "a": 1,
+   "e": "The 1.5 m wide, Ø 0.95 m mixing head covers ~1.2 m² per step.",
+   "chk": "ok"
+  },
+  {
+   "s": "The depth of mass stabilisation is usually 10–15 m.",
+   "a": 0,
+   "e": "It is usually not more than 5 m; on average 0.5–0.8 m³ of soil per minute can be mixed.",
+   "chk": "ok"
+  },
+  {
+   "s": "The stabilised area reaches its final bearing capacity immediately.",
+   "a": 0,
+   "e": "Not at once – if necessary, a load-distributing layer (geotextile, geogrid, granular material) is built.",
+   "chk": "ok"
+  },
+  {
+   "s": "With preloading, part of the settlement is “forced out” before construction.",
+   "a": 1,
+   "e": "Afterwards a much smaller specific compression of a precompressed layer has to be expected.",
+   "chk": "ok"
+  },
+  {
+   "s": "The waiting time of preloading cannot be shortened even with vertical drains.",
+   "a": 0,
+   "e": "It can: the drains shorten the drainage path of the pore water, so consolidation is completed sooner.",
+   "chk": "ok"
+  },
+  {
+   "s": "At El Moro the ballast was removed all at once, before construction of the superstructure began.",
+   "a": 0,
+   "e": "It was reduced day by day, by the same amount as the weight built in – the total weight stayed nearly constant.",
+   "chk": "ok"
+  },
+  {
+   "s": "Long building parts with different loads are best separated by a settlement joint.",
+   "a": 1,
+   "e": "It is needed anyway because of thermal expansion.",
+   "chk": "ok"
+  },
+  {
+   "s": "In an area prone to settlement, a statically indeterminate structure should be designed if possible.",
+   "a": 0,
+   "e": "Determinate – with pinned connections no additional internal forces develop in the load-bearing structure; the infill masonry, however, can still crack due to the distortion.",
+   "chk": "ok"
+  },
+  {
+   "s": "For structures with large settlement, utility connections are made with an oval opening, a flexible pipe and a sleeve.",
+   "a": 1,
+   "e": "This way the pipe can follow the movement.",
+   "chk": "ok"
+  },
+  {
+   "s": "The structural parts sensitive to settlement should be built as early as possible.",
+   "a": 0,
+   "e": "As late as possible.",
+   "chk": "ok"
+  },
+  {
+   "s": "In many cases deep foundations are the simplest, fastest and cheapest solution.",
+   "a": 1,
+   "e": "If a shallow foundation gives unacceptable settlements.",
+   "chk": "ok"
+  }
  ]
 }

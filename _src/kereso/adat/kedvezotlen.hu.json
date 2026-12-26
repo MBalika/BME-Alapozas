@@ -642,5 +642,247 @@
    "dur": "2:51",
    "a": "szerves"
   }
+ ],
+ "tf": [
+  {
+   "s": "A szerves talajok és a feltöltések ránézésre teherbírónak látszanak, ezért nehéz őket felismerni.",
+   "a": 0,
+   "e": "Épp fordítva: ezek eleve gyenge talajok, felismerésük viszonylag egyszerű és egyértelmű, ha a feltárás elég alapos. Ránézésre teherbírónak a térfogatváltozó agyag és a lösz látszik.",
+   "chk": "ok"
+  },
+  {
+   "s": "A térfogatváltozó agyag okozta károk jellemzően nagy nyári szárazság után jelentkeznek.",
+   "a": 1,
+   "e": "Különösen akkor, ha több száraz év követi egymást.",
+   "chk": "ok"
+  },
+  {
+   "s": "A montmorillonit kevésbé duzzad, mint a kaolinit.",
+   "a": 0,
+   "e": "Fordítva: a montmorillonit duzzad a legjobban, a kaolinit alig.",
+   "chk": "ok"
+  },
+  {
+   "s": "A térfogatváltozó agyag duzzadási nyomása 100 kPa fölött lehet.",
+   "a": 1,
+   "e": "Ezért a kis talpfeszültségű, könnyű épületet a duzzadó agyag meg tudja emelni.",
+   "chk": "ok"
+  },
+  {
+   "s": "A térfogatváltozó agyag a többszintes épületeket károsítja a leginkább.",
+   "a": 0,
+   "e": "Fordítva: a károk 83%‑a egyszintes, 13%‑a kétszintes és csak 4%‑a háromszintes épületnél jelentkezik – a nagyobb talpfeszültség ellensúlyozza a duzzadási nyomást.",
+   "chk": "ok"
+  },
+  {
+   "s": "A meteorológiai határmélység kb. 2–2,5 m.",
+   "a": 1,
+   "e": "Az alapsík ne legyen ennél közelebb a terepszinthez.",
+   "chk": "ok"
+  },
+  {
+   "s": "A részleges alápincézés térfogatváltozó agyagon jó kompromisszum.",
+   "a": 0,
+   "e": "A részleges alápincézés a legrosszabb megoldás ilyen altalajon.",
+   "chk": "ok"
+  },
+  {
+   "s": "Térfogatváltozó agyagon elsősorban a felszerkezetet kell erősíteni, nem az alapot.",
+   "a": 0,
+   "e": "Fordítva: az alap vegye fel a hajlítást és a húzást, ne a felszerkezetet, hanem inkább az alapot erősítsük.",
+   "chk": "ok"
+  },
+  {
+   "s": "Térfogatváltozó agyagon a ház köré 1,0–1,5 m széles, kifelé lejtő járda kell.",
+   "a": 1,
+   "e": "Így a csapadékvíz nem az alapok mellett szivárog be.",
+   "chk": "ok"
+  },
+  {
+   "s": "A nyárfa a ház közelében kedvező, mert a gyökere stabilizálja az agyagot.",
+   "a": 0,
+   "e": "A nagy vízigényű fa (nyárfa, fűz, tölgy) gyökere kiszívja a vizet az alapok alól, ezért az agyag zsugorodik.",
+   "chk": "ok"
+  },
+  {
+   "s": "A lösz szárazon függőleges falban is megállhat.",
+   "a": 1,
+   "e": "Ezért vájhattak bele pincesorokat. Átázva viszont roskad.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a roskadás három feltétele teljesül, az alapszélesítés megvédi az épületet.",
+   "a": 0,
+   "e": "Nem védi meg: a talajtörés elleni biztonság növelésével sem védhető meg az épület a hirtelen süllyedéstől.",
+   "chk": "ok"
+  },
+  {
+   "s": "A nedves, telített lösz már a puszta terhelés hatására is roskadhat.",
+   "a": 1,
+   "e": "A víz meggyengíti a szemcséket összetartó mész- és agyaghidakat, ezért a telített löszben már a terhelés is kiválthatja a roskadást.",
+   "chk": "ok"
+  },
+  {
+   "s": "A roskadás ciklikus: a víz eltávolítása után a talaj visszaemelkedik.",
+   "a": 0,
+   "e": "A roskadás egyszeri és visszafordíthatatlan.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talaj csak akkor roskadásveszélyes, ha a roskadási tényező 0,1 fölött van.",
+   "a": 0,
+   "e": "Már iᵣ = Δh/h &gt; 0,01 (1%) esetén roskadásveszélyes.",
+   "chk": "ok"
+  },
+  {
+   "s": "A laza, 8–10 évnél fiatalabb, tömörítetlen feltöltés is roskadhat.",
+   "a": 1,
+   "e": "Ezért a roskadásveszélyes talajok között tartjuk számon.",
+   "chk": "ok"
+  },
+  {
+   "s": "Roskadékony talajon a tetővizet egy szikkasztóba kell vezetni a ház mellé.",
+   "a": 0,
+   "e": "A tetővizet zárt csatornában el kell vezetni az épülettől.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajégetés környezetvédelmi okokból háttérbe szorult.",
+   "a": 1,
+   "e": "A hőkezelés, talajégetés ma már ritkán alkalmazott módszer.",
+   "chk": "ok"
+  },
+  {
+   "s": "Nagy felületű csarnokpadozat alatt roskadékony talajon szóba jöhet a vibroflotációs mélytömörítés.",
+   "a": 1,
+   "e": "A nagy tömegű talajjavítás egyik módja.",
+   "chk": "ok"
+  },
+  {
+   "s": "A feltöltések tömörsége jellemzően egyenletes.",
+   "a": 0,
+   "e": "A feltöltések tömörsége és összenyomhatósága tág határok között változhat.",
+   "chk": "ok"
+  },
+  {
+   "s": "A hazai károsodott válaszfalak 57%‑a állt feltöltésen.",
+   "a": 1,
+   "e": "A szerkezeti elemek 40%‑a, a válaszfalak 57%‑a, a padozatok 70%‑a.",
+   "chk": "ok"
+  },
+  {
+   "s": "A feltöltéses károk többségét a víz váltja ki.",
+   "a": 1,
+   "e": "A károk 87%‑át víz váltotta ki.",
+   "chk": "ok"
+  },
+  {
+   "s": "Feltöltésen a talpfeszültség nyugodtan meghaladhatja a 300 kPa‑t.",
+   "a": 0,
+   "e": "A talpfeszültség ne haladja meg a 150–200 kPa értéket.",
+   "chk": "ok"
+  },
+  {
+   "s": "A házi szemetet tartalmazó feltöltésben robbanásveszélyes metán képződhet.",
+   "a": 1,
+   "e": "A gáz a lebomló szerves hulladékból fejlődik; a törmelék, a salak és a hamu nem termel gázt.",
+   "chk": "ok"
+  },
+  {
+   "s": "Vibrolappal 2–4 m vastag réteg tömöríthető.",
+   "a": 0,
+   "e": "Vibrolappal 10–30 cm; a 2–4 m az ejtett döngölőlapra vonatkozik.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az ejtett döngölőlappal 2–4 m vastag feltöltés tömöríthető.",
+   "a": 1,
+   "e": "Vibrolappal 10–30 cm, vibrohengerrel 30–50 cm, ejtett döngölőlappal 2–4 m vastag réteg tömöríthető.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajkiszorításos cölöpök egyben merevítő elemként is működnek.",
+   "a": 1,
+   "e": "Tömörítenek, és merevítő elemek is kerülnek az építmény alá.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajcsere a talajvízszint alatt is gond nélkül végezhető.",
+   "a": 0,
+   "e": "A talajcsere a talajvízszint felett végezhető.",
+   "chk": "ok"
+  },
+  {
+   "s": "A törtbeton talajcserénél csereanyagként használható.",
+   "a": 1,
+   "e": "Homokos kavics, kőzúzalék, törtbeton vagy stabilizált átmeneti-kötött talaj.",
+   "chk": "ok"
+  },
+  {
+   "s": "Feltöltésben a cementinjektálást alulról felfelé kell végezni.",
+   "a": 0,
+   "e": "Felülről lefelé kell injektálni, kis mennyiségű bentonittal.",
+   "chk": "ok"
+  },
+  {
+   "s": "A feltöltés mellett a szerves talajok okozzák a legtöbb károsodást.",
+   "a": 1,
+   "e": "Hazánkban sok helyen találunk szerves üledéket, és a feltöltések mellett ezek okozzák a legtöbb kárt.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szerves talajok közül a tőzeg a legveszélyesebb.",
+   "a": 1,
+   "e": "De a nagyobb szervesanyag-tartalmú iszapok és agyagok is kedvezőtlenek.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szerves talaj víztartalma ritkán haladja meg a 30%‑ot.",
+   "a": 0,
+   "e": "w &gt; 50–70%, de több száz százalék is lehet; rostos tőzegnél akár 2000%.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szerves talaj összenyomódási modulusa nagy.",
+   "a": 0,
+   "e": "Kicsi: 300–2000 kPa.",
+   "chk": "ok"
+  },
+  {
+   "s": "Szerves talajon a konszolidáció a kis vízáteresztő képesség miatt lassú.",
+   "a": 1,
+   "e": "A k kicsi, a konszolidáció lassú.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szerves talaj hőhatásra érzéketlen.",
+   "a": 0,
+   "e": "Hőhatásra érzékeny; a meleg kiszárítja.",
+   "chk": "ok"
+  },
+  {
+   "s": "Jó fedőréteg esetén minél szélesebb alapot kell tervezni a tőzeg fölé.",
+   "a": 0,
+   "e": "Minél keskenyebbet, hogy kisebb feszültség jusson a szerves rétegre.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a tőzeg a felszín közelében van, gyakran (részleges) talajcserét alkalmazunk.",
+   "a": 1,
+   "e": "Vagy mélyített síkalappal a szerves réteg alatti teherbíró talajra alapozunk.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szerves talajnak kedvez a talajvízszint tartós süllyesztése, mert kiszárad és megszilárdul.",
+   "a": 0,
+   "e": "Fordítva: kiszáradva a tőzeg jelentősen zsugorodik és lebomlik, a terep és az épület süllyed. A dinamikus hatás és a talajvízszint-ingadozás is veszélyes.",
+   "chk": "ok"
+  },
+  {
+   "s": "Szerves talajon a közműcsatlakozásoknál számolni kell az épület nagyobb süllyedésével.",
+   "a": 1,
+   "e": "Rugalmas, elmozdulást megengedő csatlakozás kell.",
+   "chk": "ok"
+  }
  ]
 }

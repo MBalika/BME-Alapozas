@@ -642,5 +642,247 @@
    "dur": "2:51",
    "a": "szerves"
   }
+ ],
+ "tf": [
+  {
+   "s": "Organic soils and made ground look capable of carrying loads, so they are hard to recognise.",
+   "a": 0,
+   "e": "Quite the opposite: these are weak soils from the outset, and they are relatively easy and unambiguous to recognise if the investigation is thorough enough. Expansive clay and loess are the ones that look capable of carrying loads.",
+   "chk": "ok"
+  },
+  {
+   "s": "Damage caused by expansive clay typically appears after a long dry summer.",
+   "a": 1,
+   "e": "Especially if several dry years follow one another.",
+   "chk": "ok"
+  },
+  {
+   "s": "Montmorillonite swells less than kaolinite.",
+   "a": 0,
+   "e": "The other way round: montmorillonite swells the most, kaolinite barely.",
+   "chk": "ok"
+  },
+  {
+   "s": "The swelling pressure of expansive clay can be above 100 kPa.",
+   "a": 1,
+   "e": "This is why swelling clay can lift a light building with a low contact pressure.",
+   "chk": "ok"
+  },
+  {
+   "s": "Expansive clay damages multi-storey buildings the most.",
+   "a": 0,
+   "e": "The other way round: 83% of the damage occurs in single-storey, 13% in two-storey and only 4% in three-storey buildings – a higher contact pressure counteracts the swelling pressure.",
+   "chk": "ok"
+  },
+  {
+   "s": "The depth of seasonal movement is about 2–2.5 m.",
+   "a": 1,
+   "e": "The foundation level should not be closer than this to the ground surface.",
+   "chk": "ok"
+  },
+  {
+   "s": "A partial basement is a good compromise on expansive clay.",
+   "a": 0,
+   "e": "A partial basement is the worst solution on such ground.",
+   "chk": "ok"
+  },
+  {
+   "s": "On expansive clay it is mainly the superstructure that should be strengthened, not the foundation.",
+   "a": 0,
+   "e": "The other way round: the foundation should take the bending and tension, not the superstructure – strengthen the foundation instead.",
+   "chk": "ok"
+  },
+  {
+   "s": "On expansive clay the house needs paving 1.0–1.5 m wide around it, sloping away.",
+   "a": 1,
+   "e": "This way rainwater does not soak in next to the footings.",
+   "chk": "ok"
+  },
+  {
+   "s": "A poplar near the house is favourable, because its roots stabilise the clay.",
+   "a": 0,
+   "e": "The roots of a thirsty tree (poplar, willow, oak) draw the water from under the footings, so the clay shrinks.",
+   "chk": "ok"
+  },
+  {
+   "s": "When dry, loess can stand in a vertical face.",
+   "a": 1,
+   "e": "This is why wine cellars could be dug into it. Soaked, however, it collapses.",
+   "chk": "ok"
+  },
+  {
+   "s": "If the three conditions of collapse are met, widening the footing protects the building.",
+   "a": 0,
+   "e": "It does not: the building cannot be protected from sudden settlement even by increasing the safety against bearing failure.",
+   "chk": "ok"
+  },
+  {
+   "s": "Wet, saturated loess can collapse under its bare load alone.",
+   "a": 1,
+   "e": "Water weakens the calcite and clay bridges holding the grains together, so in saturated loess the load alone can trigger collapse.",
+   "chk": "ok"
+  },
+  {
+   "s": "Collapse is cyclic: after the water is removed, the soil rises again.",
+   "a": 0,
+   "e": "Collapse happens once and is irreversible.",
+   "chk": "ok"
+  },
+  {
+   "s": "A soil is at risk of collapse only if the collapse coefficient exceeds 0.1.",
+   "a": 0,
+   "e": "It is at risk of collapse as soon as iᵣ = Δh/h &gt; 0.01 (1%).",
+   "chk": "ok"
+  },
+  {
+   "s": "Loose, uncompacted fill less than 8–10 years old can also collapse.",
+   "a": 1,
+   "e": "This is why it counts as a collapsible soil.",
+   "chk": "ok"
+  },
+  {
+   "s": "On collapsible soil, roof water should be led into a soakaway next to the house.",
+   "a": 0,
+   "e": "Roof water must be led away from the building in a closed drain.",
+   "chk": "ok"
+  },
+  {
+   "s": "Soil burning has been abandoned for environmental reasons.",
+   "a": 1,
+   "e": "Heat treatment and soil burning are rarely used today.",
+   "chk": "ok"
+  },
+  {
+   "s": "Under a large hall floor on collapsible soil, deep compaction by vibroflotation can be considered.",
+   "a": 1,
+   "e": "It is one way of improving a large mass of ground.",
+   "chk": "ok"
+  },
+  {
+   "s": "The density of made ground is typically uniform.",
+   "a": 0,
+   "e": "The density and compressibility of made ground can vary within wide limits.",
+   "chk": "ok"
+  },
+  {
+   "s": "57% of the damaged partition walls in Hungary stood on fill.",
+   "a": 1,
+   "e": "40% of the structural elements, 57% of the partition walls, 70% of the floors.",
+   "chk": "ok"
+  },
+  {
+   "s": "Most of the damage on made ground is triggered by water.",
+   "a": 1,
+   "e": "87% of the damage was triggered by water.",
+   "chk": "ok"
+  },
+  {
+   "s": "On made ground the contact pressure may safely exceed 300 kPa.",
+   "a": 0,
+   "e": "The contact pressure should not exceed 150–200 kPa.",
+   "chk": "ok"
+  },
+  {
+   "s": "Explosive methane can form in made ground that contains household refuse.",
+   "a": 1,
+   "e": "The gas comes from decaying organic waste; rubble, slag and ash produce no gas.",
+   "chk": "ok"
+  },
+  {
+   "s": "A plate compactor can compact a layer 2–4 m thick.",
+   "a": 0,
+   "e": "A plate compactor 10–30 cm; the 2–4 m refers to the dropped tamping plate.",
+   "chk": "ok"
+  },
+  {
+   "s": "A dropped tamping plate can compact made ground 2–4 m thick.",
+   "a": 1,
+   "e": "A plate compactor can compact layers 10–30 cm thick, a vibratory roller 30–50 cm, and a dropped tamping plate 2–4 m.",
+   "chk": "ok"
+  },
+  {
+   "s": "Displacement piles also act as stiffening elements.",
+   "a": 1,
+   "e": "They compact the ground, and stiffening elements are placed under the structure as well.",
+   "chk": "ok"
+  },
+  {
+   "s": "Soil replacement can be carried out below the groundwater level without any problem.",
+   "a": 0,
+   "e": "Soil replacement can be carried out above the groundwater level.",
+   "chk": "ok"
+  },
+  {
+   "s": "Crushed concrete can be used as a replacement material.",
+   "a": 1,
+   "e": "Sandy gravel, crushed stone, crushed concrete or stabilised transitional or cohesive soil.",
+   "chk": "ok"
+  },
+  {
+   "s": "In made ground, cement grouting should be carried out from the bottom upwards.",
+   "a": 0,
+   "e": "Grouting should be done from the top downwards, with a small amount of bentonite.",
+   "chk": "ok"
+  },
+  {
+   "s": "After made ground, organic soils cause the most damage.",
+   "a": 1,
+   "e": "Organic deposits are found in many places in Hungary, and after made ground they cause the most damage.",
+   "chk": "ok"
+  },
+  {
+   "s": "Of the organic soils, peat is the most dangerous.",
+   "a": 1,
+   "e": "But silts and clays with a higher organic content are also unfavourable.",
+   "chk": "ok"
+  },
+  {
+   "s": "The water content of organic soil rarely exceeds 30%.",
+   "a": 0,
+   "e": "w &gt; 50–70%, but it can be several hundred per cent; up to 2000% for fibrous peat.",
+   "chk": "ok"
+  },
+  {
+   "s": "The oedometer modulus of organic soil is high.",
+   "a": 0,
+   "e": "Kicsi: 300–2000 kPa.",
+   "chk": "ok"
+  },
+  {
+   "s": "On organic soil, consolidation is slow because of the low permeability.",
+   "a": 1,
+   "e": "k is small, consolidation is slow.",
+   "chk": "ok"
+  },
+  {
+   "s": "Organic soil is insensitive to heat.",
+   "a": 0,
+   "e": "It is sensitive to heat; warmth dries it out.",
+   "chk": "ok"
+  },
+  {
+   "s": "With a good cover layer, the footing over the peat should be as wide as possible.",
+   "a": 0,
+   "e": "As narrow as possible, so that less stress reaches the organic layer.",
+   "chk": "ok"
+  },
+  {
+   "s": "If the peat is near the surface, (partial) soil replacement is often used.",
+   "a": 1,
+   "e": "Or a deepened shallow foundation takes the load to competent soil below the organic layer.",
+   "chk": "ok"
+  },
+  {
+   "s": "A permanent lowering of the groundwater benefits organic soil, because it dries out and becomes firm.",
+   "a": 0,
+   "e": "The other way round: as it dries out, peat shrinks considerably and decomposes, and the ground and the building settle. Dynamic actions and fluctuating groundwater are dangerous too.",
+   "chk": "ok"
+  },
+  {
+   "s": "On organic soil, the larger settlement of the building must be allowed for at service connections.",
+   "a": 1,
+   "e": "A flexible connection that allows movement is needed.",
+   "chk": "ok"
+  }
  ]
 }

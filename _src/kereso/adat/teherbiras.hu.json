@@ -633,5 +633,247 @@
    "chid": "page-teszt"
   }
  ],
- "vids": []
+ "vids": [],
+ "tf": [
+  {
+   "s": "A síkalap talajtöréssel szembeni ellenállását az EC7 a dolgozó keresztmetszet B′·L′ területére vetítve adja meg.",
+   "a": 1,
+   "e": "A képlet bal oldala R<sub>k</sub> / (B′·L′); központos tehernél B′ = B és L′ = L.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az N<sub>q</sub>, N<sub>c</sub> és N<sub>γ</sub> tényező a kohéziótól és a belső súrlódási szögtől is függ.",
+   "a": 0,
+   "e": "Mindhárom kizárólag a φ belső súrlódási szögtől függ, és φ növekedésével rohamosan nő.",
+   "chk": "ok"
+  },
+  {
+   "s": "Sávalapnál (L ≫ B) mindhárom alaki tényező 1.",
+   "a": 1,
+   "e": "B′/L′ → 0, ezért s<sub>γ</sub> = s<sub>q</sub> = s<sub>c</sub> = 1.",
+   "chk": "ok"
+  },
+  {
+   "s": "Tisztán függőleges tehernél is 1‑nél kisebbek a teherferdeségi tényezők.",
+   "a": 0,
+   "e": "H<sub>k</sub> = 0 → f = 0 → i = 1; az i &lt; 1 csak ferde tehernél lép fel.",
+   "chk": "ok"
+  },
+  {
+   "s": "Drénezetlen esetben a víz felhajtóerejét a q geosztatikus nyomásban figyelembe vesszük.",
+   "a": 0,
+   "e": "Drénezetlen esetben teljes feszültségekkel számolunk: a q a teljes, γ<sub>sat</sub>-tal számolt nyomás, felhajtóerő nélkül.",
+   "chk": "ok"
+  },
+  {
+   "s": "Drénezetlen esetben (φ<sub>u</sub> = 0) a teherbírási képletből a szélességi tag kiesik.",
+   "a": 1,
+   "e": "φ<sub>u</sub> = 0 → N<sub>γ</sub> = 0: σ<sub>t</sub> = (2 + π)·c<sub>u</sub>·b<sub>c</sub>·s<sub>c</sub>·i<sub>c</sub> + q.",
+   "chk": "ok"
+  },
+  {
+   "s": "Külpontos tehernél a dolgozó szélesség B′ = B − 2·e<sub>B</sub>.",
+   "a": 1,
+   "e": "A dolgozó keresztmetszet középpontja egybeesik az eredő erő döféspontjával.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a talajvíz 1,0·B′ mélységben van az alapsík alatt, már nem befolyásolja a γ′ értékét.",
+   "a": 0,
+   "e": "0,5·B′ és 1,5·B′ között lineáris az átmenet; a víz csak 1,5·B′‑nél mélyebben hatástalan (γ′ = γ<sub>m</sub>).",
+   "chk": "ok"
+  },
+  {
+   "s": "A tervezési teher V<sub>d</sub> = 1,35·G<sub>k</sub> + 1,5·Q<sub>k</sub>, és a G<sub>k</sub> az alaptest és a leterhelő talaj súlyát is tartalmazza.",
+   "a": 1,
+   "e": "A G<sub>k</sub>-ban a felszerkezet, az alaptest és a feltöltés önsúlya is benne van.",
+   "chk": "ok"
+  },
+  {
+   "s": "Síkalapok talajtörésénél az ellenállási részleges tényező γ<sub>R</sub> = 1,1.",
+   "a": 0,
+   "e": "Talajtörésre γ<sub>R</sub> = 1,4; az 1,1 az elcsúszás γ<sub>R;h</sub> tényezője.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha V<sub>d</sub> &gt; R<sub>d</sub>, a gyakorlatban általában az alaptest szélesítése a praktikusabb megoldás.",
+   "a": 1,
+   "e": "A másik lehetőség az alapsík mélyítése (nő a q′), de rendszerint a szélesítés az egyszerűbb.",
+   "chk": "ok"
+  },
+  {
+   "s": "Előregyártott alaptestnél a talp–talaj súrlódási szög δ<sub>k</sub> = φ′<sub>k</sub>.",
+   "a": 0,
+   "e": "Monolit alaptestnél δ<sub>k</sub> = φ′<sub>k</sub>, előregyártottnál ⅔·φ′<sub>k</sub>.",
+   "chk": "ok"
+  },
+  {
+   "s": "Drénezetlen elcsúszásnál a talp-adhézióra az R<sub>d</sub> ≤ 0,4·V<sub>d</sub> korlát is vonatkozik.",
+   "a": 1,
+   "e": "A talp–talaj hézag (víz, levegő) miatt az adhézió nem lehet nagyobb a tervezési függőleges teher 40 %‑ánál.",
+   "chk": "ok"
+  },
+  {
+   "s": "Drénezett elcsúszásnál a talp alatti c′ kohéziót teljes értékkel beszámítjuk.",
+   "a": 0,
+   "e": "A talpon a c′ kohéziót a biztonság javára elhanyagoljuk: R<sub>d</sub> = V′<sub>k</sub>·tg δ<sub>k</sub> / γ<sub>R;h</sub>.",
+   "chk": "ok"
+  },
+  {
+   "s": "A teljes passzív földellenállás csak nagy elmozdulásra mobilizálódik, ezért gyakran csak egy része vehető figyelembe.",
+   "a": 1,
+   "e": "Agyagban gyakran csak a fele–kétharmada; a homlokfal előtti talajt ráadásul el is távolíthatják.",
+   "chk": "ok"
+  },
+  {
+   "s": "A nyírószilárdságot csak a hatékony feszültség adja: τ<sub>f</sub> = c′ + σ′·tg φ′.",
+   "a": 1,
+   "e": "Terzaghi elve: σ = σ′ + u; a pórusvíz nyomása nem ad nyírási ellenállást.",
+   "chk": "ok"
+  },
+  {
+   "s": "Drénezetlen terhelésnél a pórusvíznyomás nem változik (Δu ≈ 0).",
+   "a": 0,
+   "e": "Ez a drénezett eset. Drénezetlenben a víz veszi át a többletet (Δu ≈ Δσ), a hatékony feszültség nem nő.",
+   "chk": "ok"
+  },
+  {
+   "s": "A konszolidációhoz szükséges idő a drénezési úthossz négyzetével arányos.",
+   "a": 1,
+   "e": "t ∝ H² / c<sub>v</sub>: homokban percek–órák, iszapban hetek–hónapok, agyagban évek–évtizedek.",
+   "chk": "ok"
+  },
+  {
+   "s": "Kavicson és homokon a drénezetlen számítás a mértékadó.",
+   "a": 0,
+   "e": "Ezek olyan gyorsan vezetik el a vizet, hogy gyakorlatilag mindig drénezettek: csak a drénezett számítás kell (c′ = 0, φ′).",
+   "chk": "ok"
+  },
+  {
+   "s": "Munkagödör kiemelésekor telített agyagban is a drénezetlen eset a mértékadó.",
+   "a": 0,
+   "e": "Tehermentesítésnél a hosszú távú, drénezett eset a mértékadó: a pórusvíznyomás idővel visszaáll, és a talaj gyengül.",
+   "chk": "ok"
+  },
+  {
+   "s": "Telített agyagon terhelésnél általában a drénezetlen, rövid távú eset a mértékadó.",
+   "a": 1,
+   "e": "A teher felhordásakor a talaj a leggyengébb; ahogy a víz kiszivárog, a szilárdság nő.",
+   "chk": "ok"
+  },
+  {
+   "s": "Drénezetlen esetben a sávalap fajlagos teherbírása (σ<sub>t</sub>) központos, függőleges tehernél nem függ az alapszélességtől.",
+   "a": 1,
+   "e": "φ<sub>u</sub> = 0, ezért nincs N<sub>γ</sub>-tag; a szélesség csak a teljes ellenállásban, az A′ = B′·L′ területen keresztül jelenik meg.",
+   "chk": "ok"
+  },
+  {
+   "s": "A transconai gabonasilót évek alatt, lassan töltötték fel.",
+   "a": 0,
+   "e": "Egy hónap alatt majdnem tele hordták: a gyors feltöltés drénezetlen állapotot hozott létre, és a talaj kitört.",
+   "chk": "ok"
+  },
+  {
+   "s": "A transconai siló egyetlen nap alatt mintegy 27°‑ot dőlt, de maga a vasbeton siló szinte sértetlen maradt.",
+   "a": 1,
+   "e": "Később aláalapozással kiegyenesítették, és évtizedekig használták.",
+   "chk": "ok"
+  },
+  {
+   "s": "A Prandtl-féle törési testben az aktív ék az alaptesttel együtt lefelé mozog, a passzív éket pedig kifelé-felfelé kinyomja.",
+   "a": 1,
+   "e": "Közöttük a radiális nyírási zóna (logaritmikus spirál) fordul el.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szélességi tag az alapsík feletti takarás súlyából adódik.",
+   "a": 0,
+   "e": "Az a mélységi tag (q′·N<sub>q</sub>); a szélességi tag a csúszólap feletti, kinyomott talajtest súlyából adódik.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kohéziós tag akkor is megvan, ha φ = 0.",
+   "a": 1,
+   "e": "A kohézió a csúszólap teljes hossza mentén, a súrlódástól függetlenül ellenáll (φ = 0‑nál N<sub>c</sub> = 5,14).",
+   "chk": "ok"
+  },
+  {
+   "s": "Négyzetes alapnál s<sub>γ</sub> &gt; 1, mert a véglapokon többlet ellenállás ébred.",
+   "a": 0,
+   "e": "Az s<sub>q</sub> és az s<sub>c</sub> nagyobb 1‑nél, de s<sub>γ</sub> &lt; 1 (négyzetes alapnál 0,7): a térbeli törési test fajlagosan kisebb.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ferde tehernél a szélességi tag csökken a legjobban, mert az i<sub>γ</sub> kitevője m + 1.",
+   "a": 1,
+   "e": "i<sub>γ</sub> = (1 − f)<sup>m+1</sup>, i<sub>q</sub> = (1 − f)<sup>m</sup>: a kinyomott talajtest zsugorodik a legjobban.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az EC7 képlete külön d mélységi tényezővel számolja a takarás nyírószilárdságát.",
+   "a": 0,
+   "e": "A takarás nyírószilárdságát a biztonság javára elhanyagolja, csak a súlyát veszi: q′ = γ′·D – ezért nincs d tényező.",
+   "chk": "ok"
+  },
+  {
+   "s": "30°‑ról 40°‑ra az N<sub>γ</sub> több mint ötszörösére nő.",
+   "a": 1,
+   "e": "N<sub>γ</sub>(30°) = 20,09, N<sub>γ</sub>(40°) = 106,05 – ezért kell a φ-t gondosan meghatározni.",
+   "chk": "ok"
+  },
+  {
+   "s": "φ = 0 esetén a csúszólap logaritmikus spirálja egyenessé válik.",
+   "a": 0,
+   "e": "Körré válik: r = r<sub>0</sub>·e<sup>θ·tg φ</sup>, és φ = 0‑nál tg φ = 0.",
+   "chk": "ok"
+  },
+  {
+   "s": "Dőlt alapsíknál a törés a magasabb él felé indul meg.",
+   "a": 1,
+   "e": "Ott a terep az alapsíkhoz képest „lejt”: a spirál csak π/2 − α szöget fordul, a mechanizmus kisebb.",
+   "chk": "ok"
+  },
+  {
+   "s": "φ = 30°‑nál az alapsík 15°‑os dőlése csak kb. 10 %‑kal csökkenti a teherbírást.",
+   "a": 0,
+   "e": "5°‑os dőlésnél kb. 10 %, 15°‑nál már közel 30 % a csökkenés.",
+   "chk": "ok"
+  },
+  {
+   "s": "MP1‑ben az 1,1 m széles sávalap megfelel talajtörésre.",
+   "a": 0,
+   "e": "R<sub>d</sub> = 385 kN/m &lt; V<sub>d</sub> = 433 kN/m – nem felel meg; 1,3 m-re szélesítve már igen (468 &gt; 440 kN/m).",
+   "chk": "ok"
+  },
+  {
+   "s": "MP4‑ben a mélyebb talajvíz miatt nőtt a teherbírás az MP3‑hoz képest.",
+   "a": 1,
+   "e": "737 → 808 kN/m: kisebb felhajtóerő, nagyobb γ′ és q′.",
+   "chk": "ok"
+  },
+  {
+   "s": "MP5‑ben a vízszintes erő megfordítása nem változtat a külpontosságon.",
+   "a": 0,
+   "e": "A két nyomaték összeadódik: az e<sub>B</sub> 0,046 m-ről 0,176 m-re nő, a B′ csökken, és R<sub>d</sub> 737‑ről 568 kN/m-re esik.",
+   "chk": "ok"
+  },
+  {
+   "s": "MP8 pilléralapjánál az L oldal a mértékadó.",
+   "a": 0,
+   "e": "A B oldal a mértékadó, mert a vízszintes Q<sub>x</sub> azzal párhuzamos (i &lt; 1); L irányban i = 1.",
+   "chk": "ok"
+  },
+  {
+   "s": "MP9‑ben a szükséges alapszélesség másodfokú egyenletből adódik.",
+   "a": 1,
+   "e": "A szélességi tag B′‑vel arányos, és a területtel szorozva B′² lesz belőle: 0 = 0,5·γ′·N<sub>γ</sub>·(B′)² + q′·N<sub>q</sub>·B′ − R<sub>k</sub>.",
+   "chk": "ok"
+  },
+  {
+   "s": "MP11‑ben a talp-súrlódás és a teljes passzív földellenállás együtt elég a vízszintes teherre.",
+   "a": 0,
+   "e": "R<sub>d</sub> + R<sub>p;d</sub> = 267,2 kN &lt; H<sub>d</sub> = 400,65 kN – nem felel meg; nagyobb alapszélesség vagy mélyebb beágyazás kell.",
+   "chk": "ok"
+  }
+ ]
 }

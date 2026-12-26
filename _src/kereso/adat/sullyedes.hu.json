@@ -953,5 +953,247 @@
    "chid": "page-teszt"
   }
  ],
- "vids": []
+ "vids": [],
+ "tf": [
+  {
+   "s": "A roskadás, a zsugorodás és a duzzadás előre általában nem számítható ki.",
+   "a": 1,
+   "e": "Ezeket szerkezeti kialakítással és intézkedésekkel kell elkerülni; számítható a statikus teher okozta tömörödés és a harántkontrakció.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a süllyedés miatt a tartószerkezet károsodik, az teherbírási határállapot.",
+   "a": 1,
+   "e": "Ha csak a használhatóság korlátozódik (repedés, ferdeség, működési zavar), az használhatósági határállapot.",
+   "chk": "ok"
+  },
+  {
+   "s": "Szemcsés talajon a süllyedés zöme a kész épületet éri.",
+   "a": 0,
+   "e": "Szemcsés talajban a pórusvíz gyorsan távozik, a süllyedés gyakorlatilag az építéssel együtt lezajlik; a kész épületet kötött talajon éri.",
+   "chk": "ok"
+  },
+  {
+   "s": "Kétoldali víztelenedésnél a drénút hossza a rétegvastagság fele.",
+   "a": 1,
+   "e": "A t = T<sub>v</sub> · h² / c<sub>v</sub> képletben a négyzet miatt ez a konszolidációs időt negyedére csökkenti.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az alaptest alatt ugyanolyan, oldalirányban gátolt feszültségállapot van, mint az ödométerben.",
+   "a": 0,
+   "e": "Az alaptest alatt a talaj oldalra is kitérhet, a szélek alól képlékeny zónák indulnak; a számítás azért jó, mert az üzemi teher jóval a törőteher alatt marad.",
+   "chk": "ok"
+  },
+  {
+   "s": "A süllyedést karakterisztikus, tartós terhekkel, γ = 1,0 tényezővel számítjuk.",
+   "a": 1,
+   "e": "Használhatósági határállapot (SLS); a mozgó tehernek csak a süllyedés szempontjából mértékadó része számít.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szélteher teljes értékével számolunk a süllyedésszámításban.",
+   "a": 0,
+   "e": "A mozgó tehernek csak a süllyedés szempontjából mértékadó része számít, a szélteher pedig rövid ideig hat.",
+   "chk": "ok"
+  },
+  {
+   "s": "A süllyedést a teljes talpfeszültség okozza.",
+   "a": 0,
+   "e": "Csak a többletfeszültség: σ<sub>z,0</sub> = σ<sub>talp</sub> − σ<sub>g</sub>; a természetes önsúlyfeszültséget a talaj már viselte.",
+   "chk": "ok"
+  },
+  {
+   "s": "A Steinbrenner-képlet a négyszög alakú teher sarokpontja alatti feszültséget adja.",
+   "a": 1,
+   "e": "Más pont alatt a felületet a vizsgált pontra négy téglalapra bontjuk, és a sarokponti hatásokat összeadjuk.",
+   "chk": "ok"
+  },
+  {
+   "s": "A sarokpont alatt a felszínen az I hatástényező 1,0.",
+   "a": 0,
+   "e": "I = 0,25: a sarokpont négy egyforma téglalap közös sarka lenne, és ezek együtt adnák a teljes q-t.",
+   "chk": "ok"
+  },
+  {
+   "s": "A merev alap a középpontja alatt süllyed a legtöbbet.",
+   "a": 0,
+   "e": "A merev alap síkban marad és egyenletesen süllyed; középen a hajlékony alap süllyed a legtöbbet.",
+   "chk": "ok"
+  },
+  {
+   "s": "A karakterisztikus pont téglalapnál a középvonalaktól 0,37 · B és 0,37 · L távolságra van.",
+   "a": 1,
+   "e": "Ebben a pontban a hajlékony alap süllyedése éppen a merev alapéval egyenlő; körlapnál a középponttól 0,85 · r távolságra van.",
+   "chk": "ok"
+  },
+  {
+   "s": "A Kany-táblázatban B a nagyobbik alapméret.",
+   "a": 0,
+   "e": "B a kisebbik alapszélesség; a sort a z/B, az oszlopot a B/L adja (sávalapnál 0, négyzetes alapnál 1).",
+   "chk": "ok"
+  },
+  {
+   "s": "A Kögler-módszer a szétterülő tartományon belül egyenletes feszültséget feltételez.",
+   "a": 1,
+   "e": "A hazai gyakorlatban α = 45°; egyszerű, de durva közelítés, és önmagában nem ad határmélységet.",
+   "chk": "ok"
+  },
+  {
+   "s": "Jáky szerint a négyzetes pilléralap határmélysége 2B.",
+   "a": 0,
+   "e": "m<sub>0</sub> = 2 · B · (1 − B/(2L)): sávalapnál 2B, négyzetes alapnál B.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az ödométeres modulus mindig nagyobb a rugalmassági modulusnál.",
+   "a": 1,
+   "e": "Az ödométerben a minta oldalirányban nem térhet ki; ν = 0,3 körül az E<sub>oed</sub> kb. 1,35-szöröse az E‑nek.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kompressziós görbén a feszültségnövekményhez tartozó alakváltozást a nulla feszültségtől olvassuk le.",
+   "a": 0,
+   "e": "Mindig a réteg kezdeti feszültségéből indulunk: Δε = ε(σ<sub>z0</sub> + Δσ<sub>z</sub>) − ε(σ<sub>z0</sub>).",
+   "chk": "ok"
+  },
+  {
+   "s": "A roskadásból adódó süllyedéstöbbletet a statikus süllyedéshez hozzá kell adni.",
+   "a": 1,
+   "e": "s<sub>r</sub> = Δε<sub>r</sub> · h; a víztartalom változásából ered, ezért a statikus számítás nem mutatja.",
+   "chk": "ok"
+  },
+  {
+   "s": "A hazai gyakorlatban a határmélységben a terhelési feszültség az önsúlyfeszültség 20 %-a.",
+   "a": 1,
+   "e": "n = 5: σ<sub>z</sub> = σ<sub>g</sub> / 5; a német és az amerikai gyakorlat n = 10‑zel számol.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az explicit képlet (s = p · B · F / E<sub>oed</sub>) erősen rétegzett altalajon is megbízható.",
+   "a": 0,
+   "e": "Homogén, lineárisan viselkedő altalajra való; rétegzett vagy nemlineáris agyagos talajon a rétegenkénti számítás a megbízható.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az izobárok az azonos süllyedésű pontokat kötik össze.",
+   "a": 0,
+   "e": "Az izobár az azonos Δσ<sub>z</sub> feszültségű pontok mértani helye; az azonos süllyedésű pontok vonalait a mérések kiértékelésénél rajzoljuk meg.",
+   "chk": "ok"
+  },
+  {
+   "s": "Azonos talpfeszültség mellett a szélesebb alap hagymája mélyebbre nyúlik.",
+   "a": 1,
+   "e": "A szélesebb alap mélyebb rétegeket is megterhel, ezért összességében többet süllyed.",
+   "chk": "ok"
+  },
+  {
+   "s": "A Fröhlich-féle koncentrációs tényező azonos a határmélység n = 5 szabályának n-jével.",
+   "a": 0,
+   "e": "A két n nem azonos: Fröhlich n = 3 értéke a Boussinesq-megoldás, a nagyobb n a tengely mentén koncentrálja a feszültséget.",
+   "chk": "ok"
+  },
+  {
+   "s": "A végállapoti feszültség független az építési sorrendtől.",
+   "a": 1,
+   "e": "A pótsüllyedést viszont mindig a korábban megépült ház szenvedi el, és a szomszéd felé dől.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha új ház épül egy régi mellé, a régi ház az újtól elfelé dől.",
+   "a": 0,
+   "e": "A régi ház az új felé dől, mert a hozzá közelebbi széle alatt nagyobb a többletfeszültség.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az épületet a legtöbb esetben nem az abszolút, hanem az egyenlőtlen süllyedés károsítja.",
+   "a": 1,
+   "e": "A süllyedéskülönbség elferdülést, áthajlást és többlet-igénybevételt okoz: torzul az épület, repedések keletkeznek.",
+   "chk": "ok"
+  },
+  {
+   "s": "A statikailag határozott szerkezetek a legérzékenyebbek a süllyedésre.",
+   "a": 0,
+   "e": "A statikailag határozatlanok (többtámaszú tartók, keretek, ívtartók); a határozott vázszerkezetek relatív elfordulási határa 0,0050 a 0,0020 helyett.",
+   "chk": "ok"
+  },
+  {
+   "s": "A relatív elfordulás a szomszédos pontok elfordulása a merev billenésen felül.",
+   "a": 1,
+   "e": "β = θ − ω; az 1/500 szerkezetileg általában megengedhető, az 1/150 már tönkremenetelt okozhat.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kisebb, alacsonyabb épületek érzékenyebbek a süllyedéskülönbségre.",
+   "a": 1,
+   "e": "Kisebb a szerkezeti merevségük; a károsodott hazai épületek nagy része 1–3 szintes.",
+   "chk": "ok"
+  },
+  {
+   "s": "Homokon nagyobb süllyedéskülönbség engedhető meg, mint agyagon.",
+   "a": 0,
+   "e": "Fordítva: agyagon nagyjából másfélszer akkora is megengedhető, mert a lassú konszolidációt az építőanyag jobban bírja.",
+   "chk": "ok"
+  },
+  {
+   "s": "A repedések a kisebb süllyedésű hely felé emelkednek.",
+   "a": 0,
+   "e": "A nagyobb süllyedésű hely felé, helyesebben a mozgás után lejjebb kerülő rész felé emelkednek.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az alapmérést az alaptest elkészülte után, még a terhelés előtt végezzük.",
+   "a": 1,
+   "e": "Ha később történik, az addigi süllyedés kimarad a mérésből.",
+   "chk": "ok"
+  },
+  {
+   "s": "A magassági alappontot a süllyedő épület sarkán kell elhelyezni.",
+   "a": 0,
+   "e": "A süllyedési teknőn és a munkagödör hatásterületén kívül, mozdulatlan helyen; legalább kettőt-hármat, hogy egymást ellenőrizzék.",
+   "chk": "ok"
+  },
+  {
+   "s": "Utólagos vizsgálatnál az egykor vízszintes vonalakból az abszolút süllyedés is meghatározható.",
+   "a": 0,
+   "e": "Csak a megépülés óta kialakult süllyedéskülönbség; az abszolút süllyedés és a mérés előtti lefolyás ismeretlen.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a repedésre tett gipsztapasz ép marad, a mozgás megállt.",
+   "a": 1,
+   "e": "Folytatódó mozgásnál a tapasz megreped; legalább egy évig érdemes figyelni, mert a repedések évszakosan is mozognak.",
+   "chk": "ok"
+  },
+  {
+   "s": "A műholdas radaradatokból visszamenőleg is kiderülhet, mikor kezdődött a mozgás.",
+   "a": 1,
+   "e": "A Sentinel‑1 műholdak 2014 óta 6–12 naponta készítenek felvételt; a jól visszaverő pontok elmozdulása milliméteres pontossággal követhető.",
+   "chk": "ok"
+  },
+  {
+   "s": "MP3‑ban a teher megkétszerezésére a süllyedés pontosan kétszeresére nő.",
+   "a": 0,
+   "e": "2,15-szörösére (16,9 → 36,4 mm), mert a geosztatikus feszültség állandó, így a σ<sub>z,0</sub> több mint kétszeresére nő.",
+   "chk": "ok"
+  },
+  {
+   "s": "MP4‑ben a keskenyebb alaptest süllyedése alig tér el az MP3‑étól.",
+   "a": 1,
+   "e": "Nagyobb a σ<sub>z,0</sub>, de kisebb az m<sub>0</sub>: a két hatás közel kioltja egymást (35,9 és 36,4 mm).",
+   "chk": "ok"
+  },
+  {
+   "s": "MP15‑ben a határmélység alatti puha réteg adja a süllyedés nagyobb részét.",
+   "a": 0,
+   "e": "Δz<sub>RH</sub> = 3,0 m &gt; m<sub>0</sub> = 2,52 m: a puha réteg a számításban nem szerepel, s = 11,7 mm.",
+   "chk": "ok"
+  },
+  {
+   "s": "Kiterjedt feltöltés alatt a feszültségnövekmény a mélységgel nem csökken.",
+   "a": 1,
+   "e": "Δσ = q minden mélységben, ezért MP16‑ban nem a határmélység, hanem a kőzetig feltárt rétegsor a korlát.",
+   "chk": "ok"
+  }
+ ]
 }

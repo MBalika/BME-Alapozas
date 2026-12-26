@@ -542,5 +542,247 @@
    "dur": "2:14",
    "a": "tervezoi"
   }
+ ],
+ "tf": [
+  {
+   "s": "A védekezés módszerei egymással kombinálhatók.",
+   "a": 1,
+   "e": "Például talajcsere és kisebb talpnyomás együtt, vagy előterhelés függőleges drénekkel.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talpnyomás csökkentése mindig arányosan csökkenti a süllyedést.",
+   "a": 0,
+   "e": "A szélesebb alap nehezebb, és alatta mélyebbre jutnak a feszültségek – nő a határmélység.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a puha agyag alatt homok van, a szélesebb alap a feszültség egy részét a homokra közvetíti.",
+   "a": 1,
+   "e": "Ez az A eset – itt a talpnyomás csökkentése hatásos.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a homok alatt puha agyag van, a szélesítés akár növelheti is a süllyedést.",
+   "a": 1,
+   "e": "B eset: a lejjebb fekvő puha agyagréteg kap nagyobb feszültséget – „pont ellenkező hatást érünk el”.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szélesebb alap alatt kisebb a határmélység.",
+   "a": 0,
+   "e": "Nagyobb: a hatás mélységét az alap szélessége szabja meg.",
+   "chk": "ok"
+  },
+  {
+   "s": "Sávalapot gazdaságosan akár 4–5 m mélyre is le lehet vinni.",
+   "a": 0,
+   "e": "2–2,5 m-nél mélyebb sávalap már nem gazdaságos – ilyenkor pilléralap gerendaráccsal vagy kútalapozás célszerű.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az alapsík mélyítésével nő a takarás, így nő a talajtöréssel szembeni biztonság.",
+   "a": 1,
+   "e": "Ezért az alapszélesség is csökkenthető.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a kiemelt talaj súlya nagyobb az építményénél, merev lemezalappal az építmény gyakorlatilag mozdulatlan lehet.",
+   "a": 1,
+   "e": "Az altalajra hárított hatékony feszültségek eredője „negatív” – ez a kompenzált alapozás elve.",
+   "chk": "ok"
+  },
+  {
+   "s": "Talajvíz alatt a cseretalaj jól tömöríthető.",
+   "a": 0,
+   "e": "A talajcsere általában csak talajvíz felett végezhető.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajcsere szokásos vastagsága 50–80 cm.",
+   "a": 1,
+   "e": "Általában részleges talajcsere is elegendő.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajcserét oldalirányban nem kell kiszélesíteni.",
+   "a": 0,
+   "e": "A csereréteg vastagságának megfelelően (v·tgϑ) mindkét oldalon ki kell szélesíteni.",
+   "chk": "ok"
+  },
+  {
+   "s": "Talajcserénél elég az alapsík alatti talajtörési biztonságot igazolni.",
+   "a": 0,
+   "e": "A talajcsere alsó síkja alatti talajon is igazolni kell.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajcsere ma jellemzően térszíni lemezalapoknál alkalmazott, költséges megoldás.",
+   "a": 1,
+   "e": "Jelentős földmunka- és szállításigénye van.",
+   "chk": "ok"
+  },
+  {
+   "s": "A vibroflotációnál a lefelé haladást vízbesajtolás (öblítés) segíti.",
+   "a": 1,
+   "e": "Darura szerelt, 25–40 cm átmérőjű mélyvibrátor.",
+   "chk": "ok"
+  },
+  {
+   "s": "A mélytömörítés kötött, agyagos talajokban a leghatékonyabb.",
+   "a": 0,
+   "e": "Laza szemcsés talajok, feltöltések tömörítésére való – kötött talajban kavicscölöp jöhet szóba.",
+   "chk": "ok"
+  },
+  {
+   "s": "A dinamikus tömörítésnél 6–30 t-s ejtősúlyt 10–30 m magasból ejtenek.",
+   "a": 1,
+   "e": "Az ejtősúly 6–30 t, az ejtési magasság 10–30 m; a hatás max. 6–8 m mélységig terjed.",
+   "chk": "ok"
+  },
+  {
+   "s": "A dinamikus tömörítés 20–30 m mélységig hatásos.",
+   "a": 0,
+   "e": "Max. 6–8 m mélységig hatásos.",
+   "chk": "ok"
+  },
+  {
+   "s": "A dinamikus tömörítés meglévő épületek közvetlen közelében is gond nélkül alkalmazható.",
+   "a": 0,
+   "e": "Erős rezgéssel jár, ezért épületek mellett nem alkalmazható.",
+   "chk": "ok"
+  },
+  {
+   "s": "A dinamikus tömörítésnél a fázisok között pihentetést alkalmaznak.",
+   "a": 1,
+   "e": "A tervezett paraméterek között szerepel a pihentetés időtartama is.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kőtömzs kötött és szerves talajok esetén hatékony.",
+   "a": 1,
+   "e": "A szemcsés anyagot a döngölőgép a nagyon puha altalajba „bedolgozza”.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kavicscölöp a kőtömzsnél nagyobb átmérőjű.",
+   "a": 0,
+   "e": "Kisebb átmérőjű szemcsés anyagú oszlopok alakulnak ki.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kavicscölöp függőleges drénként is működik.",
+   "a": 1,
+   "e": "A szemcsés oszlopok lerövidítik a pórusvíz útját, így gyorsul a konszolidáció.",
+   "chk": "ok"
+  },
+  {
+   "s": "Cementbesajtolással a finom homok és az iszap is jól injektálható.",
+   "a": 0,
+   "e": "Csak 0,8–1 mm-nél durvább homok-kavics, illetve repedezett kötött talaj.",
+   "chk": "ok"
+  },
+  {
+   "s": "Cementbesajtolásnál a perforált csöveket 50–100 cm-enként helyezik el, 7–10 atm nyomással.",
+   "a": 1,
+   "e": "Ezeken át juttatják le a cementtejet vagy a cement+homok habarcsot, csőfelhúzás közben alulról felfelé.",
+   "chk": "ok"
+  },
+  {
+   "s": "Itatásos injektálásnál a talaj hézagtérfogata nem változik, csak a hézagok telnek ki.",
+   "a": 1,
+   "e": "A szemcsék helyben maradnak; az anyag kis nyomással, a szerkezet megbontása nélkül tölti ki a hézagokat.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajtömörítő injektálás habarcsa behatol a pórusokba, és kitölti a hézagokat.",
+   "a": 0,
+   "e": "A sűrű habarcsgömbök nem hatolnak be a pórusokba, hanem kiszorítják és tömörítik a környező talajt – ezért iszapos, agyagos talajban is alkalmazható.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kétkomponensű műgyanta-injektálás agyagban a leghatékonyabb.",
+   "a": 0,
+   "e": "Homokos, iszapos talajban hatásos, agyagban nem; duzzadva a talajjal kemény geokompozitot alkot – utólagos megerősítésre használják.",
+   "chk": "ok"
+  },
+  {
+   "s": "A repesztő/kompenzáló injektálást leggyakrabban alagútépítésnél alkalmazzák.",
+   "a": 1,
+   "e": "Süllyedéskompenzálásra és épületek visszaemelésére: a nagy nyomással kierőszakolt repedésekben kialakuló anyaglemezek megemelik a talajt.",
+   "chk": "ok"
+  },
+  {
+   "s": "A tömegstabilizációt a puha, állékonytalan terület közepéről indítják.",
+   "a": 0,
+   "e": "Állékony területről indul, és onnan halad előre.",
+   "chk": "ok"
+  },
+  {
+   "s": "A tömegstabilizáció keverőfeje egy lépésben kb. 1,2 m² felületet fog át.",
+   "a": 1,
+   "e": "Az 1,5 m széles, Ø 0,95 m-es keverőfej egy lépésben ~1,2 m²-t fog át.",
+   "chk": "ok"
+  },
+  {
+   "s": "A tömegstabilizáció mélysége rendszerint 10–15 m.",
+   "a": 0,
+   "e": "Rendszerint nem több, mint 5 m; átlagosan 0,5–0,8 m³ talaj keverhető át percenként.",
+   "chk": "ok"
+  },
+  {
+   "s": "A stabilizált felület azonnal eléri végleges teherbírását.",
+   "a": 0,
+   "e": "Nem rögtön – szükség esetén teherelosztó réteget (geotextília, georács, szemcsés anyag) készítenek.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az előterheléssel a süllyedés egy részét az építés előtt „kikényszerítjük”.",
+   "a": 1,
+   "e": "Utána egy előzetesen komprimált réteg jóval kisebb fajlagos összenyomódásával kell számolni.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az előterhelés kivárási ideje függőleges drénekkel sem rövidíthető.",
+   "a": 0,
+   "e": "Rövidíthető: a drének lerövidítik a pórusvíz útját, így a konszolidáció gyorsabban lezajlik.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az El Morónál a ballasztot egyszerre távolították el, mielőtt a felszerkezet építése elkezdődött.",
+   "a": 0,
+   "e": "Napról napra csökkentették, a beépített súllyal egyező mennyiségben – az összsúly közel állandó maradt.",
+   "chk": "ok"
+  },
+  {
+   "s": "Hosszú, eltérően terhelt épületrészeket süllyedési hézaggal célszerű elválasztani.",
+   "a": 1,
+   "e": "A hődilatáció miatt eleve szükséges.",
+   "chk": "ok"
+  },
+  {
+   "s": "Süllyedésre gyanús területen lehetőleg statikailag határozatlan szerkezetet tervezzünk.",
+   "a": 0,
+   "e": "Határozottat – csuklós kapcsolatokkal a tartószerkezetben nem alakul ki többlet-igénybevétel; a kitöltő falazat azonban a torzulástól így is megrepedhet.",
+   "chk": "ok"
+  },
+  {
+   "s": "Nagy süllyedésű építményeknél a közművek bekötését ovális nyílással, hajlékony vezetékkel és védőcsővel oldják meg.",
+   "a": 1,
+   "e": "Így a vezeték követheti a mozgást.",
+   "chk": "ok"
+  },
+  {
+   "s": "A süllyedésre érzékeny szerkezeti részeket lehetőleg minél korábban építjük meg.",
+   "a": 0,
+   "e": "Minél később.",
+   "chk": "ok"
+  },
+  {
+   "s": "A mélyalapozás sok esetben a legegyszerűbb, leggyorsabb és legolcsóbb megoldás.",
+   "a": 1,
+   "e": "Ha a síkalapozás mellett meg nem engedhető süllyedések adódnak.",
+   "chk": "ok"
+  }
  ]
 }

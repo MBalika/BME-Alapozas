@@ -416,5 +416,247 @@
    "dur": "",
    "a": "tipusok"
   }
+ ],
+ "tf": [
+  {
+   "s": "A síkalap teherbíró rétege jellemzően a felszíntől 1–2 m-en belül van.",
+   "a": 1,
+   "e": "Pincés épületnél a felszerkezethez – a pince padlójához – közel.",
+   "chk": "ok"
+  },
+  {
+   "s": "A mélyített síkalap teherbírásánál a köpenymenti ellenállást is figyelembe vesszük.",
+   "a": 0,
+   "e": "A síkalapoknál használt feltevésekkel élünk, azaz a köpenymenti ellenállást elhanyagoljuk.",
+   "chk": "ok"
+  },
+  {
+   "s": "A cölöppel gyámolított lemezalap vegyes (hibrid) alapozási rendszer.",
+   "a": 1,
+   "e": "A sík- és a mélyalapozás technológiáit ötvözi.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a felszínközeli réteg gyenge, és mélyebben sincs jobb, mindenképpen mélyalapot kell tervezni.",
+   "a": 0,
+   "e": "Nem feltétlenül: lemezalap is szóba jöhet, amely az épület súlyát nagy felületen osztja el.",
+   "chk": "ok"
+  },
+  {
+   "s": "Hidak mederpilléreinél a kimosás veszélye a mélyalap mellett szól.",
+   "a": 1,
+   "e": "Síkalap alól a víz kimoshatja, kiüregelheti a talajt.",
+   "chk": "ok"
+  },
+  {
+   "s": "A tégla sávalap lépcsőit vízszintesen a téglahossz egész számú többszöröse szerint képezzük.",
+   "a": 0,
+   "e": "A féltégla egész számú többszöröse szerint.",
+   "chk": "ok"
+  },
+  {
+   "s": "A sávalap szélessége és magassága gyakorlati okokból legalább 50 cm.",
+   "a": 1,
+   "e": "Ökölszabály, kivitelezési okokból.",
+   "chk": "ok"
+  },
+  {
+   "s": "Úsztatott beton sávalapban a kövek a teljes alapmagasságban egyenletesen helyezkednek el.",
+   "a": 0,
+   "e": "Az úsztatott kő az alaptest magasságának kb. a felét kitevő sávban alkalmazható.",
+   "chk": "ok"
+  },
+  {
+   "s": "Csömöszölt beton sávalapot ma jellemzően zsaluzattal készítenek.",
+   "a": 0,
+   "e": "Földpartok között; zsaluzat csak akkor kell, ha a szemcsés talajban nem állnak meg a közel függőleges földpartok.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ugyanakkora alapszélességnél a vasbeton sávalap alacsonyabb lehet, mint a vasalatlan.",
+   "a": 1,
+   "e": "Ezért előnyös, ha az alapmagasság korlátozott.",
+   "chk": "ok"
+  },
+  {
+   "s": "A válaszfalakat nem kell külön lealapozni, mert csak önhordó szerkezetek.",
+   "a": 0,
+   "e": "Le kell alapozni: külön sávalappal, padozatvastagítással vagy vasbeton gerendával.",
+   "chk": "ok"
+  },
+  {
+   "s": "Pilléralapnál az L/B oldalarány általában 1 és 3,5 között van.",
+   "a": 1,
+   "e": "Leggyakrabban négyzet alaprajzú.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az acélpillér tőcsavaros lekötése az esetleges húzóerők átadására szolgál.",
+   "a": 1,
+   "e": "Egy- vagy kétirányú nyomatékbíró kapcsolatot is adhat.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szalagalap mindkét irányban csökkenti a süllyedéskülönbségeket.",
+   "a": 0,
+   "e": "Csak egy irányban; mindkét irányban a gerendarács-alap.",
+   "chk": "ok"
+  },
+  {
+   "s": "A lemezalapok viszonylag kis vastagságuk miatt általában igen merevek.",
+   "a": 0,
+   "e": "Épp ellenkezőleg: viszonylag hajlékonyak, ezért bordákkal merevíthetők.",
+   "chk": "ok"
+  },
+  {
+   "s": "A gombafödém-jellegű lemezalap az átszúródás megakadályozását szolgálja.",
+   "a": 1,
+   "e": "Pillérvázas épületeknél, nagyobb terheknél.",
+   "chk": "ok"
+  },
+  {
+   "s": "Térszíni lemezalapnál a lemez alsó síkja a fagyhatár felett maradhat.",
+   "a": 1,
+   "e": "Egy jól tömörített, min. 50–60 cm vastag szemcsés ágyazati rétegre kerül.",
+   "chk": "ok"
+  },
+  {
+   "s": "A héjalapokat anyagtakarékosságuk miatt ma is gyakran alkalmazzák.",
+   "a": 0,
+   "e": "Munka- és időigényesek, nem bizonyultak gazdaságosnak – ma már nem alkalmazzák.",
+   "chk": "ok"
+  },
+  {
+   "s": "A dobozalap tartószerkezetileg szekrénytartónak tekinthető.",
+   "a": 1,
+   "e": "Az alaplemez, a pincefalak és a födém monolit egészet alkot.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az alapozás tervezése előtt ellenőrizni kell, megfelelő-e a talajvizsgálati jelentés.",
+   "a": 1,
+   "e": "Ez az első lépés.",
+   "chk": "ok"
+  },
+  {
+   "s": "A tervezési folyamatban a süllyedésvizsgálat az alapfelület méretezése előtt történik.",
+   "a": 0,
+   "e": "Utána: a kialakított méretek alapján számítjuk a feszültségeket és a süllyedéseket.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szilárdsági méretezés (betonminőség, vasalás) a tervezési folyamat utolsó lépése.",
+   "a": 1,
+   "e": "Előtte az állékonyságot és a felúszást is ellenőrizzük.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az alapozási mélység az alapsík és az eredeti terep közötti függőleges távolság.",
+   "a": 0,
+   "e": "A végleges térszín és az alapsík közötti távolság.",
+   "chk": "ok"
+  },
+  {
+   "s": "Kötött talajban 500 mBf felett a fagyhatár 1,0 m.",
+   "a": 1,
+   "e": "500 mBf alatt 0,8 m.",
+   "chk": "ok"
+  },
+  {
+   "s": "Szilárd kőzeten álló alapnál a fagyhatár 0,8 m.",
+   "a": 0,
+   "e": "0,5 m.",
+   "chk": "ok"
+  },
+  {
+   "s": "Szemcsés talajban a fagyhatár mindig 0,8 m, ettől eltérni nem lehet.",
+   "a": 0,
+   "e": "500 mBf alatt 0,5 m-re csökkenthető, ha a téli talajvíz 2,0 m-nél jobban nem közelíti meg az alapsíkot.",
+   "chk": "ok"
+  },
+  {
+   "s": "A jéglencsék kialakulásához fagyveszélyes talaj, utánpótlódó víz és lefelé haladó fagyfront kell.",
+   "a": 1,
+   "e": "Ha bármelyik hiányzik, jelentős fagyemelés nem alakul ki.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az alapsíkot lehetőleg a talajvízszint alá kell tervezni, mert ott tömörebb a talaj.",
+   "a": 0,
+   "e": "Lehetőleg a talajvíz felett – a víztelenítés költséges.",
+   "chk": "ok"
+  },
+  {
+   "s": "Térfogatváltozó agyagon az alapsíkot a kiszáradási határ (kb. 2 m) alá kell tervezni.",
+   "a": 1,
+   "e": "Az évszakos zsugorodás–duzzadás e mélység felett hat.",
+   "chk": "ok"
+  },
+  {
+   "s": "Lépcsőzetes mélyítésnél a sarokpontokat összekötő egyenes legfeljebb 45°‑os lehet.",
+   "a": 0,
+   "e": "Legfeljebb 30°‑os.",
+   "chk": "ok"
+  },
+  {
+   "s": "Lejtős terepen ferde alapsík is tervezhető, ha a lejtés kicsi.",
+   "a": 0,
+   "e": "Sosem szabad ferde alapsíkot tervezni, azt mindig lépcsőzni kell.",
+   "chk": "ok"
+  },
+  {
+   "s": "Lejtős terepen egy lépcső magassága ne legyen nagyobb 50 cm-nél.",
+   "a": 1,
+   "e": "A lépcsők sarokpontjait összekötő egyenes ráadásul legfeljebb 30°‑os lehet.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az új épület alapsíkja kerülhet a szomszéd régi épületé fölé, ha az új épület könnyebb.",
+   "a": 0,
+   "e": "Nem kerülhet a régi fölé, szükség esetén mélyíteni kell.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az alap alatti talajtörés GEO teherbírási határállapot.",
+   "a": 1,
+   "e": "Az ellenállást a talaj szilárdsága határozza meg.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az elfogadhatatlan mértékű rezgés teherbírási határállapot.",
+   "a": 0,
+   "e": "Használhatósági határállapot.",
+   "chk": "ok"
+  },
+  {
+   "s": "Síkalapoknál leggyakrabban a GEO és az STR határállapotot kell vizsgálni.",
+   "a": 1,
+   "e": "A talajtörést és az alaptest szerkezeti megfelelőségét.",
+   "chk": "ok"
+  },
+  {
+   "s": "A felúszás (UPL) veszélye főleg nehéz, talajvíz feletti szerkezeteknél lép fel.",
+   "a": 0,
+   "e": "Könnyű, mélyen a talajvíz alá nyúló szerkezeteknél.",
+   "chk": "ok"
+  },
+  {
+   "s": "A közvetett tervezési eljárás például szondázási eredményekből, tapasztalati képlettel becsli a talajtörési ellenállást.",
+   "a": 1,
+   "e": "Előnye a kisebb számítási terjedelem.",
+   "chk": "ok"
+  },
+  {
+   "s": "Általános nyírási törésnél a csúszólap kifut a felszínig, és a talaj felpúposodik.",
+   "a": 1,
+   "e": "Tipikusan az alaptest mellett egyik irányban.",
+   "chk": "ok"
+  },
+  {
+   "s": "Benyomódásos törésnél határozott csúcs van a teher–süllyedés görbén.",
+   "a": 0,
+   "e": "Ott nincs csúcs; a görbe folyamatosan, egyre meredekebben halad.",
+   "chk": "ok"
+  }
  ]
 }

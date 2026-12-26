@@ -27,6 +27,18 @@ A tíz állomás-app fogalomtára, fejezetei, alfejezetei és animációs videó
 - Oldal: `python3 _src/kereso/build.py` → `kereso/index.html`, `kereso/en.html`, `kereso/adat-hu.js`, `kereso/adat-en.js`. Minden szöveg két nyelven a `build.py` `T` és `TX` táblájában; a betűk és a színek a nyitóoldal `style.css`-éből jönnek; a formázó őr (`fmt/`) a többi aloldaléval azonos.
 - Az appok listája, rövid neve, színe és címe a `build.py` `APPS` táblájában áll; a nem megnyitható horgonyok kiváltása az `ANCHOR_FIX` táblában.
 
+## Napi 10 kérdés (`napi10/`, 2026-12-26, HU + EN)
+
+Napi vegyes kör a tíz állomás-app igaz–hamis állításaiból (413 állítás, magyarázattal): `/napi10` és `/napi10/en`. Új kérdést nem kell írni hozzá – a kör az appok meglévő állításaiból áll össze.
+
+- Működés: a nap köre megnyitáskor összeáll (10 állítás), félbehagyva folytatható. A rossz válasz másnap visszajön; a jó válasz egyre ritkábban (Leitner-dobozok: 1, 3, 7, 16, 35, 90 nap; az elsőre tudott állítás 7 nap múlva). Egy körben a korábban elrontott esedékesek mennek előre (legfeljebb 8), a már tudott esedékesekkel együtt legfeljebb 5 ismétlés, a többi új állítás – a tananyagok között felváltva. „Még 10 kérdés” gombbal aznap további kör kérhető.
+- A tananyagok a „Miből kérdezzen?” panelen ki- és bekapcsolhatók (pl. zárthelyi előtt csak az érintett előadások); a sáv a már biztosan tudott állításokat mutatja.
+- A haladás csak a böngészőben tárolódik (`localStorage`, kulcs: `alap-n10-v1`): dobozok, esedékesség, napi sorozat, az utolsó 60 nap. Bejelentkezés, kiszolgáló nincs.
+- Adat: az állításokat a kereső `scrape.mjs`-e gyűjti (`tf` lista az `_src/kereso/adat/<app>.<hu|en>.json` fájlokban: állítás, helyes válasz, magyarázat). Ha egy app igaz–hamis állításai változnak: `node _src/kereso/scrape.mjs <szülőmappa> <app>` → `python3 _src/napi10/build.py`. Az állítás azonosítója a magyar szöveg ujjlenyomata: a megváltozott szövegű állítás újnak számít, a többi haladása megmarad.
+- Oldal: `python3 _src/napi10/build.py` → `napi10/index.html`, `napi10/en.html`, `napi10/adat-hu.js`, `napi10/adat-en.js`. Szövegek két nyelven a `build.py` `T` és `TX` táblájában; a működés a `napi10.js`, a megjelenés a `napi10.css` fájlban.
+- Csempeképek (`img/apps/napi10*.jpg`, `kereso*.jpg`): `node _src/napi10/tile.mjs`.
+- Belépési pontok: a nyitóoldal hősében a keresőmező melletti gomb (élő napi sorozatnál a számával), a fejléc „Napi 10” pontja (széles kijelzőn), a lenyíló menü, az extrák első csempéje, széles kártya a tananyagok rácsában, a közös lábléc (`alapozas-lablec.js`) minden appban, a kereső „Tananyagok” találatai és a telepített alkalmazás gyorsindítója.
+
 ## Net nélküli használat és telepítés (2026-12-26)
 
 - `sw.js` (forrás: `_src/pwa/sw.js`): közös service worker, ugyanez a fájl áll minden állomás-app gyökerében is. **Hálózat az első**: online mindig a friss változat jön, a tároló (`alapozas-v1`) csak net nélkül szolgál ki – egy élesítés ezért azonnal látszik.

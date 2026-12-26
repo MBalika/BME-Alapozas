@@ -557,7 +557,8 @@ footer .fb{max-width:46ch}
 .arb-m img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover}
 .arb-m span{position:absolute; left:8px; bottom:8px; display:inline-flex; align-items:center; gap:7px; padding:5px 10px 5px 5px; border-radius:999px; background:rgba(9,14,19,.86); color:#fff; font:700 12.5px/1 var(--fb); white-space:nowrap}
 .arb-m span i{width:20px; height:20px; border-radius:50%; display:grid; place-items:center; background:var(--holo); color:#06222b; font:800 11px/1 var(--fd); font-style:normal}
-.xr{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.xr{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px}
+@media (max-width: 1100px) and (min-width: 641px){ .xr{grid-template-columns:repeat(2, minmax(0,1fr))} }
 .xt{display:flex; flex-direction:column; border-radius:16px; overflow:hidden; background:var(--night2); border:1px solid var(--nline); text-decoration:none; color:var(--nink); transition:transform .2s, border-color .2s}
 .xt:hover{transform:translateY(-2px); border-color:var(--accent)}
 .xt img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:top left}
@@ -770,3 +771,20 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
 @media (max-width: 1100px){ .nav a.nav-k{padding:9px 10px} }
 @media (max-width: 980px){ .kbx{grid-template-columns:minmax(0,1fr); gap:24px} .kbx-t{text-align:center} .kbx .kick{justify-content:center} .kbx-b{justify-content:center} .kbx-ios{text-align:center!important} }
 @media (max-width: 640px){ .hsearch input{height:56px; border-radius:16px; padding:0 104px 0 46px; font-size:16px} .hsearch > svg{left:15px; width:20px; height:20px} .hsearch button{height:42px; padding:0 14px; font-size:14.5px} .kbx{padding:20px 18px; border-radius:18px} .kbx .lead{font-size:15.5px} .kbx .btn{width:100%; justify-content:center} .kbx .alf-off{padding:16px 14px} }
+
+/* ===== Napi 10 kérdés: gomb a hős keresőmezője mellett (2026-12-26) ===== */
+.hrow{grid-area:s; display:flex; align-items:stretch; gap:12px; min-width:0}
+.hrow .hsearch{flex:1 1 auto; min-width:0}
+@media (min-width: 1101px){ .hrow{padding-top:26px; border-top:1px solid var(--nline)} .hrow .hsearch{padding-top:0; border-top:0} }
+.hn10{flex:none; display:flex; align-items:center; gap:12px; height:60px; padding:0 20px 0 9px; border-radius:18px; text-decoration:none; color:#1b1206; background:linear-gradient(135deg, #f6c56e, #e8952a); box-shadow:0 16px 44px -22px rgba(232,149,42,.9); transition:transform .15s, filter .2s}
+.hn10:hover{transform:translateY(-1px); filter:brightness(1.06)}
+.hn10 > i{font:800 17px/1 var(--fd); font-style:normal; width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:#1b1206; color:#f6c56e; transform:rotate(-4deg); flex:none}
+.hn10 span{display:flex; flex-direction:column; gap:4px}
+.hn10 b{font:800 15.5px/1.1 var(--fb); white-space:nowrap}
+.hn10 small{font:600 12px/1.1 var(--fb); opacity:.78; white-space:nowrap}
+.hn10 em{font:700 12.5px/1 var(--fm); font-style:normal; display:inline-flex; align-items:center; gap:4px; background:rgba(27,18,6,.15); border-radius:999px; padding:6px 9px}
+.hn10 em[hidden]{display:none}
+.hn10 em svg{width:10px; height:13px}
+.nav a.nav-n svg{width:11px; height:14px}
+@media (max-width: 1240px){ .nav a.nav-n{display:none} }   /* keskenyebb fejlécben a hős gombja és a lenyíló menü viszi a Napi 10-et */
+@media (max-width: 640px){ .hrow{flex-direction:column; gap:10px} .hn10{height:56px; border-radius:16px; justify-content:center} }

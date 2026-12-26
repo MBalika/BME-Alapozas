@@ -882,5 +882,265 @@
    "dur": "2:39",
    "a": "kulonleges"
   }
+ ],
+ "tf": [
+  {
+   "s": "A munkaárok olyan keskeny munkagödör, amelynek szélessége jellemzően legfeljebb 1–3 m, és többnyire vonalas létesítményekhez (pl. közművekhez) készül.",
+   "a": 1,
+   "e": "Ideiglenes: a közmű elkészülte után visszatemetik.",
+   "chk": "ok"
+  },
+  {
+   "s": "Durvaszemcsés, kohézió nélküli talajban a függőleges talajfal ideiglenesen 1–2 m mélységig megtámasztás nélkül is megáll.",
+   "a": 0,
+   "e": "Durvaszemcsés talajban (látszólagos kohézió nélkül) m₀ = 0 – ezért ott előrevert (acél) pallózás kell.",
+   "chk": "ok"
+  },
+  {
+   "s": "Kohéziómentes szemcsés talajban a rézsű hajlásszöge nem lehet nagyobb a talaj belső súrlódási szögénél.",
+   "a": 1,
+   "e": "Magasabb (3–5 m feletti) rézsűnél padka beépítése is célszerű.",
+   "chk": "ok"
+  },
+  {
+   "s": "A rézsű fölött, a szakadólapon belül nyugodtan deponálhatjuk a kiemelt talajt, hiszen a méretezésben úgyis 10 kPa felszíni terhet veszünk fel.",
+   "a": 0,
+   "e": "Célszerű előírni, hogy a szakadólapon belül ne történjen deponálás; a min. 10 kPa teher csak a szokásos esetleges terhet fedi le.",
+   "chk": "ok"
+  },
+  {
+   "s": "A dúcolás „szembetámaszt” jelent: a két szemközti talajfal nyomását nyomott dúcok veszik fel.",
+   "a": 1,
+   "e": "Ezért szélesedő gödörnél a dúcok kihajlási hossza – és a kihajlás veszélye – nő.",
+   "chk": "ok"
+  },
+  {
+   "s": "A hagyományos fa dúcolatnál a dúcok jellemzően 30–40 cm átmérőjű gömbfák voltak.",
+   "a": 0,
+   "e": "A dúcok 12–16 cm átmérőjű gömbfák, a pallók 2 colos (48 mm) vastagok, a hevederek 12–24 cm oldalhosszú gerendák voltak.",
+   "chk": "ok"
+  },
+  {
+   "s": "Kemény agyagban munkavédelmi okból már 0,5 m mélységtől dúcolni kell.",
+   "a": 0,
+   "e": "Finomhomokban H &gt; 0,5 m, átmeneti talajban H &gt; 1,0 m, kemény agyagban H &gt; 2,0 m esetén kell dúcolni.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha m₀ &gt; H, állított pallózás alkalmazható: a gödröt teljes mélységig kiemelik, majd a falakat beterítik és kidúcolják.",
+   "a": 1,
+   "e": "Ha H &gt; m₀: utánhajtott pallózás; ha H ≫ m₀: vízszintes pallózás lépcsős mélyítéssel; ha m₀ = 0: előrevert pallózás.",
+   "chk": "ok"
+  },
+  {
+   "s": "Előrevert pallózásnál fa pallókat is lehet használni, hiszen azokat a kiemelés előtt leverik.",
+   "a": 0,
+   "e": "Előrevert pallózás kizárólag acélból készül – a pallókat leverik, levibrálják, csak utána emelik ki a talajt.",
+   "chk": "ok"
+  },
+  {
+   "s": "A vízszintes pallózás előnye, hogy a pallók hossza nincs korlátozva, és beépítéskor nem rongálódnak, mert nem kell verni őket.",
+   "a": 1,
+   "e": "Akkor alkalmazzák, ha H ≫ m₀, és m₀ csak deciméteres nagyságrendű.",
+   "chk": "ok"
+  },
+  {
+   "s": "A keskeny munkaárokban kialakuló talajboltozódás miatt a talajnyomás a számításban külön igazolás nélkül csökkenthető.",
+   "a": 0,
+   "e": "A keskeny árok geometriája önmagában nem jogosít fel a talajnyomás csökkentésére: a boltozódás kedvező hatása csak megfelelően alátámasztott számítási modellel vehető figyelembe.",
+   "chk": "ok"
+  },
+  {
+   "s": "Kb. 3 m‑nél szélesebb munkagödörnél már a dúcok kihajlásával is számolni kell.",
+   "a": 1,
+   "e": "Ilyenkor több irányú merevítés, ferde dúcok, vagy nagy átmérőjű acél csőtámaszok kellenek.",
+   "chk": "ok"
+  },
+  {
+   "s": "Két közbenső oszloppal és összekötéssel a széles gödör hosszú dúcának kritikus ereje megháromszorozódik.",
+   "a": 0,
+   "e": "Kilencszeresére nő: a kihajlási hossz mindkét síkban L/3 lesz, a kritikus erő pedig a hossz négyzetével fordítottan arányos.",
+   "chk": "ok"
+  },
+  {
+   "s": "Széles munkagödörben a ferde dúcokat az alaplemez előre elkészített belső részéhez is lehet támasztani.",
+   "a": 1,
+   "e": "A szélén ilyenkor rézsűs talajtámaszt (talajpadkát) hagynak, amit később szakaszosan bontanak.",
+   "chk": "ok"
+  },
+  {
+   "s": "A berlini dúcolat vízzáró, ezért magas talajvíz esetén is gazdaságos megoldás.",
+   "a": 0,
+   "e": "Talajvízmentes, száraz munkagödrök megoldása: a pallók között átszivárog a víz.",
+   "chk": "ok"
+  },
+  {
+   "s": "A berlini dúcolat acéltartóit jellemzően 4–6 m‑es osztásban helyezik el.",
+   "a": 0,
+   "e": "Sűrűn, 1,5–2,5 m‑enként helyezik el őket; sűrűbb kiosztást nagyobb terhek indokolhatnak.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a jet-oszlopok osztástávolsága 10–20 cm‑rel kisebb az átmérőnél, a fal kvázi vízzáró lehet.",
+   "a": 1,
+   "e": "Ez a nagy előnye a hagyományos berlini dúcolattal szemben.",
+   "chk": "ok"
+  },
+  {
+   "s": "Jet-grouting falnál az acéltag mérete a jet-oszlop átmérőjével arányosan tetszőlegesen növelhető.",
+   "a": 0,
+   "e": "A friss jetelt talaj sűrű folyadék: csak a fúrószárral átjárt függély és kb. 15–20 cm‑es környezete fogadja be az acéltagot.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az erősített önszilárduló zagyfalban a markolás és az acélgerendák elhelyezése után betont juttatnak a zagy helyére.",
+   "a": 0,
+   "e": "Nem kerül beton a zagy helyére: a cementtartalmú zagy maga szilárdul meg, és adja a fal vízzárását.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az önszilárduló zagy 28 napos nyomószilárdsága jellemzően 0,5–1,4 MPa.",
+   "a": 1,
+   "e": "A terhet az 1–2 m‑enként elhelyezett acélszelvények viszik; a zagy boltozódva adja át rájuk a talaj- és víznyomást.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az acél szádpallók hornyos kapcsolata miatt vízzáró fal készíthető, és ideiglenes falnál a pallók visszahúzhatók.",
+   "a": 1,
+   "e": "A szádfal tartós és ideiglenes szerkezet is lehet; tartós felhasználásnál korrózióvédelem kell: vastagabb keresztmetszet és tűzihorganyzás.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szádpallók lehajtásakor keletkező rezgések csak 2–3 m‑re hatnak el, ezért beépített területen nem kell velük foglalkozni.",
+   "a": 0,
+   "e": "A rezgések 20–30 m‑re is elhathatnak – meg kell vizsgálni, nem okoznak-e kárt a környező épületekben.",
+   "chk": "ok"
+  },
+  {
+   "s": "A vasbeton szádfalat elsősorban ideiglenes munkagödrökhöz használják, mert könnyen visszahúzható.",
+   "a": 0,
+   "e": "Tartós felhasználásra, élővizek mellett, partfalként használják. Nehéz, rosszul zár és nehezen verhető be: diesel verővel hajtják le, vízöblítéssel segítve.",
+   "chk": "ok"
+  },
+  {
+   "s": "Hézagos cölöpfalnál a cölöpköz jellemzően 20–60 cm, de legfeljebb a cölöp átmérőjének megfelelő méretű.",
+   "a": 1,
+   "e": "A vállalható hézag a talaj állékonyságától, átboltozódási képességétől függ.",
+   "chk": "ok"
+  },
+  {
+   "s": "Összemetsző cölöpfalnál minden cölöp vasalt, és a vasalt cölöpök készülnek elsőként.",
+   "a": 0,
+   "e": "Csak minden második cölöp vasalt. Előbb a nem vasalt (primer) cölöpök készülnek, majd közéjük kb. 10–12 cm átfúrással a vasaltak.",
+   "chk": "ok"
+  },
+  {
+   "s": "Hazánkban a cölöpfalak elsősorban talajvízszint feletti, nem vízzáró munkatér-határoló falként népszerűek.",
+   "a": 1,
+   "e": "Leggyakrabban CFA-technológiával készülnek; hazánkban főleg a hézagos kialakítás terjedt el.",
+   "chk": "ok"
+  },
+  {
+   "s": "A konzolos (egyéb megtámasztás nélküli) munkatér-határoló szerkezetek jellemzően csak kb. 4–6 m kiemelési mélységig állékonyak.",
+   "a": 1,
+   "e": "És csak akkor, ha közvetlenül mellettük nincs építmény. Mélyebb gödörnél egy vagy több szinten meg kell támasztani őket.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajhorgony a talajszeghez hasonlóan a teljes hosszán adja át az erőt a talajnak.",
+   "a": 0,
+   "e": "A horgony csak a befogott (injektált) szakaszon ad át erőt; a szabad szakasz csak közvetít a fej és a befogott szakasz között.",
+   "chk": "ok"
+  },
+  {
+   "s": "Helyszíni szereléssel állandó (tartós) talajhorgony is készíthető.",
+   "a": 0,
+   "e": "Helyszínen szerelve csak ideiglenes horgony készülhet; az állandó horgony üzemben készített gyártmány, teljes hosszán bordás védőcsőben.",
+   "chk": "ok"
+  },
+  {
+   "s": "A mechanikus („esernyős”) és az expandált testű horgonyt a passzív talajellenállás tartja, nem a köpenymenti nyírás.",
+   "a": 1,
+   "e": "Az injektált szakasszal befogott horgony viszont köpenymenti nyírással adja át az erőt – tömör szemcsés talajban és kemény agyagban ez a kedvező.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kábelhorgony általában nagyobb erő felvételére készül, mint a rúdhorgony.",
+   "a": 1,
+   "e": "A feszítőkábeles (pászmás) horgony az általános, nagy erőre való megoldás; a csavarbordás magrúd kisebb erőre alkalmas.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajhorgony befogott szakaszának túl kell nyúlnia az aktív csúszólapon.",
+   "a": 1,
+   "e": "Különben a horgony a megcsúszó talajtömeggel együtt mozogna.",
+   "chk": "ok"
+  },
+  {
+   "s": "Hazánkban a fúrt, injektált talajhorgonyok jellemzően végleges, az építmény élettartamára szóló szerkezetek.",
+   "a": 0,
+   "e": "Szinte mindig ideiglenesek, legfeljebb 2 éves élettartamra. Az állandó horgony szigorúbb korrózióvédelmet, ellenőrizhetőséget és utánfeszíthetőséget kíván.",
+   "chk": "ok"
+  },
+  {
+   "s": "A legrövidebb talajhorgony kb. 8 m hosszú, mert a szabad és a befogott szakasz is legalább 4 m.",
+   "a": 1,
+   "e": "Jellemző hajlás 15–30°, hossz legfeljebb 25–30 m, befogási hossz 4–9 m, 3–7 pászma.",
+   "chk": "ok"
+  },
+  {
+   "s": "A horgonyokat a szilárdulás után a tervezett igénybevétel 120–130%‑ára feszítik elő.",
+   "a": 0,
+   "e": "Szilárdulás (8–12 nap) után a tervezett igénybevétel 80–90%‑ára feszítik elő, és minden horgonyról próbaterhelési jegyzőkönyv készül.",
+   "chk": "ok"
+  },
+  {
+   "s": "Passzív hátrahorgonyzásnál a feszítőerő hiánya miatt a fal mozgásai nagyobbak, jellemzően néhány centiméteresek.",
+   "a": 1,
+   "e": "A falat egy, a megtámasztott talajtömeg mögött kellő távolságban lévő szerkezethez (falhoz, cölöpsorhoz) kötik.",
+   "chk": "ok"
+  },
+  {
+   "s": "10–15 m‑nél hosszabb acél csőtámaszoknál a hőtágulásból eredő tengelyirányú nyomóerők már meghatározók.",
+   "a": 1,
+   "e": "A dúcelemet ezekre is méretezni kell; a csövek jellemzően S235–S355 acélból, 30–150 cm átmérővel készülnek.",
+   "chk": "ok"
+  },
+  {
+   "s": "Top-down építésnél a talajkiemelés a már elkészült támaszfödém felett, szabad ég alatt történik.",
+   "a": 0,
+   "e": "A kiemelés a támaszfödém alatt, szűk térben folyik – a szellőzést és a világítást biztosítani kell.",
+   "chk": "ok"
+  },
+  {
+   "s": "A top-down (milánói) módszernél a födémek zsaluállványzat nélkül, a talajra fektetve épülhetnek.",
+   "a": 1,
+   "e": "További előny a födémtámaszok nagy merevsége és a rövidebb építési idő.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajszegek szükséges hossza jellemzően a gödörmélység 0,1–0,3-szorosa.",
+   "a": 0,
+   "e": "A H mélységű gödörnél a szegek hossza a talajtól függően 0,6–1,2·H; a raszter jellemzően 0,5–1,0 (1,5) m.",
+   "chk": "ok"
+  },
+  {
+   "s": "Talajszegezésnél a gödröt a talaj állékonyságától függően 90–180 cm‑es függőleges szakaszokban mélyítik.",
+   "a": 1,
+   "e": "Minden lépcsőben: szegek, betonacél háló, lőttbeton – majd a következő szakasz kiemelése.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajszegezés puha, plasztikus agyagban és szerves talajban is jól alkalmazható.",
+   "a": 0,
+   "e": "Nem alkalmazható puha, plasztikus agyagban, szerves talajban, törmelékes feltöltésben és görgeteges talajban.",
+   "chk": "ok"
+  },
+  {
+   "s": "A fagyasztott fal folyékony nitrogénnel gyorsabban elkészül, mint sólés hűtéssel.",
+   "a": 1,
+   "e": "Nitrogénnel (−196 °C) kb. 1–3 hét, sólével (kb. −30 °C) kb. 4–8 hét – a nitrogén viszont drága, ezért gyakran sólével tartják fenn a falat.",
+   "chk": "ok"
+  }
  ]
 }

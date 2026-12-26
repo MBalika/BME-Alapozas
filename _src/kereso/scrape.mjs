@@ -2,7 +2,8 @@
 // Minden állomás-app KÉSZ (épített) index.html / en.html oldalát megnyitja fej nélküli böngészőben, és kigyűjti:
 //   - a fogalomtár kártyáit (fogalom, meghatározás, témakör, "Ugrás a fejezethez" horgony),
 //   - a fejezeteket és alfejezeteket (azonosítós szakaszok és címsorok),
-//   - az animációs videók kártyáit.
+//   - az animációs videók kártyáit,
+//   - az igaz/hamis állításokat a helyes válasszal és a magyarázattal (a „Napi 10 kérdés” ebből dolgozik: _src/napi10).
 // Használat:  node scrape.mjs <a repók közös szülőmappája>   (pl. node scrape.mjs /home/claude)
 //   A repók mappaneve a REPOS táblában áll; kimenet: adat/<app>.<hu|en>.json
 // Előfeltétel: playwright (npm i playwright, vagy globálisan telepítve) és egy Chrome/Chromium.
@@ -148,6 +149,37 @@ function pageFn() {
   return out;
 }
 
+async function tfFn() {
+  const KEEP = new Set(['SUB', 'SUP', 'I', 'EM', 'B', 'STRONG']);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function html(el, skip) {
+    let o = '';
+    (function walk(n) { for (const c of n.childNodes) { if (c.nodeType === 3) o += esc(c.nodeValue.replace(/[\u00AD\u2060\u200B]/g, '').replace(/[\u00A0\u202F]/g, ' ')); else if (c.nodeType === 1) { if (skip && c.matches(skip)) continue; if (c.tagName === 'BR') { o += ' '; continue; } const k = KEEP.has(c.tagName) ? c.tagName.toLowerCase() : ''; if (k) o += '<' + k + '>'; walk(c); if (k) o += '</' + k + '>'; } } })(el);
+    return o.replace(/\s+/g, ' ').trim();
+  }
+  let items = [];
+  for (const c of ['.tf2-item', '.tf-item', '.tf']) { const q = Array.from(document.querySelectorAll(c)); if (q.length >= 20) { items = q; break; } }
+  const out = [];
+  for (const it of items) {
+    const st = it.querySelector('.s, .st, .tf-s'), btns = Array.from(it.querySelectorAll('button'));
+    if (!st || btns.length !== 2) continue;
+    const s = html(st, '.n, .no');
+    if (!btns[0].disabled) { btns[0].click(); await new Promise(r => setTimeout(r, 30)); }
+    // helyes válasz: a „right” osztályú gomb; ha nincs ilyen jelölés, az elem „ok” osztálya (az „Igaz”-ra kattintottunk)
+    let ri = btns.findIndex(b => b.classList.contains('right'));
+    if (ri < 0) ri = it.classList.contains('ok') ? 0 : 1;
+    const ex = it.querySelector('.e, .fb, .tf-x');
+    let e = ex ? html(ex) : '';
+    // ellenőrzés: a magyarázat elején álló ítélet (ha van) egyezzen a kiolvasott válasszal
+    const head = e.replace(/<[^>]+>/g, '').slice(0, 60).toLowerCase(), says = /\b(hamis|false)\b/.test(head) ? 1 : /\b(igaz|true)\b/.test(head) ? 0 : -1;
+    const chk = says < 0 ? '' : (says === ri ? 'ok' : 'ELTÉR');
+    // a magyarázat elejéről lekerül az ítélet („Igaz.”, „✓ Helyes.”, „Nem egészen. Hamis.”, „Az állítás igaz.”)
+    e = e.replace(/^(\s*<b>[^<]*<\/b>\s*)+/, '').replace(/^[^<.]{0,30}<b>\s*(igaz|hamis|true|false)\s*<\/b>\s*\.\s*/i, '').trim();
+    out.push({ s, a: ri === 0 ? 1 : 0, e, chk });
+  }
+  return out;
+}
+
 const browser = await chromium.launch({ executablePath: fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined, args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
@@ -171,8 +203,13 @@ for (const [app, repo] of Object.entries(REPOS)) {
       if (has) { await p.waitForTimeout(1500); break; }
     }
     const data = await p.evaluate(pageFn);
+    for (const id of ['igazhamis', 'tt-igazhamis', 'teszt-02']) {
+      const has = await p.evaluate((id) => { const e = document.getElementById(id); if (!e) return false; location.hash = '#' + id; return true; }, id);
+      if (has) { await p.waitForTimeout(1200); break; }
+    }
+    data.tf = await p.evaluate(tfFn);
     fs.writeFileSync(path.join(here, 'adat', `${app}.${lang}.json`), JSON.stringify(data, null, 1));
-    console.log(app, lang, 'fogalom', data.gloss.length, 'szakasz', data.secs.length, 'video', data.vids.length, '| lang=' + data.lang);
+    console.log(app, lang, 'fogalom', data.gloss.length, 'szakasz', data.secs.length, 'video', data.vids.length, 'igaz/hamis', data.tf.length, '(igaz: ' + data.tf.filter(x => x.a === 1).length + ', ítélettel egyeztetve: ' + data.tf.filter(x => x.chk === 'ok').length + ', eltér: ' + data.tf.filter(x => x.chk === 'ELTÉR').length + ') | lang=' + data.lang);
     await p.close();
   }
 }

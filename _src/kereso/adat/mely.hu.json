@@ -866,5 +866,247 @@
    "dur": "2:50",
    "a": "kut"
   }
+ ],
+ "tf": [
+  {
+   "s": "A mélyalap nemcsak az alsó támaszkodó felületén (talpán), hanem az oldalán, a köpenyén is képes terhet átadni a talajnak.",
+   "a": 1,
+   "e": "Ezért teherközvetítő elem: a teherbírás a talp- (csúcs-) és a köpenymenti ellenállásból adódik össze.",
+   "chk": "ok"
+  },
+  {
+   "s": "Vegyes (kombinált) cölöpnél a csúcs‑ és a köpenymenti ellenállás egyaránt 33–66 % között részesedik a teherbírásból.",
+   "a": 1,
+   "e": "Ha egyik sem éri el a 2/3‑ot, a cölöp vegyes működésű.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a teherbírás legalább 2/3‑át a köpenymenti ellenállás adja, álló cölöpről beszélünk.",
+   "a": 0,
+   "e": "Ez a lebegő cölöp. Álló cölöpnél a teherbírás legalább 2/3‑a csúcsellenállás: a cölöp egy sokkal jobb teherbírású rétegbe „áll bele”.",
+   "chk": "ok"
+  },
+  {
+   "s": "Felúszás elleni lehorgonyzásnál – például mélygarázsoknál, tartályoknál – a cölöp húzott elemként dolgozik.",
+   "a": 1,
+   "e": "Húzottá válhat a cölöp akkor is, ha egy cölöpcsoport nagy külpontos terhet kap.",
+   "chk": "ok"
+  },
+  {
+   "s": "Húzott cölöpnél a terhet a talp és a köpeny együtt adja át a talajnak.",
+   "a": 0,
+   "e": "Húzott cölöpnél csak a köpeny dolgozik, a nyomott esethez képest ellentétes irányban.",
+   "chk": "ok"
+  },
+  {
+   "s": "A 80 cm‑nél nagyobb átmérőjű cölöpök jellemzően talajkiszorításos technológiával, előregyártva készülnek.",
+   "a": 0,
+   "e": "A nagyátmérőjű cölöpök kizárólag talajhelyettesítéses technológiával készülnek.",
+   "chk": "ok"
+  },
+  {
+   "s": "Hidak mederpilléreinél a kimosás veszélye miatt a síkalap a legbiztonságosabb megoldás.",
+   "a": 0,
+   "e": "Épp fordítva: a kimosás, kiüregelés veszélye a mélyalapozás egyik tipikus oka – akárcsak az elcsúszás veszélye vagy a síkalappal meg nem engedhető süllyedés.",
+   "chk": "ok"
+  },
+  {
+   "s": "Talajhelyettesítéses cölöp minden esetben helyben készül.",
+   "a": 1,
+   "e": "A talajt kiemeljük (kifúrjuk), és a keletkező üreget kitöltjük; közben a környező talaj kissé fellazulhat.",
+   "chk": "ok"
+  },
+  {
+   "s": "Előregyártott, talajba juttatott cölöpnél a kiszorítás a talp‑ és a köpenymenti ellenállást is növeli.",
+   "a": 1,
+   "e": "Helyben készülő csavart cölöpnél elsősorban a köpenymenti ellenállás nő.",
+   "chk": "ok"
+  },
+  {
+   "s": "A helyben készülő csavart cölöp fúrás közben felhozza a talajt, ezért sok furadékot kell elszállítani.",
+   "a": 0,
+   "e": "A kiszorító fúrófej széttolja és tömöríti a talajt, a felszínre csak csekély furatanyag kerül.",
+   "chk": "ok"
+  },
+  {
+   "s": "A cölöpverés kemény agyagban és nagy tömbös feltöltésben is gond nélkül alkalmazható.",
+   "a": 0,
+   "e": "Kőzetben, sziklás talajban, kemény (köves) agyagban, erősen cementálódott talajban és nagyobb tömbös feltöltésben csak korlátozottan alkalmazható – akár egy vékony ilyen betelepülés is megakadályozhatja.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajcsavarok jellemzően 10–15 m hosszúak, és nagy terhű hidak alapozására valók.",
+   "a": 0,
+   "e": "Jellemzően legfeljebb 2–4 m hosszúak, és csak kisebb teherbírás érhető el velük: könnyűszerkezetes családi házakhoz, melléképületekhez, kisebb ideiglenes szerkezetekhez, világítóoszlopokhoz, táblákhoz valók.",
+   "chk": "ok"
+  },
+  {
+   "s": "Vibrálásnál a rezgésszámot a talaj önrezgésszámához igazítva a talaj ellenállása ideiglenesen minimálisra csökkenthető.",
+   "a": 1,
+   "e": "A vibrálás a legtöbb talajtípus esetén alkalmazható, és kisebb zajhatással jár, mint a verés; a zajt árnyékolással próbálják csökkenteni.",
+   "chk": "ok"
+  },
+  {
+   "s": "A Franki-cölöp talpán döngöléssel kiszélesedő betontalpat, „hagymát” alakítanak ki.",
+   "a": 1,
+   "e": "A tömörített betontalp jelentősen megnöveli a teherbírást (2000–3000 kN is elérhető).",
+   "chk": "ok"
+  },
+  {
+   "s": "A furat talpán maradt fellazult, leülepedett vagy beomlott talaj jelentősen csökkentheti a cölöp csúcsellenállását.",
+   "a": 1,
+   "e": "Ezért betonozás előtt a cölöptalpat meg kell tisztítani.",
+   "chk": "ok"
+  },
+  {
+   "s": "A Franki-cölöp béléscsövét a cső tetejére mért kalapácsütésekkel verik le.",
+   "a": 0,
+   "e": "A csőbe töltött kb. 1 m‑es száraz betondugót döngölik egy 3 t‑ás ejtőkossal, és a beton a súrlódás révén magával húzza a csövet.",
+   "chk": "ok"
+  },
+  {
+   "s": "A rövid spirált elsősorban szemcsés, a dobfúrót elsősorban kötött talajban használják.",
+   "a": 0,
+   "e": "Fordítva: a rövid spirál elsősorban kötött, a dobfúró elsősorban szemcsés talajhoz való; a markoló és a folyamatos spirál bármely talajban dolgozik.",
+   "chk": "ok"
+  },
+  {
+   "s": "A CFA‑cölöp betonját a furatba juttatás után alaposan vibrálni kell.",
+   "a": 0,
+   "e": "Nem kell vibrálni: a folyós konzisztencia és a nyomás alatti bedolgozás biztosítja az öntömörödést.",
+   "chk": "ok"
+  },
+  {
+   "s": "CFA-cölöpnél a furat falát a spirálon maradó talajdugó támasztja meg, külön megtámasztás nem kell.",
+   "a": 1,
+   "e": "Ez a folyamatos spirál egyik legnagyobb előnye.",
+   "chk": "ok"
+  },
+  {
+   "s": "CFA-cölöpnél a vasalási armatúrát a már bebetonozott, friss cölöpbetonba nyomják bele.",
+   "a": 1,
+   "e": "Ezért a cölöpöt általában a munkaszintig felbetonozzák.",
+   "chk": "ok"
+  },
+  {
+   "s": "Béléscsöves fúrásnál talajvíz alatt a furatban pótolni kell a kiemelt vizet, különben a talpon betörhet a talajvíz.",
+   "a": 1,
+   "e": "A magasabb külső vízszint a furat talpán betörő vízzel megbontaná a talajt.",
+   "chk": "ok"
+  },
+  {
+   "s": "A CFA‑cölöp jellemző hossza 30–50 m.",
+   "a": 0,
+   "e": "Legfeljebb 22–24 m hosszú, átmérője 40–120 cm.",
+   "chk": "ok"
+  },
+  {
+   "s": "Szemcsés talajban a béléscső a földkiemelés után, attól lemaradva halad lefelé.",
+   "a": 0,
+   "e": "A béléscsőnek általában – szemcsés talajban feltétlenül – a földkiemelés előtt kell járnia.",
+   "chk": "ok"
+  },
+  {
+   "s": "Bentonitzagyos cölöpnél a betont felülről, szabadon ejtve juttatják a zaggyal teli furatba.",
+   "a": 0,
+   "e": "A betonozás kontraktorcsővel, alulról felfelé történik, a beton kiszorítja a zagyot.",
+   "chk": "ok"
+  },
+  {
+   "s": "Kötött talajban, elsősorban talajvíz felett, nem túl hosszú (kb. 8–10 m‑es) furat megtámasztás nélkül is készülhet, de rögtön ki kell betonozni.",
+   "a": 1,
+   "e": "5–6 m mélységig az ilyen alapot markolt tömbalapnak, kútalapnak is nevezik.",
+   "chk": "ok"
+  },
+  {
+   "s": "A fúrt mikrocölöp törzsátmérője 400–600 mm.",
+   "a": 0,
+   "e": "Fúrt mikrocölöp: legfeljebb 250–300 mm; vert mikrocölöp: legfeljebb 150 mm.",
+   "chk": "ok"
+  },
+  {
+   "s": "Mikrocölöpnél a kihajlást külön vizsgálni kell, ha a talajréteg drénezetlen nyírószilárdsága 10 kPa‑nál kisebb.",
+   "a": 1,
+   "e": "A kis átmérő miatt puha talajban a karcsú cölöp kihajolhat.",
+   "chk": "ok"
+  },
+  {
+   "s": "Mikrocölöp teherbírásának számításakor a talpellenállást figyelmen kívül hagyjuk.",
+   "a": 1,
+   "e": "A palástellenállást a készítés módja határozza meg, ezért próbaterhelés indokolt.",
+   "chk": "ok"
+  },
+  {
+   "s": "Jet-groutingnál a cementszuszpenziót 5–6 bar nyomással juttatják a talajba.",
+   "a": 0,
+   "e": "Az injektálási nyomás 350–400 bar; az 5–6 bar a levegős dupla jet levegőburkának nyomása.",
+   "chk": "ok"
+  },
+  {
+   "s": "A résfal réstábláját egyszerre akár 30 m hosszan is ki lehet emelni.",
+   "a": 0,
+   "e": "Egy egyszerre elkészített réstábla jellemzően 2,8–6,5 (8) m hosszú – ezt a résállékonyság szabja meg.",
+   "chk": "ok"
+  },
+  {
+   "s": "Jet-groutingnál agyagban kisebb, kavicsban jóval nagyobb átmérőjű oszlop alakul ki.",
+   "a": 1,
+   "e": "Szimpla jetnél agyagban 50–70 cm, homokban 80–100 cm – durva szemcsés talajban ennél is nagyobb.",
+   "chk": "ok"
+  },
+  {
+   "s": "Réseléskor a zagyszintnek mindig legalább 1,0–1,5 m‑rel a talajvízszint felett kell lennie.",
+   "a": 1,
+   "e": "A zagynyomásnak a víznyomással és a földnyomással egyensúlyt kell tartania.",
+   "chk": "ok"
+  },
+  {
+   "s": "A résvezető gerenda egyebek mellett megvezeti a réselőszerszámot, és kitűzési alapbázis is.",
+   "a": 1,
+   "e": "Védi a rés peremét, megtámasztja a laza felső talajt, és megakadályozza a zagy elszivárgását.",
+   "chk": "ok"
+  },
+  {
+   "s": "A réseléshez használt bentonitzagy sűrűsége kb. 1,8–2,0 g/cm³.",
+   "a": 0,
+   "e": "A zagy sűrűsége ρ = 1,03–1,12 g/cm³; csak aktivált „Na” bentonit használható.",
+   "chk": "ok"
+  },
+  {
+   "s": "Véges hosszú résnél a földnyomás a mélységgel lineárisan nő, ezért mindig a teljes Rankine-féle nyomás a mértékadó.",
+   "a": 0,
+   "e": "A rés két vége felé boltozódás alakul ki (silóhatás), a földnyomás egy határértékhez tart – erre szolgál például a Schneebeli-féle képlet.",
+   "chk": "ok"
+  },
+  {
+   "s": "A réstábla betonozását ráérünk a réselés után egy-két nappal elkezdeni.",
+   "a": 0,
+   "e": "A betonozást mielőbb, legkésőbb 4–5 órán belül meg kell kezdeni, előtte aljtisztítással.",
+   "chk": "ok"
+  },
+  {
+   "s": "A résfal felső, kb. 30–50 cm‑es, zaggyal keveredett betonrészét el kell bontani.",
+   "a": 1,
+   "e": "Ezt a részt visszavésik, és újra betonozzák.",
+   "chk": "ok"
+  },
+  {
+   "s": "Kőzetben vagy nagyon kemény agyagban résfal csak hydrofraise-zel készíthető; hazánkban a 4‑es metró építésénél alkalmazták.",
+   "a": 1,
+   "e": "A Fővám téren 48,3 m, a Szent Gellért téren 40 m mély résfal készült így.",
+   "chk": "ok"
+  },
+  {
+   "s": "A keszonban a vizet levegő-túlnyomással szorították ki, legfeljebb kb. 3,2–3,5 bar túlnyomással.",
+   "a": 1,
+   "e": "Az emberek és az anyagok külön légzsilipen át jutottak le és fel – nagyon veszélyes, egészségkárosító munka volt.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kútalapot hidraulikus sajtókkal nyomják le a talajba.",
+   "a": 0,
+   "e": "A köpenyfal a saját súlyánál fogva süllyed, miközben belül egy „csipegető” markoló kiszedi a földet.",
+   "chk": "ok"
+  }
  ]
 }

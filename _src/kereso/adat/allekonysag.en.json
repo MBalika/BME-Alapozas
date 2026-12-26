@@ -624,5 +624,247 @@
    "dur": "2:43",
    "a": "videok"
   }
+ ],
+ "tf": [
+  {
+   "s": "The stability of a shallow foundation must be verified for four separate limit states.",
+   "a": 1,
+   "e": "Sliding, overturning, uplift and overall stability – each one separately.",
+   "chk": ""
+  },
+  {
+   "s": "Sliding is an EQU limit state.",
+   "a": 0,
+   "e": "GEO: it is resisted by the shear strength of the ground.",
+   "chk": ""
+  },
+  {
+   "s": "For sliding, H<sub>d</sub> must also include the active earth pressure transferred to the footing.",
+   "a": 1,
+   "e": "H<sub>d</sub> also includes the active earth pressure transferred to the footing.",
+   "chk": ""
+  },
+  {
+   "s": "For a smooth precast footing δ = φ′<sub>cv;k</sub>.",
+   "a": 0,
+   "e": "For a smooth precast footing δ = ⅔·φ′<sub>cv;k</sub>.",
+   "chk": ""
+  },
+  {
+   "s": "For drained sliding, the effective cohesion should generally be ignored.",
+   "a": 1,
+   "e": "The adhesion depends strongly on the water content and the consistency.",
+   "chk": ""
+  },
+  {
+   "s": "In the undrained case R<sub>d</sub> may be at most 0.4·V<sub>d</sub>.",
+   "a": 1,
+   "e": "A gap may open, and water or air may get under the footing.",
+   "chk": ""
+  },
+  {
+   "s": "The full passive earth resistance develops at small displacements already.",
+   "a": 0,
+   "e": "It needs significant compression – this is why only one half to two thirds may be counted.",
+   "chk": ""
+  },
+  {
+   "s": "A later utility trench may remove the passive resistance in front of the footing.",
+   "a": 1,
+   "e": "This is why it is only counted on if it is certain to remain.",
+   "chk": ""
+  },
+  {
+   "s": "On cohesive soil it is enough to verify sliding for the long‑term, drained state.",
+   "a": 0,
+   "e": "It has to be checked for the short‑term undrained (c<sub>u</sub>) and the long‑term drained (φ′) state – the less favourable of the two governs.",
+   "chk": ""
+  },
+  {
+   "s": "A shear key always improves the safety against sliding.",
+   "a": 0,
+   "e": "With a shallow key, if the active pressure on it is also counted, the safety may even get worse – it helps most in strong soil and with a smooth base.",
+   "chk": ""
+  },
+  {
+   "s": "The overturning verification is M<sub>dst;d</sub> ≤ M<sub>stb;d</sub>.",
+   "a": 1,
+   "e": "Both are calculated from the design values of the actions.",
+   "chk": ""
+  },
+  {
+   "s": "In EQU the factor on a stabilising permanent load is 0.9.",
+   "a": 1,
+   "e": "γ<sub>G;stb</sub> = 0.9, γ<sub>G;dst</sub> = 1.1.",
+   "chk": ""
+  },
+  {
+   "s": "On sound rock the moments are taken about a point B/10 from the toe.",
+   "a": 0,
+   "e": "On rock about the toe; B/10 applies to a footing on soil.",
+   "chk": ""
+  },
+  {
+   "s": "If e ≤ B/6 the whole base is in compression.",
+   "a": 1,
+   "e": "The resultant passes through the base within the kern.",
+   "chk": ""
+  },
+  {
+   "s": "At e = B/3 half of the base lifts off.",
+   "a": 1,
+   "e": "The compressed length is 3·(B/2 − e) = B/2.",
+   "chk": ""
+  },
+  {
+   "s": "According to EC7, even if e &gt; B/3 we may build without precautions if the bearing resistance is adequate.",
+   "a": 0,
+   "e": "If e &gt; B/3 (circle: 0.6·r) special precautions are needed.",
+   "chk": ""
+  },
+  {
+   "s": "According to DA‑2*, the eccentricity is calculated from the design actions.",
+   "a": 0,
+   "e": "From the characteristic actions; the factors do not change it.",
+   "chk": ""
+  },
+  {
+   "s": "Earlier Hungarian practice required e ≤ B/6.",
+   "a": 1,
+   "e": "The resultant had to stay within the kern.",
+   "chk": ""
+  },
+  {
+   "s": "The duration of the overturning action does not matter: permanent earth pressure and a short gust of wind are judged in the same way.",
+   "a": 0,
+   "e": "In a gust of wind the base lifts off temporarily and then sits back; under a permanent eccentric load the footing may gradually tilt. The guideline for wind turbines does not allow any gap at all under quasi-permanent load.",
+   "chk": ""
+  },
+  {
+   "s": "For a circular footing the radius of the kern is r/4.",
+   "a": 1,
+   "e": "If e ≤ r/4 the whole base is in compression; special precautions are needed only above e &gt; 0.6·r.",
+   "chk": ""
+  },
+  {
+   "s": "In UPL the factor on the uplift force is 1.1.",
+   "a": 0,
+   "e": "1.00 – 1.1 is the EQU value.",
+   "chk": ""
+  },
+  {
+   "s": "When checking uplift, the parked cars may be counted as a stabilising load.",
+   "a": 0,
+   "e": "Favourable variable load: γ<sub>Q;stb</sub> = 0.",
+   "chk": ""
+  },
+  {
+   "s": "Without R<sub>d</sub>, the global factor of safety against uplift is only 1.11.",
+   "a": 1,
+   "e": "1.0 / 0.9 = 1.11.",
+   "chk": ""
+  },
+  {
+   "s": "In the uplift check, the groundwater level may be treated as a geometrical datum, with a safety margin.",
+   "a": 1,
+   "e": "The design value is the characteristic level + a margin (the standard also allows factoring the water pressure).",
+   "chk": ""
+  },
+  {
+   "s": "When the base slab is extended, no uplift force acts on the projecting part.",
+   "a": 0,
+   "e": "The uplift force acts on the whole slab – but the soil resting on the projection adds load.",
+   "chk": ""
+  },
+  {
+   "s": "Lowering the groundwater is only acceptable with a reliable, monitored system.",
+   "a": 1,
+   "e": "The pump may stop, the filter may clog – then the full uplift force returns.",
+   "chk": ""
+  },
+  {
+   "s": "It is enough to verify uplift for the completed structure, because the state during construction is always more favourable.",
+   "a": 0,
+   "e": "The state during construction is often the less favourable one: there is no slab or cover yet. This is why about 60 000 m³ of water was let into the Kossuth Square excavation in 2013.",
+   "chk": ""
+  },
+  {
+   "s": "A 30×15 m box, 6 m deep, under 5 m of water pressure gets an uplift force of about 22 500 kN.",
+   "a": 1,
+   "e": "450 m² · 5 m · 10 kN/m³.",
+   "chk": ""
+  },
+  {
+   "s": "Overall stability only has to be checked for pile foundations.",
+   "a": 0,
+   "e": "For shallow foundations too: near a slope, a pit, a bank or a cavity.",
+   "chk": ""
+  },
+  {
+   "s": "Loss of stability is often triggered by the combined load of several footings.",
+   "a": 1,
+   "e": "It is rarely caused by a single footing.",
+   "chk": ""
+  },
+  {
+   "s": "In a slip surface analysis it is enough to check a single slip surface chosen in advance.",
+   "a": 0,
+   "e": "The most unfavourable slip surface has to be found – in the 2D figure the colour of the trial circle centres shows the safety on each circle.",
+   "chk": ""
+  },
+  {
+   "s": "Even in layered soil the circular slip surface always governs.",
+   "a": 0,
+   "e": "Along a weak layer, a non-circular slip surface may govern.",
+   "chk": ""
+  },
+  {
+   "s": "In DA‑3 the factor on a variable load is 1.3.",
+   "a": 1,
+   "e": "γ<sub>G</sub> = 1.0, γ<sub>Q</sub> = 1.3.",
+   "chk": ""
+  },
+  {
+   "s": "The partial factor for friction divides the angle φ′ itself.",
+   "a": 0,
+   "e": "It divides the value of tan φ′.",
+   "chk": ""
+  },
+  {
+   "s": "The water conditions usually govern the stability of slopes.",
+   "a": 1,
+   "e": "Pore water pressure reduces the friction on the slip surface.",
+   "chk": ""
+  },
+  {
+   "s": "If the bearing resistance check is satisfied, overall stability is guaranteed.",
+   "a": 0,
+   "e": "The bearing resistance may be adequate while the slope is not.",
+   "chk": ""
+  },
+  {
+   "s": "According to the Hungarian National Annex, design approach DA‑2* is used for shallow foundations.",
+   "a": 1,
+   "e": "DA‑2* (A1 + M1 + R2) for bearing resistance and sliding; DA‑3 for overall stability.",
+   "chk": ""
+  },
+  {
+   "s": "In DA‑3 the partial factor divides the resistance, and the strength parameters of the ground are unchanged.",
+   "a": 0,
+   "e": "The other way round: tan φ′ and c′ are divided (M2), and the resistance factor (R3) is 1.0.",
+   "chk": ""
+  },
+  {
+   "s": "The EQU, UPL and HYD limit states work with their own set of partial factors.",
+   "a": 1,
+   "e": "Independently of the design approach (EN 1997-1, Annex A).",
+   "chk": ""
+  },
+  {
+   "s": "In the new Eurocode 7 the 0.4·V<sub>d</sub> limit for undrained sliding is dropped.",
+   "a": 0,
+   "e": "The limit remains, and the factors for sliding and bearing resistance do not change numerically either (1.1 and 1.4). What is new is that toppling and overturning (rotational ground failure) are checked separately.",
+   "chk": ""
+  }
  ]
 }

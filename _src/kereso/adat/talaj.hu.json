@@ -738,5 +738,307 @@
    "dur": "2:00",
    "a": "videotar"
   }
+ ],
+ "tf": [
+  {
+   "s": "A talajfelderítés célja, hogy a tervezett építményhez megbízható geotechnikai alapadatokat – talaj- és talajvíz-viszonyokat – szolgáltasson.",
+   "a": 1,
+   "e": "A talajfelderítés a geotechnikai tervezés első lépése: az adatgyűjtés és a talajfeltárás eredményét a talajvizsgálati jelentés foglalja össze.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajfelderítés költsége jellemzően összemérhető azzal, amibe egy fel nem derített talajprobléma utólagos kezelése kerül.",
+   "a": 0,
+   "e": "A felderítés költsége ennek csak töredéke: egy utólagos cölöpözés vagy injektálás a sokszorosába kerülhet.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajfelderítés két fázisa az adatgyűjtés és a talajfeltárás; a feltárási terv az adatgyűjtés eredményei alapján készül.",
+   "a": 1,
+   "e": "Előbb a helyszínt és a meglévő adatokat ismerjük meg, és ebből döntjük el, hány feltárás, milyen mélységgel és milyen módszerrel készüljön.",
+   "chk": "ok"
+  },
+  {
+   "s": "Talajfelderítés csak nagy épületeknél szükséges; családi háznál elég a szomszédok tapasztalata.",
+   "a": 0,
+   "e": "Minden tervezett építményhez kell: családi háznál is legalább 2–3 feltárás javasolt, a szomszédok információi ezt csak kiegészítik.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a környék több épületén hasonló repedések látszanak, az talajeredetű figyelmeztetés a tervezett építményre nézve, és dokumentálni kell.",
+   "a": 1,
+   "e": "A repedések jellege árulkodó: térfogatváltozó agyag, roskadékony vagy szerves talaj és feltöltés egyaránt okozhatja őket.",
+   "chk": "ok"
+  },
+  {
+   "s": "A lejtőn egy irányba dőlő fák a szél hatását mutatják, geotechnikai szempontból nincs jelentőségük.",
+   "a": 0,
+   "e": "A ferde törzs a gyökérzónával együtt mozgó talajt, a felszín lassú csúszását jelezheti – ilyenkor a lejtőállékonyságot vizsgálni kell.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szomszéd ásott kútjában a talajvízszint közvetlenül mérhető, a kútgyűrűk elszíneződéséből pedig a maximális vízállás is becsülhető.",
+   "a": 1,
+   "e": "Az ásott kút értékes információforrás; a tulajdonossal érdemes a vízszint ingadozásáról is beszélni.",
+   "chk": "ok"
+  },
+  {
+   "s": "A pince- és bányakataszter ellenőrzésére csak ismert bányavidéken van szükség.",
+   "a": 0,
+   "e": "Magyarországon számos helyen fordul elő aláüregelés, és az üregek jelentős része dokumentálatlan – a kataszter ellenőrzése minden tervezésnél ajánlott.",
+   "chk": "ok"
+  },
+  {
+   "s": "A fedett földtani térkép a negyedidőszaki takaró alatti, harmadidőszaki alapkőzetet ábrázolja.",
+   "a": 0,
+   "e": "Ezt a fedetlen térkép mutatja. A fedett térkép a felszíni, negyedidőszaki (holocén és pleisztocén) képződményeket ábrázolja.",
+   "chk": "ok"
+  },
+  {
+   "s": "Magyarországon – ha nincs több szint pince – jellemzően a negyedidőszaki (holocén és pleisztocén) rétegekre alapozunk.",
+   "a": 1,
+   "e": "Ezért a fedett földtani térképből már a feltárás előtt becsülhető a tervezett alapozási mélységben várható rétegsor.",
+   "chk": "ok"
+  },
+  {
+   "s": "A Geotechnikai Adattár korábbi szakvéleményei és feltárási adatai digitálisan, ingyenesen elérhetők, és jelentős részük 1990 előtti.",
+   "a": 1,
+   "e": "Az adattári fúrások a környék rétegződéséről már a saját feltárás előtt sokat elárulnak.",
+   "chk": "ok"
+  },
+  {
+   "s": "A Budapest Építéshidrológiai Atlasz a talajvíz szulfáttartalmát ábrázolja.",
+   "a": 0,
+   "e": "Az atlasz a becsült maximális talajvízszint izovonalait (Balti szinten) és a megfigyelőkutak helyét mutatja; a szulfáttartalom a morfológiai térképen szerepel.",
+   "chk": "ok"
+  },
+  {
+   "s": "A közvetett módszereket a fúrásokból nyert laboratóriumi adatokkal kell kalibrálni: a fúrásokat nem helyettesítik, csak kiegészítik.",
+   "a": 1,
+   "e": "Gyors, folyamatos adatot adnak, de mintavétel nélkül a talaj tulajdonságaira csak következtetnek.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a helyszínen elegendő CPT-szondázás készül, közvetlen feltárásra már nincs szükség.",
+   "a": 0,
+   "e": "Minden helyszínen legalább egy közvetlen – fúrásos vagy nyílt – feltárás és laboratóriumi mintavétel szükséges.",
+   "chk": "ok"
+  },
+  {
+   "s": "Kézi fúrást ott alkalmazunk, ahová nagyobb géppel nem lehet bejutni, vagy ahol a kevés, sekély fúrás miatt nem gazdaságos a gépet felvonultatni.",
+   "a": 1,
+   "e": "Tipikus mélysége 5–6 m (legfeljebb 8–10 m); családi házak és kisebb csarnokok vizsgálatánál gyakori.",
+   "chk": "ok"
+  },
+  {
+   "s": "Kézi fúrással megbízható zavartalan minta vehető, és a furat védőcsövezhető is.",
+   "a": 0,
+   "e": "A kézi fúrás zavart (3–4. osztályú) mintát ad, és védőcsövezésre alkalmatlan.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az üreges csőspirál egyben köpenycsőként is működik, belsejében független magmintavevő mozgatható.",
+   "a": 1,
+   "e": "Így a furat folyamatosan védett marad, és a mintavétel a változatlan köpenycsövön keresztül történik.",
+   "chk": "ok"
+  },
+  {
+   "s": "A GEOBOR S triplafalú mintavevővel lágy talajban és kemény kőzetben is A kategóriájú, 1–2. osztályú minta nyerhető.",
+   "a": 1,
+   "e": "A fúrócső egyben védőcső, a mag PVC‑csőbe kerül, így az öblítőközeg alig érintkezik a talajjal. Drága, nagyobb gépi hátteret igényel.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kutatógödör a talajvízszint alatt is gond nélkül mélyíthető.",
+   "a": 0,
+   "e": "A kutatógödör csak a talajvízszintig alkalmazható, nagyobb mélységben dúcolás vagy rézsűs kiemelés kell.",
+   "chk": "ok"
+  },
+  {
+   "s": "A kutatógödröt célszerű a tervezett alap helyére tenni, hogy pontosan ott lássuk a rétegeket.",
+   "a": 0,
+   "e": "Épp fordítva: a visszatöltött, tömörítetlen anyag később éppen ott okozhat süllyedést.",
+   "chk": "ok"
+  },
+  {
+   "s": "Meglévő épület alapozásának feltárása emeletráépítésnél vagy közvetlenül szomszédos építkezésnél elengedhetetlen.",
+   "a": 1,
+   "e": "Egy kutatógödörrel a meglévő alap mellett meghatározható az alapozási sík és az alapszélesség.",
+   "chk": "ok"
+  },
+  {
+   "s": "A statikus szondát (CPT) állandó, 2 cm/s sebességgel nyomják a talajba, és folyamatosan méri a csúcsellenállást (q<sub>c</sub>), a köpenysúrlódást (f<sub>s</sub>) és a pórusvíznyomást.",
+   "a": 1,
+   "e": "Az R<sub>f</sub> = f<sub>s</sub>/q<sub>c</sub> súrlódási arányszámból a Robertson-diagrammal a talajtípus is becsülhető.",
+   "chk": "ok"
+  },
+  {
+   "s": "A CPT kemény agyagban, durva kavicsban és kőzetben is akadálytalanul alkalmazható.",
+   "a": 0,
+   "e": "Kemény agyag, durva kavics és kőzet a CPT alkalmazási korlátai – ezekben a szonda nem jut le, ilyenkor fúrás kell.",
+   "chk": "ok"
+  },
+  {
+   "s": "A nehéz verőszondánál (DPH) 63,5 kg-os kos esik 76 cm-ről, és a 30 cm-es behatoláshoz tartozó ütésszámot mérik.",
+   "a": 0,
+   "e": "Ezek az SPT adatai. A DPH‑nál 50 kg‑os súly esik 50 cm‑ről, és a 20 cm‑enkénti ütésszám (N<sub>20</sub>) a mért érték.",
+   "chk": "ok"
+  },
+  {
+   "s": "A dinamikus verőszonda szemcsés talajban, elsősorban homokban ad jól használható eredményt.",
+   "a": 1,
+   "e": "Agyagban a visszarugózás miatt hamis eredményt adhat; felszínközeli üregek kutatására viszont jól használható.",
+   "chk": "ELTÉR"
+  },
+  {
+   "s": "Az SPT a szondázások között egyedülálló módon mintát is ad.",
+   "a": 1,
+   "e": "A beverés után a szétnyitható mintavevőt kiemelik, a benne lévő talajt leírják, és laborvizsgálatra mintát vesznek belőle.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szárnyas nyírószondát elsősorban tömör homokban és kavicsban alkalmazzuk.",
+   "a": 0,
+   "e": "Puha kötött és szerves talajokban alkalmazható: a forgatónyomatékból a drénezetlen nyírószilárdság (c<sub>u</sub>) közvetlenül számítható.",
+   "chk": "ok"
+  },
+  {
+   "s": "A geoelektromos tomográfia a talaj mágneses tulajdonságait méri.",
+   "a": 0,
+   "e": "Az elektródasor mentén mért elektromos ellenállásból készül tomografikus szelvény; a mágneses tér torzulását a magnetométer méri.",
+   "chk": "ok"
+  },
+  {
+   "s": "A MASW-mérésnél a felületi (Rayleigh-) hullámok diszperziójából a nyíróhullám-sebesség (v<sub>s</sub>) mélységprofilja adódik.",
+   "a": 1,
+   "e": "Gyors, roncsolásmentes módszer: talajosztályozásra (v<sub>s,30</sub>) és laza, illetve tömör zónák kimutatására is jó.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajmintákat zavartságuk szerint öt minőségi osztályba soroljuk: az 1. a zavartalan, az 5. a teljesen zavart.",
+   "a": 1,
+   "e": "Az 1–2. osztályú mintán minden laborvizsgálat elvégezhető, az 5. osztályún csak azonosítás, Proctor- és szervesanyag-vizsgálat.",
+   "chk": "ok"
+  },
+  {
+   "s": "C kategóriájú mintavételi módszerrel 1–5. osztályú minták nyerhetők.",
+   "a": 0,
+   "e": "C kategóriában csak 5. osztályú minta nyerhető; az 1–5. osztály az A kategóriára jellemző (B kategória: 3–5. osztály).",
+   "chk": "ok"
+  },
+  {
+   "s": "Homokból és kavicsból kiszúró hengerrel zavartalan minta vehető.",
+   "a": 0,
+   "e": "Kohéziómentes szemcsés talajból sem fúrásból, sem kutatógödörből nem vehető zavartalan minta; a tömörséget helyszíni módszerekkel mérik (pl. homokszórás, gumimembrános mérés).",
+   "chk": "ok"
+  },
+  {
+   "s": "A feltárás mértéke a tervfázistól is függ: vázlattervhez sokszor feltárás nélkül, adattári adatokból is készülhet előkészítő talajvizsgálati jelentés.",
+   "a": 1,
+   "e": "A kiviteli tervhez viszont olyan sűrűn kell feltárni, hogy minden geotechnikai feladat – alapozás, munkatér-határolás, víztelenítés – gazdaságosan megtervezhető legyen.",
+   "chk": "ok"
+  },
+  {
+   "s": "Elég, ha a síkalapozás vagy mélyalapozás kérdése a kiviteli tervben dől el.",
+   "a": 0,
+   "e": "Már az engedélyezési tervhez minden lényeges geotechnikai információt ismerni kell, és el kell tudni dönteni, hogy síkalap vagy mélyalap a megfelelő.",
+   "chk": "ok"
+  },
+  {
+   "s": "A szükséges feltárási mélységet a várható feszültségi határmélység (lehatási zóna) határozza meg.",
+   "a": 1,
+   "e": "Sáv- és pilléralapnál ezért az alapozási sík alatt legalább 4–6 m‑ig, de legalább az alapszélesség háromszorosáig kell feltárni.",
+   "chk": "ok"
+  },
+  {
+   "s": "Egyedi cölöpalapnál elég a tervezett cölöptalp mélységéig feltárni.",
+   "a": 0,
+   "e": "A cölöp talpa alatt még legalább a cölöpátmérő ötszöröséig kell feltárni.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a tervezett mélységben a fúrás puha, szerves talajban vagy feltöltésben áll, a feltárást ott be lehet fejezni.",
+   "a": 0,
+   "e": "Puha, szerves talajban vagy feltöltésben a feltárást akkor sem szabad abbahagyni – mindig az állékony, teherbíró rétegig kell lemenni.",
+   "chk": "ok"
+  },
+  {
+   "s": "Magasépületeknél, ipari csarnokoknál legalább 3 feltárás kell, és ezek legfeljebb 25–40 m-re lehetnek egymástól.",
+   "a": 1,
+   "e": "Kisebb épületeknél – például családi háznál – legalább 2–3 feltárás javasolt, nagy alapterületnél legfeljebb 40–60 m‑es hálózat.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az összefüggő talajvíz a felszín alatti első vízzáró réteg feletti, a talaj hézagait teljesen kitöltő víz.",
+   "a": 1,
+   "e": "Ha légköri nyomáson áll, szabad (nyílt) víztükrű, ha nyomás alatt, zárt víztükrű.",
+   "chk": "ok"
+  },
+  {
+   "s": "A lebegő talajvíz egy vízzáró agyaglencse alatt gyűlik össze.",
+   "a": 0,
+   "e": "Az agyaglencse fölött, a fő talajvíztől elszigetelten gyűlik össze; munkagödör kiemelésekor váratlanul elöntheti a munkaterületet.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha a munkagödör átvágja a nyomás alatti vizet fedő vízzáró réteget, alulról feltörő víz emelheti fel a gödör alját.",
+   "a": 1,
+   "e": "Nyomás alatti (artézi) víznél a piezometrikus szint a vízzáró réteg fölött van – ilyenkor előzetes víztelenítés kell.",
+   "chk": "ok"
+  },
+  {
+   "s": "A megütött vízszint és a nyugalmi vízszint mindig megegyezik.",
+   "a": 0,
+   "e": "A megütött szint a feltáráskor először észlelt víz mélysége, a nyugalmi szint a víznyomás kiegyenlítődése után beálló szint – a kettő gyakran eltér.",
+   "chk": "ok"
+  },
+  {
+   "s": "Méretezéskor a becsült maximális (karakterisztikus) vízszintből indulunk: ez az 50 éves gyakorisággal várható legmagasabb vízszint.",
+   "a": 1,
+   "e": "A mértékadó (tervezési) vízszint ennek biztonsági tartalékkal megnövelt értéke; a víztelenítés tervezésének alapja az építési vízszint.",
+   "chk": "ok"
+  },
+  {
+   "s": "A vízjáték – a talajvízszint ingadozása – sehol sem nagyobb 1 m-nél.",
+   "a": 0,
+   "e": "Általában legfeljebb 0,5–1,0 m, de élővizek közelében elérheti a 6–8 m‑t is, mert a talajvíz „kommunikál” a vízfolyással.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajvíz agresszivitásának megítéléséhez elég a szulfáttartalmat megmérni.",
+   "a": 0,
+   "e": "A kitéti osztályt (XA1–XA3) a szulfátion-tartalom adja, de a pH, az ammónium- és a magnéziumion is fontos – a teljes vegyi vizsgálatot el kell végezni.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talajvizsgálati jelentés két fő része az összegyűjtött információk bemutatása és azok mérnöki értékelése.",
+   "a": 1,
+   "e": "Az első rész a helyszínt, a földtani és szeizmicitási adatokat, a vizsgálatokat és a talajvizet mutatja be, a második értékeli őket.",
+   "chk": "ok"
+  },
+  {
+   "s": "A feltárási helyszínrajz rögzíti a feltárások pontos koordinátáit és magasságát.",
+   "a": 0,
+   "e": "A helyszínrajz csak vizuális: a feltárások jelét, helyét és a rétegszelvények nyomvonalát mutatja; a pontos koordinátákat a jelentés szövege rögzíti.",
+   "chk": "ok"
+  },
+  {
+   "s": "A rétegszelvény több feltárási pont eredményét egyesíti; a rétegeket a pontok között lineáris interpolációval kötjük össze.",
+   "a": 1,
+   "e": "Általában torzított léptékben készül: a magassági léptéket nyújtjuk, hogy a vékony rétegek is jól látszódjanak.",
+   "chk": "ok"
+  },
+  {
+   "s": "A tervezési paramétereket rétegenként, táblázatban adjuk meg – például térfogatsúly (γ), belső súrlódási szög (φ′), kohézió (c′), összenyomódási modulus (E<sub>oed</sub>).",
+   "a": 1,
+   "e": "A jelentésnek ez a tervezés szempontjából leghasznosabb része: közvetlenül felhasználható a teherbírás- és a süllyedésszámításban.",
+   "chk": "ok"
+  },
+  {
+   "s": "A fúrásszelvény több feltárási pont rétegsorát egyesíti egy közös ábrán.",
+   "a": 0,
+   "e": "Ez a rétegszelvény. A fúrásszelvény egyetlen fúrás rétegsorát, talajvíz-adatait és laborvizsgálati eredményeit ábrázolja.",
+   "chk": "ok"
+  }
  ]
 }

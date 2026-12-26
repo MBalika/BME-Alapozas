@@ -866,5 +866,247 @@
    "dur": "2:50",
    "a": "kut"
   }
+ ],
+ "tf": [
+  {
+   "s": "A deep foundation can transfer load to the soil not only at its lower bearing surface (base) but also along its side, its shaft.",
+   "a": 1,
+   "e": "That is why it is a load-transferring element: its resistance is the sum of the base (tip) and the shaft resistance.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a mixed (combined) pile both the tip and the shaft resistance contribute between 33 and 66 % of the resistance.",
+   "a": 1,
+   "e": "If neither reaches 2/3, the pile acts as a mixed pile.",
+   "chk": "ok"
+  },
+  {
+   "s": "If at least 2/3 of the resistance comes from the shaft, we speak of an end-bearing pile.",
+   "a": 0,
+   "e": "That is the friction pile. For an end-bearing pile at least 2/3 of the resistance is tip resistance: the pile “stands” in a layer of much better bearing capacity.",
+   "chk": "ok"
+  },
+  {
+   "s": "When anchoring against uplift – for example for underground car parks and tanks – the pile works as a tension element.",
+   "a": 1,
+   "e": "A pile can also go into tension if a pile group receives a large eccentric load.",
+   "chk": "ok"
+  },
+  {
+   "s": "A tension pile transfers its load to the soil through the base and the shaft together.",
+   "a": 0,
+   "e": "In a tension pile only the shaft works, in the opposite direction to the compression case.",
+   "chk": "ok"
+  },
+  {
+   "s": "Piles with a diameter greater than 80 cm are typically precast and installed with displacement technology.",
+   "a": 0,
+   "e": "Large-diameter piles are made exclusively with replacement technology.",
+   "chk": "ok"
+  },
+  {
+   "s": "For river piers of bridges, a shallow foundation is the safest solution because of the risk of scour.",
+   "a": 0,
+   "e": "Exactly the opposite: the risk of scour is one of the typical reasons for a deep foundation – as is the risk of sliding or settlement that a shallow foundation would make unacceptable.",
+   "chk": "ok"
+  },
+  {
+   "s": "A replacement pile is always cast in place.",
+   "a": 1,
+   "e": "The soil is removed (bored out) and the resulting hole is filled; meanwhile the surrounding soil may loosen slightly.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a precast pile installed into the ground, the displacement increases both the base and the shaft resistance.",
+   "a": 1,
+   "e": "For a cast-in-place screw pile mainly the shaft resistance increases.",
+   "chk": "ok"
+  },
+  {
+   "s": "A cast-in-place screw pile brings the soil up while drilling, so a lot of spoil has to be removed.",
+   "a": 0,
+   "e": "The displacement drilling head pushes aside and compacts the soil; only a little spoil comes to the surface.",
+   "chk": "ok"
+  },
+  {
+   "s": "Pile driving can be used without problems even in hard clay and fill with large blocks.",
+   "a": 0,
+   "e": "Only of limited use in rock, rocky ground, hard (stony) clay, strongly cemented soil and fill with larger blocks – even a thin such intercalation can prevent driving.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ground screws are typically 10–15 m long and are for founding heavily loaded bridges.",
+   "a": 0,
+   "e": "They are typically at most 2–4 m long, and only a smaller bearing capacity can be achieved with them: they are for lightweight family houses, outbuildings, smaller temporary structures, lighting columns and signs.",
+   "chk": "ok"
+  },
+  {
+   "s": "In vibration, by tuning the frequency to the natural frequency of the soil, the soil resistance can be temporarily reduced to a minimum.",
+   "a": 1,
+   "e": "Vibration can be used in most soil types and causes less noise than driving; the noise is reduced by screening.",
+   "chk": "ok"
+  },
+  {
+   "s": "At the base of a Franki pile a widened concrete base, the “bulb”, is formed by ramming.",
+   "a": 1,
+   "e": "The compacted concrete base greatly increases the bearing capacity (2000–3000 kN can be achieved).",
+   "chk": "ok"
+  },
+  {
+   "s": "Loosened, settled or collapsed soil remaining at the bottom of the bore can greatly reduce the tip resistance of the pile.",
+   "a": 1,
+   "e": "That is why the pile base must be cleaned before concreting.",
+   "chk": "ok"
+  },
+  {
+   "s": "The casing of a Franki pile is driven down with hammer blows on the top of the tube.",
+   "a": 0,
+   "e": "The approx. 1 m dry concrete plug placed in the tube is rammed with a 3 t drop hammer, and the concrete drags the tube down with it through friction.",
+   "chk": "ok"
+  },
+  {
+   "s": "The short auger is used mainly in granular soil, the drilling bucket mainly in cohesive soil.",
+   "a": 0,
+   "e": "The other way round: the short auger is mainly for cohesive soil and the drilling bucket mainly for granular soil; the grab and the continuous auger work in any soil.",
+   "chk": "ok"
+  },
+  {
+   "s": "The concrete of a CFA pile must be vibrated thoroughly after it is placed in the bore.",
+   "a": 0,
+   "e": "No vibration is needed: the flowing consistency and placing under pressure ensure self-compaction.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a CFA pile the wall of the bore is supported by the soil plug remaining on the auger; no separate support is needed.",
+   "a": 1,
+   "e": "This is one of the biggest advantages of the continuous auger.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a CFA pile the reinforcement cage is pushed into the freshly placed pile concrete.",
+   "a": 1,
+   "e": "That is why the pile is usually concreted up to the working level.",
+   "chk": "ok"
+  },
+  {
+   "s": "In cased drilling below the groundwater, the water removed must be replaced in the bore, otherwise groundwater may break in at the base.",
+   "a": 1,
+   "e": "The higher water level outside would disturb the soil with water breaking in at the bottom of the bore.",
+   "chk": "ok"
+  },
+  {
+   "s": "The typical length of a CFA pile is 30–50 m.",
+   "a": 0,
+   "e": "At most 22–24 m long, 40–120 cm in diameter.",
+   "chk": "ok"
+  },
+  {
+   "s": "In granular soil the casing goes down after the excavation, lagging behind it.",
+   "a": 0,
+   "e": "The casing must generally – in granular soil without exception – go ahead of the excavation.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a bentonite-supported pile the concrete is dropped freely from the top into the slurry-filled bore.",
+   "a": 0,
+   "e": "Concreting is done through a tremie pipe, from the bottom up; the concrete displaces the slurry.",
+   "chk": "ok"
+  },
+  {
+   "s": "In cohesive soil, mainly above the groundwater, a bore that is not too long (approx. 8–10 m) can be made without support, but it must be concreted immediately.",
+   "a": 1,
+   "e": "Up to a depth of 5–6 m such a foundation is also called an excavated block foundation or well foundation.",
+   "chk": "ok"
+  },
+  {
+   "s": "The shaft diameter of a bored micropile is 400–600 mm.",
+   "a": 0,
+   "e": "Bored micropile: at most 250–300 mm; driven micropile: at most 150 mm.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a micropile, buckling must be checked separately if the undrained shear strength of the soil layer is less than 10 kPa.",
+   "a": 1,
+   "e": "Because of the small diameter, the slender pile can buckle in soft soil.",
+   "chk": "ok"
+  },
+  {
+   "s": "When calculating the resistance of a micropile, the base resistance is neglected.",
+   "a": 1,
+   "e": "The shaft resistance is determined by the method of construction, so a load test is justified.",
+   "chk": "ok"
+  },
+  {
+   "s": "In jet grouting the cement suspension is injected into the soil at a pressure of 5–6 bar.",
+   "a": 0,
+   "e": "The injection pressure is 350–400 bar; 5–6 bar is the pressure of the air shroud of the air double jet.",
+   "chk": "ok"
+  },
+  {
+   "s": "A diaphragm wall panel can be excavated in one go as long as 30 m.",
+   "a": 0,
+   "e": "A panel made at one time is typically 2.8–6.5 (8) m long – this is set by trench stability.",
+   "chk": "ok"
+  },
+  {
+   "s": "In jet grouting a smaller column forms in clay and a much larger one in gravel.",
+   "a": 1,
+   "e": "With single jet 50–70 cm in clay and 80–100 cm in sand – even larger in coarse-grained soil.",
+   "chk": "ok"
+  },
+  {
+   "s": "During trenching, the slurry level must always be at least 1.0–1.5 m above the groundwater table.",
+   "a": 1,
+   "e": "The slurry pressure must balance the water pressure and the earth pressure.",
+   "chk": "ok"
+  },
+  {
+   "s": "Among other things, the guide wall guides the excavating tool and is also the reference base for setting out.",
+   "a": 1,
+   "e": "It protects the edge of the trench, supports the loose upper soil and prevents slurry leakage.",
+   "chk": "ok"
+  },
+  {
+   "s": "The density of the bentonite slurry used for trenching is approx. 1.8–2.0 g/cm³.",
+   "a": 0,
+   "e": "The slurry density is ρ = 1.03–1.12 g/cm³; only activated “Na” bentonite can be used.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a trench of finite length the earth pressure increases linearly with depth, so the full Rankine pressure always governs.",
+   "a": 0,
+   "e": "Arching develops towards the two ends of the trench (silo effect), and the earth pressure tends to a limit – the Schneebeli formula, for example, is used for this.",
+   "chk": "ok"
+  },
+  {
+   "s": "There is no hurry: concreting of the panel can start a day or two after trenching.",
+   "a": 0,
+   "e": "Concreting must start as soon as possible, within 4–5 hours at the latest, with base cleaning beforehand.",
+   "chk": "ok"
+  },
+  {
+   "s": "The top approx. 30–50 cm of the diaphragm wall concrete, mixed with slurry, must be removed.",
+   "a": 1,
+   "e": "This part is broken back and re-concreted.",
+   "chk": "ok"
+  },
+  {
+   "s": "In rock or very hard clay a diaphragm wall can only be built with a hydrofraise; in Hungary it was used for the construction of metro line 4.",
+   "a": 1,
+   "e": "Diaphragm walls 48.3 m deep at Fővám tér and 40 m deep at Szent Gellért tér were built this way.",
+   "chk": "ok"
+  },
+  {
+   "s": "In the caisson the water was expelled by excess air pressure, with an excess pressure of at most approx. 3.2–3.5 bar.",
+   "a": 1,
+   "e": "People and materials went down and up through separate airlocks – it was very dangerous work, harmful to health.",
+   "chk": "ok"
+  },
+  {
+   "s": "A well foundation is pressed into the ground with hydraulic jacks.",
+   "a": 0,
+   "e": "The shell wall sinks under its own weight while a “clamshell” grab removes the soil inside.",
+   "chk": "ok"
+  }
  ]
 }

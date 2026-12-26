@@ -624,5 +624,247 @@
    "dur": "2:43",
    "a": "videok"
   }
+ ],
+ "tf": [
+  {
+   "s": "A síkalap állékonyságát négy különálló határállapotra kell igazolni.",
+   "a": 1,
+   "e": "Elcsúszás, felborulás, felúszás és általános állékonyság – mindegyiket külön.",
+   "chk": ""
+  },
+  {
+   "s": "Az elcsúszás EQU határállapot.",
+   "a": 0,
+   "e": "GEO: a talaj nyírószilárdsága áll ellen.",
+   "chk": ""
+  },
+  {
+   "s": "Elcsúszásnál a H<sub>d</sub>‑be az alapra átadódó aktív földnyomást is bele kell számítani.",
+   "a": 1,
+   "e": "H<sub>d</sub> az alapra átadódó aktív földnyomást is tartalmazza.",
+   "chk": ""
+  },
+  {
+   "s": "Előregyártott, sima alaptestnél δ = φ′<sub>cv;k</sub>.",
+   "a": 0,
+   "e": "Sima, előregyártott alaptestnél δ = ⅔·φ′<sub>cv;k</sub>.",
+   "chk": ""
+  },
+  {
+   "s": "Drénezett elcsúszásnál a hatékony kohéziót általában el kell hanyagolni.",
+   "a": 1,
+   "e": "A tapadás a víztartalomtól és a konzisztenciától erősen függ.",
+   "chk": ""
+  },
+  {
+   "s": "Drénezetlen esetben R<sub>d</sub> legfeljebb 0,4·V<sub>d</sub> lehet.",
+   "a": 1,
+   "e": "Hézag nyílhat, víz vagy levegő juthat az alap alá.",
+   "chk": ""
+  },
+  {
+   "s": "A teljes passzív földellenállás már kis elmozdulásnál kialakul.",
+   "a": 0,
+   "e": "Jelentős összenyomódás kell hozzá – ezért csak fele–kétharmada vehető.",
+   "chk": ""
+  },
+  {
+   "s": "Egy későbbi közműárok elveheti az alaptest elülső földellenállását.",
+   "a": 1,
+   "e": "Ezért csak akkor számolunk vele, ha biztosan megmarad.",
+   "chk": ""
+  },
+  {
+   "s": "Kötött talajon elég az elcsúszást a hosszú távú, drénezett állapotra igazolni.",
+   "a": 0,
+   "e": "Rövid távon drénezetlen (c<sub>u</sub>), hosszú távon drénezett (φ′) állapotra is ellenőrizni kell – a kettő közül a kedvezőtlenebb dönt.",
+   "chk": ""
+  },
+  {
+   "s": "A fogazat minden esetben javítja az elcsúszási biztonságot.",
+   "a": 0,
+   "e": "Sekély fogazatnál, ha a rá ható aktív nyomást is számítják, a biztonság akár romolhat is – szilárd talajban és sima talpnál segít a legtöbbet.",
+   "chk": ""
+  },
+  {
+   "s": "A felborulás igazolása M<sub>dst;d</sub> ≤ M<sub>stb;d</sub>.",
+   "a": 1,
+   "e": "Mindkettőt a hatások tervezési értékéből számítjuk.",
+   "chk": ""
+  },
+  {
+   "s": "EQU‑ban a stabilizáló állandó teher tényezője 0,9.",
+   "a": 1,
+   "e": "γ<sub>G;stb</sub> = 0,9, γ<sub>G;dst</sub> = 1,1.",
+   "chk": ""
+  },
+  {
+   "s": "Szilárd kőzeten a nyomatékot a sarokponttól B/10‑re lévő pontra írjuk fel.",
+   "a": 0,
+   "e": "Kőzeten a sarokpontra; a B/10 talajon álló alapra vonatkozik.",
+   "chk": ""
+  },
+  {
+   "s": "e ≤ B/6 esetén a teljes talp nyomott.",
+   "a": 1,
+   "e": "Az eredő a belső magon belül metszi az alapsíkot.",
+   "chk": ""
+  },
+  {
+   "s": "e = B/3‑nál a talp fele elemelkedik.",
+   "a": 1,
+   "e": "A nyomott szakasz 3·(B/2 − e) = B/2.",
+   "chk": ""
+  },
+  {
+   "s": "Az EC7 szerint e &gt; B/3 esetén is óvintézkedés nélkül építhetünk, ha a teherbírás megfelel.",
+   "a": 0,
+   "e": "e &gt; B/3 (kör: 0,6·r) esetén külön óvintézkedés kell.",
+   "chk": ""
+  },
+  {
+   "s": "DA‑2* szerint a külpontosságot a tervezési hatásokból számítjuk.",
+   "a": 0,
+   "e": "A karakterisztikus hatásokból; a tényezők nem módosítják.",
+   "chk": ""
+  },
+  {
+   "s": "A korábbi hazai gyakorlat e ≤ B/6‑ot követelt meg.",
+   "a": 1,
+   "e": "Az eredőnek a belső magon belül kellett maradnia.",
+   "chk": ""
+  },
+  {
+   "s": "A felborító hatás időtartama nem számít: a tartós földnyomás és a rövid szélroham ugyanúgy ítélendő meg.",
+   "a": 0,
+   "e": "Szélrohamnál a talp átmenetileg elemelkedik, majd visszaül; tartós külpontos tehernél az alap fokozatosan megbillenhet. A szélerőművekre vonatkozó irányelv kvázi-állandó teherre nem is enged hézagot.",
+   "chk": ""
+  },
+  {
+   "s": "Kör alaprajzú alapnál a belső mag sugara r/4.",
+   "a": 1,
+   "e": "e ≤ r/4 esetén a teljes talp nyomott; külön óvintézkedés csak e &gt; 0,6·r felett kell.",
+   "chk": ""
+  },
+  {
+   "s": "UPL‑ben a felhajtóerő tényezője 1,1.",
+   "a": 0,
+   "e": "1,00 – az 1,1 az EQU értéke.",
+   "chk": ""
+  },
+  {
+   "s": "A felúszás vizsgálatakor a parkoló autókat stabilizáló teherként számíthatjuk.",
+   "a": 0,
+   "e": "Kedvező esetleges teher: γ<sub>Q;stb</sub> = 0.",
+   "chk": ""
+  },
+  {
+   "s": "A felúszással szembeni globális biztonság R<sub>d</sub> nélkül csak 1,11.",
+   "a": 1,
+   "e": "1,0 / 0,9 = 1,11.",
+   "chk": ""
+  },
+  {
+   "s": "A talajvízszint a felúszás vizsgálatában geometriai adatként kezelhető, biztonsági tartalékkal.",
+   "a": 1,
+   "e": "A tervezési érték a karakterisztikus szint + tartalék (a szabvány a víznyomás tényezőzését is megengedi).",
+   "chk": ""
+  },
+  {
+   "s": "A talplemez túlnyújtásánál a túlnyúló részre nem hat felhajtóerő.",
+   "a": 0,
+   "e": "A felhajtóerő a teljes lemezre hat – a peremen ülő talaj viszont leterhel.",
+   "chk": ""
+  },
+  {
+   "s": "A talajvízszint leszívása csak megbízható, felügyelt rendszerrel elfogadható.",
+   "a": 1,
+   "e": "Szivattyú leállhat, a szűrő eltömődhet – ilyenkor a teljes felhajtóerő visszatér.",
+   "chk": ""
+  },
+  {
+   "s": "A felúszást elég a kész szerkezetre igazolni, mert az építés közbeni állapot mindig kedvezőbb.",
+   "a": 0,
+   "e": "Gyakran épp az építés közbeni állapot a kedvezőtlenebb: még nincs födém és takarás. 2013‑ban ezért engedtek kb. 60 000 m³ vizet a Kossuth téri munkagödörbe.",
+   "chk": ""
+  },
+  {
+   "s": "Egy 30×15 m‑es, 6 m mély doboz 5 m víznyomás alatt kb. 22 500 kN felhajtóerőt kap.",
+   "a": 1,
+   "e": "450 m² · 5 m · 10 kN/m³.",
+   "chk": ""
+  },
+  {
+   "s": "Az általános állékonyságot csak cölöpalapozásnál kell vizsgálni.",
+   "a": 0,
+   "e": "Síkalapnál is: rézsű, gödör, part vagy üreg közelében.",
+   "chk": ""
+  },
+  {
+   "s": "Az állékonyságvesztést gyakran több alaptest együttes terhe váltja ki.",
+   "a": 1,
+   "e": "Ritkán egyetlen alaptest okozza.",
+   "chk": ""
+  },
+  {
+   "s": "A csúszólapos vizsgálatban elég egyetlen, előre felvett csúszólapot ellenőrizni.",
+   "a": 0,
+   "e": "A legkedvezőtlenebb csúszólapot meg kell keresni – a 2D ábrán a próbakörök középpontjainak színe mutatja, melyik körön mekkora a biztonság.",
+   "chk": ""
+  },
+  {
+   "s": "Rétegzett talajban is mindig a körhengeres csúszólap a mértékadó.",
+   "a": 0,
+   "e": "Gyenge réteg mentén nem körhengeres csúszólap is mértékadó lehet.",
+   "chk": ""
+  },
+  {
+   "s": "DA‑3‑ban az esetleges teher tényezője 1,3.",
+   "a": 1,
+   "e": "γ<sub>G</sub> = 1,0, γ<sub>Q</sub> = 1,3.",
+   "chk": ""
+  },
+  {
+   "s": "A súrlódás parciális tényezője magát a φ′ szöget osztja.",
+   "a": 0,
+   "e": "A tg φ′ értékét osztja.",
+   "chk": ""
+  },
+  {
+   "s": "A rézsűk állékonyságában a vízviszonyok rendszerint mértékadók.",
+   "a": 1,
+   "e": "A pórusvíznyomás csökkenti a súrlódást a csúszólapon.",
+   "chk": ""
+  },
+  {
+   "s": "A teherbírási vizsgálat megfelelése garantálja az általános állékonyságot.",
+   "a": 0,
+   "e": "A teherbírás megfelelhet, a rézsű nem.",
+   "chk": ""
+  },
+  {
+   "s": "A hazai nemzeti melléklet szerint síkalapnál a DA‑2* tervezési módszert alkalmazzuk.",
+   "a": 1,
+   "e": "Teherbírásra és elcsúszásra DA‑2* (A1 + M1 + R2); általános állékonyságra DA‑3.",
+   "chk": ""
+  },
+  {
+   "s": "DA‑3‑ban a parciális tényező az ellenállást osztja, a talaj szilárdsági paraméterei változatlanok.",
+   "a": 0,
+   "e": "Fordítva: a tg φ′ és a c′ értékét osztjuk (M2), az ellenállás tényezője (R3) 1,0.",
+   "chk": ""
+  },
+  {
+   "s": "Az EQU, UPL és HYD határállapot saját parciális tényezőkészlettel dolgozik.",
+   "a": 1,
+   "e": "A tervezési módszertől függetlenül (MSZ EN 1997-1, A melléklet).",
+   "chk": ""
+  },
+  {
+   "s": "Az új Eurocode 7‑ben a drénezetlen elcsúszás 0,4·V<sub>d</sub> korlátja megszűnik.",
+   "a": 0,
+   "e": "A korlát megmarad, és az elcsúszás, illetve a teherbírás tényezője sem változik számszerűen (1,1 és 1,4). Új viszont, hogy a felborulás és az átfordulás külön vizsgálat.",
+   "chk": ""
+  }
  ]
 }

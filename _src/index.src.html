@@ -42,6 +42,7 @@
       <a href="#utvonal">A tárgy felépítése</a>
       <a href="#temakorok">Tananyagok</a>
       <a class="nav-k" href="kereso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Kereső</a>
+      <a class="nav-k nav-n" href="napi10"><svg viewBox="0 0 24 30" fill="currentColor" aria-hidden="true"><path d="M12 0c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1-5 3-7 0 3 1 4 2 4 1-4 0-8 2-13z"/></svg>Napi 10</a>
       <a class="nav-ar" href="https://bme-alapozas.vercel.app/ar-labor/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>AR labor</a>
     </nav>
     <a class="ar-tb" href="https://bme-alapozas.vercel.app/ar-labor/" target="_blank" rel="noopener" aria-label="Alapozás AR labor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>AR</a>
@@ -74,7 +75,10 @@
       <p class="hero-lead">Ez az oldal bemutatja, miről is szól a tárgy. Innen indul az út a talaj megismerésétől (felderítésétől) a síkalapokon és a mélyalapokon át a munkagödrökig – kilenc, egymásra épülő állomáson. Minden állomáshoz önálló, interaktív tananyag tartozik: 3D szimulátorokkal, animációs videókkal, kalkulátorokkal és kvízekkel.</p>
       <p class="hero-lead">A tárgy elsősorban a síkalapozásokra fókuszál, a mélyalapozásokról és a munkagödör-határolásokról részletesebben majd a „Földalatti műtárgyak, mélyalapozás” c.&nbsp;tárgyban hallhattok – aki olyan specializációt választ.</p>
     </div>
-    <form class="hsearch" action="kereso" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" name="q" placeholder="Keresés az egész tárgyban: fogalom, fejezet, videó" aria-label="Keresés az összes tananyagban" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit">Keresés</button></form>
+    <div class="hrow">
+      <form class="hsearch" action="kereso" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" name="q" placeholder="Keresés az egész tárgyban: fogalom, fejezet, videó" aria-label="Keresés az összes tananyagban" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit">Keresés</button></form>
+      <a class="hn10" href="napi10"><i aria-hidden="true">10</i><span><b>Napi 10 kérdés</b><small>Öt perc naponta</small></span><em id="hn10s" hidden></em></a>
+    </div>
     <div class="h-cs">
       <div class="ctas">
         <button class="btn pri" data-video><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>A tárgy 3 percben</button>
@@ -334,8 +338,9 @@
 <section class="sec xsec" id="extrak" aria-label="Extrák és AR labor">
   <div class="wrap">
     <div class="xbox" role="region" aria-labelledby="xrH">
-      <div class="xbox-h"><div class="kick">Esettanulmány · nyomozás · becslés</div><h2 id="xrH">Az egész félévet átfogó extrák</h2></div>
+      <div class="xbox-h"><div class="kick">Napi kvíz · esettanulmány · nyomozás · becslés</div><h2 id="xrH">Az egész félévet átfogó extrák</h2></div>
       <div class="xr">
+        <a class="xt" href="napi10"><img src="img/apps/napi10.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Napi 10 kérdés</b><span>Tíz állítás naponta; a hibák visszajönnek.</span></span></a>
         <a class="xt" href="https://bme-alapozas.vercel.app/telek/" target="_blank" rel="noopener"><img src="img/apps/telek.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Egy telek, egy félév</b><span>Te vagy a geotechnikus: kilenc feladat egyetlen telken.</span></span></a>
         <a class="xt" href="https://bme-alapozas.vercel.app/helyszinelok/" target="_blank" rel="noopener"><img src="img/apps/helyszinelok.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Geotechnikai helyszínelők</b><span>Alapozási kárügyek: a nyomokból kell kideríteni, mi történt.</span></span></a>
         <a class="xt" href="https://bme-alapozas.vercel.app/tippelj/" target="_blank" rel="noopener"><img src="img/apps/tippelj.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Tippelj, aztán számolj</b><span>Előbb becsülsz, aztán megnézed a számítást.</span></span></a>

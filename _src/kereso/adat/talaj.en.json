@@ -738,5 +738,307 @@
    "dur": "2:00",
    "a": "videotar"
   }
+ ],
+ "tf": [
+  {
+   "s": "The aim of ground investigation is to provide reliable basic geotechnical data – ground and groundwater conditions – for the planned structure.",
+   "a": 1,
+   "e": "Ground investigation is the first step of geotechnical design: the results of the desk study and the ground exploration are summarised in the ground investigation report.",
+   "chk": "ok"
+  },
+  {
+   "s": "The cost of ground investigation is usually comparable to the cost of dealing afterwards with a ground problem that was not identified.",
+   "a": 0,
+   "e": "It is only a fraction of it: later piling or grouting can cost many times more.",
+   "chk": "ok"
+  },
+  {
+   "s": "The two phases of ground investigation are the desk study and the ground exploration; the investigation plan is based on the results of the desk study.",
+   "a": 1,
+   "e": "First we get to know the site and the existing data, and from these we decide how many explorations are needed, how deep and with which methods.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ground investigation is only needed for large buildings; for a family house the neighbours’ experience is enough.",
+   "a": 0,
+   "e": "Every planned structure needs it: even for a family house at least 2–3 explorations are recommended, and the neighbours’ information only complements them.",
+   "chk": "ok"
+  },
+  {
+   "s": "If several buildings in the area show similar cracks, this is a ground-related warning for the planned structure and must be documented.",
+   "a": 1,
+   "e": "The pattern of the cracks is telling: shrinkable clay, collapsible or organic soil and made ground can all cause them.",
+   "chk": "ok"
+  },
+  {
+   "s": "Trees leaning in one direction on a slope show the effect of the wind; they have no geotechnical significance.",
+   "a": 0,
+   "e": "A leaning trunk can indicate soil moving together with the root zone, i.e. slow creep of the surface – in that case the slope stability must be checked.",
+   "chk": "ok"
+  },
+  {
+   "s": "In a neighbour’s dug well the groundwater level can be measured directly, and the maximum water level can be estimated from the staining of the well rings.",
+   "a": 1,
+   "e": "A dug well is a valuable source of information; it is worth asking the owner about the fluctuation of the water level too.",
+   "chk": "ok"
+  },
+  {
+   "s": "Checking the cellar and mine registers is only necessary in known mining areas.",
+   "a": 0,
+   "e": "Undermining occurs in many places in Hungary and a large part of the voids is undocumented – checking the registers is recommended for every design.",
+   "chk": "ok"
+  },
+  {
+   "s": "The covered geological map shows the Tertiary bedrock beneath the Quaternary cover.",
+   "a": 0,
+   "e": "That is what the uncovered map shows. The covered map shows the Quaternary (Holocene and Pleistocene) deposits at the surface.",
+   "chk": "ok"
+  },
+  {
+   "s": "In Hungary – unless there are several basement levels – we usually found structures on Quaternary (Holocene and Pleistocene) deposits.",
+   "a": 1,
+   "e": "This is why the covered geological map already gives an estimate of the strata expected at the planned foundation depth before any exploration.",
+   "chk": "ok"
+  },
+  {
+   "s": "The earlier geotechnical reports and exploration data of the Geotechnical Archive are available digitally and free of charge, and a large part of them dates from before 1990.",
+   "a": 1,
+   "e": "Archive boreholes already reveal a lot about the local stratigraphy before our own exploration.",
+   "chk": "ok"
+  },
+  {
+   "s": "The Budapest Building Hydrology Atlas shows the sulphate content of the groundwater.",
+   "a": 0,
+   "e": "The atlas shows the contours of the estimated maximum groundwater level (relative to the Baltic datum) and the locations of the observation wells; the sulphate content is shown on the morphological map.",
+   "chk": "ok"
+  },
+  {
+   "s": "Indirect methods must be calibrated against laboratory data obtained from boreholes: they do not replace borings, they only complement them.",
+   "a": 1,
+   "e": "They give fast, continuous data, but without sampling they can only infer the properties of the soil.",
+   "chk": "ok"
+  },
+  {
+   "s": "If enough CPT soundings are made on the site, no direct exploration is needed.",
+   "a": 0,
+   "e": "Every site needs at least one direct exploration – a boring or an open excavation – with sampling for laboratory tests.",
+   "chk": "ok"
+  },
+  {
+   "s": "Hand auger boring is used where a larger rig cannot get in, or where mobilising a machine is not economical because there are only a few shallow borings.",
+   "a": 1,
+   "e": "Its typical depth is 5–6 m (at most 8–10 m); it is common for family houses and smaller halls.",
+   "chk": "ok"
+  },
+  {
+   "s": "Hand auger boring gives reliable undisturbed samples, and the hole can also be cased.",
+   "a": 0,
+   "e": "Hand auger boring gives disturbed (class 3–4) samples and is unsuitable for casing.",
+   "chk": "ok"
+  },
+  {
+   "s": "The hollow-stem auger also acts as a casing, and an independent core sampler can be operated inside it.",
+   "a": 1,
+   "e": "In this way the hole stays protected all the time, and samples are taken through the unchanged casing.",
+   "chk": "ok"
+  },
+  {
+   "s": "With the GEOBOR S triple-tube sampler, Category A samples of class 1–2 can be obtained in soft soil and in hard rock alike.",
+   "a": 1,
+   "e": "The drill pipe is also the casing and the core goes into a PVC tube, so the flushing medium hardly touches the soil. It is expensive and needs a larger rig.",
+   "chk": "ok"
+  },
+  {
+   "s": "A trial pit can be dug below the groundwater level without any problem.",
+   "a": 0,
+   "e": "A trial pit can only be used down to the groundwater level; at greater depths it needs shoring or sloped sides.",
+   "chk": "ok"
+  },
+  {
+   "s": "A trial pit should preferably be placed where the planned footing will be, so that we see the layers exactly there.",
+   "a": 0,
+   "e": "Just the opposite: the backfilled, uncompacted material can cause settlement exactly there later.",
+   "chk": "ok"
+  },
+  {
+   "s": "Exposing the foundation of an existing building is essential when adding a storey or building right next to it.",
+   "a": 1,
+   "e": "A trial pit next to the existing footing establishes the foundation level and the footing width.",
+   "chk": "ok"
+  },
+  {
+   "s": "The cone penetrometer (CPT) is pushed into the ground at a constant rate of 2 cm/s and continuously measures the cone resistance (q<sub>c</sub>), the sleeve friction (f<sub>s</sub>) and the pore water pressure.",
+   "a": 1,
+   "e": "From the friction ratio R<sub>f</sub> = f<sub>s</sub>/q<sub>c</sub> the soil type can also be estimated using the Robertson chart.",
+   "chk": "ok"
+  },
+  {
+   "s": "The CPT can be used without difficulty in hard clay, coarse gravel and rock.",
+   "a": 0,
+   "e": "Hard clay, coarse gravel and rock are the limits of the CPT – the cone cannot penetrate them, so a boring is needed.",
+   "chk": "ok"
+  },
+  {
+   "s": "In heavy dynamic probing (DPH) a 63.5 kg hammer falls from 76 cm, and the blow count for 30 cm of penetration is recorded.",
+   "a": 0,
+   "e": "Those are the SPT values. In the DPH a 50 kg weight falls from 50 cm, and the blow count per 20 cm (N<sub>20</sub>) is recorded.",
+   "chk": "ok"
+  },
+  {
+   "s": "Dynamic probing gives useful results in granular soil, mainly in sand.",
+   "a": 1,
+   "e": "In clay it can give false results because of rebound; it is, however, well suited to locating voids near the surface.",
+   "chk": "ELTÉR"
+  },
+  {
+   "s": "Uniquely among penetration tests, the SPT also provides a sample.",
+   "a": 1,
+   "e": "After driving, the split-barrel sampler is lifted out, the soil in it is described, and a sample is taken for laboratory testing.",
+   "chk": "ok"
+  },
+  {
+   "s": "The field vane test is used mainly in dense sand and gravel.",
+   "a": 0,
+   "e": "It is used in soft cohesive and organic soils: the undrained shear strength (c<sub>u</sub>) is calculated directly from the torque.",
+   "chk": "ok"
+  },
+  {
+   "s": "Electrical resistivity tomography measures the magnetic properties of the ground.",
+   "a": 0,
+   "e": "The tomographic section is built from the electrical resistivity measured along a line of electrodes; distortions of the magnetic field are measured with a magnetometer.",
+   "chk": "ok"
+  },
+  {
+   "s": "In a MASW survey the depth profile of the shear-wave velocity (v<sub>s</sub>) is obtained from the dispersion of surface (Rayleigh) waves.",
+   "a": 1,
+   "e": "It is a fast, non-destructive method: good for ground classification (v<sub>s,30</sub>) and for detecting loose and dense zones.",
+   "chk": "ok"
+  },
+  {
+   "s": "Soil samples are put into five quality classes according to their disturbance: class 1 is undisturbed, class 5 is fully disturbed.",
+   "a": 1,
+   "e": "All laboratory tests can be carried out on class 1–2 samples; on class 5 samples only identification, the Proctor test and the organic content.",
+   "chk": "ok"
+  },
+  {
+   "s": "With a Category C sampling method, samples of quality classes 1–5 can be obtained.",
+   "a": 0,
+   "e": "Category C gives only class 5 samples; classes 1–5 belong to Category A (Category B: classes 3–5).",
+   "chk": "ok"
+  },
+  {
+   "s": "Undisturbed samples can be taken from sand and gravel with a push-in cylinder.",
+   "a": 0,
+   "e": "Undisturbed samples cannot be taken from cohesionless granular soils, either from boreholes or from trial pits; the density is measured in situ (e.g. sand replacement, rubber balloon test).",
+   "chk": "ok"
+  },
+  {
+   "s": "The extent of investigation also depends on the design stage: for an outline design a preliminary ground investigation report can often be prepared from archive data, without any exploration.",
+   "a": 1,
+   "e": "For the detailed design, however, the explorations must be dense enough for every geotechnical task – foundations, excavation support, dewatering – to be designed economically.",
+   "chk": "ok"
+  },
+  {
+   "s": "It is enough to decide between shallow and deep foundations in the detailed design.",
+   "a": 0,
+   "e": "Already for the permit design all essential geotechnical information must be known, and it must be possible to decide whether shallow or deep foundations are appropriate.",
+   "chk": "ok"
+  },
+  {
+   "s": "The required depth of exploration is governed by the expected depth of influence of the stresses (zone of influence).",
+   "a": 1,
+   "e": "For strip and pad footings the exploration must therefore reach at least 4–6 m below the foundation level, but at least three times the footing width.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a single pile foundation it is enough to explore down to the planned pile base.",
+   "a": 0,
+   "e": "The exploration must continue below the pile base to at least five times the pile diameter.",
+   "chk": "ok"
+  },
+  {
+   "s": "If at the planned depth the boring ends in soft, organic soil or made ground, the exploration can be stopped there.",
+   "a": 0,
+   "e": "In soft, organic soil or made ground the exploration must not be stopped even then – it must always continue down to a stable, competent stratum.",
+   "chk": "ok"
+  },
+  {
+   "s": "For tall buildings and industrial halls at least 3 explorations are needed, at most 25–40 m apart.",
+   "a": 1,
+   "e": "For smaller buildings – a family house, for example – at least 2–3 explorations are recommended, and for large footprints a grid of at most 40–60 m.",
+   "chk": "ok"
+  },
+  {
+   "s": "Continuous groundwater is the water above the first impermeable layer below the surface that completely fills the voids of the soil.",
+   "a": 1,
+   "e": "If it is at atmospheric pressure it has a free (open) water table; if it is under pressure, a confined one.",
+   "chk": "ok"
+  },
+  {
+   "s": "Perched water collects beneath an impermeable clay lens.",
+   "a": 0,
+   "e": "It collects above the clay lens, isolated from the main groundwater; during excavation it can unexpectedly flood the working area.",
+   "chk": "ok"
+  },
+  {
+   "s": "If an excavation cuts through the impermeable layer above confined water, water rising from below can heave the base of the excavation.",
+   "a": 1,
+   "e": "With confined (artesian) water the piezometric level is above the impermeable layer – in this case prior dewatering is needed.",
+   "chk": "ok"
+  },
+  {
+   "s": "The water strike and the rest water level are always the same.",
+   "a": 0,
+   "e": "The water strike is the depth at which water is first observed during the investigation, the rest water level is the level reached once the water pressure has equalised – the two often differ.",
+   "chk": "ok"
+  },
+  {
+   "s": "Design starts from the estimated maximum (characteristic) water level: the highest level expected with a 50-year return period.",
+   "a": 1,
+   "e": "The design level is this value increased by a safety margin; the dewatering is designed for the construction water level.",
+   "chk": "ok"
+  },
+  {
+   "s": "The fluctuation range of the groundwater level is never more than 1 m anywhere.",
+   "a": 0,
+   "e": "It is usually at most 0.5–1.0 m, but near surface waters it can reach 6–8 m, because the groundwater “communicates” with the watercourse.",
+   "chk": "ok"
+  },
+  {
+   "s": "To assess the aggressiveness of groundwater it is enough to measure its sulphate content.",
+   "a": 0,
+   "e": "The exposure class (XA1–XA3) is set by the sulphate ion content, but the pH and the ammonium and magnesium ions also matter – a full chemical analysis must be carried out.",
+   "chk": "ok"
+  },
+  {
+   "s": "The two main parts of the ground investigation report are the presentation of the information collected and its engineering evaluation.",
+   "a": 1,
+   "e": "The first part presents the site, the geological and seismicity data, the tests and the groundwater; the second evaluates them.",
+   "chk": "ok"
+  },
+  {
+   "s": "The exploration site plan records the exact coordinates and elevations of the explorations.",
+   "a": 0,
+   "e": "The site plan is only visual: it shows the symbols and positions of the explorations and the lines of the cross-sections; the exact coordinates are given in the text of the report.",
+   "chk": "ok"
+  },
+  {
+   "s": "A cross-section combines the results of several exploration points; the layers are joined between the points by linear interpolation.",
+   "a": 1,
+   "e": "It is usually drawn at a distorted scale: the vertical scale is stretched so that thin layers can be seen clearly too.",
+   "chk": "ok"
+  },
+  {
+   "s": "The design parameters are given layer by layer in a table – for example unit weight (γ), angle of shearing resistance (φ′), cohesion (c′), oedometer modulus (E<sub>oed</sub>).",
+   "a": 1,
+   "e": "For design this is the most useful part of the report: it can be used directly in the bearing resistance and settlement calculations.",
+   "chk": "ok"
+  },
+  {
+   "s": "A borehole log combines the strata of several exploration points in one figure.",
+   "a": 0,
+   "e": "That is the cross-section. A borehole log shows the strata, the groundwater data and the laboratory results of a single boring.",
+   "chk": "ok"
+  }
  ]
 }

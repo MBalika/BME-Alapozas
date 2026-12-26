@@ -67,7 +67,7 @@ HTML = [
     ('<span><i>8</i>CFA-cölöp</span>', '<span><i>8</i>CFA pile</span>'),
     ('<span><i>9</i>Munkagödör</span>', '<span><i>9</i>Excavation</span>'),
     ('aria-label="Extrák és AR labor"', 'aria-label="Extras and AR lab"'),
-    ('<div class="kick">Esettanulmány · nyomozás · becslés</div>', '<div class="kick">Case study · investigation · estimation</div>'),
+    ('<div class="kick">Napi kvíz · esettanulmány · nyomozás · becslés</div>', '<div class="kick">Daily quiz · case study · investigation · estimation</div>'),
     ('<h2 id="xrH">Az egész félévet átfogó extrák</h2>', '<h2 id="xrH">Extras for the whole semester</h2>'),
     ('<b>Egy telek, egy félév</b><span>Te vagy a geotechnikus: kilenc feladat egyetlen telken.</span>', '<b>One site, one semester</b><span>You are the geotechnical engineer: nine tasks on a single site.</span>'),
     ('<a class="xt" href="https://bme-alapozas.vercel.app/telek/" target="_blank" rel="noopener"><img src="img/apps/telek.jpg"', '<a class="xt" href="https://bme-alapozas.vercel.app/telek/en" target="_blank" rel="noopener"><img src="img/apps/telek-en.jpg"'),
@@ -216,6 +216,13 @@ HTML = [
      'data-alf-install hidden>Install as an app</button>'),
     ('data-info="Amit egyszer megnyitottál, az ezen az eszközön kapcsolat nélkül is megnyílik. A nyitóoldal, a kereső és az extrák itt előre is elmenthetők; az állomások tananyagai a saját oldaluk láblécében, ugyanilyen gombbal."',
      'data-info="Whatever you have opened once also opens without a connection on this device. The home page, the search and the extras can be saved in advance here; the station modules in the footer of their own pages, with the same button."'),
+    # Napi 10 kérdés (2026-12-26)
+    ('<a class="nav-k nav-n" href="napi10">', '<a class="nav-k nav-n" href="napi10/en">'),
+    ('Napi 10</a>', 'Daily 10</a>'),
+    ('<a class="hn10" href="napi10"><i aria-hidden="true">10</i><span><b>Napi 10 kérdés</b><small>Öt perc naponta</small></span>',
+     '<a class="hn10" href="napi10/en"><i aria-hidden="true">10</i><span><b>Daily 10 questions</b><small>Five minutes a day</small></span>'),
+    ('<a class="xt" href="napi10"><img src="img/apps/napi10.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Napi 10 kérdés</b><span>Tíz állítás naponta; a hibák visszajönnek.</span></span></a>',
+     '<a class="xt" href="napi10/en"><img src="img/apps/napi10-en.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Daily 10 questions</b><span>Ten statements a day; mistakes come back.</span></span></a>'),
 ]
 
 # ---------------------------------------------------------------- CSS (style.css)
@@ -390,6 +397,11 @@ JS = [
      "mq.matches ? 'Search the course' : long"),
     ('</i>Kereső és fogalomtár`);\n',
      '</i>Search and glossary`);\n'),
-    ('\'kereso\'}">Kereső és fogalomtár</a>`); }',
-     '\'kereso\'}">Search and glossary</a>`); }'),
+    # Napi 10 kérdés és a kereső széles kártyája (2026-12-26)
+    ('<i>10</i>Napi 10 kérdés`);',
+     '<i>10</i>Daily 10 questions`);'),
+    ("{ t: 'Napi 10 kérdés', u: 'bme-alapozas.vercel.app/napi10', en: 'bme-alapozas.vercel.app/napi10/en', img: 'napi10', lab: '1–9', d: 'Naponta tíz igaz–hamis állítás mind a tíz tananyagból, vegyesen, telefonra szabva. Amit elrontasz, az másnap visszajön, amit tudsz, az egyre ritkábban – napi öt perc a zárthelyi és a vizsga előtt.' },",
+     "{ t: 'Daily 10 questions', u: 'bme-alapozas.vercel.app/napi10', en: 'bme-alapozas.vercel.app/napi10/en', img: 'napi10-en', lab: '1–9', d: 'Ten true-or-false statements a day, mixed from all ten modules and made for your phone. What you get wrong comes back the next day, what you know comes back less and less often – five minutes a day before the tests and the exam.' },"),
+    ("{ t: 'Kereső és fogalomtár', u: 'bme-alapozas.vercel.app/kereso', en: 'bme-alapozas.vercel.app/kereso/en', img: 'kereso', lab: '1–9', d: 'Egyetlen keresőből az egész tárgy: közel ötszáz fogalom, a teljes tartalomjegyzék és az animációs videók – a találatról a tananyag megfelelő helyére ugrasz. Telepíthető, és net nélkül is működik.' },",
+     "{ t: 'Search and glossary', u: 'bme-alapozas.vercel.app/kereso', en: 'bme-alapozas.vercel.app/kereso/en', img: 'kereso-en', lab: '1–9', d: 'The whole course from a single search box: nearly five hundred terms, the full table of contents and the animated videos – a result takes you to the right spot in the module. It can be installed and works offline too.' },"),
 ]

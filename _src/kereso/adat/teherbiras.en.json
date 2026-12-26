@@ -633,5 +633,247 @@
    "chid": "page-teszt"
   }
  ],
- "vids": []
+ "vids": [],
+ "tf": [
+  {
+   "s": "EC7 expresses the bearing resistance of a shallow foundation per unit of the effective foundation area B′·L′.",
+   "a": 1,
+   "e": "The left-hand side of the formula is R<sub>k</sub> / (B′·L′); for a centric load B′ = B and L′ = L.",
+   "chk": "ok"
+  },
+  {
+   "s": "The factors N<sub>q</sub>, N<sub>c</sub> and N<sub>γ</sub> depend on both the cohesion and the angle of shearing resistance.",
+   "a": 0,
+   "e": "All three depend solely on the angle of shearing resistance φ, and rise steeply as φ increases.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a strip footing (L ≫ B) all three shape factors are 1.",
+   "a": 1,
+   "e": "B′/L′ → 0, so s<sub>γ</sub> = s<sub>q</sub> = s<sub>c</sub> = 1.",
+   "chk": "ok"
+  },
+  {
+   "s": "Even for a purely vertical load the load-inclination factors are smaller than 1.",
+   "a": 0,
+   "e": "H<sub>k</sub> = 0 → f = 0 → i = 1; i &lt; 1 occurs only for an inclined load.",
+   "chk": "ok"
+  },
+  {
+   "s": "In the undrained case the buoyancy of the water is taken into account in the overburden pressure q.",
+   "a": 0,
+   "e": "The undrained case uses total stresses: q is the total pressure, calculated with γ<sub>sat</sub>, without buoyancy.",
+   "chk": "ok"
+  },
+  {
+   "s": "In the undrained case (φ<sub>u</sub> = 0) the width term drops out of the bearing resistance formula.",
+   "a": 1,
+   "e": "φ<sub>u</sub> = 0 → N<sub>γ</sub> = 0: σ<sub>t</sub> = (2 + π)·c<sub>u</sub>·b<sub>c</sub>·s<sub>c</sub>·i<sub>c</sub> + q.",
+   "chk": "ok"
+  },
+  {
+   "s": "For an eccentric load the effective width is B′ = B − 2·e<sub>B</sub>.",
+   "a": 1,
+   "e": "The centre of the effective area coincides with the point where the resultant force meets the foundation base.",
+   "chk": "ok"
+  },
+  {
+   "s": "If the groundwater is at a depth of 1.0·B′ below the foundation base, it no longer affects γ′.",
+   "a": 0,
+   "e": "Between 0.5·B′ and 1.5·B′ the transition is linear; the water has no effect only below 1.5·B′ (γ′ = γ<sub>m</sub>).",
+   "chk": "ok"
+  },
+  {
+   "s": "The design load is V<sub>d</sub> = 1.35·G<sub>k</sub> + 1.5·Q<sub>k</sub>, and G<sub>k</sub> also includes the weight of the footing and of the backfill on it.",
+   "a": 1,
+   "e": "G<sub>k</sub> contains the self-weight of the superstructure, the footing and the backfill.",
+   "chk": "ok"
+  },
+  {
+   "s": "For bearing failure of shallow foundations the partial resistance factor is γ<sub>R</sub> = 1.1.",
+   "a": 0,
+   "e": "For bearing failure γ<sub>R</sub> = 1.4; 1.1 is the factor γ<sub>R;h</sub> for sliding.",
+   "chk": "ok"
+  },
+  {
+   "s": "If V<sub>d</sub> &gt; R<sub>d</sub>, widening the footing is usually the more practical solution.",
+   "a": 1,
+   "e": "The other option is to lower the foundation base (q′ increases), but widening is usually simpler.",
+   "chk": "ok"
+  },
+  {
+   "s": "For a precast footing the base friction angle is δ<sub>k</sub> = φ′<sub>k</sub>.",
+   "a": 0,
+   "e": "For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>k</sub>, for a precast one ⅔·φ′<sub>k</sub>.",
+   "chk": "ok"
+  },
+  {
+   "s": "For undrained sliding, base adhesion is also limited by R<sub>d</sub> ≤ 0.4·V<sub>d</sub>.",
+   "a": 1,
+   "e": "Because of a possible gap (water, air) between base and soil, the adhesion may not exceed 40 % of the design vertical load.",
+   "chk": "ok"
+  },
+  {
+   "s": "For drained sliding the cohesion c′ under the base is taken into account in full.",
+   "a": 0,
+   "e": "On the safe side, the cohesion c′ at the base is neglected: R<sub>d</sub> = V′<sub>k</sub>·tan δ<sub>k</sub> / γ<sub>R;h</sub>.",
+   "chk": "ok"
+  },
+  {
+   "s": "The full passive earth resistance is mobilised only after a large displacement, so often only part of it can be taken into account.",
+   "a": 1,
+   "e": "In clay often only a half to two thirds; moreover, the soil in front of the footing may be removed.",
+   "chk": "ok"
+  },
+  {
+   "s": "Shear strength comes only from the effective stress: τ<sub>f</sub> = c′ + σ′·tan φ′.",
+   "a": 1,
+   "e": "Terzaghi’s principle: σ = σ′ + u; pore water pressure provides no shear resistance.",
+   "chk": "ok"
+  },
+  {
+   "s": "Under undrained loading the pore water pressure does not change (Δu ≈ 0).",
+   "a": 0,
+   "e": "That is the drained case. When undrained, the water takes the increment (Δu ≈ Δσ) and the effective stress does not increase.",
+   "chk": "ok"
+  },
+  {
+   "s": "The time needed for consolidation is proportional to the square of the drainage path length.",
+   "a": 1,
+   "e": "t ∝ H² / c<sub>v</sub>: minutes to hours in sand, weeks to months in silt, years to decades in clay.",
+   "chk": "ok"
+  },
+  {
+   "s": "On gravel and sand the undrained calculation governs.",
+   "a": 0,
+   "e": "They drain so fast that they are practically always drained: only the drained calculation is needed (c′ = 0, φ′).",
+   "chk": "ok"
+  },
+  {
+   "s": "When an excavation is dug in saturated clay, the undrained case governs as well.",
+   "a": 0,
+   "e": "For unloading, the long-term drained case governs: the pore water pressure recovers over time and the soil weakens.",
+   "chk": "ok"
+  },
+  {
+   "s": "When saturated clay is loaded, the undrained, short-term case usually governs.",
+   "a": 1,
+   "e": "The soil is weakest while the load is being applied; as the water seeps out, the strength grows.",
+   "chk": "ok"
+  },
+  {
+   "s": "In the undrained case, for a centric vertical load, the bearing pressure of a strip footing (σ<sub>t</sub>) does not depend on the footing width.",
+   "a": 1,
+   "e": "φ<sub>u</sub> = 0, so there is no N<sub>γ</sub> term; the width only appears in the total resistance, through the area A′ = B′·L′.",
+   "chk": "ok"
+  },
+  {
+   "s": "The Transcona grain elevator was filled slowly, over several years.",
+   "a": 0,
+   "e": "It was almost filled within a month: the rapid filling created undrained conditions, and the ground failed.",
+   "chk": "ok"
+  },
+  {
+   "s": "The Transcona elevator tilted by about 27° within a single day, yet the reinforced concrete silo itself remained almost intact.",
+   "a": 1,
+   "e": "It was later righted by underpinning and remained in use for decades.",
+   "chk": "ok"
+  },
+  {
+   "s": "In the Prandtl failure mechanism the active wedge moves down together with the footing and pushes the passive wedge outwards and upwards.",
+   "a": 1,
+   "e": "Between them the radial shear zone (logarithmic spiral) rotates.",
+   "chk": "ok"
+  },
+  {
+   "s": "The width term comes from the weight of the overburden above the foundation base.",
+   "a": 0,
+   "e": "That is the depth term (q′·N<sub>q</sub>); the width term comes from the weight of the soil body pushed out above the slip surface.",
+   "chk": "ok"
+  },
+  {
+   "s": "The cohesion term is present even when φ = 0.",
+   "a": 1,
+   "e": "Cohesion resists along the whole length of the slip surface, independently of friction (at φ = 0, N<sub>c</sub> = 5.14).",
+   "chk": "ok"
+  },
+  {
+   "s": "For a square footing s<sub>γ</sub> &gt; 1, because extra resistance develops on the end faces.",
+   "a": 0,
+   "e": "s<sub>q</sub> and s<sub>c</sub> are greater than 1, but s<sub>γ</sub> &lt; 1 (0.7 for a square footing): the three-dimensional failure body is relatively smaller.",
+   "chk": "ok"
+  },
+  {
+   "s": "For an inclined load the width term decreases the most, because the exponent of i<sub>γ</sub> is m + 1.",
+   "a": 1,
+   "e": "i<sub>γ</sub> = (1 − f)<sup>m+1</sup>, i<sub>q</sub> = (1 − f)<sup>m</sup>: the soil body pushed out shrinks the most.",
+   "chk": "ok"
+  },
+  {
+   "s": "The EC7 formula accounts for the shear strength of the overburden with a separate depth factor d.",
+   "a": 0,
+   "e": "On the safe side it neglects the shear strength of the overburden and only takes its weight, q′ = γ′·D – hence there is no factor d.",
+   "chk": "ok"
+  },
+  {
+   "s": "From 30° to 40°, N<sub>γ</sub> grows more than fivefold.",
+   "a": 1,
+   "e": "N<sub>γ</sub>(30°) = 20.09, N<sub>γ</sub>(40°) = 106.05 – which is why φ must be determined carefully.",
+   "chk": "ok"
+  },
+  {
+   "s": "For φ = 0 the logarithmic spiral of the slip surface becomes a straight line.",
+   "a": 0,
+   "e": "It becomes a circle: r = r<sub>0</sub>·e<sup>θ·tan φ</sup>, and at φ = 0, tan φ = 0.",
+   "chk": "ok"
+  },
+  {
+   "s": "With an inclined foundation base, failure starts towards the higher edge.",
+   "a": 1,
+   "e": "There the ground “slopes” relative to the base: the spiral turns through only π/2 − α, and the mechanism is smaller.",
+   "chk": "ok"
+  },
+  {
+   "s": "At φ = 30°, a 15° inclination of the foundation base reduces the bearing resistance by only about 10 %.",
+   "a": 0,
+   "e": "The reduction is about 10 % at 5° and already close to 30 % at 15°.",
+   "chk": "ok"
+  },
+  {
+   "s": "In WE1 the 1.1 m wide strip footing is adequate against bearing failure.",
+   "a": 0,
+   "e": "R<sub>d</sub> = 385 kN/m &lt; V<sub>d</sub> = 433 kN/m – not adequate; widened to 1.3 m it is (468 &gt; 440 kN/m).",
+   "chk": "ok"
+  },
+  {
+   "s": "In WE4 the deeper groundwater increased the bearing resistance compared with WE3.",
+   "a": 1,
+   "e": "737 → 808 kN/m: less buoyancy, larger γ′ and q′.",
+   "chk": "ok"
+  },
+  {
+   "s": "In WE5 reversing the horizontal force does not change the eccentricity.",
+   "a": 0,
+   "e": "The two moments add up: e<sub>B</sub> grows from 0.046 m to 0.176 m, B′ decreases and R<sub>d</sub> falls from 737 to 568 kN/m.",
+   "chk": "ok"
+  },
+  {
+   "s": "For the pad footing of WE8, the L side governs.",
+   "a": 0,
+   "e": "The B side governs, because the horizontal Q<sub>x</sub> is parallel to it (i &lt; 1); in the L direction i = 1.",
+   "chk": "ok"
+  },
+  {
+   "s": "In WE9 the required footing width is obtained from a quadratic equation.",
+   "a": 1,
+   "e": "The width term is proportional to B′, and multiplied by the area it becomes B′²: 0 = 0.5·γ′·N<sub>γ</sub>·(B′)² + q′·N<sub>q</sub>·B′ − R<sub>k</sub>.",
+   "chk": "ok"
+  },
+  {
+   "s": "In WE11 base friction and the full passive earth resistance together are sufficient for the horizontal load.",
+   "a": 0,
+   "e": "R<sub>d</sub> + R<sub>p;d</sub> = 267.2 kN &lt; H<sub>d</sub> = 400.65 kN – not adequate; a wider footing or deeper embedment is needed.",
+   "chk": "ok"
+  }
+ ]
 }

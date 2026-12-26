@@ -642,5 +642,247 @@
    "dur": "2:46",
    "a": "osszegzes"
   }
+ ],
+ "tf": [
+  {
+   "s": "Settlement due to static load can be calculated relatively accurately, but movement caused by vibration, cavities, erosion and frost rarely can.",
+   "a": 1,
+   "e": "These effects have to be prevented by recognition, detailing and preventive measures.",
+   "chk": "ok"
+  },
+  {
+   "s": "Dynamic effects typically act for a long time with a constant magnitude.",
+   "a": 0,
+   "e": "They typically act for a short time, cyclically.",
+   "chk": "ok"
+  },
+  {
+   "s": "Saturated, uniformly graded fine sand is particularly sensitive to vibration.",
+   "a": 1,
+   "e": "Steeply graded, fine-grained soils are the most sensitive, especially when saturated.",
+   "chk": "ok"
+  },
+  {
+   "s": "Cohesive soils are more sensitive to vibration than loose sands.",
+   "a": 0,
+   "e": "Cohesive and coarse-grained soils are less sensitive.",
+   "chk": "ok"
+  },
+  {
+   "s": "If the excitation frequency falls within the resonance range, sudden, collapse-like settlement may occur.",
+   "a": 1,
+   "e": "Resonance – which is why the natural frequency of the soil mass must not coincide with the excitation frequency.",
+   "chk": "ok"
+  },
+  {
+   "s": "Vibrations during construction (piling, sheet piling) typically travel at most 20–30 m.",
+   "a": 1,
+   "e": "Within this zone of influence they also affect neighbouring buildings.",
+   "chk": "ok"
+  },
+  {
+   "s": "According to DIN 4150‑3, the same vibration limit applies to residential and industrial buildings.",
+   "a": 0,
+   "e": "The short-term limit below 10 Hz is 5 mm/s for a residential building, 20 mm/s for an industrial building and 3 mm/s for a sensitive building.",
+   "chk": "ok"
+  },
+  {
+   "s": "Vibration can cause damage directly to the superstructure and also through compaction of the subsoil.",
+   "a": 1,
+   "e": "The second is often more dangerous: on loose sand even a small vibration causes permanent settlement.",
+   "chk": "ok"
+  },
+  {
+   "s": "The machine foundation must be rigidly connected to the floor of the building so that the vibration spreads out.",
+   "a": 0,
+   "e": "Quite the opposite: it must be separated by a movement joint so that the vibration does not pass on.",
+   "chk": "ok"
+  },
+  {
+   "s": "Around a pile driven into loose sand, the radius of the settlement crater is roughly 3·<i>D</i> + <i>L</i>/2.",
+   "a": 1,
+   "e": "Compaction occurs in a zone of radius about 3·<i>D</i>; the surface crater is much wider.",
+   "chk": "ok"
+  },
+  {
+   "s": "The focus (hypocentre) of an earthquake is at the surface and the epicentre is deep down.",
+   "a": 0,
+   "e": "The other way round: the hypocentre is deep down, and the epicentre is above it, at the surface.",
+   "chk": "ok"
+  },
+  {
+   "s": "The vast majority of earthquakes have a focal depth of at most 30 km.",
+   "a": 1,
+   "e": "Focal depth can range from a few km to 600–700 km, but most earthquakes are shallow.",
+   "chk": "ok"
+  },
+  {
+   "s": "An earthquake has a single intensity, which is the same everywhere.",
+   "a": 0,
+   "e": "It has one magnitude; the intensity differs from place to place and decreases with distance from the focus.",
+   "chk": "ok"
+  },
+  {
+   "s": "An increase of one unit of magnitude means ten times the energy.",
+   "a": 0,
+   "e": "The amplitude is ten times larger; the energy is about 32 times larger (10<sup>1.5</sup> ≈ 32).",
+   "chk": "ok"
+  },
+  {
+   "s": "EMS‑98 determines the degree of intensity from the effects: on people, on objects and nature, and on buildings.",
+   "a": 1,
+   "e": "The scale has 12 degrees: I not felt … XII completely devastating.",
+   "chk": "ok"
+  },
+  {
+   "s": "Hungary has never had a damaging earthquake.",
+   "a": 0,
+   "e": "The earthquakes of Komárom (1763), Érmellék (1834), Kecskemét (1911), Dunaharaszti (1956) and Berhida (1985) all caused severe damage.",
+   "chk": "ok"
+  },
+  {
+   "s": "In the 1763 Komárom earthquake more than half of the town’s houses collapsed or were damaged.",
+   "a": 1,
+   "e": "Of the 1169 houses, 279 collapsed completely and 353 partly; the relatively small number of victims is explained by the light rammed-earth houses.",
+   "chk": "ok"
+  },
+  {
+   "s": "The design earthquake according to EC8 has a 50 % probability of exceedance in 50 years.",
+   "a": 0,
+   "e": "With a 10 % probability – this corresponds to a return period of about 475 years; it is treated as an accidental action.",
+   "chk": "ok"
+  },
+  {
+   "s": "The reference peak ground acceleration in Hungary is between 0.5 and 1.0 g.",
+   "a": 0,
+   "e": "The Hungarian map gives values between 0.08 and 0.15 g.",
+   "chk": "ok"
+  },
+  {
+   "s": "The EC8 ground types are assigned on the basis of the shear wave velocity of the upper 30 m, the <i>N</i><sub>SPT</sub> blow count and the shear strength <i>c</i><sub>u</sub>.",
+   "a": 1,
+   "e": "There are seven types: A, B, C, D, E, S<sub>1</sub> and S<sub>2</sub>; in Hungary mainly C and D.",
+   "chk": "ok"
+  },
+  {
+   "s": "Soft ground damps the earthquake, so the shaking is less than on rock.",
+   "a": 0,
+   "e": "Soft ground amplifies the vibration (S = 1.35 for type D); in Mexico City the amplification was 4–5 times.",
+   "chk": "ok"
+  },
+  {
+   "s": "Liquefaction requires loose, saturated sand and cyclic shearing.",
+   "a": 1,
+   "e": "Because of the increased pore water pressure the effective stress drops to zero, and the soil loses its shear strength.",
+   "chk": "ok"
+  },
+  {
+   "s": "In Niigata in 1964 many houses tilted with their superstructure remaining intact.",
+   "a": 1,
+   "e": "The structure of about two thirds of the more than 300 tilted or settled RC buildings remained intact – the soil liquefied beneath the foundations.",
+   "chk": "ok"
+  },
+  {
+   "s": "Excavating a cavity does not change the original state of stress in the ground.",
+   "a": 0,
+   "e": "It does: the soil masses above and beside it move towards the cavity.",
+   "chk": "ok"
+  },
+  {
+   "s": "The deeper the cavity and the stronger the soil, the smaller and the later the displacement.",
+   "a": 1,
+   "e": "In deep, strong ground an arch forms above the cavity.",
+   "chk": "ok"
+  },
+  {
+   "s": "The rupture surface of the trough above a cavity runs at about 45° − φ/2 to the horizontal.",
+   "a": 0,
+   "e": "It runs up from the lower corner of the cavity to the surface at 45° + φ/2.",
+   "chk": "ok"
+  },
+  {
+   "s": "The magnitude of settlement above a cavity can be estimated from the soil mass squeezed into the cavity.",
+   "a": 1,
+   "e": "The volume of the surface trough is approximately equal to the volume of soil squeezed in.",
+   "chk": "ok"
+  },
+  {
+   "s": "There are only a few kilometres of cellars beneath Eger.",
+   "a": 0,
+   "e": "There are 130–150 km of explored cellars beneath Eger, and 50–65 km beneath the centre of Pécs.",
+   "chk": "ok"
+  },
+  {
+   "s": "The tuff wall of a cellar keeps its strength even when soaked.",
+   "a": 0,
+   "e": "The strength of rhyodacite tuff drops to a third to a fifth when soaked – this is why the cavity must be kept dry.",
+   "chk": "ok"
+  },
+  {
+   "s": "At the inflection point of the Gaussian trough above a tunnel the surface is steepest.",
+   "a": 1,
+   "e": "Tilt and tensile strain are greatest here; a building located here is the most at risk.",
+   "chk": "ok"
+  },
+  {
+   "s": "During rapid drawdown the groundwater beneath the bank falls faster than the river level.",
+   "a": 0,
+   "e": "Slower: it stays higher, which is why a strong flow starts towards the river.",
+   "chk": "ok"
+  },
+  {
+   "s": "The critical hydraulic gradient for upward flow is about 1.",
+   "a": 1,
+   "e": "<i>i</i><sub>cr</sub> = γ′/γ<sub>w</sub> ≈ 1: then the effective stress is zero and a boil forms.",
+   "chk": "ok"
+  },
+  {
+   "s": "Cloudy, sandy water pumped from a sump indicates that the soil is being drawn out too.",
+   "a": 1,
+   "e": "In quicksand this leads to cavities and significant settlement; filtered wells are needed.",
+   "chk": "ok"
+  },
+  {
+   "s": "The finer a filter layer, the better.",
+   "a": 0,
+   "e": "Two conditions are needed: it must retain the soil but also let water through freely (Terzaghi’s filter rule).",
+   "chk": "ok"
+  },
+  {
+   "s": "The most common cause of bridge collapses is scour of the piers.",
+   "a": 1,
+   "e": "According to an American survey, about 60 % of documented collapses.",
+   "chk": "ok"
+  },
+  {
+   "s": "Frost heave is caused mainly by the 9 % volume increase when water freezes.",
+   "a": 0,
+   "e": "The large heave is caused by ice lenses growing from the water supply.",
+   "chk": "ok"
+  },
+  {
+   "s": "Silt is more frost-susceptible than sandy gravel.",
+   "a": 1,
+   "e": "Silts belong to the most dangerous class (F4); clean gravel is not frost-susceptible.",
+   "chk": "ok"
+  },
+  {
+   "s": "In Hungarian practice the frost depth is generally 0.8 m.",
+   "a": 1,
+   "e": "In coarse-grained soil it may be reduced to 0.5 m below 500 m above sea level if the winter groundwater stays at least 2.0 m below the foundation level; in fine-grained soil it is 1.0 m above 500 m.",
+   "chk": "ok"
+  },
+  {
+   "s": "Beneath a cold store the ground can freeze to a depth of half a metre at most, however poor the insulation.",
+   "a": 0,
+   "e": "With poor insulation the ground can freeze to a depth of as much as 6–12 m: the zero isotherm penetrates downwards until the heat flowing from the Earth’s interior makes up the loss.",
+   "chk": "ok"
+  },
+  {
+   "s": "To prevent frost beneath a cold store it is enough to thicken the reinforced concrete floor slab.",
+   "a": 0,
+   "e": "Thermal insulation and underfloor heating are needed; thicker concrete does not stop the frost.",
+   "chk": "ok"
+  }
  ]
 }
