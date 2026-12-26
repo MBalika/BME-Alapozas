@@ -38,7 +38,12 @@ EXTRA = [
     ('1–9', 9, 'Alapozás AR labor', 'Foundation Engineering AR lab', '3D-modellek kiterjesztett valóságban: a telefonoddal az asztalra teheted őket.', '3D models in augmented reality: place them on your desk with your phone.', B + '/ar-labor', B + '/ar-labor/en'),
 ]
 # horgonyok, amelyeket az app érkezéskor nem tud megnyitni – a legközelebbi, megnyitható szakaszra mutatnak
-ANCHOR_FIX = {'talaj': {'kozvetlen-furasok': 'kozvetlen', 'kozvetlen-godrok': 'kozvetlen', 'kozvetett-geofiz': 'kozvetett', 'kozvetett-szondazasok': 'kozvetett'}}
+ANCHOR_FIX = {
+    # a Talajfelderítés csak a fejezeteit és a felsorolt alfejezeteit nyitja meg érkezéskor (CHAPTER_SUBSECTIONS)
+    'talaj': {'kozvetlen-furasok': 'kozvetlen', 'kozvetlen-godrok': 'kozvetlen', 'kozvetett-geofiz': 'kozvetett', 'kozvetett-szondazasok': 'kozvetett'},
+    # az Állékonyság mintapélda-panelének azonosítója futás közben keletkezik
+    'allekonysag': {'mp-1': 'mintapeldak'},
+}
 
 T = {
     'title': ('Kereső és fogalomtár – Alapozás', 'Search and glossary – Foundation Engineering'),
