@@ -788,3 +788,14 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
 .nav a.nav-n svg{width:11px; height:14px}
 @media (max-width: 1240px){ .nav a.nav-n{display:none} }   /* keskenyebb fejlécben a hős gombja és a lenyíló menü viszi a Napi 10-et */
 @media (max-width: 640px){ .hrow{flex-direction:column; gap:10px} .hn10{height:56px; border-radius:16px; justify-content:center} }
+
+/* ===== Összefoglaló lapok: második gomb a hős keresősorában (2026-12-26) ===== */
+.hn10.hlap{background:rgba(255,255,255,.07); color:#fff; border:2px solid rgba(242,179,84,.5); box-shadow:none; padding-right:18px}
+.hn10.hlap:hover{background:rgba(255,255,255,.12)}
+.hn10.hlap > i{background:var(--accent); color:#1b1206; transform:none}
+.hn10.hlap > i svg{width:21px; height:21px}
+.hn10 b .s{display:none}
+@media (max-width: 1320px){ .hn10 small{display:none} .hn10{padding-right:16px} }
+@media (max-width: 640px){ .hrow{flex-direction:row; flex-wrap:wrap} .hrow .hsearch{flex:1 1 100%} .hrow .hn10{flex:1 1 0; min-width:0; height:54px; padding:0 10px 0 7px; gap:9px; justify-content:flex-start} .hn10 > i{width:36px; height:36px; border-radius:11px; font-size:14.5px} .hn10 b{font-size:14.5px} .hn10 b .l{display:none} .hn10 b .s{display:inline} .hn10 em{display:none} }
+/* a tananyagrács utolsó, páratlan széles kártyája teljes sort kap */
+@media (min-width: 1101px){ .ac.wide.full{grid-column:1 / -1} .ac.wide.full .im{flex-basis:calc(25% - 12px)} .ac.wide.full .tx{align-items:center; text-align:center} .ac.wide.full .acd{text-align:center; text-align-last:center} }

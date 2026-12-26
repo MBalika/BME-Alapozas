@@ -16,6 +16,7 @@
   ],
   "shortcuts": [
     { "name": "Napi 10 kérdés", "short_name": "Napi 10", "url": "/napi10", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Összefoglaló lapok", "short_name": "Lapok", "url": "/lapok", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
     { "name": "Kereső és fogalomtár", "short_name": "Kereső", "url": "/kereso", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
     { "name": "Alapozás AR labor", "short_name": "AR labor", "url": "/ar-labor", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
     { "name": "Tippelj, aztán számolj", "short_name": "Tippelj", "url": "/tippelj", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] }

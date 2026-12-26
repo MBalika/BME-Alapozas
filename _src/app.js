@@ -37,6 +37,7 @@ $('#themeBtn').addEventListener('click', toggleTheme);
   const items = [['#top', 'Bevezetés'], ['#utvonal', 'A tárgy felépítése'], ['#temakorok', 'Minden tananyag']];
   el('a', { cls: 'd-k', href: EN ? 'kereso/en' : 'kereso' }, d, `<i>${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'}</i>Kereső és fogalomtár`);
   el('a', { cls: 'd-k', href: EN ? 'napi10/en' : 'napi10' }, d, `<i>10</i>Napi 10 kérdés`);
+  el('a', { cls: 'd-k', href: EN ? 'lapok/en' : 'lapok' }, d, `<i>A4</i>Összefoglaló lapok`);
   items.forEach(([hh, t]) => el('a', { href: hh }, d, `<i style="background:#2b3440">→</i>${t}`));
   el('a', { cls: 'd-ar', href: U('bme-alapozas.vercel.app/ar-labor/'), target: '_blank', rel: 'noopener' }, d, `<i>AR</i>Alapozás AR labor ↗`);
   S.forEach(s => { const a = s.apps.find(x => !x.here); el('a', { href: a ? AU(a) : '#bevezetes', ...(a ? { target: '_blank', rel: 'noopener' } : {}) }, d, `<i style="background:${cv(s.n)}">${s.n}</i>${s.title}${a ? ' ↗' : ''}`); });
@@ -381,8 +382,9 @@ $('#themeBtn').addEventListener('click', toggleTheme);
     { t: 'Alapozás AR labor', u: 'bme-alapozas.vercel.app/ar-labor', img: 'ar-labor3', lab: '1–9', d: 'Tizenegy mozgó 3D-modell kiterjesztett valóságban – talajtörés, feszültséghagyma és határmélység, a pisai torony, rázóasztal, CFA-cölöp, munkagödör, a kész telek és négy valós helyszín a MOL Campustól a Néprajzi Múzeumig. Telefonon az asztalra vagy a padlóra tehetők, körbejárhatók.' },
     { t: 'Napi 10 kérdés', u: 'bme-alapozas.vercel.app/napi10', en: 'bme-alapozas.vercel.app/napi10/en', img: 'napi10', lab: '1–9', d: 'Naponta tíz igaz–hamis állítás mind a tíz tananyagból, vegyesen, telefonra szabva. Amit elrontasz, az másnap visszajön, amit tudsz, az egyre ritkábban – napi öt perc a zárthelyi és a vizsga előtt.' },
     { t: 'Kereső és fogalomtár', u: 'bme-alapozas.vercel.app/kereso', en: 'bme-alapozas.vercel.app/kereso/en', img: 'kereso', lab: '1–9', d: 'Egyetlen keresőből az egész tárgy: közel ötszáz fogalom, a teljes tartalomjegyzék és az animációs videók – a találatról a tananyag megfelelő helyére ugrasz. Telepíthető, és net nélkül is működik.' },
+    { t: 'Egyoldalas összefoglaló lapok', u: 'bme-alapozas.vercel.app/lapok', en: 'bme-alapozas.vercel.app/lapok/en', img: 'lapok', lab: '1–9', full: 1, d: 'Mind a tíz tananyag egy-egy nyomtatható A4-es lapon: a lényeg, a kulcsábra, a képletek, a fejből tudandó számok, a fogalmak és a gyakori tévedések – a zárthelyi és a vizsga előtti utolsó átnézéshez.' },
   ];
-  X.forEach(a => { el('a', { cls: 'ac wide', href: AU(a), target: '_blank', rel: 'noopener', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/apps/${a.img}.jpg" alt="${a.t} – nyitókép" loading="lazy" width="960" height="600"><i>${a.lab}</i></span><span class="tx"><b>${a.t}</b><span>${AT(a)}</span><p class="acd">${a.d}</p><em>Megnyitás ↗</em></span>`);
+  X.forEach(a => { el('a', { cls: 'ac wide' + (a.full ? ' full' : ''), href: AU(a), target: '_blank', rel: 'noopener', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/apps/${a.img}.jpg" alt="${a.t} – nyitókép" loading="lazy" width="960" height="600"><i>${a.lab}</i></span><span class="tx"><b>${a.t}</b><span>${AT(a)}</span><p class="acd">${a.d}</p><em>Megnyitás ↗</em></span>`);
     el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); });
 }
 

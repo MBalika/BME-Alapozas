@@ -39,6 +39,17 @@ Napi vegyes kör a tíz állomás-app igaz–hamis állításaiból (413 állít
 - Csempeképek (`img/apps/napi10*.jpg`, `kereso*.jpg`): `node _src/napi10/tile.mjs`.
 - Belépési pontok: a nyitóoldal hősében a keresőmező melletti gomb (élő napi sorozatnál a számával), a fejléc „Napi 10” pontja (széles kijelzőn), a lenyíló menü, az extrák első csempéje, széles kártya a tananyagok rácsában, a közös lábléc (`alapozas-lablec.js`) minden appban, a kereső „Tananyagok” találatai és a telepített alkalmazás gyorsindítója.
 
+## Egyoldalas összefoglaló lapok (`lapok/`, 2026-12-26, HU + EN)
+
+Mind a tíz állomás-apphoz egy nyomtatható A4-es lap: `/lapok` és `/lapok/en` (lapváltás: `#<app>`, pl. `/lapok#teherbiras`). Egy lap hat blokkja: a lényeg · kulcsábra · képletek (vagy szabályok) · fejből tudandó számok · fogalmak · gyakori tévedések; a fejben QR-kód a tananyaghoz. Képernyőn reszponzív kártya, nyomtatva laponként pontosan egy álló A4-es oldal („Nyomtatás vagy PDF”, illetve „Mind a tíz lap”).
+
+- **A tartalom az appokból való, ide csak a válogatás kerül:** `_src/lapok/lapok.py` – laponként az igaz állítások (a lényeg, szabályok), a hamis állítások a magyarázatukkal (gyakori tévedések), a fogalomtár tételei, a képletek, a számok és a kulcsábra sorszáma. Az állítások és a fogalmak szövege a kereső adataiból jön (`_src/kereso/adat`), ezért a két nyelv magától párban áll; a képletek és a számok feliratai a `lapok.py`-ban két nyelven állnak (az angol képlet gépiesen készül: tizedespont, tan / cot).
+- `node _src/lapok/scrape.mjs <szülőmappa> [app]` – jelöltek a válogatáshoz (képletdobozok, tényszámok, ábrák: `_src/lapok/adat`).
+- `node _src/lapok/fig.mjs <szülőmappa> [app]` – a kulcsábrák képe az appok kész oldaláról (`_src/lapok/img/*.png`; a build WebP-t készít belőlük a `lapok/img` mappába).
+- `python3 _src/lapok/build.py` → `lapok/index.html`, `lapok/en.html`; `node _src/lapok/fit.mjs` megméri laponként a nyomtatási betűméret-szorzót (`fit.json`), utána újra `build.py`; `node _src/lapok/fit.mjs check` PDF-be nyomtatva ellenőrzi, hogy minden lap pontosan egy oldal.
+- A `build.py` hibával leáll, ha a „lényeg” közé hamis, a „tévedések” közé igaz állítás kerülne, vagy ha az angol fogalom neve nem az elvárt (a fogalomtár sorrendje több appban nyelvenként más).
+- Belépési pontok: a nyitóoldal hősében a második gomb, a lenyíló menü, teljes szélességű kártya a tananyagrács végén, a közös lábléc, a kereső „Tananyagok” találatai, a telepített alkalmazás gyorsindítója. Csempekép: `node _src/lapok/tile.mjs`.
+
 ## Net nélküli használat és telepítés (2026-12-26)
 
 - `sw.js` (forrás: `_src/pwa/sw.js`): közös service worker, ugyanez a fájl áll minden állomás-app gyökerében is. **Hálózat az első**: online mindig a friss változat jön, a tároló (`alapozas-v1`) csak net nélkül szolgál ki – egy élesítés ezért azonnal látszik.
