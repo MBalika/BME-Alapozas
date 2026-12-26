@@ -187,6 +187,12 @@ $('#progAll').addEventListener('click', () => { S.apps = null; const R = round()
 { const rb = $('#resetBtn'); let armed = 0; rb.addEventListener('click', () => { if (Date.now() - armed < 4000) { S = fresh(); save(); armed = 0; rb.textContent = TX.reset; view(); } else { armed = Date.now(); rb.textContent = TX.resetSure; setTimeout(() => { if (armed && Date.now() - armed >= 3900) { armed = 0; rb.textContent = TX.reset; } }, 4000); } }); }
 $('#themeBtn').addEventListener('click', () => { const r = document.documentElement; const cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const nx = cur === 'dark' ? 'light' : 'dark'; r.dataset.theme = nx; try { localStorage.setItem('alap-theme', nx); } catch (e) {} });
 $('#langSw').addEventListener('click', () => { try { localStorage.setItem('alap-lang', EN ? 'hu' : 'en'); } catch (e) {} });
+// a nyitóoldal haladástérképéről érkezve (…/napi10?t=tervezes,teherbiras) csak a megadott tananyagokból kérdez:
+// a választó erre áll, és ha a mai kör még nem indult el (vagy már kész), új kör áll össze ezekből; a félbehagyott kör megmarad
+{ let t = null; try { t = new URLSearchParams(location.search).get('t'); } catch (e) {}
+  if (t) { const want = t.split(','), a = D.order.filter((k) => want.includes(k));
+    if (a.length) { S.apps = a.length === D.order.length ? null : a; const R = round(); if (!R || !R.res.length || R.res.length >= R.ids.length) { if (R && !R.res.length) S.day = null; startRound(); } save(); }
+    try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])t=[^&]*(&|$)/, (m, a, b) => (b ? a : '')) + location.hash); } catch (e) {} } }
 // másik lapon vagy másnap visszatérve az állapot frissül
 let seenDay = today();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible' || $('.ncard.q')) return; const n = load(), t = today(); if (JSON.stringify(n) === JSON.stringify(S) && t === seenDay) return; S = n; seenDay = t; view(); });

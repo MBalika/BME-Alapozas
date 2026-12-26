@@ -819,6 +819,37 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
 /* a tananyagrács utolsó, páratlan széles kártyája teljes sort kap */
 @media (min-width: 1101px){ .ac.wide.full{grid-column:1 / -1} .ac.wide.full .im{flex-basis:calc(25% - 12px)} .ac.wide.full .tx{align-items:center; text-align:center} .ac.wide.full .acd{text-align:center; text-align-last:center} }
 
+/* ===== Haladástérkép: az útvonal állomásai a Napi 10 kérdés tudásával telnek fel (2026-12-26) ===== */
+@property --p{syntax:"<number>"; inherits:true; initial-value:0}
+.stn.pr{transition:--p 1.1s cubic-bezier(.2,.7,.2,1)}
+.stn.pr .dot{background:linear-gradient(to top, color-mix(in srgb, var(--c) 90%, #000) calc(var(--p, 0) * 1%), var(--night2) calc(var(--p, 0) * 1%))}
+.stn.pr:hover .dot{background:linear-gradient(to top, color-mix(in srgb, var(--c) 90%, #000) calc(var(--p, 0) * 1%), color-mix(in srgb, var(--c) 34%, var(--night2)) calc(var(--p, 0) * 1%))}
+.stn .pc{position:absolute; top:-8px; left:50%; margin-left:13px; z-index:2; font:700 10.5px/1 var(--fm); font-style:normal; color:#14181d; background:#fff; border-radius:999px; padding:4px 6px 3px; box-shadow:0 0 0 2px var(--night); white-space:nowrap}
+.rprog{display:flex; align-items:center; gap:14px 24px; margin-top:24px; padding:15px 20px; border:1px solid var(--nline); border-radius:18px; background:rgba(255,255,255,.04)}
+.rprog[hidden]{display:none}
+.rprog .rp-t{flex:1 1 0; min-width:0; margin:0; display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center; hyphens:none; -webkit-hyphens:none}
+.rprog .rp-t i{font:500 11px/1.3 var(--fm); font-style:normal; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-2)}
+.rprog .rp-t b{font:800 16.5px/1.3 var(--fb); color:#fff; text-wrap:balance}
+.rprog .rp-t span{font:500 14px/1.4 var(--fb); color:var(--nmuted); text-wrap:balance}
+.rprog .rp-a{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; flex:none}
+.rp-b{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:999px; text-decoration:none; font:700 14px/1 var(--fb); white-space:nowrap; border:1px solid var(--nline); color:var(--nink); background:rgba(255,255,255,.05); transition:transform .15s, background .2s}
+.rp-b:hover{transform:translateY(-1px); background:rgba(255,255,255,.12)}
+.rp-b.pri{background:var(--accent); border-color:var(--accent); color:#1b1206}
+.rp-b.pri:hover{background:var(--accent-2)}
+.stpg{display:flex; flex-wrap:wrap; align-items:center; gap:9px 14px; margin:16px 0 0; padding:11px 13px; border-radius:13px; background:rgba(255,255,255,.045); border:1px solid var(--nline)}
+.stpg[hidden]{display:none}
+.sp-b{position:relative; flex:1 1 110px; height:8px; border-radius:99px; background:rgba(255,255,255,.1); overflow:hidden}
+.sp-b u, .sp-b s{position:absolute; left:0; top:0; bottom:0; border-radius:99px; text-decoration:none}
+.sp-b u{background:color-mix(in srgb, var(--c) 42%, transparent)} .sp-b s{background:var(--c)}
+.sp-t{font:500 12px/1.3 var(--fm); color:var(--nmuted); white-space:nowrap}
+.sp-t b{color:var(--nink); font-weight:700}
+.sp-t em{font-style:normal; color:#ff9d8a; margin-left:9px}
+.sp-go{display:inline-flex; align-items:center; gap:6px; font:700 13px/1 var(--fb); color:var(--accent-2); text-decoration:none; white-space:nowrap; border:1px solid rgba(242,179,84,.45); border-radius:999px; padding:8px 12px; transition:.15s}
+.sp-go:hover{background:var(--accent); border-color:var(--accent); color:#1b1206}
+@media (max-width: 880px){ .rail{padding-top:12px} .rail::before{top:43px} }
+@media (max-width: 760px){ .rprog{flex-direction:column; padding:15px 14px} .rprog .rp-a{width:100%} .rp-b{flex:1 1 auto} .sp-b{flex-basis:100%} .sp-go{margin-left:auto} }
+@media (prefers-reduced-motion: reduce){ .stn.pr{transition:none} }
+
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -898,6 +929,7 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
     </div>
     <div class="rail" id="rail"></div>
     <div class="rail-ends"><span>Indulás: a szűz telek</span><span>Cél: a kész mélyépítés</span></div>
+    <div class="rprog" id="rprog" hidden></div>
   </div>
 </section>
 
@@ -1591,6 +1623,7 @@ $('#themeBtn').addEventListener('click', toggleTheme);
     const ap = el('div', { cls: 'apps' }, c);
     s.apps.forEach(a => { if (a.here) { el('a', { cls: 'app here', href: '#bevezetes' }, ap, `<span><b>Ezen az oldalon – a bevezetés</b><span>görgess vissza, vagy nézd meg a bevezető animációt</span><em>↑ Vissza a bevezetéshez</em></span>`); return; }
       el('a', { cls: 'app', href: AU(a), target: '_blank', rel: 'noopener' }, ap, `<img src="img/apps/${a.img}.jpg" alt="${a.t} – a tananyag nyitóképe" loading="lazy" width="960" height="600"><span><b>${a.sub ? a.sub + ' · ' : ''}${a.t}</b><span>${AT(a)}</span><em>Megnyitás ${arrow}</em></span>`); });
+    if (s.n > 1) el('div', { cls: 'stpg', 'data-n': s.n, hidden: '' }, c);
     const m = el('div', { cls: 'meta' }, c); s.meta.forEach(x => el('span', {}, m, x));
     el('b', { style: `--c:${cv(s.n)}` }, prog); }); }
 
@@ -2195,6 +2228,51 @@ const XS = (() => {
   ];
   X.forEach(a => { el('a', { cls: 'ac wide' + (a.full ? ' full' : ''), href: AU(a), target: '_blank', rel: 'noopener', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/apps/${a.img}.jpg" alt="${a.t} – nyitókép" loading="lazy" width="960" height="600"><i>${a.lab}</i></span><span class="tx"><b>${a.t}</b><span>${AT(a)}</span><p class="acd">${a.d}</p><em>Megnyitás ↗</em></span>`);
     el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); });
+}
+
+/* ================= HALADÁSTÉRKÉP =================
+   Az útvonaltérkép állomásai annyira telnek fel, amennyire a hallgató a Napi 10 kérdés állításait már biztosan tudja
+   (biztos = a 3. doboztól, azaz egyszer már jól felelt rá; ismétlendő = látta, de még nem biztos).
+   Az adat a Napi 10 oldalé (localStorage 'alap-n10-v1', csak ebben a böngészőben); itt csak olvassuk.
+   N10T: az állítások száma tananyagonként – a python3 _src/napi10/build.py ellenőrzi, hogy egyezik-e az adatokkal. */
+const N10T = { talaj: 50, tervezes: 40, teherbiras: 40, allekonysag: 40, sullyedes: 40, vedekezes: 40, kedvezotlen: 40, hatasok: 40, mely: 40, munkater: 43 };
+const N10S = { 2: ['talaj'], 3: ['tervezes', 'teherbiras'], 4: ['allekonysag'], 5: ['sullyedes', 'vedekezes'], 6: ['kedvezotlen'], 7: ['hatasok'], 8: ['mely'], 9: ['munkater'] };
+{ const PT = {
+    none: 'Az állomások a Napi 10 kérdés válaszaival telnek fel.',
+    none2: 'Még üres a térkép –\u00A0kezdd el ma!',
+    known: '{k}\u00A0/\u00A0{t}\u00A0állítást tudsz már biztosan',
+    weak: 'Leggyengébb pontod: {n}.\u00A0{s} –\u00A0{w}\u00A0ismétlendő',
+    least: 'Itt jársz a legkevésbé előre: {n}.\u00A0{s}',
+    all: 'Minden megismert állítást biztosan tudsz – jöhetnek az újak.',
+    go: 'Gyakorlás ebből',
+    n10: 'Napi 10 kérdés',
+    card: '{k} / {t} állítás megvan',
+    cardW: '{w} ismétlendő',
+    cardGo: 'Gyakorlás ebből az állomásból',
+    kick: 'Haladástérkép',
+    aria: '{n}. állomás: {k} / {t} állítás megvan',
+  };
+  const f = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => o[k]);
+  const N10U = (apps) => (EN ? 'napi10/en' : 'napi10') + (apps ? '?t=' + apps.join(',') : '');
+  const memo = new WeakMap(), put = (e, h) => { if (memo.get(e) === h) return; memo.set(e, h); e.innerHTML = h; };
+  function read() { const pre = {}, c = {}; Object.keys(N10T).forEach(k => { pre[k.slice(0, 3)] = k; c[k] = { seen: 0, known: 0 }; });
+    try { const st = JSON.parse(localStorage.getItem('alap-n10-v1') || 'null'); if (st && st.it) for (const id in st.it) { const a = pre[id.slice(0, 3)], v = st.it[id]; if (!a || !Array.isArray(v)) continue; c[a].seen++; if (v[0] >= 3) c[a].known++; } } catch (e) {}
+    const out = {}; for (const n in N10S) { const o = { n: +n, t: 0, seen: 0, known: 0 }; N10S[n].forEach(a => { o.t += N10T[a]; o.seen += Math.min(c[a].seen, N10T[a]); o.known += Math.min(c[a].known, N10T[a]); }); o.weak = o.seen - o.known; o.p = Math.round(100 * o.known / o.t); out[n] = o; } return out; }
+  function draw() { const P = read(), L = Object.values(P), tot = L.reduce((a, o) => a + o.t, 0), known = L.reduce((a, o) => a + o.known, 0), seen = L.reduce((a, o) => a + o.seen, 0);
+    $$('#rail .stn').forEach((a, i) => { const o = P[i + 1]; if (!o) return; const p = String(o.p); if (a.dataset.p !== p + '/' + o.seen) { a.dataset.p = p + '/' + o.seen; a.style.setProperty('--p', p); a.classList.add('pr'); a.setAttribute('aria-label', f(PT.aria, { n: o.n, k: o.known, t: o.t }) + ' – ' + S[o.n - 1].title.replace(/\u00AD/g, ''));
+        let e = a.querySelector('.pc'); if (o.seen) { if (!e) e = el('em', { cls: 'pc' }, a); e.textContent = p + '\u00A0%'; } else if (e) e.remove(); } });
+    const nm = (o) => S[o.n - 1].rail.replace(/\u00AD/g, '');
+    let h; if (!seen) h = `<div class="rp-t"><i>${PT.kick}</i><b>${PT.none}</b><span>${PT.none2}</span></div><div class="rp-a"><a class="rp-b pri" href="${N10U()}">${PT.n10} ${arrow}</a></div>`;
+    else { // leggyengébb pont: ahol a már látott állításokból a legkisebb hányad biztos (legalább 5 látott állításnál; ennél kevesebbnél a legtöbb ismétlendő)
+      const wk = L.filter(o => o.weak > 0), big = wk.filter(o => o.seen >= 5), w = (big.length ? big : wk).sort((x, y) => x.known / x.seen - y.known / y.seen || y.weak - x.weak)[0], l = L.slice().sort((x, y) => x.p - y.p || x.n - y.n)[0], o = w || l;
+      const line = w ? f(PT.weak, { n: w.n, s: nm(w), w: w.weak }) : (known < tot ? f(PT.least, { n: l.n, s: nm(l) }) : PT.all);
+      h = `<div class="rp-t"><i>${PT.kick}</i><b>${f(PT.known, { k: known, t: tot })}</b><span>${line}</span></div><div class="rp-a"><a class="rp-b pri" href="${N10U(N10S[o.n])}" style="--c:${cv(o.n)}">${PT.go} ${arrow}</a><a class="rp-b" href="${N10U()}">${PT.n10}</a></div>`; }
+    const box = $('#rprog'); if (box) { put(box, h); if (box.hidden) box.hidden = false; }
+    $$('.stpg').forEach(e => { const o = P[e.dataset.n]; if (!o) return;
+      put(e, `<span class="sp-b" role="img" aria-label="${f(PT.card, { k: o.known, t: o.t })}"><u style="width:${(100 * o.seen / o.t).toFixed(1)}%"></u><s style="width:${(100 * o.known / o.t).toFixed(1)}%"></s></span><span class="sp-t"><b>${f(PT.card, { k: o.known, t: o.t })}</b>${o.weak ? '<em>' + f(PT.cardW, { w: o.weak }) + '</em>' : ''}</span><a class="sp-go" href="${N10U(N10S[o.n])}">${PT.cardGo} ${arrow}</a>`); if (e.hidden) e.hidden = false; }); }
+  draw();
+  // a Napi 10-ből visszatérve (másik lap, vissza gomb) a térkép frissül; változatlan adatnál a DOM-hoz nem nyúl
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') draw(); }); addEventListener('pageshow', (e) => { if (e.persisted) draw(); });
 }
 
 /* a hős „Napi 10” gombja: ha van élő napi sorozat, a száma a gombon is látszik (az adat a Napi 10 oldalé, ebben a böngészőben) */

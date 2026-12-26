@@ -180,6 +180,12 @@ def main():
     used = set(re.findall(r'\bTX\.(\w+)', read(here, 'napi10.js')))
     assert used <= set(TX), 'hiányzó szöveg a TX táblában: ' + ', '.join(sorted(used - set(TX)))
     datas = build_data()
+    # a nyitóoldal haladástérképe (_src/app.js, N10T) tananyagonként ugyanennyi állítással számol
+    mt = re.search(r'const N10T = \{([^}]*)\}', read(here, '..', 'app.js'))
+    if mt:
+        n10t = {k: int(v) for k, v in re.findall(r'(\w+):\s*(\d+)', mt.group(1))}
+        real = {k: sum(1 for q in datas[0]['q'] if q[1] == k) for k in datas[0]['order']}
+        if n10t != real: raise SystemExit('az _src/app.js N10T táblája eltér az állítások számától – írd át erre: ' + json.dumps(real))
     for li, lang in enumerate(('hu', 'en')):
         data = datas[li]
         js = 'window.NAPI10=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';'

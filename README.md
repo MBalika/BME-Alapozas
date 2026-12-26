@@ -39,6 +39,14 @@ Napi vegyes kör a tíz állomás-app igaz–hamis állításaiból (413 állít
 - Csempeképek (`img/apps/napi10*.jpg`, `kereso*.jpg`): `node _src/napi10/tile.mjs`.
 - Belépési pontok: a nyitóoldal hősében a keresőmező melletti gomb (élő napi sorozatnál a számával), a fejléc „Napi 10” pontja (széles kijelzőn), a lenyíló menü, az extrák első csempéje, széles kártya a tananyagok rácsában, a közös lábléc (`alapozas-lablec.js`) minden appban, a kereső „Tananyagok” találatai és a telepített alkalmazás gyorsindítója.
 
+## Haladástérkép a nyitóoldalon (2026-12-26, HU + EN)
+
+Az útvonaltérkép („Kilenc állomás, egy félév”) állomásai annyira telnek fel a saját színükkel, amennyire a hallgató a Napi 10 kérdés állításait már **biztosan tudja** (a 3. doboztól: egyszer már jól felelt rá); a kör sarkában a százalék. Alatta a `#rprog` sáv: hány állítás megvan az összesből, a leggyengébb pont (ahol a már látott állításokból a legkisebb hányad biztos), „Gyakorlás ebből” és „Napi 10 kérdés” gomb. „A tárgy felépítése” állomáskártyáin (2–9.) haladássáv és „Gyakorlás ebből az állomásból” hivatkozás (`.stpg`).
+
+- Az adat a Napi 10 oldalé (`localStorage 'alap-n10-v1'`), a nyitóoldal csak olvassa – belépés és kiszolgáló nincs, a haladás eszközönként és böngészőnként külön él. Az 1. állomáshoz (Bevezetés) nincs állítás, az nem telik.
+- Kód: `_src/app.js` „HALADÁSTÉRKÉP” blokk (`N10T`: állítások száma tananyagonként – a `python3 _src/napi10/build.py` hibával leáll, ha eltér az adatoktól; `N10S`: melyik állomáshoz mely tananyagok tartoznak), stílus: `_src/style.css` vége, szövegek angol párjai: `_src/i18n_en.py`.
+- A „Gyakorlás” hivatkozások a Napi 10-et a megadott tananyagokra szűkítve nyitják: `/napi10?t=tervezes,teherbiras` (a választó erre áll; ha a mai kör még nem indult el vagy már kész, új kör áll össze ezekből).
+
 ## Egyoldalas összefoglaló lapok (`lapok/`, 2026-12-26, HU + EN)
 
 Mind a tíz állomás-apphoz egy nyomtatható A4-es lap: `/lapok` és `/lapok/en` (lapváltás: `#<app>`, pl. `/lapok#teherbiras`). Egy lap hat blokkja: a lényeg · kulcsábra · képletek (vagy szabályok) · fejből tudandó számok · fogalmak · gyakori tévedések; a fejben QR-kód a tananyaghoz. Képernyőn reszponzív kártya, nyomtatva laponként pontosan egy álló A4-es oldal („Nyomtatás vagy PDF”, illetve „Mind a tíz lap”).

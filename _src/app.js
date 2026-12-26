@@ -359,6 +359,7 @@ $('#themeBtn').addEventListener('click', toggleTheme);
     const ap = el('div', { cls: 'apps' }, c);
     s.apps.forEach(a => { if (a.here) { el('a', { cls: 'app here', href: '#bevezetes' }, ap, `<span><b>Ezen az oldalon – a bevezetés</b><span>görgess vissza, vagy nézd meg a bevezető animációt</span><em>↑ Vissza a bevezetéshez</em></span>`); return; }
       el('a', { cls: 'app', href: AU(a), target: '_blank', rel: 'noopener' }, ap, `<img src="img/apps/${a.img}.jpg" alt="${a.t} – a tananyag nyitóképe" loading="lazy" width="960" height="600"><span><b>${a.sub ? a.sub + ' · ' : ''}${a.t}</b><span>${AT(a)}</span><em>Megnyitás ${arrow}</em></span>`); });
+    if (s.n > 1) el('div', { cls: 'stpg', 'data-n': s.n, hidden: '' }, c);
     const m = el('div', { cls: 'meta' }, c); s.meta.forEach(x => el('span', {}, m, x));
     el('b', { style: `--c:${cv(s.n)}` }, prog); }); }
 
@@ -386,6 +387,51 @@ $('#themeBtn').addEventListener('click', toggleTheme);
   ];
   X.forEach(a => { el('a', { cls: 'ac wide' + (a.full ? ' full' : ''), href: AU(a), target: '_blank', rel: 'noopener', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/apps/${a.img}.jpg" alt="${a.t} – nyitókép" loading="lazy" width="960" height="600"><i>${a.lab}</i></span><span class="tx"><b>${a.t}</b><span>${AT(a)}</span><p class="acd">${a.d}</p><em>Megnyitás ↗</em></span>`);
     el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); });
+}
+
+/* ================= HALADÁSTÉRKÉP =================
+   Az útvonaltérkép állomásai annyira telnek fel, amennyire a hallgató a Napi 10 kérdés állításait már biztosan tudja
+   (biztos = a 3. doboztól, azaz egyszer már jól felelt rá; ismétlendő = látta, de még nem biztos).
+   Az adat a Napi 10 oldalé (localStorage 'alap-n10-v1', csak ebben a böngészőben); itt csak olvassuk.
+   N10T: az állítások száma tananyagonként – a python3 _src/napi10/build.py ellenőrzi, hogy egyezik-e az adatokkal. */
+const N10T = { talaj: 50, tervezes: 40, teherbiras: 40, allekonysag: 40, sullyedes: 40, vedekezes: 40, kedvezotlen: 40, hatasok: 40, mely: 40, munkater: 43 };
+const N10S = { 2: ['talaj'], 3: ['tervezes', 'teherbiras'], 4: ['allekonysag'], 5: ['sullyedes', 'vedekezes'], 6: ['kedvezotlen'], 7: ['hatasok'], 8: ['mely'], 9: ['munkater'] };
+{ const PT = {
+    none: 'Az állomások a Napi 10 kérdés válaszaival telnek fel.',
+    none2: 'Még üres a térkép –\u00A0kezdd el ma!',
+    known: '{k}\u00A0/\u00A0{t}\u00A0állítást tudsz már biztosan',
+    weak: 'Leggyengébb pontod: {n}.\u00A0{s} –\u00A0{w}\u00A0ismétlendő',
+    least: 'Itt jársz a legkevésbé előre: {n}.\u00A0{s}',
+    all: 'Minden megismert állítást biztosan tudsz – jöhetnek az újak.',
+    go: 'Gyakorlás ebből',
+    n10: 'Napi 10 kérdés',
+    card: '{k} / {t} állítás megvan',
+    cardW: '{w} ismétlendő',
+    cardGo: 'Gyakorlás ebből az állomásból',
+    kick: 'Haladástérkép',
+    aria: '{n}. állomás: {k} / {t} állítás megvan',
+  };
+  const f = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => o[k]);
+  const N10U = (apps) => (EN ? 'napi10/en' : 'napi10') + (apps ? '?t=' + apps.join(',') : '');
+  const memo = new WeakMap(), put = (e, h) => { if (memo.get(e) === h) return; memo.set(e, h); e.innerHTML = h; };
+  function read() { const pre = {}, c = {}; Object.keys(N10T).forEach(k => { pre[k.slice(0, 3)] = k; c[k] = { seen: 0, known: 0 }; });
+    try { const st = JSON.parse(localStorage.getItem('alap-n10-v1') || 'null'); if (st && st.it) for (const id in st.it) { const a = pre[id.slice(0, 3)], v = st.it[id]; if (!a || !Array.isArray(v)) continue; c[a].seen++; if (v[0] >= 3) c[a].known++; } } catch (e) {}
+    const out = {}; for (const n in N10S) { const o = { n: +n, t: 0, seen: 0, known: 0 }; N10S[n].forEach(a => { o.t += N10T[a]; o.seen += Math.min(c[a].seen, N10T[a]); o.known += Math.min(c[a].known, N10T[a]); }); o.weak = o.seen - o.known; o.p = Math.round(100 * o.known / o.t); out[n] = o; } return out; }
+  function draw() { const P = read(), L = Object.values(P), tot = L.reduce((a, o) => a + o.t, 0), known = L.reduce((a, o) => a + o.known, 0), seen = L.reduce((a, o) => a + o.seen, 0);
+    $$('#rail .stn').forEach((a, i) => { const o = P[i + 1]; if (!o) return; const p = String(o.p); if (a.dataset.p !== p + '/' + o.seen) { a.dataset.p = p + '/' + o.seen; a.style.setProperty('--p', p); a.classList.add('pr'); a.setAttribute('aria-label', f(PT.aria, { n: o.n, k: o.known, t: o.t }) + ' – ' + S[o.n - 1].title.replace(/\u00AD/g, ''));
+        let e = a.querySelector('.pc'); if (o.seen) { if (!e) e = el('em', { cls: 'pc' }, a); e.textContent = p + '\u00A0%'; } else if (e) e.remove(); } });
+    const nm = (o) => S[o.n - 1].rail.replace(/\u00AD/g, '');
+    let h; if (!seen) h = `<div class="rp-t"><i>${PT.kick}</i><b>${PT.none}</b><span>${PT.none2}</span></div><div class="rp-a"><a class="rp-b pri" href="${N10U()}">${PT.n10} ${arrow}</a></div>`;
+    else { // leggyengébb pont: ahol a már látott állításokból a legkisebb hányad biztos (legalább 5 látott állításnál; ennél kevesebbnél a legtöbb ismétlendő)
+      const wk = L.filter(o => o.weak > 0), big = wk.filter(o => o.seen >= 5), w = (big.length ? big : wk).sort((x, y) => x.known / x.seen - y.known / y.seen || y.weak - x.weak)[0], l = L.slice().sort((x, y) => x.p - y.p || x.n - y.n)[0], o = w || l;
+      const line = w ? f(PT.weak, { n: w.n, s: nm(w), w: w.weak }) : (known < tot ? f(PT.least, { n: l.n, s: nm(l) }) : PT.all);
+      h = `<div class="rp-t"><i>${PT.kick}</i><b>${f(PT.known, { k: known, t: tot })}</b><span>${line}</span></div><div class="rp-a"><a class="rp-b pri" href="${N10U(N10S[o.n])}" style="--c:${cv(o.n)}">${PT.go} ${arrow}</a><a class="rp-b" href="${N10U()}">${PT.n10}</a></div>`; }
+    const box = $('#rprog'); if (box) { put(box, h); if (box.hidden) box.hidden = false; }
+    $$('.stpg').forEach(e => { const o = P[e.dataset.n]; if (!o) return;
+      put(e, `<span class="sp-b" role="img" aria-label="${f(PT.card, { k: o.known, t: o.t })}"><u style="width:${(100 * o.seen / o.t).toFixed(1)}%"></u><s style="width:${(100 * o.known / o.t).toFixed(1)}%"></s></span><span class="sp-t"><b>${f(PT.card, { k: o.known, t: o.t })}</b>${o.weak ? '<em>' + f(PT.cardW, { w: o.weak }) + '</em>' : ''}</span><a class="sp-go" href="${N10U(N10S[o.n])}">${PT.cardGo} ${arrow}</a>`); if (e.hidden) e.hidden = false; }); }
+  draw();
+  // a Napi 10-ből visszatérve (másik lap, vissza gomb) a térkép frissül; változatlan adatnál a DOM-hoz nem nyúl
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') draw(); }); addEventListener('pageshow', (e) => { if (e.persisted) draw(); });
 }
 
 /* a hős „Napi 10” gombja: ha van élő napi sorozat, a száma a gombon is látszik (az adat a Napi 10 oldalé, ebben a böngészőben) */
