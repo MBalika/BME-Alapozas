@@ -814,14 +814,7 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
 @media (max-width: 1240px){ .nav a.nav-n{display:none} }   /* keskenyebb fejlécben a hős gombja és a lenyíló menü viszi a Napi 10-et */
 @media (max-width: 640px){ .hrow{flex-direction:column; gap:10px} .hn10{height:56px; border-radius:16px; justify-content:center} }
 
-/* ===== Összefoglaló lapok: második gomb a hős keresősorában (2026-12-26) ===== */
-.hn10.hlap{background:rgba(255,255,255,.07); color:#fff; border:2px solid rgba(242,179,84,.5); box-shadow:none; padding-right:18px}
-.hn10.hlap:hover{background:rgba(255,255,255,.12)}
-.hn10.hlap > i{background:var(--accent); color:#1b1206; transform:none}
-.hn10.hlap > i svg{width:21px; height:21px}
-.hn10 b .s{display:none}
-@media (max-width: 1320px){ .hn10 small{display:none} .hn10{padding-right:16px} }
-@media (max-width: 640px){ .hrow{flex-direction:row; flex-wrap:wrap} .hrow .hsearch{flex:1 1 100%} .hrow .hn10{flex:1 1 0; min-width:0; height:54px; padding:0 10px 0 7px; gap:9px; justify-content:flex-start} .hn10 > i{width:36px; height:36px; border-radius:11px; font-size:14.5px} .hn10 b{font-size:14.5px} .hn10 b .l{display:none} .hn10 b .s{display:inline} .hn10 em{display:none} }
+/* ===== Összefoglaló lapok (2026-12-26) ===== */
 /* a tananyagrács utolsó, páratlan széles kártyája teljes sort kap */
 @media (min-width: 1101px){ .ac.wide.full{grid-column:1 / -1} .ac.wide.full .im{flex-basis:calc(25% - 12px)} .ac.wide.full .tx{align-items:center; text-align:center} .ac.wide.full .acd{text-align:center; text-align-last:center} }
 
@@ -878,7 +871,6 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
     <div class="hrow">
       <form class="hsearch" action="kereso/en" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" name="q" placeholder="Search the whole course: term, chapter, video" aria-label="Search all modules" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit">Search</button></form>
       <a class="hn10" href="napi10/en"><i aria-hidden="true">10</i><span><b>Daily 10 questions</b><small>Five minutes a day</small></span><em id="hn10s" hidden></em></a>
-      <a class="hn10 hlap" href="lapok/en"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></i><span><b><span class="l">Summary sheets</span><span class="s">Summaries</span></b><small>One A4 per module</small></span></a>
     </div>
     <div class="h-cs">
       <div class="ctas">

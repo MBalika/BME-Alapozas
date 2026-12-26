@@ -48,7 +48,7 @@ Mind a tíz állomás-apphoz egy nyomtatható A4-es lap: `/lapok` és `/lapok/en
 - `node _src/lapok/fig.mjs <szülőmappa> [app]` – a kulcsábrák képe az appok kész oldaláról (`_src/lapok/img/*.png`; a build WebP-t készít belőlük a `lapok/img` mappába).
 - `python3 _src/lapok/build.py` → `lapok/index.html`, `lapok/en.html`; `node _src/lapok/fit.mjs` megméri laponként a nyomtatási betűméret-szorzót (`fit.json`), utána újra `build.py`; `node _src/lapok/fit.mjs check` PDF-be nyomtatva ellenőrzi, hogy minden lap pontosan egy oldal.
 - A `build.py` hibával leáll, ha a „lényeg” közé hamis, a „tévedések” közé igaz állítás kerülne, vagy ha az angol fogalom neve nem az elvárt (a fogalomtár sorrendje több appban nyelvenként más).
-- Belépési pontok: a nyitóoldal hősében a második gomb, a lenyíló menü, teljes szélességű kártya a tananyagrács végén, a közös lábléc, a kereső „Tananyagok” találatai, a telepített alkalmazás gyorsindítója. Csempekép: `node _src/lapok/tile.mjs`.
+- Belépési pontok: a nyitóoldal lenyíló menüje, teljes szélességű kártya a tananyagrács végén, a közös lábléc, a kereső „Tananyagok” találatai, a telepített alkalmazás gyorsindítója. Csempekép: `node _src/lapok/tile.mjs`.
 
 ## Net nélküli használat és telepítés (2026-12-26)
 

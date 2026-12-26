@@ -223,10 +223,6 @@ HTML = [
      '<a class="hn10" href="napi10/en"><i aria-hidden="true">10</i><span><b>Daily 10 questions</b><small>Five minutes a day</small></span>'),
     ('<a class="xt" href="napi10"><img src="img/apps/napi10.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Napi 10 kérdés</b><span>Tíz állítás naponta; a hibák visszajönnek.</span></span></a>',
      '<a class="xt" href="napi10/en"><img src="img/apps/napi10-en.jpg" alt="" width="960" height="600" loading="lazy"><span class="xx"><b>Daily 10 questions</b><span>Ten statements a day; mistakes come back.</span></span></a>'),
-    # Összefoglaló lapok (2026-12-26)
-    ('<a class="hn10 hlap" href="lapok">', '<a class="hn10 hlap" href="lapok/en">'),
-    ('<span class="l">Összefoglaló lapok</span><span class="s">Összefoglalók</span></b><small>Tananyagonként egy A4</small>',
-     '<span class="l">Summary sheets</span><span class="s">Summaries</span></b><small>One A4 per module</small>'),
 ]
 
 # ---------------------------------------------------------------- CSS (style.css)
