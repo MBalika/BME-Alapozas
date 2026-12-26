@@ -80,6 +80,7 @@ TX = {
     'near': ('Pontos találat nincs – a hasonlók:', 'No exact match – similar results:'),
     'also': ('Több tananyagban is szerepel – válassz:', 'Appears in several modules – choose:'),
     'abc': ('Ugrás betűre', 'Jump to letter'),
+    'phShort': ('Mit keresel?', 'What are you looking for?'),
     'chapter': ('fejezet', 'chapter'),
     'video': ('Animáció', 'Animation'),
     'loadMore': ('További fogalmak', 'More terms'),

@@ -386,6 +386,8 @@ JS = [
      "{ t: 'Foundation Engineering AR lab', u: 'bme-alapozas.vercel.app/ar-labor', en: 'bme-alapozas.vercel.app/ar-labor/en', img: 'ar-labor3-en', lab: '1–9', d: 'Eleven moving 3D models in augmented reality – bearing failure, the pressure bulb and the influence depth, the Leaning Tower of Pisa, a shaking table, a CFA pile, an excavation, the finished site and four real sites from MOL Campus to the Museum of Ethnography. On a phone you can place them on a table or the floor and walk around them.' },"),
     ("href: U('bme-alapozas.vercel.app/ar-labor/')", "href: U('bme-alapozas.vercel.app/ar-labor/en')"),
     # kereső a lenyíló menüben és a láblécben (2026-12-26)
+    ("mq.matches ? 'Keresés a tárgyban' : long",
+     "mq.matches ? 'Search the course' : long"),
     ('</i>Kereső és fogalomtár`);\n',
      '</i>Search and glossary`);\n'),
     ('\'kereso\'}">Kereső és fogalomtár</a>`); }',

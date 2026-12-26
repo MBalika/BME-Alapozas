@@ -746,7 +746,9 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
 @media (min-width: 1101px){ .hsearch{padding-top:26px; border-top:1px solid var(--nline)} .h-cs{padding-top:0; border-top:0} }
 .hsearch > svg{position:absolute; left:20px; width:22px; height:22px; color:var(--accent-2); pointer-events:none}
 .hsearch input{flex:1; min-width:0; width:100%; height:60px; border-radius:18px; border:2px solid rgba(242,179,84,.5); background:rgba(255,255,255,.06); color:#fff; font:600 clamp(16px, 1.5vw, 18.5px)/1.2 var(--fb); padding:0 132px 0 54px; outline:none; box-shadow:0 16px 44px -22px rgba(232,149,42,.7); transition:border-color .2s, background .2s; -webkit-appearance:none; appearance:none}
+.hsearch input{text-overflow:ellipsis}
 .hsearch input::placeholder{color:#9fa7b0; font-weight:400}
+@media (max-width: 360px){ .hsearch > svg{display:none} .hsearch input{padding-left:16px!important} }
 .hsearch input:focus{border-color:var(--accent-2); background:rgba(255,255,255,.1)}
 .hsearch input::-webkit-search-cancel-button{display:none}
 .hsearch button{position:absolute; right:8px; height:44px; padding:0 20px; border-radius:13px; border:0; background:var(--accent); color:#1b1206; font:700 15px/1 var(--fb); cursor:pointer; transition:background .2s}

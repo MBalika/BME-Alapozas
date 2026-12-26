@@ -183,6 +183,8 @@ function render() {
 /* ---------- események ---------- */
 buildBars();
 const inp = $('#q'); inp.value = st.q;
+// keskeny kijelzőn rövid felirat a keresőmezőben, hogy ne vágódjon le
+{ const long = inp.placeholder, mq = matchMedia('(max-width: 640px)'); const set = () => { inp.placeholder = mq.matches ? TX.phShort : long; }; set(); if (mq.addEventListener) mq.addEventListener('change', set); else if (mq.addListener) mq.addListener(set); }
 let inTm = 0;
 function setQ(v, now) { const was = st.q.trim() !== ''; st.q = v; const is = v.trim() !== ''; if (is && !was) st.t = 'all'; if (!is && st.t === 'all') st.t = 'f'; clearTimeout(inTm); if (now) render(); else inTm = setTimeout(render, 90); }
 function toResults() { const y = $('#sbox').getBoundingClientRect().top + scrollY - $('.top').offsetHeight - 10; if (Math.abs(scrollY - y) > 4) scrollTo({ top: Math.max(0, y), behavior: 'auto' }); }

@@ -383,6 +383,9 @@ $('#themeBtn').addEventListener('click', toggleTheme);
     el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); });
   el('li', {}, fl, `<i>1–9</i><a href="${EN ? 'kereso/en' : 'kereso'}">Kereső és fogalomtár</a>`); }
 
+/* a hős keresőmezője: keskeny kijelzőn rövid felirat, hogy a „Keresés” gomb ne vágja le a szöveg végét */
+{ const i = $('.hsearch input'); if (i) { const long = i.placeholder, mq = matchMedia('(max-width: 640px)'); const set = () => { i.placeholder = mq.matches ? 'Keresés a tárgyban' : long; }; set(); if (mq.addEventListener) mq.addEventListener('change', set); else if (mq.addListener) mq.addListener(set); } }
+
 /* ================= VIDEÓ ================= */
 { const m = $('#vmodal'), f = $('#vmFrame'); let last = null;
   const open = () => { last = document.activeElement; f.src = EN ? 'video/bevezeto-en.html?v=2#autoplay' : 'video/bevezeto.html?v=5#autoplay'; m.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => f.focus(), 300); };
