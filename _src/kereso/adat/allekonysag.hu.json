@@ -1,0 +1,628 @@
+{
+ "lang": "hu",
+ "title": "Síkalapok állékonyságvizsgálata",
+ "gloss": [
+  {
+   "t": "0,4·V<sub>d</sub> korlát",
+   "d": "Drénezetlen elcsúszásnál a nyírási ellenállás legfeljebb a függőleges tervezési erő 40 %‑a lehet, mert az alap és a talaj közé víz vagy levegő juthat. Az új EC7‑ben is megmarad.",
+   "tp": "Elcsúszás",
+   "a": "drenezetlen"
+  },
+  {
+   "t": "Aktív földnyomás",
+   "d": "A háttöltés nyomása a megtámasztó szerkezetre, ha az kissé elmozdulhat; a K<sub>a</sub> = tg²(45° − φ′<sub>k</sub>/2) szorzóval számítjuk. Elcsúszásnál a H<sub>d</sub> része.",
+   "tp": "Elcsúszás",
+   "a": "sim-csuszas"
+  },
+  {
+   "t": "Állékonyságvizsgálat",
+   "d": "Annak igazolása, hogy az alaptest kellő biztonsággal nem csúszik el, nem borul fel, nem úszik fel, és a környező talajjal együtt sem csúszik meg – mind a négyet külön kell igazolni.",
+   "tp": "Alapok",
+   "a": "attekintes"
+  },
+  {
+   "t": "Általános állékonyság",
+   "d": "Az alap és a környező talajtömeg együttes elcsúszása elleni igazolás (GEO, DA‑3): rézsű, munkagödör, támfal, part, alábányászott terület vagy föld alatti szerkezet közelében kell.",
+   "tp": "Általános állékonyság",
+   "a": "altalanos"
+  },
+  {
+   "t": "Átfordulás",
+   "d": "Az új EC7‑ben a felborulástól (statikus egyensúly, talajtörés nélkül) külön vizsgált, forgással járó teherbírási törés. A külpontosság határa e ≤ B/3, kör alaprajznál 0,59·r.",
+   "tp": "Módszerek, új EC7",
+   "a": "ujec-sikalap"
+  },
+  {
+   "t": "B/3 határ",
+   "d": "Ha a külpontosság derékszögű alaprajznál a szélesség harmadát, kör alaprajznál a sugár 0,6-szeresét meghaladja, az EC7 külön óvintézkedést ír elő. e = B/3‑nál a nyomott hossz B/2.",
+   "tp": "Felborulás",
+   "a": "kulpontossag"
+  },
+  {
+   "t": "Belső mag",
+   "d": "Az alapsík középső része: ha az eredő ezen belül halad át, az egész talp nyomott. Téglalapnál e ≤ B/6, kör alaprajznál e ≤ r/4; a korábbi hazai gyakorlat ezt követelte meg.",
+   "tp": "Felborulás",
+   "a": "kulpontossag"
+  },
+  {
+   "t": "Biztonság a mértékadó körön – F<sub>d</sub>",
+   "d": "A csökkentett szilárdsággal számított biztonság a legkedvezőtlenebb csúszólapon; a kihasználtság Λ = 1/F<sub>d</sub>. Ha F<sub>d</sub> &lt; 1, a csúszó tömeg az alappal együtt elmozdul.",
+   "tp": "Általános állékonyság",
+   "a": "sim-altalanos-2d"
+  },
+  {
+   "t": "Csúszólap",
+   "d": "Az a felület, amelyen a csúszó földtömeg elmozdul. Az igazolás körhengeres, rétegzett talajban szükség esetén más alakú csúszólappal történik.",
+   "tp": "Általános állékonyság",
+   "a": "csuszolap"
+  },
+  {
+   "t": "DA‑2*",
+   "d": "A1 + M1 + R2: síkalapok teherbírása és elcsúszása. A csillag azt jelenti, hogy a számítás karakterisztikus értékekkel fut, és a tényezőket a végén, a hatások következményére alkalmazzuk.",
+   "tp": "Módszerek, új EC7",
+   "a": "da2-csillag"
+  },
+  {
+   "t": "DA‑3",
+   "d": "A1 / A2 + M2 + R3: rézsűk és az általános állékonyság. Az alap terhe A2‑vel (γ<sub>G</sub> = 1,0, γ<sub>Q</sub> = 1,3) lép be, a nyírószilárdságot csökkentjük, R3 = 1,0.",
+   "tp": "Módszerek, új EC7",
+   "a": "modszerek"
+  },
+  {
+   "t": "Drénezetlen állapot",
+   "d": "A kötött talaj rövid távú állapota, amikor a pórusvíz még nem tud elszivárogni: R<sub>d</sub> = A<sub>c</sub> · c<sub>u;k</sub> / γ<sub>R;h</sub>, a drénezetlen nyírószilárdságból.",
+   "tp": "Elcsúszás",
+   "a": "drenezetlen"
+  },
+  {
+   "t": "Drénezett állapot",
+   "d": "Hosszú távú állapot, amelyben a pórusvíznyomás kiegyenlítődött: hatékony feszültségekkel és súrlódással számolunk, R<sub>d</sub> = V′<sub>k</sub> · tg δ<sub>k</sub> / γ<sub>R;h</sub>.",
+   "tp": "Elcsúszás",
+   "a": "drenezett"
+  },
+  {
+   "t": "Egyszerűsített Bishop-módszer",
+   "d": "Lamellás módszer körhengeres csúszólapra: a lamellák közötti erőket vízszintesnek tekinti, és a nyomatéki egyensúlyból, iterációval adja a biztonságot. A 2D és a 3D szimulátor is ezzel számol.",
+   "tp": "Általános állékonyság",
+   "a": "sim-altalanos-2d"
+  },
+  {
+   "t": "Elcsúszás",
+   "d": "GEO határállapot: a vízszintes erő elmozdítja az alaptestet az alapsíkon. Igazolása H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>, a DA‑2* módszer szerint, γ<sub>R;h</sub> = 1,1‑gyel.",
+   "tp": "Elcsúszás",
+   "a": "elcsuszas"
+  },
+  {
+   "t": "Ellenállás tervezési értéke – R<sub>d</sub>",
+   "d": "A tönkremenetelnek ellenálló erő vagy nyomaték tervezési értéke: például a talp alatti nyírás, a stabilizáló önsúly vagy a csúszólapon mobilizálható nyírószilárdság.",
+   "tp": "Alapok",
+   "a": "attekintes"
+  },
+  {
+   "t": "Előregyártott alaptest",
+   "d": "Sima felületű talp: a szemcsék nem akadnak be, ezért csak δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub> vehető fel. Az MP2 példában így Λ = 0,66 helyett 1,06 adódik.",
+   "tp": "Elcsúszás",
+   "a": "drenezett"
+  },
+  {
+   "t": "EQU",
+   "d": "A helyzeti állékonyság elvesztése, pl. merev testként való felborulás. Saját tényezőkészlete: γ<sub>G;dst</sub> = 1,1, γ<sub>G;stb</sub> = 0,9, γ<sub>Q;dst</sub> = 1,5.",
+   "tp": "Módszerek, új EC7",
+   "a": "egyensulyi"
+  },
+  {
+   "t": "Felborító nyomaték – M<sub>dst;d</sub>",
+   "d": "A destabilizáló hatások nyomatéka a forgáspontra, tervezési értékkel: állandó hatásra γ<sub>G;dst</sub> = 1,1, esetlegesre γ<sub>Q;dst</sub> = 1,5.",
+   "tp": "Felborulás",
+   "a": "felborulas"
+  },
+  {
+   "t": "Felborulás",
+   "d": "EQU határállapot: a szerkezet merev testként billen ki. Igazolása M<sub>dst;d</sub> ≤ M<sub>stb;d</sub>; talajon a nagy külpontosság a teherbírás vizsgálatában is megjelenik.",
+   "tp": "Felborulás",
+   "a": "felborulas"
+  },
+  {
+   "t": "Felhajtóerő – V<sub>dst;d</sub>",
+   "d": "Az alaplemezre ható víznyomás eredője: γ<sub>G;dst</sub> · γ<sub>w</sub> · h<sub>w</sub> · A<sub>k</sub>, ahol h<sub>w</sub> a talajvízszint magassága az alaplemez alsó síkja felett, γ<sub>G;dst</sub> = 1,00.",
+   "tp": "Felúszás",
+   "a": "feluszas"
+  },
+  {
+   "t": "Felúszás",
+   "d": "UPL határállapot: a kis önsúlyú, nagy térfogatú műtárgyat (tartály, aluljáró, mélygarázs) a víz felhajtóereje felemeli. Igazolása V<sub>dst;d</sub> ≤ G<sub>stb;d</sub> + R<sub>d</sub>.",
+   "tp": "Felúszás",
+   "a": "feluszas"
+  },
+  {
+   "t": "Ferde teher",
+   "d": "Az alapsíkra nem merőleges teher, amelynek vízszintes összetevője elcsúsztathatja az alapot: a támfalak és hídfők földnyomása, a keretek talppontjának vízszintes reakciója, a szélteher.",
+   "tp": "Elcsúszás",
+   "a": "elcsuszas"
+  },
+  {
+   "t": "Fogazat",
+   "d": "A talp alá nyúló borda, amely a csúszólapot lejjebb, a talajba kényszeríti. Szilárd talajban és sima talpnál sokat segít; sekély fogazatnál a biztonság akár romolhat is.",
+   "tp": "Elcsúszás",
+   "a": "csuszas-javitas"
+  },
+  {
+   "t": "Forgáspont",
+   "d": "A pont, amelyre a nyomatékokat felírjuk: szilárd kőzeten a sarokpont, talajon – mert a sarok alatt a talaj benyomódik – első közelítésben a sarokponttól B/10‑re lévő pont.",
+   "tp": "Felborulás",
+   "a": "forgaspont"
+  },
+  {
+   "t": "Globális biztonság felúszásra",
+   "d": "Súrlódás és horgony nélkül többnyire csak γ<sub>G;dst</sub> / γ<sub>G;stb</sub> = 1,0 / 0,9 = 1,11 – ezért a vízszinteket óvatosan kell felvenni.",
+   "tp": "Felúszás",
+   "a": "feluszas"
+  },
+  {
+   "t": "Hasznos szélesség – B′",
+   "d": "A külpontos tehernél teherbírási szempontból figyelembe vehető szélesség: B′ = B − 2e. Az eredő a hasznos alapfelület középpontjában hat.",
+   "tp": "Felborulás",
+   "a": "kulpontossag-abra"
+  },
+  {
+   "t": "Hatás tervezési értéke – E<sub>d</sub>",
+   "d": "A tönkremenetelt előidéző erő vagy nyomaték a parciális tényezőkkel számított értéke. Az igazolás általános alakja E<sub>d</sub> ≤ R<sub>d</sub>.",
+   "tp": "Alapok",
+   "a": "attekintes"
+  },
+  {
+   "t": "Hatékony kohézió – c′",
+   "d": "Drénezett elcsúszásnál általában figyelmen kívül hagyjuk: a kötött talaj és az alaptest közötti tapadás a víztartalomtól és a konzisztenciától erősen függ.",
+   "tp": "Elcsúszás",
+   "a": "drenezett"
+  },
+  {
+   "t": "HYD",
+   "d": "Hidraulikus talajtörés: a felfelé áramló víz megbontja a talajt. Az EQU‑hoz és az UPL‑hez hasonlóan saját tényezőkkel: γ<sub>G;dst</sub> = 1,35, γ<sub>G;stb</sub> = 0,90.",
+   "tp": "Módszerek, új EC7",
+   "a": "egyensulyi"
+  },
+  {
+   "t": "Időszakos elárasztás",
+   "d": "Az építmény egy részének – pl. a mélygarázs alsó szintjének – vízzel való feltöltése ballasztként. A példában 2 m víz kb. 8300 kN: a 0,6 m‑es lemezzel Λ = 0,95.",
+   "tp": "Felúszás",
+   "a": "feluszas-vedekezes"
+  },
+  {
+   "t": "Igazolási eset – VC1–VC4",
+   "d": "Az új Eurocode 7‑ben a tervezési módszerek helyére lépnek: VC2 az egyensúly és a felhajtóerő, VC3 a rézsű és az általános állékonyság, VC1 és VC4 az ellenállás-tényezős igazolás.",
+   "tp": "Módszerek, új EC7",
+   "a": "ujec"
+  },
+  {
+   "t": "Karakterisztikus érték",
+   "d": "A hatás vagy a talajjellemző óvatosan becsült jellemző értéke (k index). A DA‑2* módszerben a számítás végig ezzel fut, így a külpontosságot is ebből határozzuk meg.",
+   "tp": "Alapok",
+   "a": "da2-csillag"
+  },
+  {
+   "t": "Kedvező esetleges hatás",
+   "d": "A csak néha jelen lévő, de stabilizáló teher, pl. a garázsban parkoló autók. EQU, UPL és HYD esetén tényezője 0: nem számítjuk a stabilizáló oldalra.",
+   "tp": "Módszerek, új EC7",
+   "a": "egyensulyi"
+  },
+  {
+   "t": "Kihasználtság – Λ",
+   "d": "A hatás és az ellenállás tervezési értékének hányadosa: Λ = E<sub>d</sub> / R<sub>d</sub>. Ha Λ ≤ 1,0, az alaptest az adott határállapotra megfelel.",
+   "tp": "Alapok",
+   "a": "attekintes"
+  },
+  {
+   "t": "Kritikus állapotbeli súrlódási szög – φ′<sub>cv;k</sub>",
+   "d": "A nagy nyírási elmozdulás után, a csúcsállapotot követően mobilizált súrlódási szög. Elcsúszásnál ezzel számolunk, mert ott nagy elmozdulás a jellemző.",
+   "tp": "Elcsúszás",
+   "a": "drenezett"
+  },
+  {
+   "t": "Külpontosság – e",
+   "d": "A függőleges eredő döféspontjának távolsága az alapsík középpontjától. A DA‑2* módszerben a karakterisztikus hatásokból számítjuk, a parciális tényezők nem módosítják.",
+   "tp": "Felborulás",
+   "a": "kulpontossag"
+  },
+  {
+   "t": "Lamellás módszer",
+   "d": "A csúszó tömeget függőleges szeletekre bontó számítás. Az alap terhe hatásként azokra a lamellákra lép be, amelyek felett áll.",
+   "tp": "Általános állékonyság",
+   "a": "csuszolap"
+  },
+  {
+   "t": "Lehorgonyzás",
+   "d": "A felúszó lemez lekötése cölöppel, réspillérrel, talajhorgonnyal vagy mikrocölöppel. A horgony ellenállásának parciális tényezője γ<sub>a</sub> = 1,4.",
+   "tp": "Felúszás",
+   "a": "feluszas-vedekezes"
+  },
+  {
+   "t": "MÁSZ – mértékadó árvízszint",
+   "d": "Az 1 %‑os valószínűségű jégmentes árvíz vízhozamából származtatott szint; Budapesten a Vigadó térnél 104,24 mBf. A part menti talajvíz a tartós árvizet követi.",
+   "tp": "Felúszás",
+   "a": "talajvizszint"
+  },
+  {
+   "t": "Mértékadó csúszólap",
+   "d": "A legkisebb biztonságú csúszólap, amelyet próbakörök sorával, rácskereséssel keresünk meg. Az ábrán a középpontok színe a próbakör biztonságát jelzi.",
+   "tp": "Általános állékonyság",
+   "a": "sim-altalanos-2d"
+  },
+  {
+   "t": "MFA és RFA",
+   "d": "Az anyagtényezős megközelítés (MFA) a tg φ′ és a c′ értékét csökkenti, az ellenállás-tényezős (RFA) az ellenállást osztja γ<sub>R</sub>‑rel: teherbírásra ≈ 1,4, elcsúszásra 1,1.",
+   "tp": "Módszerek, új EC7",
+   "a": "ujec"
+  },
+  {
+   "t": "Oldalfal-súrlódás",
+   "d": "A földnyomásból a falakon ébredő, a felúszás ellen dolgozó súrlódás: σ′<sub>h</sub> = K<sub>0</sub> · σ′<sub>v</sub>, δ = ⅔·φ′, R<sub>d</sub> = T<sub>k</sub> / 1,4. A mélygarázs-példában vele Λ = 1,19, nélküle 1,39.",
+   "tp": "Felúszás",
+   "a": "sim-feluszas"
+  },
+  {
+   "t": "Parciális tényező",
+   "d": "A karakterisztikus értékből a tervezési értéket képző szorzó vagy osztó (γ). Az EC7 külön csoportot ad a hatásokra (A), a talajjellemzőkre (M) és az ellenállásokra (R).",
+   "tp": "Alapok",
+   "a": "modszerek"
+  },
+  {
+   "t": "Passzív földellenállás – R<sub>p;d</sub>",
+   "d": "A homlokfal előtti talaj ellenállása. Csak jelentős elmozdulásnál mobilizálódik teljesen, ezért általában a fele–kétharmada vehető, γ<sub>R;e</sub> = 1,4‑del; ha elveszhet, 0.",
+   "tp": "Elcsúszás",
+   "a": "foldellenallas"
+  },
+  {
+   "t": "Pórusvíznyomás‑arány – r<sub>u</sub>",
+   "d": "A pórusvíznyomás és a fölötte lévő talajoszlop nyomásának aránya – az átázás mértéke. Növekedése csökkenti a súrlódást a csúszólapon.",
+   "tp": "Általános állékonyság",
+   "a": "sim-altalanos-2d"
+  },
+  {
+   "t": "Sarokfeszültség",
+   "d": "A talpfeszültség legnagyobb értéke a külpontosság felőli élen. e = B/3‑nál az átlagos talpfeszültség négyszerese, és a talp fele már elemelkedik.",
+   "tp": "Felborulás",
+   "a": "kulpontossag-abra"
+  },
+  {
+   "t": "Stabilizáló nyomaték – M<sub>stb;d</sub>",
+   "d": "Az önsúlyból és a földtakarásból adódó, a billenésnek ellenálló nyomaték, γ<sub>G;stb</sub> = 0,9‑del csökkentve. Kedvező esetleges teher nem számítható bele.",
+   "tp": "Felborulás",
+   "a": "felborulas"
+  },
+  {
+   "t": "Súrlódási szög az alapsíkon – δ<sub>k</sub>",
+   "d": "Az alaptest és a talaj közötti súrlódási szög a φ′<sub>cv;k</sub>‑ból: helyben betonozott talpnál δ<sub>k</sub> = φ′<sub>cv;k</sub>, sima, előregyártott talpnál ⅔·φ′<sub>cv;k</sub>.",
+   "tp": "Elcsúszás",
+   "a": "drenezett"
+  },
+  {
+   "t": "Szilárdsági tényező – γ<sub>φ</sub>, γ<sub>c</sub>",
+   "d": "Az M2 csoport tényezői: tg φ′<sub>d</sub> = tg φ′<sub>k</sub> / γ<sub>φ</sub>, c′<sub>d</sub> = c′<sub>k</sub> / γ<sub>c</sub>. A hazai gyakorlatban 1,35 (c<sub>u</sub>‑ra 1,5), az EN 1997-1 ajánlása 1,25 (c<sub>u</sub>‑ra 1,4).",
+   "tp": "Általános állékonyság",
+   "a": "csuszolap"
+  },
+  {
+   "t": "Talajvízszint-leszívás",
+   "d": "A víznyomás csökkentése az építmény környezetében vagy a szerkezet alatt, drénezéssel. Csak felügyelt rendszerrel elfogadható: a szivattyú leállhat, a szűrő eltömődhet.",
+   "tp": "Felúszás",
+   "a": "feluszas-vedekezes"
+  },
+  {
+   "t": "Talplemez-túlnyújtás",
+   "d": "Az alaplemez kinyújtása az oldalfalakon túl: a peremre ráülő talaj is leterhel. A példában 1 m‑es túlnyújtással 1,28 m helyett 0,67 m‑es lemez elég.",
+   "tp": "Felúszás",
+   "a": "feluszas-vedekezes"
+  },
+  {
+   "t": "Tervezési módszer – DA",
+   "d": "A hatás- (A), az anyag- (M) és az ellenállás-tényezőcsoportok (R) egy kombinációja: DA‑1, DA‑2, DA‑3. Azt, hogy melyiket alkalmazzuk, a nemzeti melléklet választja ki.",
+   "tp": "Módszerek, új EC7",
+   "a": "modszerek"
+  },
+  {
+   "t": "Tervezési talajvízszint",
+   "d": "Felúszásnál geometriai adat: a karakterisztikus szint biztonsági tartalékkal növelve. A 30×15 m‑es példagarázsnál 1 m‑rel magasabb víz +4500 kN, azaz +20 % felhajtóerő.",
+   "tp": "Felúszás",
+   "a": "talajvizszint"
+  }
+ ],
+ "secs": [
+  {
+   "id": "videok",
+   "t": "Animációs videók",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "attekintes",
+   "t": "Négy igazolás, egy gondolat",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "elcsuszas",
+   "t": "Elcsúszás az alapsíkon",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "drenezett",
+   "t": "1. eset: drénezett állapot – hosszú távon",
+   "k": "",
+   "lvl": 2,
+   "ch": "Elcsúszás az alapsíkon",
+   "chid": "elcsuszas"
+  },
+  {
+   "id": "drenezetlen",
+   "t": "2. eset: drénezetlen állapot – rövid távon",
+   "k": "",
+   "lvl": 2,
+   "ch": "Elcsúszás az alapsíkon",
+   "chid": "elcsuszas"
+  },
+  {
+   "id": "foldellenallas",
+   "t": "Földellenállás – R<sub>p;d</sub>",
+   "k": "",
+   "lvl": 2,
+   "ch": "Elcsúszás az alapsíkon",
+   "chid": "elcsuszas"
+  },
+  {
+   "id": "sim-csuszas",
+   "t": "3D szimulátor: szögtámfal",
+   "k": "",
+   "lvl": 2,
+   "ch": "Elcsúszás az alapsíkon",
+   "chid": "elcsuszas"
+  },
+  {
+   "id": "csuszas-javitas",
+   "t": "Ha nem felel meg",
+   "k": "",
+   "lvl": 2,
+   "ch": "Elcsúszás az alapsíkon",
+   "chid": "elcsuszas"
+  },
+  {
+   "id": "felborulas",
+   "t": "Felborulás és külpontosság",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "forgaspont",
+   "t": "Hova írjuk fel a nyomatékot?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Felborulás és külpontosság",
+   "chid": "felborulas"
+  },
+  {
+   "id": "kulpontossag",
+   "t": "A külpontosság korlátozása",
+   "k": "",
+   "lvl": 2,
+   "ch": "Felborulás és külpontosság",
+   "chid": "felborulas"
+  },
+  {
+   "id": "sim-borulas",
+   "t": "3D szimulátor: reklámtábla",
+   "k": "",
+   "lvl": 2,
+   "ch": "Felborulás és külpontosság",
+   "chid": "felborulas"
+  },
+  {
+   "id": "feluszas",
+   "t": "Felúszás",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "talajvizszint",
+   "t": "A talajvízszint a legérzékenyebb adat",
+   "k": "",
+   "lvl": 2,
+   "ch": "Felúszás",
+   "chid": "feluszas"
+  },
+  {
+   "id": "sim-feluszas",
+   "t": "3D szimulátor: mélygarázs",
+   "k": "",
+   "lvl": 2,
+   "ch": "Felúszás",
+   "chid": "feluszas"
+  },
+  {
+   "id": "feluszas-vedekezes",
+   "t": "Négy védekezési mód",
+   "k": "",
+   "lvl": 2,
+   "ch": "Felúszás",
+   "chid": "feluszas"
+  },
+  {
+   "id": "feluszas-esetek",
+   "t": "Esetek",
+   "k": "",
+   "lvl": 2,
+   "ch": "Felúszás",
+   "chid": "feluszas"
+  },
+  {
+   "id": "altalanos",
+   "t": "Általános állékonyság",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "csuszolap",
+   "t": "Csúszólapos vizsgálat",
+   "k": "",
+   "lvl": 2,
+   "ch": "Általános állékonyság",
+   "chid": "altalanos"
+  },
+  {
+   "id": "sim-altalanos",
+   "t": "3D szimulátor: ház a rézsű tetején",
+   "k": "",
+   "lvl": 2,
+   "ch": "Általános állékonyság",
+   "chid": "altalanos"
+  },
+  {
+   "id": "altalanos-esetek",
+   "t": "Esetek",
+   "k": "",
+   "lvl": 2,
+   "ch": "Általános állékonyság",
+   "chid": "altalanos"
+  },
+  {
+   "id": "modszerek",
+   "t": "Tervezési módszerek és tényezők",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "egyensulyi",
+   "t": "Egyensúlyi határállapotok – saját tényezőkkel",
+   "k": "",
+   "lvl": 2,
+   "ch": "Tervezési módszerek és tényezők",
+   "chid": "modszerek"
+  },
+  {
+   "id": "mintapeldak",
+   "t": "Mintapéldák",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "mp-1",
+   "t": "Elcsúszás drénezett állapotban – helyben betonozott sávalap",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "mintapeldak"
+  },
+  {
+   "id": "kalkulator",
+   "t": "Kalkulátor",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "ujec",
+   "t": "Mi változik az új Eurocode 7‑ben?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "ujec-sikalap",
+   "t": "Síkalapoknál",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi változik az új Eurocode 7‑ben?",
+   "chid": "ujec"
+  },
+  {
+   "id": "ujec-fogalmak",
+   "t": "Új fogalmak",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi változik az új Eurocode 7‑ben?",
+   "chid": "ujec"
+  },
+  {
+   "id": "teszt",
+   "t": "Teszt és fogalomtár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rendezo",
+   "t": "Javítja vagy rontja az állékonyságot?",
+   "k": "01 · rendező játék",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "igazhamis",
+   "t": "Negyven állítás",
+   "k": "02 · igaz/hamis",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "Fogalmak A‑tól Z‑ig",
+   "k": "03 · fogalomtár",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Elcsúszás az alapsíkon",
+   "s": "drénezett és drénezetlen eset, δ, 0,4·V<sub>d</sub>, földellenállás",
+   "dur": "2:39",
+   "a": "videok"
+  },
+  {
+   "t": "Felborulás és külpontosság",
+   "s": "EQU-tényezők, forgáspont, B/6 és B/3, élfeszültség",
+   "dur": "2:45",
+   "a": "videok"
+  },
+  {
+   "t": "Felúszás",
+   "s": "UPL, talajvízszint, túlnyújtás, horgony, leszívás, elárasztás",
+   "dur": "2:51",
+   "a": "videok"
+  },
+  {
+   "t": "Általános állékonyság",
+   "s": "csúszólap, lamellák, DA‑3, víz, hazai esetek",
+   "dur": "2:36",
+   "a": "videok"
+  },
+  {
+   "t": "Összefoglaló és kvíz",
+   "s": "négy határállapot egy telephelyen, tervezési módszerek, kvíz",
+   "dur": "2:43",
+   "a": "videok"
+  }
+ ]
+}

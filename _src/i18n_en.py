@@ -199,6 +199,23 @@ HTML = [
     ('<span>A tárgy felépítése – bevezető animáció · 3:10 · Esc: bezárás</span><button id="vmClose">Bezárás ✕</button>', '<span>The course structure – introductory animation · 3:10 · Esc: close</span><button id="vmClose">Close ✕</button>'),
     # az AR labor angolul is elérhető
     ('https://bme-alapozas.vercel.app/ar-labor/', 'https://bme-alapozas.vercel.app/ar-labor/en'),
+    # kereső, telepítés, net nélküli használat (2026-12-26)
+    ('<a class="nav-k" href="kereso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Kereső</a>',
+     '<a class="nav-k" href="kereso/en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search</a>'),
+    ('<form class="hsearch" action="kereso" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" name="q" placeholder="Keresés az egész tárgyban: fogalom, fejezet, videó" aria-label="Keresés az összes tananyagban" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit">Keresés</button></form>',
+     '<form class="hsearch" action="kereso/en" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" name="q" placeholder="Search the whole course: term, chapter, video" aria-label="Search all modules" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit">Search</button></form>'),
+    ('<div class="kick"><span class="new">Új</span>Készülj bárhol</div>',
+     '<div class="kick"><span class="new">New</span>Study anywhere</div>'),
+    ('<h2 id="kbH">Kereső, fogalomtár – net nélkül is</h2>',
+     '<h2 id="kbH">Search, glossary – offline too</h2>'),
+    ('Egyetlen keresőből elérhető mind a tíz tananyag: az összes fogalom, a teljes tartalomjegyzék és az animációs videók – a találatról a tananyag megfelelő helyére ugrasz. Az oldal telefonra és gépre is telepíthető, és amit egyszer megnyitottál vagy előre elmentettél, az kapcsolat nélkül is megnyílik.',
+     'All ten modules can be searched from one place: every term, the full table of contents and the animated videos – a result takes you to the right spot in the module. The site can be installed on a phone or a computer, and whatever you have opened once or saved in advance also opens without a connection.'),
+    ('<a class="btn pri" href="kereso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Kereső és fogalomtár</a>',
+     '<a class="btn pri" href="kereso/en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search and glossary</a>'),
+    ('data-alf-install hidden>Telepítés alkalmazásként</button>',
+     'data-alf-install hidden>Install as an app</button>'),
+    ('data-info="Amit egyszer megnyitottál, az ezen az eszközön kapcsolat nélkül is megnyílik. A nyitóoldal, a kereső és az extrák itt előre is elmenthetők; az állomások tananyagai a saját oldaluk láblécében, ugyanilyen gombbal."',
+     'data-info="Whatever you have opened once also opens without a connection on this device. The home page, the search and the extras can be saved in advance here; the station modules in the footer of their own pages, with the same button."'),
 ]
 
 # ---------------------------------------------------------------- CSS (style.css)
@@ -368,4 +385,9 @@ JS = [
     ("{ t: 'Alapozás AR labor', u: 'bme-alapozas.vercel.app/ar-labor', img: 'ar-labor3', lab: '1–9', d: 'Tizenegy mozgó 3D-modell kiterjesztett valóságban – talajtörés, feszültséghagyma és határmélység, a pisai torony, rázóasztal, CFA-cölöp, munkagödör, a kész telek és négy valós helyszín a MOL Campustól a Néprajzi Múzeumig. Telefonon az asztalra vagy a padlóra tehetők, körbejárhatók.' },",
      "{ t: 'Foundation Engineering AR lab', u: 'bme-alapozas.vercel.app/ar-labor', en: 'bme-alapozas.vercel.app/ar-labor/en', img: 'ar-labor3-en', lab: '1–9', d: 'Eleven moving 3D models in augmented reality – bearing failure, the pressure bulb and the influence depth, the Leaning Tower of Pisa, a shaking table, a CFA pile, an excavation, the finished site and four real sites from MOL Campus to the Museum of Ethnography. On a phone you can place them on a table or the floor and walk around them.' },"),
     ("href: U('bme-alapozas.vercel.app/ar-labor/')", "href: U('bme-alapozas.vercel.app/ar-labor/en')"),
+    # kereső a lenyíló menüben és a láblécben (2026-12-26)
+    ('</i>Kereső és fogalomtár`);\n',
+     '</i>Search and glossary`);\n'),
+    ('\'kereso\'}">Kereső és fogalomtár</a>`); }',
+     '\'kereso\'}">Search and glossary</a>`); }'),
 ]

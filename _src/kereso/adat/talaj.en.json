@@ -1,0 +1,742 @@
+{
+ "lang": "en-GB",
+ "title": "Ground investigation — Foundation Engineering · interactive module",
+ "gloss": [
+  {
+   "t": "Ground investigation",
+   "d": "Preparatory geotechnical work: collecting the information on ground and groundwater needed for design, through a desk study and ground exploration. Its result is the ground investigation report.",
+   "tp": "Basics",
+   "a": "bev"
+  },
+  {
+   "t": "Desk study",
+   "d": "The first phase of the investigation: site reconnaissance, geological and hydrological maps, earlier reports and archive boreholes, talking to local residents.",
+   "tp": "Basics",
+   "a": "ch11"
+  },
+  {
+   "t": "Ground exploration",
+   "d": "The second phase: the field investigations of the investigation plan – borings, trial pits, soundings, geophysics –, sampling and groundwater observation.",
+   "tp": "Basics",
+   "a": "feltaras-attekintes"
+  },
+  {
+   "t": "Investigation plan",
+   "d": "Drawn up from the desk study: how many explorations, how deep and with which methods. It must be modified on site if the layering differs from what was expected.",
+   "tp": "Basics",
+   "a": "mertek-attekintes"
+  },
+  {
+   "t": "Site reconnaissance",
+   "d": "Walking the site and its surroundings: observing damage to buildings, vegetation, topography, wells and cellars, and asking the local residents.",
+   "tp": "Desk study",
+   "a": "szemle"
+  },
+  {
+   "t": "Cellar and mine registers",
+   "d": "Records of the known cellars, mines and voids. Checking them is recommended for every design, because a large part of the voids is undocumented.",
+   "tp": "Desk study",
+   "a": "szemle"
+  },
+  {
+   "t": "Covered geological map",
+   "d": "Shows the Quaternary (Holocene and Pleistocene) deposits at the surface – the layers on which structures are usually founded.",
+   "tp": "Desk study",
+   "a": "terkepek"
+  },
+  {
+   "t": "Uncovered geological map",
+   "d": "Shows the Tertiary bedrock beneath the Quaternary cover (Oligocene, Miocene, Pannonian). Important for deeper foundations and tunnelling.",
+   "tp": "Desk study",
+   "a": "terkepek"
+  },
+  {
+   "t": "Morphological map",
+   "d": "Mainly for Budapest: made ground, buried channels and oxbows, landslide-prone and karst areas, the sulphate content of the groundwater.",
+   "tp": "Desk study",
+   "a": "adattarak"
+  },
+  {
+   "t": "Groundwater map",
+   "d": "Shows the depth of the average groundwater level below the surface; for Budapest the estimated maximum level too.",
+   "tp": "Desk study",
+   "a": "adattarak"
+  },
+  {
+   "t": "Geotechnical Archive",
+   "d": "A free digital collection of earlier geotechnical reports and exploration data, with a large amount of material from before 1990.",
+   "tp": "Desk study",
+   "a": "adattarak"
+  },
+  {
+   "t": "Direct exploration",
+   "d": "Physically exposes the ground: we see the layering, take samples and measure the groundwater level directly (borings, trial pits).",
+   "tp": "Ground exploration",
+   "a": "feltaras-attekintes"
+  },
+  {
+   "t": "Indirect exploration",
+   "d": "Infers the ground conditions without sampling, from the effect on the ground – penetration resistance or a physical measurement (soundings, geophysics). Calibrated against borings.",
+   "tp": "Ground exploration",
+   "a": "feltaras-attekintes"
+  },
+  {
+   "t": "Hand auger boring",
+   "d": "A shallow (5–6 m, at most 8–10 m), 55–90 mm boring at hard-to-reach places; it gives disturbed samples and cannot be cased.",
+   "tp": "Ground exploration",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "Machine auger boring",
+   "d": "Made with machine rotation and feed, at 65–80 or 130–180 mm diameter; the samples are disturbed, but quasi-undisturbed samples can be taken with a sampler.",
+   "tp": "Ground exploration",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "Hollow-stem auger",
+   "d": "An auger whose stem also acts as a casing; an independent core sampler can be operated inside it, and the boring has three stages.",
+   "tp": "Ground exploration",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "GEOBOR S",
+   "d": "A triple-tube core sampling system: 146 mm hole, 102 mm sample, Category A (classes 1–2) in soft soil and in rock alike.",
+   "tp": "Ground exploration",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "Trial pit",
+   "d": "A pit dug by hand or with an excavator: we see the layering over a large section and undisturbed samples are easy to take – only down to the groundwater level.",
+   "tp": "Ground exploration",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "Foundation inspection pit",
+   "d": "Exposing the foundation of an existing building (foundation level, footing width) – essential when adding a storey or building right next to it.",
+   "tp": "Ground exploration",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "Cone penetration test (CPT, CPTu)",
+   "d": "A cone is pushed into the ground at 2 cm/s; it continuously measures the cone resistance q<sub>c</sub>, the sleeve friction f<sub>s</sub> and the pore water pressure.",
+   "tp": "Ground exploration",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Friction ratio (R<sub>f</sub>)",
+   "d": "R<sub>f</sub> = f<sub>s</sub>/q<sub>c</sub>; from it the soil type can be estimated on the Robertson chart.",
+   "tp": "Ground exploration",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Dynamic probing (DP, DPH)",
+   "d": "A cone driven by a falling weight; the blow count (N<sub>10</sub>, N<sub>20</sub>) measures the resistance of the ground. DPH: 50 kg, 50 cm; mainly in granular soil.",
+   "tp": "Ground exploration",
+   "a": "kozvetett"
+  },
+  {
+   "t": "SPT",
+   "d": "A split-barrel sampler driven in a borehole: 63.5 kg hammer, 76 cm drop, blow count N for 30 cm of penetration. It also gives a sample.",
+   "tp": "Ground exploration",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Field vane test (VST)",
+   "d": "A cross-shaped vane is rotated in soft cohesive or organic soil; the undrained shear strength (c<sub>u</sub>) is calculated from the torque.",
+   "tp": "Ground exploration",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Pressuremeter",
+   "d": "A cylindrical cell expanded in a borehole; deformation and strength properties are estimated from the relationship between pressure and volume change. Rare in Hungary.",
+   "tp": "Ground exploration",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Flat dilatometer (DMT)",
+   "d": "An inflatable 60 mm membrane on the side of a steel blade, measuring every 20–30 cm; in fine-grained soil it gives many parameters (c<sub>u</sub>, E<sub>oed</sub>, K<sub>0</sub>, OCR).",
+   "tp": "Ground exploration",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Ground-penetrating radar (GPR)",
+   "d": "High-frequency electromagnetic waves reflected from layer boundaries: utilities, buried objects, groundwater level, karst.",
+   "tp": "Ground exploration",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Electrical resistivity tomography",
+   "d": "A tomographic section built from the electrical resistivity measured along a line of electrodes; investigation depths of up to several hundred metres.",
+   "tp": "Ground exploration",
+   "a": "kozvetett"
+  },
+  {
+   "t": "MASW",
+   "d": "The depth profile of the shear-wave velocity (v<sub>s</sub>) from the dispersion of surface (Rayleigh) waves; ground classification (v<sub>s,30</sub>).",
+   "tp": "Ground exploration",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Downhole and crosshole tests",
+   "d": "Borehole geophysics: v<sub>s</sub> (and v<sub>p</sub>) layer by layer from the travel time of the shear wave, giving the small-strain shear modulus G<sub>0</sub> = ρ·v<sub>s</sub>².",
+   "tp": "Ground exploration",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Sample quality class",
+   "d": "Five classes according to the disturbance of the sample: 1–2 undisturbed, 3–4 partly disturbed, 5 fully disturbed.",
+   "tp": "Ground exploration",
+   "a": "mintaveter"
+  },
+  {
+   "t": "Sampling category (A, B, C)",
+   "d": "According to the sampling method: Category A gives class 1–5 samples, B classes 3–5, C only class 5.",
+   "tp": "Ground exploration",
+   "a": "mintaveter"
+  },
+  {
+   "t": "Undisturbed sample",
+   "d": "Its structure is unchanged or hardly changed: all laboratory tests can be carried out on it. It cannot be taken from cohesionless granular soil.",
+   "tp": "Ground exploration",
+   "a": "mintaveter"
+  },
+  {
+   "t": "Disturbed sample",
+   "d": "A sample whose structure has been broken up: suitable for soil identification, water content, Proctor and organic content tests.",
+   "tp": "Ground exploration",
+   "a": "mintaveter"
+  },
+  {
+   "t": "Design stage",
+   "d": "Outline design (preliminary report, even from archive data), permit design (shallow or deep foundations can be decided), detailed design (every geotechnical task can be designed).",
+   "tp": "Extent of investigation",
+   "a": "mertek-attekintes"
+  },
+  {
+   "t": "Geotechnical Category",
+   "d": "A classification by the complexity of the ground, the characteristics of the structure and the risks (3 categories); it also affects the extent of investigation.",
+   "tp": "Extent of investigation",
+   "a": "mertek-attekintes"
+  },
+  {
+   "t": "Depth of exploration",
+   "d": "Governed by the expected depth of influence of the stresses (zone of influence); for strip and pad footings min. 4–6 m below the foundation level, but at least 3B.",
+   "tp": "Extent of investigation",
+   "a": "melyseg"
+  },
+  {
+   "t": "Spacing of explorations",
+   "d": "The distance between explorations: for a family house min. 2–3 explorations, for tall buildings and halls min. 3, at most 25–40 m apart.",
+   "tp": "Extent of investigation",
+   "a": "tavolsag"
+  },
+  {
+   "t": "Continuous groundwater",
+   "d": "The water above the first impermeable layer that completely fills the voids of the soil; with a free (open) or a confined water table.",
+   "tp": "Groundwater",
+   "a": "talajviz-attekintes"
+  },
+  {
+   "t": "Perched groundwater",
+   "d": "Collects on top of an impermeable lens, isolated from the main groundwater; during excavation it can unexpectedly flood the working area.",
+   "tp": "Groundwater",
+   "a": "talajviz-attekintes"
+  },
+  {
+   "t": "Confined (artesian) water",
+   "d": "Water trapped between two impermeable layers; the piezometric level is above the impermeable layer, and the base of an excavation can heave.",
+   "tp": "Groundwater",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Seepage water (interflow)",
+   "d": "Moves towards the valley in thinner permeable layers between impermeable ones; it can cause a landslide hazard.",
+   "tp": "Groundwater",
+   "a": "talajviz-attekintes"
+  },
+  {
+   "t": "Karst and fissure water",
+   "d": "Water in the cavities of carbonate rocks and in rock fissures – typical where there is no continuous groundwater (e.g. the Buda hills).",
+   "tp": "Groundwater",
+   "a": "talajviz-attekintes"
+  },
+  {
+   "t": "Water strike",
+   "d": "The depth at which water is first observed during the investigation – in a borehole or a trial pit.",
+   "tp": "Groundwater",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Rest water level",
+   "d": "The water level that has settled during the investigation, once the water pressure has equalised.",
+   "tp": "Groundwater",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Estimated maximum water level",
+   "d": "The highest level expected with a 50-year return period (characteristic value) – this is what we design for. The design level is this value increased by a safety margin.",
+   "tp": "Groundwater",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Construction water level",
+   "d": "The water level expected during construction – the basis for designing the dewatering.",
+   "tp": "Groundwater",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Fluctuation range",
+   "d": "The range of variation of the groundwater level: usually at most 0.5–1.0 m, near surface waters even 6–8 m.",
+   "tp": "Groundwater",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Exposure class (XA1–XA3)",
+   "d": "The concrete-damaging effect of groundwater by its sulphate ion content (MSZ 4798-1:2016): XA1 200–600, XA2 600–3000, XA3 3000–6000 mg/l.",
+   "tp": "Groundwater",
+   "a": "agresszivitas"
+  },
+  {
+   "t": "Ground investigation report",
+   "d": "The summary of the field and laboratory results in two main parts: presentation of the information (site, geology, seismicity, tests, groundwater) and its evaluation.",
+   "tp": "Evaluation",
+   "a": "jelentes"
+  },
+  {
+   "t": "Exploration site plan",
+   "d": "The symbols and positions of the explorations and the lines of the cross-sections (A–A′, B–B′); the exact coordinates are given in the text of the report.",
+   "tp": "Evaluation",
+   "a": "helyszinrajz"
+  },
+  {
+   "t": "Borehole log",
+   "d": "The strata, the groundwater data and the laboratory results of a single boring in one figure.",
+   "tp": "Evaluation",
+   "a": "retegszelvenyek"
+  },
+  {
+   "t": "Cross-section",
+   "d": "A combined drawing of several exploration points: the layers are joined by linear interpolation, usually at a distorted scale.",
+   "tp": "Evaluation",
+   "a": "retegszelvenyek"
+  },
+  {
+   "t": "Design parameters",
+   "d": "Properties tabulated layer by layer for direct use: γ, φ′, c′, c<sub>u</sub>, E<sub>oed</sub>, K<sub>0</sub>, OCR.",
+   "tp": "Evaluation",
+   "a": "jelentes"
+  }
+ ],
+ "secs": [
+  {
+   "id": "bev",
+   "t": "Introduction",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "ch11",
+   "t": "Desk study",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "ch12",
+   "t": "Ground exploration",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "ch13",
+   "t": "Extent of investigation",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "ch14",
+   "t": "Groundwater",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "ch15",
+   "t": "Evaluation of the results",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "tfquiz",
+   "t": "Test and glossary",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "szemle",
+   "t": "On site, every detail carries information",
+   "k": "",
+   "lvl": 2,
+   "ch": "Desk study",
+   "chid": "ch11"
+  },
+  {
+   "id": "terkepek",
+   "t": "Covered geological map",
+   "k": "",
+   "lvl": 2,
+   "ch": "Desk study",
+   "chid": "ch11"
+  },
+  {
+   "id": "adattarak",
+   "t": "Earlier explorations and thematic maps",
+   "k": "",
+   "lvl": 2,
+   "ch": "Desk study",
+   "chid": "ch11"
+  },
+  {
+   "id": "kviz",
+   "t": "Self-check questions",
+   "k": "",
+   "lvl": 2,
+   "ch": "Desk study",
+   "chid": "ch11"
+  },
+  {
+   "id": "feltaras-attekintes",
+   "t": "Direct vs. indirect methods",
+   "k": "",
+   "lvl": 2,
+   "ch": "Ground exploration",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetlen",
+   "t": "Boreholes and trial pits",
+   "k": "",
+   "lvl": 2,
+   "ch": "Ground exploration",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetlen-furasok",
+   "t": "Boreholes",
+   "k": "",
+   "lvl": 2,
+   "ch": "Ground exploration",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetlen-godrok",
+   "t": "Trial pits",
+   "k": "",
+   "lvl": 2,
+   "ch": "Ground exploration",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetett",
+   "t": "Geophysical surveys and soundings",
+   "k": "",
+   "lvl": 2,
+   "ch": "Ground exploration",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetett-geofiz",
+   "t": "Geophysical methods",
+   "k": "",
+   "lvl": 2,
+   "ch": "Ground exploration",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetett-szondazasok",
+   "t": "Soundings",
+   "k": "",
+   "lvl": 2,
+   "ch": "Ground exploration",
+   "chid": "ch12"
+  },
+  {
+   "id": "videotar",
+   "t": "Exploration techniques in two-minute animations",
+   "k": "",
+   "lvl": 2,
+   "ch": "Ground exploration",
+   "chid": "ch12"
+  },
+  {
+   "id": "mintaveter",
+   "t": "Sample quality determines what we can test",
+   "k": "",
+   "lvl": 2,
+   "ch": "Ground exploration",
+   "chid": "ch12"
+  },
+  {
+   "id": "kviz12",
+   "t": "Self-check questions",
+   "k": "",
+   "lvl": 2,
+   "ch": "Ground exploration",
+   "chid": "ch12"
+  },
+  {
+   "id": "mertek-attekintes",
+   "t": "Design stages and Geotechnical Categories",
+   "k": "",
+   "lvl": 2,
+   "ch": "Extent of investigation",
+   "chid": "ch13"
+  },
+  {
+   "id": "melyseg",
+   "t": "The depth depends on the type and size of the structure",
+   "k": "",
+   "lvl": 2,
+   "ch": "Extent of investigation",
+   "chid": "ch13"
+  },
+  {
+   "id": "tavolsag",
+   "t": "How many explorations, how densely placed?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Extent of investigation",
+   "chid": "ch13"
+  },
+  {
+   "id": "kviz13",
+   "t": "Self-check questions",
+   "k": "",
+   "lvl": 2,
+   "ch": "Extent of investigation",
+   "chid": "ch13"
+  },
+  {
+   "id": "talajviz-attekintes",
+   "t": "Why does groundwater matter?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Groundwater",
+   "chid": "ch14"
+  },
+  {
+   "id": "vizszintek",
+   "t": "The depth of the continuous groundwater level is not constant",
+   "k": "",
+   "lvl": 2,
+   "ch": "Groundwater",
+   "chid": "ch14"
+  },
+  {
+   "id": "agresszivitas",
+   "t": "Chemical composition and exposure classes",
+   "k": "",
+   "lvl": 2,
+   "ch": "Groundwater",
+   "chid": "ch14"
+  },
+  {
+   "id": "kviz14",
+   "t": "Self-check questions",
+   "k": "",
+   "lvl": 2,
+   "ch": "Groundwater",
+   "chid": "ch14"
+  },
+  {
+   "id": "jelentes",
+   "t": "Structure of the report",
+   "k": "",
+   "lvl": 2,
+   "ch": "Evaluation of the results",
+   "chid": "ch15"
+  },
+  {
+   "id": "helyszinrajz",
+   "t": "Where the explorations are placed",
+   "k": "",
+   "lvl": 2,
+   "ch": "Evaluation of the results",
+   "chid": "ch15"
+  },
+  {
+   "id": "retegszelvenyek",
+   "t": "Graphical presentation of the ground conditions",
+   "k": "",
+   "lvl": 2,
+   "ch": "Evaluation of the results",
+   "chid": "ch15"
+  },
+  {
+   "id": "kviz15",
+   "t": "Self-check questions",
+   "k": "",
+   "lvl": 2,
+   "ch": "Evaluation of the results",
+   "chid": "ch15"
+  },
+  {
+   "id": "rendezo",
+   "t": "Direct or indirect?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "tfquiz"
+  },
+  {
+   "id": "igazhamis",
+   "t": "True or false?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "tfquiz"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "The key terms",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "tfquiz"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Portable powered auger boring",
+   "s": "Two operators, Ø 65 mm auger with solid extension rods; lifted out every metre with a ground-based hydraulic jack, driven core tube.",
+   "dur": "2:02",
+   "a": "videotar"
+  },
+  {
+   "t": "Machine auger borings — small and large diameter",
+   "s": "Small tracked rig with 1 m flights, truck-mounted Ø 130–180 mm continuous flight auger; sampling from the auger, Plóderer sampler.",
+   "dur": "2:34",
+   "a": "videotar"
+  },
+  {
+   "t": "Hollow-stem auger",
+   "s": "Closed inner cutting head during boring, then core sampling and SPT in the hole supported by the hollow-stem auger.",
+   "dur": "1:56",
+   "a": "videotar"
+  },
+  {
+   "t": "Geobor S — continuous core sampling",
+   "s": "Triple-tube core barrel, wireline retrieval: Ø 146 mm hole, Ø 101.6 mm core in a PVC liner, core box.",
+   "dur": "2:09",
+   "a": "videotar"
+  },
+  {
+   "t": "CPTu testing",
+   "s": "Constant 2 cm/s push; q<sub>c</sub>, f<sub>s</sub> and u<sub>2</sub> curves in real time, soil type from the R<sub>f</sub> ratio.",
+   "dur": "2:14",
+   "a": "videotar"
+  },
+  {
+   "t": "Dynamic probing",
+   "s": "DPL · DPM · DPH · DPSH — chain-lifted drop hammer, blow count N<sub>20</sub> per 20 cm, probing diagram.",
+   "dur": "2:02",
+   "a": "videotar"
+  },
+  {
+   "t": "SPT testing",
+   "s": "In a borehole: 63.5 kg hammer, 76 cm drop, split-barrel sampler; N = blow count for 2 × 15 cm.",
+   "dur": "2:00",
+   "a": "videotar"
+  },
+  {
+   "t": "Field vane testing",
+   "s": "Four-bladed vane, rotated by hand, torque measured: peak and remoulded undrained shear strength (c<sub>u</sub>).",
+   "dur": "2:04",
+   "a": "videotar"
+  },
+  {
+   "t": "Pressuremeter — Ménard and self-boring",
+   "s": "Ménard pre-bored and self-boring versions: stepwise expansion with gas, modulus E<sub>M</sub> and limit pressure p<sub>L</sub>.",
+   "dur": "2:01",
+   "a": "videotar"
+  },
+  {
+   "t": "DMT flat dilatometer",
+   "s": "Steel blade with a Ø 60 mm membrane, every 20–30 cm: p<sub>0</sub>, p<sub>1</sub>, and from them c<sub>u</sub>, E<sub>oed</sub>, K<sub>0</sub>.",
+   "dur": "2:04",
+   "a": "videotar"
+  },
+  {
+   "t": "Electromagnetic induction (EMI)",
+   "s": "Transmitter and receiver coils in one boom, eddy currents, conductivity section and map.",
+   "dur": "1:58",
+   "a": "videotar"
+  },
+  {
+   "t": "Ground-penetrating radar (GPR)",
+   "s": "Electromagnetic pulse, reflections from layer boundaries and objects, radargram with hyperbolas.",
+   "dur": "1:58",
+   "a": "videotar"
+  },
+  {
+   "t": "Electrical resistivity tomography (ERT)",
+   "s": "Electrode array, A–B current, M–N voltage, pseudosection, inversion: resistivity section.",
+   "dur": "1:58",
+   "a": "videotar"
+  },
+  {
+   "t": "Magnetic survey",
+   "s": "Magnetometer on a backpack frame, base station, anomaly map: metal pipes, cables, archaeological traces.",
+   "dur": "1:58",
+   "a": "videotar"
+  },
+  {
+   "t": "Seismic refraction and tomography",
+   "s": "Hammer blow, geophone array, first arrivals, travel-time curve, layer thickness and velocity model.",
+   "dur": "2:00",
+   "a": "videotar"
+  },
+  {
+   "t": "Seismic reflection",
+   "s": "Reflected waves, two-way travel time, hyperbolas in the shot gather, reflection section.",
+   "dur": "1:58",
+   "a": "videotar"
+  },
+  {
+   "t": "MASW — multichannel analysis of surface waves",
+   "s": "Rayleigh waves, dispersion, shear-wave velocity (V<sub>s</sub>) with depth, ground stiffness.",
+   "dur": "2:00",
+   "a": "videotar"
+  },
+  {
+   "t": "Downhole test",
+   "s": "Plank under a vehicle wheel, horizontal blows from both directions, 3-component borehole geophone, corrected travel time, V<sub>s</sub> and V<sub>p</sub> profiles.",
+   "dur": "2:02",
+   "a": "videotar"
+  },
+  {
+   "t": "Crosshole test",
+   "s": "Three boreholes in a line, downhole hammer, inclinometer survey, V<sub>s</sub> from the time difference between two receivers, refraction near a stiff layer.",
+   "dur": "2:04",
+   "a": "videotar"
+  },
+  {
+   "t": "Seismic CPT (SCPTu)",
+   "s": "CPTu cone with a seismic module, steel beam under the levelling foot, pseudo-interval V<sub>s</sub>; q<sub>c</sub>, f<sub>s</sub>, u<sub>2</sub> and V<sub>s</sub> in one run.",
+   "dur": "2:00",
+   "a": "videotar"
+  }
+ ]
+}

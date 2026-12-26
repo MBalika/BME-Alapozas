@@ -1,0 +1,870 @@
+{
+ "lang": "hu",
+ "title": "Mélyalapozások",
+ "gloss": [
+  {
+   "t": "Mélyalap",
+   "d": "Teherközvetítő elem az építmény és a mélyebben fekvő teherbíró réteg között, amely a talpán és a köpenyén is ad át terhet. Fajtái: cölöp-, résfalas, kút‑ és szekrényalapozás.",
+   "tp": "Alapok",
+   "a": "alapok"
+  },
+  {
+   "t": "Csúcsellenállás (talpellenállás)",
+   "d": "A cölöp talpán, síkalapszerűen, nyomással átadott teher.",
+   "tp": "Alapok",
+   "a": "rendszer"
+  },
+  {
+   "t": "Köpenymenti (palást-) ellenállás",
+   "d": "A cölöp oldalfelülete mentén, nyírással átadott teher. Húzott cölöpnél csak ez dolgozik.",
+   "tp": "Alapok",
+   "a": "rendszer"
+  },
+  {
+   "t": "Álló cölöp",
+   "d": "A teherbírás legalább 2/3‑át a csúcsellenállás adja: a cölöp egy jóval jobb rétegbe „áll bele”.",
+   "tp": "Alapok",
+   "a": "rendszer"
+  },
+  {
+   "t": "Lebegő cölöp",
+   "d": "A teherbírás legalább 2/3‑át a köpenymenti ellenállás adja; a csúcs környékén nincs jobb teherbírású réteg.",
+   "tp": "Alapok",
+   "a": "rendszer"
+  },
+  {
+   "t": "Vegyes (kombinált) cölöp",
+   "d": "A csúcs‑ és a köpenymenti ellenállás egyaránt 33–66 % között részesedik a teherbírásból.",
+   "tp": "Alapok",
+   "a": "rendszer"
+  },
+  {
+   "t": "Húzott cölöp",
+   "d": "Csak a köpenye mentén, ellentétes irányban ad át terhet – például felúszás elleni lehorgonyzásnál vagy nagy külpontosságnál.",
+   "tp": "Alapok",
+   "a": "rendszer"
+  },
+  {
+   "t": "Cölöprács, fejtömb",
+   "d": "A cölöpfejeket összefogó vasbeton tömb, lemez és/vagy gerendarács, amely a felépítmény terhét szétosztja a cölöpökre.",
+   "tp": "Alapok",
+   "a": "alapok"
+  },
+  {
+   "t": "Talajhelyettesítéses cölöp",
+   "d": "A talajt kiemelik (kifúrják), az üreget betonnal töltik ki. Mindig helyben készül, a környező talaj kissé fellazulhat.",
+   "tp": "Alapok",
+   "a": "rendszer"
+  },
+  {
+   "t": "Talajkiszorításos cölöp",
+   "d": "Előregyártott elemet vernek, vibrálnak, sajtolnak, csavarnak a talajba, vagy helyben széttolják a talajt – a környezet tömörödik.",
+   "tp": "Alapok",
+   "a": "rendszer"
+  },
+  {
+   "t": "Nagyátmérőjű cölöp",
+   "d": "80 cm‑nél nagyobb átmérőjű cölöp; kizárólag talajhelyettesítéses technológiával készül.",
+   "tp": "Alapok",
+   "a": "rendszer"
+  },
+  {
+   "t": "Cölöpverés",
+   "d": "Előregyártott cölöp talajba juttatása kalapáccsal (mechanikus, pneumatikus, gőz‑ vagy dízelkalapáccsal). Zajos, rezgést kelt; kőzetben, kemény agyagban csak korlátozottan alkalmazható.",
+   "tp": "Kiszorításos",
+   "a": "elore"
+  },
+  {
+   "t": "Vibrálás",
+   "d": "A rezgésszámot a talaj önrezgésszámához igazítva a talaj ellenállása ideiglenesen minimálisra csökken – főleg szemcsés talajban.",
+   "tp": "Kiszorításos",
+   "a": "elore"
+  },
+  {
+   "t": "Cölöpfejezés",
+   "d": "A leverés után a cölöp fejét a tervezett szintig visszabontják.",
+   "tp": "Kiszorításos",
+   "a": "elore"
+  },
+  {
+   "t": "Talajcsavar",
+   "d": "Csavarással, talajkiemelés nélkül a talajba juttatott acélelem: kúpos, menetes csúcsú talajcsavar vagy csavartányéros cölöp. Jellemzően legfeljebb 2–4 m; kisebb terhekhez, visszanyerhető.",
+   "tp": "Kiszorításos",
+   "a": "elore"
+  },
+  {
+   "t": "Franki-cölöp",
+   "d": "Béléscsöves, helyben vert betoncölöp: a csőbe töltött száraz betondugót ejtőkossal döngölik, a talpon „hagyma” alakul ki.",
+   "tp": "Kiszorításos",
+   "a": "helyszini"
+  },
+  {
+   "t": "Csavart cölöp",
+   "d": "Üreges fúrószár végén kiszorító fúrófej (FDP vagy Screwsol típus), amely fúrás közben széttolja és tömöríti a talajt; 300–700 mm, 18 (20) m-ig.",
+   "tp": "Kiszorításos",
+   "a": "helyszini"
+  },
+  {
+   "t": "CFA‑cölöp",
+   "d": "Folyamatos (végtelenített) spirállal fúrt cölöp: a betont a fúrószáron át, túlnyomással juttatják a furatba; 40–120 cm, legfeljebb 22–24 m.",
+   "tp": "Fúrt",
+   "a": "furt"
+  },
+  {
+   "t": "Talajdugó",
+   "d": "A CFA spirálján maradó talaj, amely fúrás közben megtámasztja a furat falát.",
+   "tp": "Fúrt",
+   "a": "furt"
+  },
+  {
+   "t": "Nyakasodás",
+   "d": "A cölöptest helyi elvékonyodása, például ha a CFA fúrószárát a betonozás ütemén túl gyorsan húzzák ki.",
+   "tp": "Fúrt",
+   "a": "furt"
+  },
+  {
+   "t": "Béléscső (köpenycső)",
+   "d": "A talajkiemeléssel párhuzamosan lehajtott acélcső, amely a felbetonozásig megakadályozza a talaj és a víz betörését.",
+   "tp": "Fúrt",
+   "a": "furt"
+  },
+  {
+   "t": "Bentonitzagy (fúróiszap)",
+   "d": "Víz és benne diszpergált bentonit (montmorillonit); kiszorítja a talajvizet, megtámasztja a furat vagy a rés falát. ρ = 1,03–1,12 g/cm³.",
+   "tp": "Fúrt",
+   "a": "resfal"
+  },
+  {
+   "t": "Kontraktorcső",
+   "d": "Betonozócső, amelynek vége végig a friss betonban van: alulról felfelé betonoz, a zagyot vagy a vizet kiszorítja.",
+   "tp": "Fúrt",
+   "a": "furt"
+  },
+  {
+   "t": "Dobfúró",
+   "d": "Hengeres fúrószerszám a talaj kiemelésére, elsősorban szemcsés talajban.",
+   "tp": "Fúrt",
+   "a": "furt"
+  },
+  {
+   "t": "Markolt tömbalap",
+   "d": "Kötött talajban, talajvíz felett, megtámasztás nélkül markolt, legfeljebb 5–6 m mély alap; kútalapnak is nevezik.",
+   "tp": "Fúrt",
+   "a": "furt"
+  },
+  {
+   "t": "Mikrocölöp",
+   "d": "Fúrva legfeljebb 300 mm, verve legfeljebb 150 mm átmérőjű cölöp; aláfogásra, nehezen megközelíthető helyen. Talpellenállással nem számolunk.",
+   "tp": "Egyéb",
+   "a": "egyeb"
+  },
+  {
+   "t": "Merev magrudas mikrocölöp",
+   "d": "Elvesző fúrófejes, belső furatú, toldható, bennmaradó acél magrúd, amelyen át fúrás közben híg cementtejjel injektálnak (pl. Ischebeck Titan).",
+   "tp": "Egyéb",
+   "a": "egyeb"
+  },
+  {
+   "t": "Jet-grouting",
+   "d": "A talajt fúrószáron át 350–400 bar‑os folyadéksugár bontja meg, aprózza fel és keveri kötőanyaggal: „talajbeton” oszlop vagy panel jön létre.",
+   "tp": "Egyéb",
+   "a": "egyeb"
+  },
+  {
+   "t": "Mélykeverés",
+   "d": "A gyenge teherbírású talajt helyben keverik össze kötőanyaggal (mész, cement, gipsz, kohósalak): talajbeton oszlop, fal vagy tömegstabilizáció.",
+   "tp": "Egyéb",
+   "a": "egyeb"
+  },
+  {
+   "t": "Résfal",
+   "d": "Függőleges falú, bentonitzaggyal megtámasztott árok (rés) vasalásával és kibetonozásával készülő fal a talajban; 40–120 cm vastag.",
+   "tp": "Résfal",
+   "a": "resfal"
+  },
+  {
+   "t": "Réstábla (primer, szekunder)",
+   "d": "Az egyszerre kiemelt és betonozott falszakasz (jellemzően 2,8–6,5 (8) m). Előbb a primer, majd közöttük a közbenső táblák készülnek.",
+   "tp": "Résfal",
+   "a": "resfal"
+  },
+  {
+   "t": "Harapás",
+   "d": "A réskanál egy kiemelése; hossza jellemzően 2,8 m, a kanál nyitott szélessége.",
+   "tp": "Résfal",
+   "a": "resfal"
+  },
+  {
+   "t": "Résvezető gerenda",
+   "d": "A rés két oldalán épülő vasbeton gerenda: védi a peremet, vezeti a szerszámot és a zagyot, kitűzési alapbázis.",
+   "tp": "Résfal",
+   "a": "resfal"
+  },
+  {
+   "t": "Szakaszoló palló",
+   "d": "A réstáblák határát kijelölő elem; helyet ad a duzzadószalagnak, és védi az elkészült táblát a következő kiemeléskor.",
+   "tp": "Résfal",
+   "a": "resfal"
+  },
+  {
+   "t": "Silóhatás",
+   "d": "Véges hosszú résben a két vég felé boltozódás alakul ki, így a földnyomás a mélységgel egy határértékhez tart (Schneebeli-képlet).",
+   "tp": "Résfal",
+   "a": "resfal"
+  },
+  {
+   "t": "Hydrofraise",
+   "d": "Marótárcsás, folyadékszállítású réselőgép: kőzetben és nagyon kemény agyagban is nagy mélységig pontos rést ad.",
+   "tp": "Résfal",
+   "a": "resfal"
+  },
+  {
+   "t": "Kútalap",
+   "d": "Nagy átmérőjű (0,8–3,0 m), 4–8 m hosszú, alul-felül nyitott köpenyfal, amelyet önsúllyal süllyesztenek, miközben belül kiszedik a földet.",
+   "tp": "Kút, szekrény",
+   "a": "kut"
+  },
+  {
+   "t": "Vágóél",
+   "d": "A süllyesztett köpenyfal alsó, megerősített éle, amely a talajba vág.",
+   "tp": "Kút, szekrény",
+   "a": "kut"
+  },
+  {
+   "t": "Szekrényalap",
+   "d": "Az építmény (pl. hídpillér) teljes alaprajzával azonos, süllyesztett szekrény; szakaszosan építik és süllyesztik.",
+   "tp": "Kút, szekrény",
+   "a": "kut"
+  },
+  {
+   "t": "Keszon",
+   "d": "Felülről zárt szekrény („harang”), amelyből a vizet legfeljebb 3,2–3,5 bar levegő-túlnyomással szorították ki.",
+   "tp": "Kút, szekrény",
+   "a": "kut"
+  },
+  {
+   "t": "Légzsilip",
+   "d": "Nyomáskiegyenlítő kamra a keszonnál: külön zsilip van a személyeknek (lassú nyomásváltással) és az anyagoknak.",
+   "tp": "Kút, szekrény",
+   "a": "kut"
+  },
+  {
+   "t": "Roskadási tölcsér",
+   "d": "A süllyesztett szekrény körül kialakuló felszíni bemélyedés, ha a környező talaj fellazul.",
+   "tp": "Kút, szekrény",
+   "a": "kut"
+  }
+ ],
+ "secs": [
+  {
+   "id": "alapok",
+   "t": "Mi a mélyalapozás?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "alap-mi",
+   "t": "Mi a mélyalap? – talp és köpeny",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi a mélyalapozás?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-fajtak",
+   "t": "A mélyalapozás típusai",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi a mélyalapozás?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tt-colop",
+   "t": "Cölöpalap",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi a mélyalapozás?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tt-resfal",
+   "t": "Résfal",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi a mélyalapozás?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tt-kut",
+   "t": "Kútalap",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi a mélyalapozás?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tt-szekreny",
+   "t": "Szekrényalap · keszon",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi a mélyalapozás?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tt-atmeneti",
+   "t": "Átmeneti megoldások",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi a mélyalapozás?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-mikor",
+   "t": "Mikor kell mélyalap?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi a mélyalapozás?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tornyok",
+   "t": "Óriások és az alapjuk",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi a mélyalapozás?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-kimosas",
+   "t": "Ha a víz kimossa az alapot",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi a mélyalapozás?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-reszek",
+   "t": "A cölöpalap részei",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mi a mélyalapozás?",
+   "chid": "alapok"
+  },
+  {
+   "id": "rendszer",
+   "t": "Cölöpök rendszere",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rsz-teheratadas",
+   "t": "Teherátadás szerint",
+   "k": "",
+   "lvl": 2,
+   "ch": "Cölöpök rendszere",
+   "chid": "rendszer"
+  },
+  {
+   "id": "rsz-igenybevetel",
+   "t": "Igénybevétel szerint",
+   "k": "",
+   "lvl": 2,
+   "ch": "Cölöpök rendszere",
+   "chid": "rendszer"
+  },
+  {
+   "id": "rsz-anyag",
+   "t": "Anyaguk szerint",
+   "k": "",
+   "lvl": 2,
+   "ch": "Cölöpök rendszere",
+   "chid": "rendszer"
+  },
+  {
+   "id": "rsz-keszites",
+   "t": "A készítés módja szerint",
+   "k": "",
+   "lvl": 2,
+   "ch": "Cölöpök rendszere",
+   "chid": "rendszer"
+  },
+  {
+   "id": "rsz-atmero",
+   "t": "Méret szerint",
+   "k": "",
+   "lvl": 2,
+   "ch": "Cölöpök rendszere",
+   "chid": "rendszer"
+  },
+  {
+   "id": "rsz-fa",
+   "t": "A cölöpök családfája",
+   "k": "",
+   "lvl": 2,
+   "ch": "Cölöpök rendszere",
+   "chid": "rendszer"
+  },
+  {
+   "id": "elore",
+   "t": "Előregyártott cölöpök",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "elore-anyag",
+   "t": "Fa, acél, vasbeton",
+   "k": "",
+   "lvl": 2,
+   "ch": "Előregyártott cölöpök",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-modok",
+   "t": "Behajtási módszerek",
+   "k": "",
+   "lvl": 2,
+   "ch": "Előregyártott cölöpök",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-veres",
+   "t": "Cölöpverés – ütésről ütésre",
+   "k": "",
+   "lvl": 2,
+   "ch": "Előregyártott cölöpök",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-vibro",
+   "t": "Vibrálás – a talaj „elfolyósítása”",
+   "k": "",
+   "lvl": 2,
+   "ch": "Előregyártott cölöpök",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-rezges",
+   "t": "Rezgés a szomszédban",
+   "k": "",
+   "lvl": 2,
+   "ch": "Előregyártott cölöpök",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-csavar",
+   "t": "Talajcsavar és csavartányéros cölöp",
+   "k": "",
+   "lvl": 2,
+   "ch": "Előregyártott cölöpök",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-kviz",
+   "t": "Ellenőrizd magad",
+   "k": "",
+   "lvl": 2,
+   "ch": "Előregyártott cölöpök",
+   "chid": "elore"
+  },
+  {
+   "id": "helyszini",
+   "t": "Franki és csavart cölöpök",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "hsz-franki",
+   "t": "Franki-cölöp – döngölt talp, „hagyma”",
+   "k": "",
+   "lvl": 2,
+   "ch": "Franki és csavart cölöpök",
+   "chid": "helyszini"
+  },
+  {
+   "id": "hsz-csavart",
+   "t": "Csavart cölöpök",
+   "k": "",
+   "lvl": 2,
+   "ch": "Franki és csavart cölöpök",
+   "chid": "helyszini"
+  },
+  {
+   "id": "hsz-osszevet",
+   "t": "Egymás mellett",
+   "k": "",
+   "lvl": 2,
+   "ch": "Franki és csavart cölöpök",
+   "chid": "helyszini"
+  },
+  {
+   "id": "hsz-kviz",
+   "t": "Ellenőrizd magad",
+   "k": "",
+   "lvl": 2,
+   "ch": "Franki és csavart cölöpök",
+   "chid": "helyszini"
+  },
+  {
+   "id": "furt",
+   "t": "Fúrt cölöpök",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "furt-lepesek",
+   "t": "A három lépés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Fúrt cölöpök",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-kiemeles",
+   "t": "Talajkiemelés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Fúrt cölöpök",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-allek",
+   "t": "Furatállékonyság",
+   "k": "",
+   "lvl": 2,
+   "ch": "Fúrt cölöpök",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-beton",
+   "t": "Betonozás és vasalás",
+   "k": "",
+   "lvl": 2,
+   "ch": "Fúrt cölöpök",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-cfa",
+   "t": "CFA‑cölöp – folyamatos spirállal",
+   "k": "",
+   "lvl": 2,
+   "ch": "Fúrt cölöpök",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-kopeny",
+   "t": "Köpenycsöves (béléscsöves) cölöp",
+   "k": "",
+   "lvl": 2,
+   "ch": "Fúrt cölöpök",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-zagy",
+   "t": "Bentonitzagyos (zagymegtámasztásos) cölöp",
+   "k": "",
+   "lvl": 2,
+   "ch": "Fúrt cölöpök",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-nelkul",
+   "t": "Megtámasztás nélküli furat",
+   "k": "",
+   "lvl": 2,
+   "ch": "Fúrt cölöpök",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-valaszto",
+   "t": "Melyiket válasszam?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Fúrt cölöpök",
+   "chid": "furt"
+  },
+  {
+   "id": "egyeb",
+   "t": "Mikrocölöp, jet-grouting, mélykeverés, kavicscölöp",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "egy-mikro",
+   "t": "Mikrocölöpök",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mikrocölöp, jet-grouting, mélykeverés, kavicscölöp",
+   "chid": "egyeb"
+  },
+  {
+   "id": "egy-jet",
+   "t": "Jet-grouting",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mikrocölöp, jet-grouting, mélykeverés, kavicscölöp",
+   "chid": "egyeb"
+  },
+  {
+   "id": "egy-dsm",
+   "t": "Mélykeverés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mikrocölöp, jet-grouting, mélykeverés, kavicscölöp",
+   "chid": "egyeb"
+  },
+  {
+   "id": "egy-ko",
+   "t": "Kavicscölöp, vibrált kőoszlop",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mikrocölöp, jet-grouting, mélykeverés, kavicscölöp",
+   "chid": "egyeb"
+  },
+  {
+   "id": "resfal",
+   "t": "Résfalak",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rf-fal",
+   "t": "Fal a talajban",
+   "k": "",
+   "lvl": 2,
+   "ch": "Résfalak",
+   "chid": "resfal"
+  },
+  {
+   "id": "rf-lepesek",
+   "t": "Építés lépésről lépésre",
+   "k": "",
+   "lvl": 2,
+   "ch": "Résfalak",
+   "chid": "resfal"
+  },
+  {
+   "id": "rf-zagy",
+   "t": "A bentonitzagy",
+   "k": "",
+   "lvl": 2,
+   "ch": "Résfalak",
+   "chid": "resfal"
+  },
+  {
+   "id": "rf-allek",
+   "t": "Résállékonyság – miért nem omlik be?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Résfalak",
+   "chid": "resfal"
+  },
+  {
+   "id": "rf-beton",
+   "t": "Betonozás, ellenőrzés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Résfalak",
+   "chid": "resfal"
+  },
+  {
+   "id": "rf-mikor",
+   "t": "Mikor igen, mikor nem?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Résfalak",
+   "chid": "resfal"
+  },
+  {
+   "id": "kut",
+   "t": "Kút-, szekrény- és keszonalapozás",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "kut-elv",
+   "t": "A süllyesztés elve",
+   "k": "",
+   "lvl": 2,
+   "ch": "Kút-, szekrény- és keszonalapozás",
+   "chid": "kut"
+  },
+  {
+   "id": "kut-kut",
+   "t": "Kútalapozás",
+   "k": "",
+   "lvl": 2,
+   "ch": "Kút-, szekrény- és keszonalapozás",
+   "chid": "kut"
+  },
+  {
+   "id": "kut-szekreny",
+   "t": "Szekrényalapozás",
+   "k": "",
+   "lvl": 2,
+   "ch": "Kút-, szekrény- és keszonalapozás",
+   "chid": "kut"
+  },
+  {
+   "id": "kut-keszon",
+   "t": "Keszon – munka a víz alatt, levegőnyomásban",
+   "k": "",
+   "lvl": 2,
+   "ch": "Kút-, szekrény- és keszonalapozás",
+   "chid": "kut"
+  },
+  {
+   "id": "kut-ferde",
+   "t": "Ha elferdül…",
+   "k": "",
+   "lvl": 2,
+   "ch": "Kút-, szekrény- és keszonalapozás",
+   "chid": "kut"
+  },
+  {
+   "id": "kut-osszevet",
+   "t": "Összevetés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Kút-, szekrény- és keszonalapozás",
+   "chid": "kut"
+  },
+  {
+   "id": "szimulator",
+   "t": "3D cölöpépítő",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "dontes",
+   "t": "Melyiket válasszam?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "dontes-matrix",
+   "t": "Technológiák egymás mellett",
+   "k": "",
+   "lvl": 2,
+   "ch": "Melyiket válasszam?",
+   "chid": "dontes"
+  },
+  {
+   "id": "dontes-fa",
+   "t": "Döntési fa",
+   "k": "",
+   "lvl": 2,
+   "ch": "Melyiket válasszam?",
+   "chid": "dontes"
+  },
+  {
+   "id": "videotar",
+   "t": "Videótár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "videotar-animaciok",
+   "t": "Magyarázó animációk",
+   "k": "",
+   "lvl": 2,
+   "ch": "Videótár",
+   "chid": "videotar"
+  },
+  {
+   "id": "videotar-utvonal",
+   "t": "Mit mikor nézz meg?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Videótár",
+   "chid": "videotar"
+  },
+  {
+   "id": "videotar-valos",
+   "t": "Így néz ki a valóságban",
+   "k": "",
+   "lvl": 2,
+   "ch": "Videótár",
+   "chid": "videotar"
+  },
+  {
+   "id": "teszt",
+   "t": "Teszt és fogalomtár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rendezo",
+   "t": "Talajhelyettesítéses vagy talajkiszorításos?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "igazhamis",
+   "t": "Igaz vagy hamis?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "Fogalomtár",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "A mélyalapozás alapjai",
+   "s": "Mikor kell mélyalap? Csúcs- és köpenymenti ellenállás, álló, lebegő és vegyes cölöp",
+   "dur": "2:31",
+   "a": "alapok"
+  },
+  {
+   "t": "Talajhelyettesítés vs. talajkiszorítás",
+   "s": "",
+   "dur": "2:59",
+   "a": "rendszer"
+  },
+  {
+   "t": "Résállékonyság",
+   "s": "",
+   "dur": "2:19",
+   "a": "resfal"
+  },
+  {
+   "t": "Kút, szekrény, keszon",
+   "s": "Süllyesztés önsúllyal, vágóél, rekeszfalak, túlnyomás és zsilipek",
+   "dur": "2:50",
+   "a": "kut"
+  }
+ ]
+}

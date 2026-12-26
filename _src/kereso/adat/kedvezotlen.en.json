@@ -1,0 +1,646 @@
+{
+ "lang": "en-GB",
+ "title": "Foundations on unfavourable ground",
+ "gloss": [
+  {
+   "t": "Active zone",
+   "d": "The upper part of the clay whose water content changes with the seasons, so it swells and shrinks. Below it the clay no longer moves – this is where the load must be taken.",
+   "tp": "Expansive clay",
+   "a": "alapmegerosites"
+  },
+  {
+   "t": "Adjoining extension",
+   "d": "It must be avoided on made ground: the new part settles differently from the old one and cracks at the junction.",
+   "tp": "Fill",
+   "a": "iranyelvek"
+  },
+  {
+   "t": "Cement grouting in made ground",
+   "d": "It must be done from the top downwards, with a small amount of bentonite – the cement placed in the ground fills the voids of the made ground.",
+   "tp": "Fill",
+   "a": "javitas"
+  },
+  {
+   "t": "Collapse",
+   "d": "A sudden, one-off, irreversible compression under load caused by wetting. Saturated loess can collapse under the load alone.",
+   "tp": "Collapsible soil",
+   "a": "harom-feltetel"
+  },
+  {
+   "t": "Collapse coefficient – i<sub>r</sub>",
+   "d": "i<sub>r</sub> = Δh / h: the ratio of the compression on flooding to the height of the sample. If i<sub>r</sub> &gt; 0.01 (1%), the soil is at risk of collapse.",
+   "tp": "Collapsible soil",
+   "a": "odometer"
+  },
+  {
+   "t": "Collapsible soil",
+   "d": "A soil that carries loads when dry but suddenly collapses when wetted; the movement is one-off and irreversible. Examples are loess, loose fine sand and fresh made ground.",
+   "tp": "Collapsible soil",
+   "a": "roskadekony"
+  },
+  {
+   "t": "Consolidation",
+   "d": "The time-dependent compression of a saturated soil as the pore water drains out; slow in organic soil because of the small k.",
+   "tp": "Organic soil",
+   "a": "idobeli"
+  },
+  {
+   "t": "Counterweight berm",
+   "d": "A lateral load placed at the toe of an embankment that protects against bearing failure. At Kaposvár the embankment on the peat was built in steps, with berms.",
+   "tp": "Organic soil",
+   "a": "kaposvar"
+  },
+  {
+   "t": "Cover layer",
+   "d": "Soil in good condition covering the organic layer, often sand or silty sand. In that case the option of a shallow foundation must be examined first.",
+   "tp": "Organic soil",
+   "a": "fedoreteg"
+  },
+  {
+   "t": "Damage statistics in Hungary",
+   "d": "40% of the damaged structural elements, 57% of the partition walls and 70% of the floors stood on made ground; 87% of the damage was triggered by water.",
+   "tp": "Fill",
+   "a": "statisztika"
+  },
+  {
+   "t": "Deep compaction (vibroflotation)",
+   "d": "For loads over large areas – for example under a hall floor – one of the ways to improve collapsible soil; it is also an option for made ground.",
+   "tp": "Collapsible soil",
+   "a": "vedekezes-losz"
+  },
+  {
+   "t": "Deepened shallow foundation",
+   "d": "If the peat is near the surface, it is used to found on the competent soil below the organic layer – or (partial) soil replacement is applied.",
+   "tp": "Organic soil",
+   "a": "szabalyok-szerves"
+  },
+  {
+   "t": "Depth of seasonal movement",
+   "d": "About 2–2.5 m: below it the water content of the soil no longer changes with the seasons. On expansive clay the foundation level should not be closer to the ground surface than this.",
+   "tp": "Expansive clay",
+   "a": "szabalyok-agyag"
+  },
+  {
+   "t": "Displacement pile",
+   "d": "It displaces and compacts the surrounding soil, and also acts as a stiffening element below the structure.",
+   "tp": "Fill",
+   "a": "javitas"
+  },
+  {
+   "t": "Dropped tamping plate",
+   "d": "Dropping a heavy plate: made ground 2–4 m thick can be compacted with it. On collapsible soil, 3–5 tonne plates are dropped from 3–5 m.",
+   "tp": "Fill",
+   "a": "javitas"
+  },
+  {
+   "t": "Eleve gyenge talaj",
+   "d": "Organic soil and made ground: low strength and highly compressible, generally unsuitable for carrying loads. They are relatively easy to recognise if the investigation is thorough enough.",
+   "tp": "Basics",
+   "a": "bevezeto"
+  },
+  {
+   "t": "Expansive clay",
+   "d": "A fat clay that swells when wetted and shrinks when it dries. Most lightly loaded buildings founded at insufficient depth on it are sooner or later damaged.",
+   "tp": "Expansive clay",
+   "a": "terfogatvaltozo"
+  },
+  {
+   "t": "Fill",
+   "d": "An artificially created, heterogeneous layer in former brickworks pits, quarries, moats, slag heaps and landfills. Its density and compressibility vary within wide limits.",
+   "tp": "Fill",
+   "a": "feltoltes"
+  },
+  {
+   "t": "Flooding and preloading",
+   "d": "The area is flooded between low dykes, then fill is placed on top, so the collapse takes place before construction.",
+   "tp": "Collapsible soil",
+   "a": "vedekezes-losz"
+  },
+  {
+   "t": "Fresh fill",
+   "d": "Uncompacted made ground less than 8–10 years old: very dangerous, and it may collapse too.",
+   "tp": "Fill",
+   "a": "veszelyesseg"
+  },
+  {
+   "t": "Ground improvement",
+   "d": "Improving the condition of the soil by compaction, stabilisation, replacement or displacement piles – with similar methods on collapsible soil and on made ground.",
+   "tp": "Basics",
+   "a": "javitas"
+  },
+  {
+   "t": "High-water-demand tree",
+   "d": "Poplar, willow, oak: their roots draw water from under the foundations and the clay shrinks. British experience shows that they can cause damage from as far as 25 m.",
+   "tp": "Expansive clay",
+   "a": "szabalyok-agyag"
+  },
+  {
+   "t": "Influence depth",
+   "d": "The depth down to which a load causes significant stress. It is smaller under a narrower footing, so less stress reaches the organic layer.",
+   "tp": "Organic soil",
+   "a": "fedoreteg"
+  },
+  {
+   "t": "Kaolinite and illite",
+   "d": "Less active clay minerals: kaolinite hardly swells, illite moderately – montmorillonite swells the most.",
+   "tp": "Expansive clay",
+   "a": "agyagasvanyok"
+  },
+  {
+   "t": "Landfill gas",
+   "d": "The gas formed from decomposing organic matter, roughly half methane and half carbon dioxide; toxic gases (e.g. cyanide) can also form.",
+   "tp": "Fill",
+   "a": "gazok"
+  },
+  {
+   "t": "Limited contact pressure",
+   "d": "On made ground, depending on its condition, the contact pressure should not exceed 150–200 kPa.",
+   "tp": "Fill",
+   "a": "iranyelvek"
+  },
+  {
+   "t": "Linear shrinkage – z<sub>sl</sub>",
+   "d": "The ratio of the change in length on drying; &gt; 5% for expansive clay. Further criteria: volume change &gt; 15%, specific swelling &gt; 0.04.",
+   "tp": "Expansive clay",
+   "a": "felismeres-agyag"
+  },
+  {
+   "t": "Loess",
+   "d": "Wind-blown silty fine sand with a loose fabric and a macroporous structure. It covers about a third of Hungary; when dry it can stand in a vertical face.",
+   "tp": "Collapsible soil",
+   "a": "roskadasveszelyes"
+  },
+  {
+   "t": "Macropore",
+   "d": "The large, tube-like pores of loess. The skeleton is held together by weak calcite and clay bridges, which water weakens – then the skeleton collapses.",
+   "tp": "Collapsible soil",
+   "a": "harom-feltetel"
+  },
+  {
+   "t": "Methane",
+   "d": "It forms an explosive mixture with air between 5 and 15 per cent by volume; it collects in cellars, under floors and at service entries. Loscoe, 1986: a house exploded.",
+   "tp": "Fill",
+   "a": "gazok"
+  },
+  {
+   "t": "Montmorillonite (smectite)",
+   "d": "A platy clay mineral that takes up water between its layers: the lattice “opens up”, the soil swells strongly, and on drying it shrinks and cracks.",
+   "tp": "Expansive clay",
+   "a": "agyagasvanyok"
+  },
+  {
+   "t": "Municipal waste",
+   "d": "Made ground containing household waste is always very dangerous: it decomposes, produces gas and settles for a long time.",
+   "tp": "Fill",
+   "a": "veszelyesseg"
+  },
+  {
+   "t": "Oedometer modulus – E<sub>oed</sub>",
+   "d": "A modulus describing the compressibility of soil without lateral strain. In peat it is only 300–2000 kPa, so the same load causes many times more settlement.",
+   "tp": "Organic soil",
+   "a": "szamokban"
+  },
+  {
+   "t": "Oedometer test with flooding",
+   "d": "The sample is loaded at its natural water content and then flooded at the chosen load step; a collapsible sample then suffers a sudden additional compression.",
+   "tp": "Collapsible soil",
+   "a": "odometer"
+  },
+  {
+   "t": "Organic silt and clay",
+   "d": "Silts and clays with a higher organic content: less dangerous than peat, but also unfavourable – their water content and compressibility are high.",
+   "tp": "Organic soil",
+   "a": "szerves"
+  },
+  {
+   "t": "Organic soil",
+   "d": "A dark, light, very wet, often fibrous soil. Along with made ground it causes the most damage.",
+   "tp": "Organic soil",
+   "a": "szerves"
+  },
+  {
+   "t": "A partial basement",
+   "d": "The worst solution on expansive clay: the part with a basement is deep and the rest shallow, so the two parts move differently. A full basement is needed.",
+   "tp": "Expansive clay",
+   "a": "szabalyok-agyag"
+  },
+  {
+   "t": "Peat",
+   "d": "The most dangerous organic soil: a water-filled fibrous skeleton with a water content of several hundred per cent – up to 2000% for fibrous peat.",
+   "tp": "Organic soil",
+   "a": "felismeres-tozeg"
+  },
+  {
+   "t": "Permeability – k",
+   "d": "It shows how fast water can drain out of the soil. It is small in organic soil, so consolidation is slow.",
+   "tp": "Organic soil",
+   "a": "idobeli"
+  },
+  {
+   "t": "Plasticity index – I<sub>p</sub>",
+   "d": "The difference between the liquid limit and the plastic limit. For expansive clay I<sub>p</sub> &gt; 30–35%.",
+   "tp": "Expansive clay",
+   "a": "felismeres-agyag"
+  },
+  {
+   "t": "Plate compactor, vibratory roller",
+   "d": "Surface compaction equipment: a plate compactor can compact layers 10–30 cm thick, a vibratory roller 30–50 cm.",
+   "tp": "Fill",
+   "a": "javitas"
+  },
+  {
+   "t": "Seasonal movement",
+   "d": "In winter and spring the swelling clay lifts a lightly loaded building and the cracks close; by late summer and autumn shrinkage makes it settle and the cracks open.",
+   "tp": "Expansive clay",
+   "a": "evszakos"
+  },
+  {
+   "t": "Secondary compression",
+   "d": "Compression that continues long – even for decades – after consolidation, because of the decomposition of the organic matter.",
+   "tp": "Organic soil",
+   "a": "idobeli"
+  },
+  {
+   "t": "Soil burning",
+   "d": "Heat treatment that strengthens the structure of collapsible soil; it has fallen out of use for environmental reasons.",
+   "tp": "Collapsible soil",
+   "a": "vedekezes-losz"
+  },
+  {
+   "t": "Soil that changes its state",
+   "d": "Expansive clay and collapsible loess: they look capable of carrying loads, but after construction an external effect – mainly a change in water content – changes their state, and the building moves unevenly.",
+   "tp": "Basics",
+   "a": "bevezeto"
+  },
+  {
+   "t": "Stabilisation with sodium silicate",
+   "d": "Soil stabilisation with sodium silicate: one of the methods for improving collapsible soil over large areas.",
+   "tp": "Collapsible soil",
+   "a": "vedekezes-losz"
+  },
+  {
+   "t": "Stress bulb",
+   "d": "Onion-shaped curves below the footing joining points with the same σ<sub>z</sub>/q ratio (after Boussinesq); the 0.2 q isobar is shallower under a narrow footing.",
+   "tp": "Organic soil",
+   "a": "fedoreteg"
+  },
+  {
+   "t": "Swelling pressure",
+   "d": "The pressure with which swelling clay lifts the load; for these clays it is above 100 kPa. A higher contact pressure counteracts it, which is why mainly small houses are damaged.",
+   "tp": "Expansive clay",
+   "a": "kis-hazak"
+  },
+  {
+   "t": "Talajcsere",
+   "d": "Removing the poor soil and placing well-compactable granular material (sandy gravel, crushed stone, crushed concrete) compacted in layers; only possible above the groundwater level.",
+   "tp": "Basics",
+   "a": "javitas"
+  },
+  {
+   "t": "The three conditions of collapse",
+   "d": "Collapsible soil, load and water together. If all three are present, widening the footing – increasing the safety against bearing failure – does not protect the building either.",
+   "tp": "Collapsible soil",
+   "a": "harom-feltetel"
+  },
+  {
+   "t": "Three-dimensional stiffness",
+   "d": "Ring beams, floor diaphragms, a foundation ring beam or reinforced footings: the building works as a whole and can bridge differential settlement without damage. A rule on loess, made ground and organic soil alike.",
+   "tp": "Basics",
+   "a": "iranyelvek"
+  },
+  {
+   "t": "Underpinning in stages",
+   "d": "Deepening the foundation of a cracked house in 1 m sections, alternately: the wall arches over the open pit, and the load is taken below the active zone.",
+   "tp": "Expansive clay",
+   "a": "alapmegerosites"
+  },
+  {
+   "t": "Unfavourable ground",
+   "d": "A soil on which you cannot found “just like that”: expansive clay, collapsible loess, made ground and organic soil. Founding on them takes due care and expertise.",
+   "tp": "Basics",
+   "a": "bevezeto"
+  },
+  {
+   "t": "Water content – w",
+   "d": "The ratio of the mass of water in the soil to the mass of the dry grains. Its change causes swelling, shrinkage and collapse – water is the common denominator of the four soils.",
+   "tp": "Basics",
+   "a": "bevezeto"
+  }
+ ],
+ "secs": [
+  {
+   "id": "bevezeto",
+   "t": "What do the four soils have in common?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "terfogatvaltozo",
+   "t": "Expansive soils",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "agyagasvanyok",
+   "t": "What happens in the soil?",
+   "k": "clay minerals",
+   "lvl": 2,
+   "ch": "Expansive soils",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "felismeres-agyag",
+   "t": "How do we recognise it?",
+   "k": "limit values",
+   "lvl": 2,
+   "ch": "Expansive soils",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "evszakos",
+   "t": "The building moves all year round",
+   "k": "seasonal cycle",
+   "lvl": 2,
+   "ch": "Expansive soils",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "kis-hazak",
+   "t": "Why are small houses damaged?",
+   "k": "83 / 13 / 4 %",
+   "lvl": 2,
+   "ch": "Expansive soils",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "sim-clay",
+   "t": "3D soil lab: a house on swelling clay",
+   "k": "simulator",
+   "lvl": 2,
+   "ch": "Expansive soils",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "szabalyok-agyag",
+   "t": "Design rules",
+   "k": "checklist",
+   "lvl": 2,
+   "ch": "Expansive soils",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "alapmegerosites",
+   "t": "If the house has already cracked: underpinning in sections",
+   "k": "one possible solution",
+   "lvl": 2,
+   "ch": "Expansive soils",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "roskadekony",
+   "t": "Collapsible soils",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "harom-feltetel",
+   "t": "The three conditions of collapse",
+   "k": "switch them on",
+   "lvl": 2,
+   "ch": "Collapsible soils",
+   "chid": "roskadekony"
+  },
+  {
+   "id": "odometer",
+   "t": "In the laboratory: oedometer test with flooding",
+   "k": "collapse coefficient",
+   "lvl": 2,
+   "ch": "Collapsible soils",
+   "chid": "roskadekony"
+  },
+  {
+   "id": "roskadasveszelyes",
+   "t": "Which soil is at risk of collapse?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Collapsible soils",
+   "chid": "roskadekony"
+  },
+  {
+   "id": "sim-loess",
+   "t": "3D soil lab: a burst pipe next to the house",
+   "k": "simulator",
+   "lvl": 2,
+   "ch": "Collapsible soils",
+   "chid": "roskadekony"
+  },
+  {
+   "id": "vedekezes-losz",
+   "t": "How do we protect against it?",
+   "k": "6 + 5 + 1",
+   "lvl": 2,
+   "ch": "Collapsible soils",
+   "chid": "roskadekony"
+  },
+  {
+   "id": "feltoltes",
+   "t": "Made ground",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "veszelyesseg",
+   "t": "How dangerous is it?",
+   "k": "classify",
+   "lvl": 2,
+   "ch": "Made ground",
+   "chid": "feltoltes"
+  },
+  {
+   "id": "statisztika",
+   "t": "Where and why are buildings damaged?",
+   "k": "Hungarian statistics",
+   "lvl": 2,
+   "ch": "Made ground",
+   "chid": "feltoltes"
+  },
+  {
+   "id": "gazok",
+   "t": "An invisible danger: gases",
+   "k": "methane · cyanide",
+   "lvl": 2,
+   "ch": "Made ground",
+   "chid": "feltoltes"
+  },
+  {
+   "id": "iranyelvek",
+   "t": "Design guidelines",
+   "k": "",
+   "lvl": 2,
+   "ch": "Made ground",
+   "chid": "feltoltes"
+  },
+  {
+   "id": "javitas",
+   "t": "How do we improve made ground?",
+   "k": "method selector",
+   "lvl": 2,
+   "ch": "Made ground",
+   "chid": "feltoltes"
+  },
+  {
+   "id": "szerves",
+   "t": "Organic soils",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "kaposvar",
+   "t": "Embankment on peat",
+   "k": "Kaposvár, 1999–2003",
+   "lvl": 2,
+   "ch": "Organic soils",
+   "chid": "szerves"
+  },
+  {
+   "id": "felismeres-tozeg",
+   "t": "Recognition",
+   "k": "which one is peat?",
+   "lvl": 2,
+   "ch": "Organic soils",
+   "chid": "szerves"
+  },
+  {
+   "id": "szamokban",
+   "t": "In numbers",
+   "k": "water content · modulus",
+   "lvl": 2,
+   "ch": "Organic soils",
+   "chid": "szerves"
+  },
+  {
+   "id": "sullyedes",
+   "t": "How much does it settle?",
+   "k": "s = Δσ · h / Eoed",
+   "lvl": 2,
+   "ch": "Organic soils",
+   "chid": "szerves"
+  },
+  {
+   "id": "idobeli",
+   "t": "Slowly and for a long time",
+   "k": "consolidation + secondary compression",
+   "lvl": 2,
+   "ch": "Organic soils",
+   "chid": "szerves"
+  },
+  {
+   "id": "fedoreteg",
+   "t": "With a good cover layer: a narrow, shallow footing",
+   "k": "influence depth",
+   "lvl": 2,
+   "ch": "Organic soils",
+   "chid": "szerves"
+  },
+  {
+   "id": "dontes",
+   "t": "Foundation decision",
+   "k": "answer the questions",
+   "lvl": 2,
+   "ch": "Organic soils",
+   "chid": "szerves"
+  },
+  {
+   "id": "sim-peat",
+   "t": "3D soil lab: a house on a peat lens",
+   "k": "simulator",
+   "lvl": 2,
+   "ch": "Organic soils",
+   "chid": "szerves"
+  },
+  {
+   "id": "szabalyok-szerves",
+   "t": "Further rules",
+   "k": "",
+   "lvl": 2,
+   "ch": "Organic soils",
+   "chid": "szerves"
+  },
+  {
+   "id": "osszevetes",
+   "t": "Four soils side by side",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "teszt",
+   "t": "Test and glossary",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rendezo",
+   "t": "Does it help or harm?",
+   "k": "01 · sorting game",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "igazhamis",
+   "t": "Forty statements",
+   "k": "02 · true/false",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "Terms from A to Z",
+   "k": "03 · glossary",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Expansive clays",
+   "s": "",
+   "dur": "2:56",
+   "a": "terfogatvaltozo"
+  },
+  {
+   "t": "Collapsible soils",
+   "s": "",
+   "dur": "3:07",
+   "a": "roskadekony"
+  },
+  {
+   "t": "Made ground",
+   "s": "",
+   "dur": "2:57",
+   "a": "feltoltes"
+  },
+  {
+   "t": "Organic soils",
+   "s": "",
+   "dur": "2:51",
+   "a": "szerves"
+  }
+ ]
+}

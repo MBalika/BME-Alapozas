@@ -1,0 +1,957 @@
+{
+ "lang": "hu",
+ "title": "Síkalapok süllyedésszámítása — gyakorlati segédlet",
+ "gloss": [
+  {
+   "t": "Abszolút süllyedés",
+   "d": "Az épület egészének magassági elmozdulása; a közműcsatlakozások és a csatlakozó épületek szempontjából mértékadó, általában 50 mm megengedhető.",
+   "tp": "Süllyedéstűrés",
+   "a": "tu-1"
+  },
+  {
+   "t": "Alakváltozások összegzése",
+   "d": "A süllyedés a lamellák vastagságának és átlagos alakváltozásának szorzatösszege a határmélységig; eredményként mm-ben adjuk meg.",
+   "tp": "Alakváltozás, határmélység",
+   "a": "me-4"
+  },
+  {
+   "t": "Alapmérés",
+   "d": "Az első mérés az alaptest elkészülte után, még a terhelés előtt; ha később történik, az addigi süllyedés kimarad a mérésből.",
+   "tp": "Mérés",
+   "a": "sm-terv"
+  },
+  {
+   "t": "Boussinesq-megoldás",
+   "d": "A homogén, rugalmas féltér feszültségmezeje: a szimulátorok referenciája, az a „pontos” kép, amelyhez a közelítő módszereket mérjük.",
+   "tp": "Szuperpozíció",
+   "a": "fh-hagyma"
+  },
+  {
+   "t": "Drénút (h)",
+   "d": "A pórusvíz szivárgási útjának hossza a konszolidációs képletben (t = T<sub>v</sub> · h² / c<sub>v</sub>); kétoldali víztelenedésnél a rétegvastagság fele.",
+   "tp": "Alapok",
+   "a": "al-ido"
+  },
+  {
+   "t": "Explicit módszer",
+   "d": "s = p · B · F / E<sub>oed</sub>: homogén, lineárisan viselkedő altalajon egy lépésben adja a süllyedést; ellenőrzésre és gyors becslésre szolgál.",
+   "tp": "Alakváltozás, határmélység",
+   "a": "me-ex"
+  },
+  {
+   "t": "Feszültséghagyma",
+   "d": "A véges alaptest alatt oldalirányban szétterülő, a mélységgel lecsengő feszültségmező szemléletes neve; az izobárok hagyma alakú burkokat rajzolnak ki.",
+   "tp": "Szuperpozíció",
+   "a": "fh-bev"
+  },
+  {
+   "t": "Fröhlich-féle koncentrációs tényező (n)",
+   "d": "n = 3 a Boussinesq-megoldás, a nagyobb n (4–6) a tengely mentén koncentrálja a feszültséget; nem azonos a határmélység n-jével.",
+   "tp": "Szuperpozíció",
+   "a": "fh-hagyma"
+  },
+  {
+   "t": "Geosztatikus feszültség (σ<sub>g</sub>)",
+   "d": "A talaj önsúlyából származó feszültség: σ<sub>g</sub> = Σ γ<sub>i</sub> · h<sub>i</sub>; az alapsíkon ezt vonjuk le a talpfeszültségből.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-kiind"
+  },
+  {
+   "t": "Gipsztapasz",
+   "d": "A repedésre tett kerek vagy üveglapos tapasz: ha a mozgás folytatódik, megreped, ha ép marad, a mozgás megállt.",
+   "tp": "Mérés",
+   "a": "sm-gyp"
+  },
+  {
+   "t": "Használhatósági határállapot (SLS)",
+   "d": "Korlátozott használat, esztétikai zavar; az elmozdulásokat határértékekhez viszonyítjuk, a terhek tényezője γ = 1,0.",
+   "tp": "Alapok",
+   "a": "al-teher"
+  },
+  {
+   "t": "Határmélység (m<sub>0</sub>)",
+   "d": "Az a mélység, amely alatt a teherből származó feszültség már nem okoz süllyedést; a süllyedést csak eddig összegezzük.",
+   "tp": "Alakváltozás, határmélység",
+   "a": "me-3"
+  },
+  {
+   "t": "Hatástényező (I)",
+   "d": "A Steinbrenner-képlet tényezője, amely csak a z/B és az L/B viszonytól függ; a sarokpont alatt a felszínen 0,25.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-st"
+  },
+  {
+   "t": "Izobár",
+   "d": "Az azonos Δσ<sub>z</sub> feszültségű pontok mértani helye; a 0,1 · p izobáron belül a feszültség a talpfeszültség 10 %-ánál nagyobb.",
+   "tp": "Szuperpozíció",
+   "a": "fh-bev"
+  },
+  {
+   "t": "Jáky-féle határmélység",
+   "d": "m<sub>0</sub> = 2 · B · (1 − B/(2L)): sávalapnál 2B, négyzetes pilléralapnál B.",
+   "tp": "Alakváltozás, határmélység",
+   "a": "me-jaky"
+  },
+  {
+   "t": "Jáky-módszer",
+   "d": "A feszültség az alapsíktól a határmélységig lineárisan csökken: σ<sub>z</sub> = σ<sub>z,0</sub> · (m<sub>0</sub> − z) / m<sub>0</sub>; háromszög-eloszlás, a süllyedés akár fejben is számolható.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-jaky"
+  },
+  {
+   "t": "Kany-módszer",
+   "d": "A négyszög alaptest karakterisztikus pontja alatti, rugalmasságtani feszültségeloszlás; táblázatból: σ<sub>z</sub> = (σ<sub>z</sub> / p<sub>0</sub>) · p<sub>0</sub>.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-kany"
+  },
+  {
+   "t": "Kany-táblázat",
+   "d": "A σ<sub>z</sub> / p<sub>0</sub> szorzó a z/B (sor) és a B/L (oszlop) függvényében: sávalapnál B/L = 0, négyzetes alapnál 1; a táblázott értékek között lineárisan interpolálunk.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-kanytab"
+  },
+  {
+   "t": "Karakterisztikus pont",
+   "d": "Az a pont (Grasshoff), amely alatt a hajlékony alap süllyedése éppen a merev alapéval egyenlő; téglalapnál a középvonalaktól 0,37 · B és 0,37 · L távolságra van.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-kp"
+  },
+  {
+   "t": "Kompressziós görbe",
+   "d": "A fajlagos alakváltozás (ε) a függőleges feszültség függvényében; a Δε‑t a réteg kezdeti feszültségétől a megnövelt feszültségig olvassuk le.",
+   "tp": "Alakváltozás, határmélység",
+   "a": "me-kompr"
+  },
+  {
+   "t": "Kompressziós index (C<sub>c</sub>)",
+   "d": "A szemilogaritmikus közelítés tényezője: Δε<sub>z</sub> = C<sub>c</sub> / (1 + e<sub>0</sub>) · lg[(σ<sub>z0</sub> + Δσ<sub>z</sub>) / σ<sub>z0</sub>]; puha, kövér agyagnál és szerves talajnál.",
+   "tp": "Alakváltozás, határmélység",
+   "a": "me-kompr"
+  },
+  {
+   "t": "Konszolidáció",
+   "d": "A süllyedés időbeli kifejlődése kötött talajban: a pórusvíz csak lassan szivárog ki, ezért a süllyedés hónapok, évek, akár évtizedek alatt alakul ki.",
+   "tp": "Alapok",
+   "a": "al-ido"
+  },
+  {
+   "t": "Konszolidációs tényező (c<sub>v</sub>)",
+   "d": "A konszolidáció sebességét jellemző talajjellemző: minél nagyobb, annál gyorsabban zajlik le a süllyedés (t = T<sub>v</sub> · h² / c<sub>v</sub>).",
+   "tp": "Alapok",
+   "a": "al-ido"
+  },
+  {
+   "t": "Kögler-módszer",
+   "d": "A feszültség α szögben (hazai gyakorlatban 45°) szétterül, és a határoló egyenesek között egyenletes; sávalapnál σ<sub>z</sub> = σ<sub>z,0</sub> · B / (B + 2 · z · tg α).",
+   "tp": "Feszültségeloszlás",
+   "a": "me-kogler"
+  },
+  {
+   "t": "Lamella",
+   "d": "A rétegek felosztása a számításhoz: az alap alatt 20 cm-es, mélyebben 40 cm-es lamellák a határmélységig; rétegváltásnál és a talajvízszintnél is lamellát váltunk.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-kanytab"
+  },
+  {
+   "t": "Magassági alappont",
+   "d": "A mérés mozdulatlan viszonyítási pontja a süllyedési teknőn kívül; legalább kettőt létesítünk, hogy egymást ellenőrizzék.",
+   "tp": "Mérés",
+   "a": "sm-2"
+  },
+  {
+   "t": "Megfigyeléses módszer",
+   "d": "Az MSZ EN 1997‑1 szerint a tervezés a mérésre épülhet, ha előre rögzítik az elfogadható viselkedés határait, a mérési és a beavatkozási tervet.",
+   "tp": "Mérés",
+   "a": "sm-a"
+  },
+  {
+   "t": "Merev és hajlékony alap",
+   "d": "A hajlékony alap egyenletes talpfeszültséggel teknőszerűen süllyed; a merev alap síkban marad és egyenletesen süllyed, a talpfeszültsége a széleken nagyobb.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-kp"
+  },
+  {
+   "t": "Mértékadó hányad (η)",
+   "d": "A mozgó tehernek a süllyedés szempontjából mértékadó hányada: lakó- és irodaházban kicsi, könyvtárban és raktárban nagy, silónál a töltet tartósan hat.",
+   "tp": "Alapok",
+   "a": "al-teher"
+  },
+  {
+   "t": "Mértékadó teher",
+   "d": "A süllyedésszámítás terhe: karakterisztikus érték, tartós terhek, γ = 1,0; a mozgó tehernek csak a süllyedés szempontjából mértékadó része.",
+   "tp": "Alapok",
+   "a": "al-teher"
+  },
+  {
+   "t": "n = 5 szabály",
+   "d": "A hazai (EC7 magyar nemzeti melléklet) kritérium: a határmélységben a terhelési feszültség az önsúlyfeszültség ötöde, σ<sub>z</sub> = σ<sub>g</sub> / 5.",
+   "tp": "Alakváltozás, határmélység",
+   "a": "me-hm"
+  },
+  {
+   "t": "Nem számítható süllyedés",
+   "d": "Nem várt okok miatt bekövetkező roskadás, zsugorodás, duzzadás vagy dinamikus hatás; megfelelő szerkezeti kialakítással és intézkedésekkel kell elkerülni.",
+   "tp": "Alapok",
+   "a": "al-mit"
+  },
+  {
+   "t": "Oldalsó feszültségterjedés (ξ)",
+   "d": "A Jáky-féle feszültségábra két oldalsó háromszögének szélessége z mélységben, függőleges vetületi egyensúlyból: ξ = B · z / (m<sub>0</sub> − z).",
+   "tp": "Feszültségeloszlás",
+   "a": "me-jaky"
+  },
+  {
+   "t": "Ödométer",
+   "d": "Összenyomódási kísérlet, amelyben a gyűrű megfogja a mintát: oldalirányban nem térhet ki, csak függőlegesen nyomódik össze.",
+   "tp": "Alapok",
+   "a": "al-allapot"
+  },
+  {
+   "t": "Ödométeres modulus (E<sub>oed</sub>)",
+   "d": "Gátolt oldalirányú alakváltozásnál mért modulus: Δε<sub>z</sub> = Δσ<sub>z,átl</sub> / E<sub>oed</sub>; mindig nagyobb E‑nél, ν = 0,3 körül kb. 1,35-szöröse.",
+   "tp": "Alakváltozás, határmélység",
+   "a": "me-eoed"
+  },
+  {
+   "t": "Pótsüllyedés",
+   "d": "A meglévő épület többletsüllyedése, amikor mellé új épül; mindig a korábban megépült ház szenvedi el, és a szomszéd felé dől.",
+   "tp": "Szuperpozíció",
+   "a": "fh-film"
+  },
+  {
+   "t": "Radarinterferometria (InSAR)",
+   "d": "Radarműholdas felvételek összevetése: a jól visszaverő pontok elmozdulása milliméteres pontossággal, visszamenőleg is követhető.",
+   "tp": "Mérés",
+   "a": "sm-sat"
+  },
+  {
+   "t": "Relatív elfordulás (β)",
+   "d": "A szomszédos pontok elfordulása a merev billenésen felül, β = θ − ω; az 1/500 szerkezetileg általában megengedhető, az 1/150 már tönkremenetelt okozhat.",
+   "tp": "Süllyedéstűrés",
+   "a": "tu-2"
+  },
+  {
+   "t": "Relatív lehajlás (Δ)",
+   "d": "Egy pont legnagyobb eltérése a két szélső pontot összekötő egyenestől; a Δ/L lehajlási viszonyszámot vetjük össze a határértékkel.",
+   "tp": "Süllyedéstűrés",
+   "a": "tu-2"
+  },
+  {
+   "t": "Repedéstágasság",
+   "d": "A repedés szélessége: 0,1 mm alatt hajszálrepedés, 5–15 mm között mérsékelt, 25 mm felett nagyon súlyos károsodás.",
+   "tp": "Süllyedéstűrés",
+   "a": "tu-8"
+  },
+  {
+   "t": "Riasztási szintek",
+   "d": "A mérési tervben előre rögzített figyelmeztetési és beavatkozási határ a süllyedésre, a süllyedéskülönbségre és a süllyedés sebességére.",
+   "tp": "Mérés",
+   "a": "sm-riaszt"
+  },
+  {
+   "t": "Roskadás",
+   "d": "A lösz átázásakor összeomló szerkezet hirtelen alakváltozása; a süllyedéstöbblet s<sub>r</sub> = Δε<sub>r</sub> · h, a statikus süllyedéshez hozzáadjuk.",
+   "tp": "Alakváltozás, határmélység",
+   "a": "me-ro"
+  },
+  {
+   "t": "Rugalmas féltér",
+   "d": "A feszültségszámítás modellje: homogén, izotróp, rugalmas talaj (Hooke-törvény), állandó E<sub>oed</sub> és ν; ezért a terhek hatása összeadható.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-fel"
+  },
+  {
+   "t": "Steinbrenner-módszer",
+   "d": "Zárt képlet a négyszög alakú, egyenletesen megoszló teher sarokpontja alatti függőleges feszültségre: σ<sub>z</sub> = I · q.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-st"
+  },
+  {
+   "t": "Süllyedési tényező (F)",
+   "d": "Az explicit képlet tényezője a H/B relatív határmélység és az L/B alaki tényező függvényében; a karakterisztikus pont alatti σ<sub>z</sub> / p hányados mélység szerinti integrálja.",
+   "tp": "Alakváltozás, határmélység",
+   "a": "me-ex"
+  },
+  {
+   "t": "Süllyedéskülönbség (Δs)",
+   "d": "Két alappont süllyedésének különbsége; elferdülést, áthajlást és többlet-igénybevételt okoz – leggyakrabban ez károsítja az épületet.",
+   "tp": "Süllyedéstűrés",
+   "a": "tu-2"
+  },
+  {
+   "t": "Süllyedéstűrés",
+   "d": "Mekkora süllyedést visel el az építmény károsodás nélkül; a szerkezettől, a méretektől, a rendeltetéstől és a talajtól függ, a kritériumot a felszerkezet tervezője adja meg.",
+   "tp": "Süllyedéstűrés",
+   "a": "tu-3"
+  },
+  {
+   "t": "Számítható süllyedés",
+   "d": "A statikus teher okozta tömörödésből és a talaj oldalirányú kitéréséből (harántkontrakció) eredő süllyedés; számítással meghatározható, a megengedhetősége mérlegelhető.",
+   "tp": "Alapok",
+   "a": "al-mit"
+  },
+  {
+   "t": "Szintezés",
+   "d": "A süllyedés mérése 0,1 mm pontosságú léccel és műszerrel: H<sub>P</sub> = H<sub>A</sub> + a − b, ahol a a hátra-, b az előreleolvasás.",
+   "tp": "Mérés",
+   "a": "sm-1"
+  },
+  {
+   "t": "Szomszédhatás",
+   "d": "Egymáshoz közeli alapok hagymái átfednek, a köztük lévő talajban nő a Δσ<sub>z</sub>, ezért az alapok egymás felé dőlhetnek.",
+   "tp": "Szuperpozíció",
+   "a": "fh-szuper"
+  },
+  {
+   "t": "Szuperpozíció",
+   "d": "Lineárisan rugalmas talajban több teher hatása pontról pontra összeadódik, függetlenül attól, melyik épült előbb.",
+   "tp": "Szuperpozíció",
+   "a": "fh-bev"
+  },
+  {
+   "t": "Talpfeszültség (σ<sub>talp</sub>)",
+   "d": "Az alaptest talpán átadott átlagos feszültség: σ<sub>talp</sub> = G<sub>z,k</sub> / (B · L); a teher az alaptest és a ráhordott talaj önsúlyát is tartalmazza.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-kiind"
+  },
+  {
+   "t": "Többletfeszültség (σ<sub>z,0</sub>, p<sub>0</sub>)",
+   "d": "A süllyedést okozó feszültség az alapsíkon: σ<sub>z,0</sub> = σ<sub>talp</sub> − σ<sub>g</sub>; kiemelésnél a kitermelt talaj súlyát is levonjuk.",
+   "tp": "Feszültségeloszlás",
+   "a": "me-kiind"
+  },
+  {
+   "t": "Törőteher (P<sub>t</sub>)",
+   "d": "A teher, amelyhez közeledve a süllyedés rohamosan nő; az üzemi teher jóval alatta marad, ezért ott a teher–süllyedés görbe közel lineáris.",
+   "tp": "Alapok",
+   "a": "al-allapot"
+  }
+ ],
+ "secs": [
+  {
+   "id": "page-bevezetes",
+   "t": "Bevezetés",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-alapok",
+   "t": "Alapok",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-menete",
+   "t": "A számítás menete",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-szuperpozicio",
+   "t": "Feszültségszuperpozíció",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-turest",
+   "t": "Süllyedéstűrés",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-meres",
+   "t": "Süllyedések mérése",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-mintapeldak",
+   "t": "Mintapéldák",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-kalkulator",
+   "t": "Kalkulátor",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-teszt",
+   "t": "Teszt és fogalomtár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "al-mit",
+   "t": "Mit vizsgál a süllyedésszámítás?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Alapok",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "al-ido",
+   "t": "A konszolidációs idő szerepe",
+   "k": "",
+   "lvl": 2,
+   "ch": "Alapok",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "al-allapot",
+   "t": "Alaptestek alatt nem kompressziós feszültségállapot van",
+   "k": "",
+   "lvl": 2,
+   "ch": "Alapok",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "al-ket",
+   "t": "Két út a süllyedés meghatározására",
+   "k": "",
+   "lvl": 2,
+   "ch": "Alapok",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "al-teher",
+   "t": "A mértékadó teher és a parciális tényezők",
+   "k": "",
+   "lvl": 2,
+   "ch": "Alapok",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "al-kviz",
+   "t": "Kvíz — alapfogalmak",
+   "k": "",
+   "lvl": 2,
+   "ch": "Alapok",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "me-1",
+   "t": "1. lépés — Feszültségeloszlás meghatározása",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-kiind",
+   "t": "Kiindulás — talpfeszültség, geosztatikus feszültség, többletfeszültség",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-kany",
+   "t": "A) Kany-módszer — rugalmasságtani alapon (pontos számítás)",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-kanytab",
+   "t": "A Kany-féle feszültségszámítási módszer gyakorlati használata",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-kogler",
+   "t": "B) Kögler-módszer — egyenes vonalakkal határolt zárt tartomány",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-jaky",
+   "t": "C) Jáky-féle eljárás",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-2",
+   "t": "2. lépés — Alakváltozások számítása",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-eoed",
+   "t": "A) Számítás összenyomódási modulussal",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-kompr",
+   "t": "B) Számítás kompressziós görbével",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-3",
+   "t": "3. lépés — Határmélység meghatározása",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-4",
+   "t": "4. lépés — Alakváltozások összegzése",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-ex",
+   "t": "Közelítő út — explicit módszer",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "fh-bev",
+   "t": "A feszültség szétterülése",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feszültségszuperpozíció",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "fh-hagyma",
+   "t": "Interaktív feszültséghagyma",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feszültségszuperpozíció",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "fh-szuper",
+   "t": "Szuperpozíció — a szomszédhatás",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feszültségszuperpozíció",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "fh-film",
+   "t": "Ki épül mikor — és hogyan halmozódik a feszültség?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feszültségszuperpozíció",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "fh-kviz",
+   "t": "Kvíz — 13 kérdés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feszültségszuperpozíció",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "fh-konv",
+   "t": "Számítási konvenciók",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feszültségszuperpozíció",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "tu-1",
+   "t": "Megengedhető-e a kapott süllyedés?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedéstűrés",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-2",
+   "t": "Mit kell ellenőrizni? — az alapmozgások jellemzői",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedéstűrés",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-3",
+   "t": "Süllyedéskritériumok",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedéstűrés",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-5",
+   "t": "Határértékek táblázatai",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedéstűrés",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-6",
+   "t": "Az egyenlőtlen süllyedés hat alapesete",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedéstűrés",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-7",
+   "t": "Gyakori elferdülési ok: a feszültség-szuperpozíció",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedéstűrés",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-8",
+   "t": "Repedések: honnan olvassuk ki a süllyedést?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedéstűrés",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-kviz",
+   "t": "Kvíz — süllyedéstűrés és egyenlőtlen süllyedés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedéstűrés",
+   "chid": "page-turest"
+  },
+  {
+   "id": "sm-ket",
+   "t": "Két helyzet: tervezett mérés vagy utólagos vizsgálat",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-a",
+   "t": "Miért mérünk?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-riaszt",
+   "t": "Riasztási szintek: mikor kell beavatkozni?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-terv",
+   "t": "A monitoringterv tartalma",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-1",
+   "t": "Hogyan mérünk? Szintezés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-2",
+   "t": "Mérőpontok kialakítása",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-modern",
+   "t": "Korszerű mérési módszerek",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-cons",
+   "t": "Kiértékelés: várható-e még süllyedés?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-iso",
+   "t": "Kiértékelés: azonos süllyedésű pontok vonalai",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-b",
+   "t": "A vizsgálat lépései",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-ref",
+   "t": "A süllyedéskülönbség az egykor vízszintes vonalakból",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-gyp",
+   "t": "Repedésfigyelés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-sat",
+   "t": "Visszamenőleg: műholdas radaradatok",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-kviz",
+   "t": "Kvíz — süllyedések mérése",
+   "k": "",
+   "lvl": 2,
+   "ch": "Süllyedések mérése",
+   "chid": "page-meres"
+  },
+  {
+   "id": "s-mp1",
+   "t": "Mintapélda 1 — Feszültségszámítás Kögler-módszerrel",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp2",
+   "t": "Mintapélda 2 — Süllyedés Jáky-módszerrel, ödométeres modulussal",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp3",
+   "t": "Mintapélda 3 — Mit változtat a kétszeres teher?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp4",
+   "t": "Mintapélda 4 — Mit változtat a keskenyebb alaptest (B = 1,2 m)?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp5",
+   "t": "Mintapélda 5 — Süllyedés Jáky-módszerrel, kompressziós görbével",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp6",
+   "t": "Mintapélda 6 — Sávalap más talajprofillal, kompressziós görbével",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp7",
+   "t": "Mintapélda 7 — Süllyedés Kany-féle lamellás módszerrel",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp8",
+   "t": "Mintapélda 8 — Kögler oda-vissza: feszültségből mélység",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp9",
+   "t": "Mintapélda 9 — Kany-tábla téglalap alapra (kétirányú interpoláció)",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp10",
+   "t": "Mintapélda 10 — Szomszédos alap hatása: feszültség-szuperpozíció",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp11",
+   "t": "Mintapélda 11 — Teljes, semleges és hatékony feszültség talajvízzel",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp12",
+   "t": "Mintapélda 12 — Jáky vagy Kögler? Két határmélység, két süllyedés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp13",
+   "t": "Mintapélda 13 — Megengedhető teher süllyedéskorlátból",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp14",
+   "t": "Mintapélda 14 — Talajvízszint-süllyesztés okozta süllyedés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp15",
+   "t": "Mintapélda 15 — Csapda: réteghatár a határmélység alatt",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp16",
+   "t": "Mintapélda 16 — Kiterjedt feltöltés süllyedése",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp17",
+   "t": "Mintapélda 17 — Süllyedéskülönbség és ferdülés két pillér között",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp18",
+   "t": "Mintapélda 18 — Feszültségszámítás Jáky módszerével, a tengelyen kívüli pontban",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp19",
+   "t": "Mintapélda 19 — Feszültségszámítás Kany módszerével, téglalap alakú pilléralap alatt",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "kk-konvenciok",
+   "t": "Számítási konvenciók",
+   "k": "",
+   "lvl": 2,
+   "ch": "Kalkulátor",
+   "chid": "page-kalkulator"
+  },
+  {
+   "id": "tt-rendezo",
+   "t": "1. Nő vagy csökken a süllyedés?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "page-teszt"
+  },
+  {
+   "id": "tt-igazhamis",
+   "t": "2. Igaz vagy hamis?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "page-teszt"
+  },
+  {
+   "id": "tt-fogalomtar",
+   "t": "3. Fogalomtár",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "page-teszt"
+  }
+ ],
+ "vids": []
+}

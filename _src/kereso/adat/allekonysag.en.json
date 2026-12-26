@@ -1,0 +1,628 @@
+{
+ "lang": "en-GB",
+ "title": "Stability of shallow foundations",
+ "gloss": [
+  {
+   "t": "The 0.4·V<sub>d</sub> limit",
+   "d": "For undrained sliding the shear resistance may be at most 40 % of the vertical design force, because water or air may get between the footing and the soil. It remains in the new EC7.",
+   "tp": "Sliding",
+   "a": "drenezetlen"
+  },
+  {
+   "t": "Active earth pressure",
+   "d": "The pressure of the backfill on a retaining structure that can move slightly; calculated with K<sub>a</sub> = tan²(45° − φ′<sub>k</sub>/2). For sliding it is part of H<sub>d</sub>.",
+   "tp": "Sliding",
+   "a": "sim-csuszas"
+  },
+  {
+   "t": "Anchoring",
+   "d": "Tying down the buoyant slab with piles, diaphragm wall panels, ground anchors or micropiles. The partial factor on the anchor resistance is γ<sub>a</sub> = 1.4.",
+   "tp": "Uplift",
+   "a": "feluszas-vedekezes"
+  },
+  {
+   "t": "The B/3 limit",
+   "d": "If the eccentricity exceeds one third of the width for a rectangular footing, or 0.6 times the radius for a circular one, EC7 requires special precautions. At e = B/3 the length in compression is B/2.",
+   "tp": "Overturning",
+   "a": "kulpontossag"
+  },
+  {
+   "t": "Characteristic value",
+   "d": "A cautiously estimated value of an action or a soil parameter (index k). In design approach DA‑2* the whole calculation runs with it, so the eccentricity is also determined from it.",
+   "tp": "Basics",
+   "a": "da2-csillag"
+  },
+  {
+   "t": "Critical slip surface",
+   "d": "The slip surface with the lowest safety, found with a series of trial circles, by a grid search. In the figure the colour of the centres shows the safety of each trial circle.",
+   "tp": "Overall stability",
+   "a": "sim-altalanos-2d"
+  },
+  {
+   "t": "Critical state angle of shearing resistance – φ′<sub>cv;k</sub>",
+   "d": "The angle of shearing resistance mobilised after a large shear displacement, beyond the peak. It is used for sliding, because large displacements are typical there.",
+   "tp": "Sliding",
+   "a": "drenezett"
+  },
+  {
+   "t": "DA‑2*",
+   "d": "A1 + M1 + R2: bearing resistance and sliding of shallow foundations. The asterisk means that the calculation runs with characteristic values and the factors are applied at the end, to the effects of actions.",
+   "tp": "Design approaches, new EC7",
+   "a": "da2-csillag"
+  },
+  {
+   "t": "DA‑3",
+   "d": "A1 / A2 + M2 + R3: slopes and overall stability. The load of the footing enters with A2 (γ<sub>G</sub> = 1.0, γ<sub>Q</sub> = 1.3), the shear strength is reduced, R3 = 1.0.",
+   "tp": "Design approaches, new EC7",
+   "a": "modszerek"
+  },
+  {
+   "t": "Design approach – DA",
+   "d": "A combination of the factor sets for actions (A), materials (M) and resistances (R): DA‑1, DA‑2, DA‑3. Which of them is used is chosen by the National Annex.",
+   "tp": "Design approaches, new EC7",
+   "a": "modszerek"
+  },
+  {
+   "t": "Design groundwater level",
+   "d": "For uplift it is a geometrical datum: the characteristic level increased by a safety margin. For the 30×15 m example car park, water 1 m higher means +4500 kN, i.e. +20 % uplift force.",
+   "tp": "Uplift",
+   "a": "talajvizszint"
+  },
+  {
+   "t": "Design value of resistance – R<sub>d</sub>",
+   "d": "The design value of the force or moment resisting failure: e.g. the shear under the base, the stabilising self-weight or the shear strength that can be mobilised on the slip surface.",
+   "tp": "Basics",
+   "a": "attekintes"
+  },
+  {
+   "t": "Design value of the effect of actions – E<sub>d</sub>",
+   "d": "The value of the force or moment causing failure, calculated with the partial factors. The general form of the check is E<sub>d</sub> ≤ R<sub>d</sub>.",
+   "tp": "Basics",
+   "a": "attekintes"
+  },
+  {
+   "t": "Drained state",
+   "d": "The long‑term state in which the excess pore water pressure has dissipated: effective stresses and friction are used, R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / γ<sub>R;h</sub>.",
+   "tp": "Sliding",
+   "a": "drenezett"
+  },
+  {
+   "t": "Eccentricity – e",
+   "d": "The distance from the centre of the base to the point where the vertical resultant passes through it. In DA‑2* it is calculated from the characteristic actions; the partial factors do not change it.",
+   "tp": "Overturning",
+   "a": "kulpontossag"
+  },
+  {
+   "t": "Edge pressure",
+   "d": "The largest contact pressure, at the edge on the side of the eccentricity. At e = B/3 it is four times the average contact pressure, and half of the base has already lifted off.",
+   "tp": "Overturning",
+   "a": "kulpontossag-abra"
+  },
+  {
+   "t": "Effective cohesion – c′",
+   "d": "In drained sliding it is usually ignored: the adhesion between a cohesive soil and the footing depends strongly on the water content and the consistency.",
+   "tp": "Sliding",
+   "a": "drenezett"
+  },
+  {
+   "t": "Effective width – B′",
+   "d": "The width that can be counted on for bearing resistance under an eccentric load: B′ = B − 2e. The resultant acts at the centre of the effective foundation area.",
+   "tp": "Overturning",
+   "a": "kulpontossag-abra"
+  },
+  {
+   "t": "EQU",
+   "d": "Loss of static equilibrium, e.g. overturning as a rigid body. Its own set of factors: γ<sub>G;dst</sub> = 1.1, γ<sub>G;stb</sub> = 0.9, γ<sub>Q;dst</sub> = 1.5.",
+   "tp": "Design approaches, new EC7",
+   "a": "egyensulyi"
+  },
+  {
+   "t": "Extending the base slab",
+   "d": "Extending the base slab beyond the side walls: the soil sitting on the projecting edge also holds it down. In the example a 1 m extension means a 0.67 m slab is enough instead of 1.28 m.",
+   "tp": "Uplift",
+   "a": "feluszas-vedekezes"
+  },
+  {
+   "t": "Favourable variable action",
+   "d": "A load that is present only at times but stabilises, e.g. the cars parked in a car park. For EQU, UPL and HYD its factor is 0: it is not counted on the stabilising side.",
+   "tp": "Design approaches, new EC7",
+   "a": "egyensulyi"
+  },
+  {
+   "t": "Global safety against uplift",
+   "d": "Without friction and anchors usually only γ<sub>G;dst</sub> / γ<sub>G;stb</sub> = 1.0 / 0.9 = 1.11 – which is why water levels must be chosen cautiously.",
+   "tp": "Uplift",
+   "a": "feluszas"
+  },
+  {
+   "t": "HYD",
+   "d": "Hydraulic heave: water flowing upwards breaks up the soil. Like EQU and UPL, it has its own factors: γ<sub>G;dst</sub> = 1.35, γ<sub>G;stb</sub> = 0.90.",
+   "tp": "Design approaches, new EC7",
+   "a": "egyensulyi"
+  },
+  {
+   "t": "Inclined load",
+   "d": "A load not perpendicular to the base, whose horizontal component may make the footing slide: earth pressure on retaining walls and abutments, the horizontal reaction at the base of frames, wind load.",
+   "tp": "Sliding",
+   "a": "elcsuszas"
+  },
+  {
+   "t": "Interface friction angle – δ<sub>k</sub>",
+   "d": "The friction angle between the footing and the soil, from φ′<sub>cv;k</sub>: δ<sub>k</sub> = φ′<sub>cv;k</sub> for a base cast in situ, ⅔·φ′<sub>cv;k</sub> for a smooth precast base.",
+   "tp": "Sliding",
+   "a": "drenezett"
+  },
+  {
+   "t": "Kern",
+   "d": "The central part of the base: if the resultant passes within it, the whole base is in compression – e ≤ B/6 for a rectangle, e ≤ r/4 for a circular footing. Earlier Hungarian practice required this.",
+   "tp": "Overturning",
+   "a": "kulpontossag"
+  },
+  {
+   "t": "Lowering the groundwater",
+   "d": "Reducing the water pressure around the structure or beneath it, by drainage. Acceptable only with a monitored system: the pump may stop, the filter may clog.",
+   "tp": "Uplift",
+   "a": "feluszas-vedekezes"
+  },
+  {
+   "t": "MÁSZ – design flood level",
+   "d": "The level derived from the discharge of the ice‑free flood with a probability of 1 %; in Budapest 104.24 mBf at Vigadó tér (metres above the Baltic Sea). The groundwater along the bank follows a long-lasting flood.",
+   "tp": "Uplift",
+   "a": "talajvizszint"
+  },
+  {
+   "t": "Method of slices",
+   "d": "A calculation that divides the sliding mass into vertical slices. The load of the footing enters as an action on the slices it stands above.",
+   "tp": "Overall stability",
+   "a": "csuszolap"
+  },
+  {
+   "t": "MFA and RFA",
+   "d": "The material factor approach (MFA) reduces tan φ′ and c′, the resistance factor approach (RFA) divides the resistance by γ<sub>R</sub>: about 1.4 for bearing resistance, 1.1 for sliding.",
+   "tp": "Design approaches, new EC7",
+   "a": "ujec"
+  },
+  {
+   "t": "Overall stability",
+   "d": "The check against the footing sliding together with the surrounding soil mass (GEO, DA‑3): needed near a slope, excavation, retaining wall, shore, undermined area or underground structure.",
+   "tp": "Overall stability",
+   "a": "altalanos"
+  },
+  {
+   "t": "Overturning",
+   "d": "EQU limit state: the structure tips over as a rigid body. Verification: M<sub>dst;d</sub> ≤ M<sub>stb;d</sub>; on soil a large eccentricity also shows up in the bearing resistance check.",
+   "tp": "Overturning",
+   "a": "felborulas"
+  },
+  {
+   "t": "Overturning moment – M<sub>dst;d</sub>",
+   "d": "The moment of the destabilising actions about the pivot point, as a design value: γ<sub>G;dst</sub> = 1.1 for permanent and γ<sub>Q;dst</sub> = 1.5 for variable actions.",
+   "tp": "Overturning",
+   "a": "felborulas"
+  },
+  {
+   "t": "Partial factor",
+   "d": "The multiplier or divisor (γ) that turns a characteristic value into a design value. EC7 gives separate sets for actions (A), soil parameters (M) and resistances (R).",
+   "tp": "Basics",
+   "a": "modszerek"
+  },
+  {
+   "t": "Passive earth resistance – R<sub>p;d</sub>",
+   "d": "The resistance of the soil in front of the footing. It is fully mobilised only after considerable displacement, so usually only a half to two thirds is used, with γ<sub>R;e</sub> = 1.4; if it may be lost, 0.",
+   "tp": "Sliding",
+   "a": "foldellenallas"
+  },
+  {
+   "t": "Pivot point",
+   "d": "The point about which the moments are taken: on hard rock the corner point; on soil – because the soil under the corner is pressed in – as a first approximation the point at B/10 from the corner.",
+   "tp": "Overturning",
+   "a": "forgaspont"
+  },
+  {
+   "t": "Pore pressure ratio – r<sub>u</sub>",
+   "d": "The ratio of the pore water pressure to the pressure of the soil column above – a measure of how wet the slope is. As it grows, the friction on the slip surface decreases.",
+   "tp": "Overall stability",
+   "a": "sim-altalanos-2d"
+  },
+  {
+   "t": "Precast footing",
+   "d": "A smooth base: the grains do not interlock, so only δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub> may be assumed. In WE2 this gives Λ = 1.06 instead of 0.66.",
+   "tp": "Sliding",
+   "a": "drenezett"
+  },
+  {
+   "t": "Rotational failure (new EC7)",
+   "d": "In the new EC7, ground failure caused by rotation of the footing (called overturning there), checked separately from toppling (loss of static equilibrium without ground failure). The eccentricity limit is e ≤ B/3, 0.59·r for a circular footing.",
+   "tp": "Design approaches, new EC7",
+   "a": "ujec-sikalap"
+  },
+  {
+   "t": "Safety on the critical circle – F<sub>d</sub>",
+   "d": "The safety on the most unfavourable slip surface, calculated with reduced strength; the utilisation is Λ = 1/F<sub>d</sub>. If F<sub>d</sub> &lt; 1, the sliding mass moves together with the footing.",
+   "tp": "Overall stability",
+   "a": "sim-altalanos-2d"
+  },
+  {
+   "t": "Shear key",
+   "d": "A rib projecting below the base that forces the slip surface lower, into the soil. It helps a lot in strong soil and with a smooth base; with a shallow key the safety may even get worse.",
+   "tp": "Sliding",
+   "a": "csuszas-javitas"
+  },
+  {
+   "t": "Side wall friction",
+   "d": "Friction mobilised on the walls by the earth pressure, acting against uplift: σ′<sub>h</sub> = K<sub>0</sub> · σ′<sub>v</sub>, δ = ⅔·φ′, R<sub>d</sub> = T<sub>k</sub> / 1.4. In the car park example Λ = 1.19 with it and 1.39 without it.",
+   "tp": "Uplift",
+   "a": "sim-feluszas"
+  },
+  {
+   "t": "Simplified Bishop method",
+   "d": "A method of slices for a circular slip surface: it takes the forces between the slices as horizontal and gives the safety from moment equilibrium, by iteration. Both the 2D and the 3D simulator use it.",
+   "tp": "Overall stability",
+   "a": "sim-altalanos-2d"
+  },
+  {
+   "t": "Sliding",
+   "d": "GEO limit state: the horizontal force moves the footing along its base. Verification: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>, with design approach DA‑2* and γ<sub>R;h</sub> = 1.1.",
+   "tp": "Sliding",
+   "a": "elcsuszas"
+  },
+  {
+   "t": "Slip surface",
+   "d": "The surface along which the sliding soil mass moves. The check uses a circular slip surface or, in layered soil, another shape if needed.",
+   "tp": "Overall stability",
+   "a": "csuszolap"
+  },
+  {
+   "t": "Stabilising moment – M<sub>stb;d</sub>",
+   "d": "The moment resisting tilting, from the self-weight and the soil cover, reduced with γ<sub>G;stb</sub> = 0.9. A favourable variable load may not be included.",
+   "tp": "Overturning",
+   "a": "felborulas"
+  },
+  {
+   "t": "Stability verification",
+   "d": "Verifying that the footing, with adequate safety, does not slide, overturn or float up, and does not slip together with the surrounding soil either – each of the four has to be verified separately.",
+   "tp": "Basics",
+   "a": "attekintes"
+  },
+  {
+   "t": "Strength factor – γ<sub>φ</sub>, γ<sub>c</sub>",
+   "d": "The factors of set M2: tan φ′<sub>d</sub> = tan φ′<sub>k</sub> / γ<sub>φ</sub>, c′<sub>d</sub> = c′<sub>k</sub> / γ<sub>c</sub>. In Hungarian practice 1.35 (1.5 for c<sub>u</sub>); EN 1997-1 recommends 1.25 (1.4 for c<sub>u</sub>).",
+   "tp": "Overall stability",
+   "a": "csuszolap"
+  },
+  {
+   "t": "Temporary flooding",
+   "d": "Filling part of the structure – e.g. the lowest level of an underground car park – with water as ballast. In the example 2 m of water is about 8300 kN: with the 0.6 m slab Λ = 0.95.",
+   "tp": "Uplift",
+   "a": "feluszas-vedekezes"
+  },
+  {
+   "t": "Undrained state",
+   "d": "The short‑term state of a cohesive soil, when the pore water cannot drain away yet: R<sub>d</sub> = A<sub>c</sub> · c<sub>u;k</sub> / γ<sub>R;h</sub>, from the undrained shear strength.",
+   "tp": "Sliding",
+   "a": "drenezetlen"
+  },
+  {
+   "t": "Uplift",
+   "d": "UPL limit state: a light structure with a large volume (tank, underpass, underground car park) is lifted by the buoyancy of the water. Verification: V<sub>dst;d</sub> ≤ G<sub>stb;d</sub> + R<sub>d</sub>.",
+   "tp": "Uplift",
+   "a": "feluszas"
+  },
+  {
+   "t": "Uplift force – V<sub>dst;d</sub>",
+   "d": "The resultant of the water pressure on the base slab: γ<sub>G;dst</sub> · γ<sub>w</sub> · h<sub>w</sub> · A<sub>k</sub>, where h<sub>w</sub> is the height of the groundwater level above the underside of the base slab and γ<sub>G;dst</sub> = 1.00.",
+   "tp": "Uplift",
+   "a": "feluszas"
+  },
+  {
+   "t": "Utilisation – Λ",
+   "d": "The ratio of the design values of the action and the resistance: Λ = E<sub>d</sub> / R<sub>d</sub>. If Λ ≤ 1.0, the footing satisfies the given limit state.",
+   "tp": "Basics",
+   "a": "attekintes"
+  },
+  {
+   "t": "Verification case – VC1–VC4",
+   "d": "In the new Eurocode 7 they replace the design approaches: VC2 covers equilibrium and uplift, VC3 slopes and overall stability, VC1 and VC4 the verification with resistance factors.",
+   "tp": "Design approaches, new EC7",
+   "a": "ujec"
+  }
+ ],
+ "secs": [
+  {
+   "id": "videok",
+   "t": "Animated videos",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "attekintes",
+   "t": "Four checks, one idea",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "elcsuszas",
+   "t": "Sliding on the base",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "drenezett",
+   "t": "Case 1: drained state – long term",
+   "k": "",
+   "lvl": 2,
+   "ch": "Sliding on the base",
+   "chid": "elcsuszas"
+  },
+  {
+   "id": "drenezetlen",
+   "t": "Case 2: undrained state – short term",
+   "k": "",
+   "lvl": 2,
+   "ch": "Sliding on the base",
+   "chid": "elcsuszas"
+  },
+  {
+   "id": "foldellenallas",
+   "t": "Passive resistance – R<sub>p;d</sub>",
+   "k": "",
+   "lvl": 2,
+   "ch": "Sliding on the base",
+   "chid": "elcsuszas"
+  },
+  {
+   "id": "sim-csuszas",
+   "t": "3D simulator: cantilever wall",
+   "k": "",
+   "lvl": 2,
+   "ch": "Sliding on the base",
+   "chid": "elcsuszas"
+  },
+  {
+   "id": "csuszas-javitas",
+   "t": "If it fails",
+   "k": "",
+   "lvl": 2,
+   "ch": "Sliding on the base",
+   "chid": "elcsuszas"
+  },
+  {
+   "id": "felborulas",
+   "t": "Overturning and eccentricity",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "forgaspont",
+   "t": "About which point do we take moments?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Overturning and eccentricity",
+   "chid": "felborulas"
+  },
+  {
+   "id": "kulpontossag",
+   "t": "Limiting the eccentricity",
+   "k": "",
+   "lvl": 2,
+   "ch": "Overturning and eccentricity",
+   "chid": "felborulas"
+  },
+  {
+   "id": "sim-borulas",
+   "t": "3D simulator: billboard",
+   "k": "",
+   "lvl": 2,
+   "ch": "Overturning and eccentricity",
+   "chid": "felborulas"
+  },
+  {
+   "id": "feluszas",
+   "t": "Uplift",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "talajvizszint",
+   "t": "The groundwater level is the most sensitive input",
+   "k": "",
+   "lvl": 2,
+   "ch": "Uplift",
+   "chid": "feluszas"
+  },
+  {
+   "id": "sim-feluszas",
+   "t": "3D simulator: underground car park",
+   "k": "",
+   "lvl": 2,
+   "ch": "Uplift",
+   "chid": "feluszas"
+  },
+  {
+   "id": "feluszas-vedekezes",
+   "t": "Four countermeasures",
+   "k": "",
+   "lvl": 2,
+   "ch": "Uplift",
+   "chid": "feluszas"
+  },
+  {
+   "id": "feluszas-esetek",
+   "t": "Cases",
+   "k": "",
+   "lvl": 2,
+   "ch": "Uplift",
+   "chid": "feluszas"
+  },
+  {
+   "id": "altalanos",
+   "t": "Overall stability",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "csuszolap",
+   "t": "Slip surface analysis",
+   "k": "",
+   "lvl": 2,
+   "ch": "Overall stability",
+   "chid": "altalanos"
+  },
+  {
+   "id": "sim-altalanos",
+   "t": "3D simulator: house on the crest of a slope",
+   "k": "",
+   "lvl": 2,
+   "ch": "Overall stability",
+   "chid": "altalanos"
+  },
+  {
+   "id": "altalanos-esetek",
+   "t": "Cases",
+   "k": "",
+   "lvl": 2,
+   "ch": "Overall stability",
+   "chid": "altalanos"
+  },
+  {
+   "id": "modszerek",
+   "t": "Design approaches and factors",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "egyensulyi",
+   "t": "Equilibrium limit states – with their own factors",
+   "k": "",
+   "lvl": 2,
+   "ch": "Design approaches and factors",
+   "chid": "modszerek"
+  },
+  {
+   "id": "mintapeldak",
+   "t": "Worked examples",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "mp-1",
+   "t": "Sliding in the drained state – strip footing cast in situ",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "mintapeldak"
+  },
+  {
+   "id": "kalkulator",
+   "t": "Calculator",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "ujec",
+   "t": "What changes in the new Eurocode 7?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "ujec-sikalap",
+   "t": "For shallow foundations",
+   "k": "",
+   "lvl": 2,
+   "ch": "What changes in the new Eurocode 7?",
+   "chid": "ujec"
+  },
+  {
+   "id": "ujec-fogalmak",
+   "t": "New concepts",
+   "k": "",
+   "lvl": 2,
+   "ch": "What changes in the new Eurocode 7?",
+   "chid": "ujec"
+  },
+  {
+   "id": "teszt",
+   "t": "Test and glossary",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rendezo",
+   "t": "Does it improve or worsen stability?",
+   "k": "01 · sorting game",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "igazhamis",
+   "t": "Forty statements",
+   "k": "02 · true/false",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "Terms from A to Z",
+   "k": "03 · glossary",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Sliding on the base",
+   "s": "drained and undrained case, δ, 0.4·V<sub>d</sub>, passive resistance",
+   "dur": "2:39",
+   "a": "videok"
+  },
+  {
+   "t": "Overturning and eccentricity",
+   "s": "EQU factors, pivot point, B/6 and B/3, edge pressure",
+   "dur": "2:45",
+   "a": "videok"
+  },
+  {
+   "t": "Uplift",
+   "s": "UPL, groundwater level, extended slab, anchors, dewatering, flooding",
+   "dur": "2:51",
+   "a": "videok"
+  },
+  {
+   "t": "Overall stability",
+   "s": "slip surface, slices, DA‑3, water, Hungarian cases",
+   "dur": "2:36",
+   "a": "videok"
+  },
+  {
+   "t": "Summary and quiz",
+   "s": "four limit states on one site, design approaches, quiz",
+   "dur": "2:43",
+   "a": "videok"
+  }
+ ]
+}

@@ -1,0 +1,742 @@
+{
+ "lang": "hu",
+ "title": "Talajfelderítés — Alapozás · interaktív tananyag",
+ "gloss": [
+  {
+   "t": "Talajfelderítés",
+   "d": "Előkészítő geotechnikai munka: a tervezéshez szükséges talaj- és talajvíz-információk összegyűjtése adatgyűjtéssel és talajfeltárással. Eredménye a talajvizsgálati jelentés.",
+   "tp": "Alapok",
+   "a": "bev"
+  },
+  {
+   "t": "Adatgyűjtés",
+   "d": "A felderítés első fázisa: helyszíni szemle, földtani és vízrajzi térképek, korábbi szakvélemények és adattári fúrások, beszélgetés a környéken élőkkel.",
+   "tp": "Alapok",
+   "a": "ch11"
+  },
+  {
+   "t": "Talajfeltárás",
+   "d": "A második fázis: a feltárási terv szerinti helyszíni vizsgálatok – fúrás, kutatógödör, szondázás, geofizika –, mintavétel és talajvízszint-észlelés.",
+   "tp": "Alapok",
+   "a": "feltaras-attekintes"
+  },
+  {
+   "t": "Feltárási terv",
+   "d": "Az adatgyűjtés alapján készül: hány feltárás, milyen mélységgel, milyen módszerrel. A helyszínen módosítani kell, ha nem a várt rétegződés jelenik meg.",
+   "tp": "Alapok",
+   "a": "mertek-attekintes"
+  },
+  {
+   "t": "Helyszíni szemle",
+   "d": "A terület és a környék bejárása: épületkárok, növényzet, domborzat, kutak, pincék megfigyelése és a helyiek kikérdezése.",
+   "tp": "Adatgyűjtés",
+   "a": "szemle"
+  },
+  {
+   "t": "Pince- és bányakataszter",
+   "d": "Az ismert pincék, bányák és üregek nyilvántartása. Ellenőrzése minden tervezésnél ajánlott, mert az üregek jelentős része dokumentálatlan.",
+   "tp": "Adatgyűjtés",
+   "a": "szemle"
+  },
+  {
+   "t": "Fedett földtani térkép",
+   "d": "A felszíni, negyedidőszaki (holocén és pleisztocén) képződményeket ábrázolja – azokat a rétegeket, amelyekre jellemzően alapozunk.",
+   "tp": "Adatgyűjtés",
+   "a": "terkepek"
+  },
+  {
+   "t": "Fedetlen földtani térkép",
+   "d": "A negyedidőszaki takaró alatti harmadidőszaki alapkőzetet mutatja (oligocén, miocén, pannon). Mélyebb alapozásnál és alagútépítésnél fontos.",
+   "tp": "Adatgyűjtés",
+   "a": "terkepek"
+  },
+  {
+   "t": "Morfológiai térkép",
+   "d": "Elsősorban Budapestre: feltöltések, eltemetett medrek és holtágak, csúszásveszélyes és karsztos területek, a talajvíz szulfáttartalma.",
+   "tp": "Adatgyűjtés",
+   "a": "adattarak"
+  },
+  {
+   "t": "Talajvíztérkép",
+   "d": "Az átlagos talajvízszint felszín alatti mélységét ábrázolja; Budapestre a becsült maximális vízszintet is.",
+   "tp": "Adatgyűjtés",
+   "a": "adattarak"
+  },
+  {
+   "t": "Geotechnikai Adattár",
+   "d": "Korábbi szakvélemények és feltárási adatok digitális, ingyenes gyűjteménye, jelentős 1990 előtti anyaggal.",
+   "tp": "Adatgyűjtés",
+   "a": "adattarak"
+  },
+  {
+   "t": "Közvetlen feltárás",
+   "d": "Fizikailag feltárja a talajt: látjuk a rétegződést, mintát veszünk, és a talajvízszintet közvetlenül mérjük (fúrás, kutatógödör).",
+   "tp": "Talajfeltárás",
+   "a": "feltaras-attekintes"
+  },
+  {
+   "t": "Közvetett feltárás",
+   "d": "Mintavétel nélkül, a talajra gyakorolt hatásból – behatolási ellenállásból vagy fizikai mérésből – következtet (szondázások, geofizika). Fúrással kalibráljuk.",
+   "tp": "Talajfeltárás",
+   "a": "feltaras-attekintes"
+  },
+  {
+   "t": "Kézi fúrás",
+   "d": "Kis mélységű (5–6 m, legfeljebb 8–10 m), 55–90 mm-es fúrás nehezen megközelíthető helyen; zavart mintát ad, védőcsövezésre nem alkalmas.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "Gépi spirálfúrás",
+   "d": "Gépi forgatással és előtolással, 65–80 vagy 130–180 mm-es átmérővel készül; a minta zavart, mintavevővel kvázi-zavartalan is vehető.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "Üreges csőspirál",
+   "d": "Spirálfúró, amelynek csöve köpenycsőként is működik; belsejében független magmintavevő mozgatható, a fúrás háromütemű.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "GEOBOR S",
+   "d": "Triplafalú magmintavételi eljárás: 146 mm-es furat, 102 mm-es minta, A kategória (1–2. osztály) lágy talajban és kőzetben is.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "Kutatógödör",
+   "d": "Kézzel vagy markolóval kiemelt gödör: nagy szelvényben látjuk a rétegződést, és könnyű zavartalan mintát venni – csak a talajvízszintig.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "Alapfeltárás",
+   "d": "Meglévő épület alapozásának feltárása (alapozási sík, alapszélesség) – emeletráépítésnél, közvetlenül szomszédos építkezésnél elengedhetetlen.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetlen"
+  },
+  {
+   "t": "Statikus szonda (CPT, CPTu)",
+   "d": "Kúpos csúcsot 2 cm/s sebességgel nyomnak a talajba; folyamatosan méri a q<sub>c</sub> csúcsellenállást, az f<sub>s</sub> köpenysúrlódást és a pórusvíznyomást.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Súrlódási arányszám (R<sub>f</sub>)",
+   "d": "R<sub>f</sub> = f<sub>s</sub>/q<sub>c</sub>; a Robertson-diagramon ebből becsülhető a talajtípus.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Dinamikus verőszonda (DP, DPH)",
+   "d": "Ejtett súllyal vert kúpos csúcs; az ütésszám (N<sub>10</sub>, N<sub>20</sub>) a talaj ellenállásának mércéje. DPH: 50 kg, 50 cm; főként szemcsés talajban.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetett"
+  },
+  {
+   "t": "SPT",
+   "d": "Fúrólyukban vert, szétnyitható mintavevő: 63,5 kg-os kos, 76 cm-es ejtés, a 30 cm-es behatoláshoz tartozó N ütésszám. Mintát is ad.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Szárnyas nyírószonda (VST)",
+   "d": "Kereszt alakú szárnyat forgatnak puha kötött vagy szerves talajban; a nyomatékból a drénezetlen nyírószilárdság (c<sub>u</sub>) számítható.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Presszióméter",
+   "d": "Fúrólyukban kitágított hengeres mérőcella; a nyomás és a térfogatváltozás kapcsolatából alakváltozási és szilárdsági jellemzők becsülhetők. Hazánkban ritka.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Lapdilatométer (DMT)",
+   "d": "Acélpenge oldalán felfújható, 60 mm-es membrán, 20–30 cm-enként mér; finomszemcsés talajban sok paramétert ad (c<sub>u</sub>, E<sub>oed</sub>, K<sub>0</sub>, OCR).",
+   "tp": "Talajfeltárás",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Földradar (GPR)",
+   "d": "Nagyfrekvenciás elektromágneses hullámok visszaverődése a réteghatárokról: közművek, eltemetett tárgyak, talajvízszint, karszt.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Geoelektromos tomográfia",
+   "d": "Elektródasor mentén mért elektromos ellenállásból készült tomografikus szelvény; akár több száz méteres kutatási mélység.",
+   "tp": "Talajfeltárás",
+   "a": "kozvetett"
+  },
+  {
+   "t": "MASW",
+   "d": "A felületi (Rayleigh-) hullámok diszperziójából a nyíróhullám-sebesség (v<sub>s</sub>) mélységprofilja; talajosztályozás (v<sub>s,30</sub>).",
+   "tp": "Talajfeltárás",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Downhole- és crosshole-mérés",
+   "d": "Furatgeofizika: a nyíróhullám menetidejéből rétegenként v<sub>s</sub> (és v<sub>p</sub>), ebből a kis alakváltozásokhoz tartozó nyírási modulus, G<sub>0</sub> = ρ·v<sub>s</sub>².",
+   "tp": "Talajfeltárás",
+   "a": "kozvetett"
+  },
+  {
+   "t": "Mintaminőségi osztály",
+   "d": "A minta zavartsága szerinti öt osztály: 1–2. zavartalan, 3–4. részben zavart, 5. teljesen zavart.",
+   "tp": "Talajfeltárás",
+   "a": "mintaveter"
+  },
+  {
+   "t": "Mintavételi kategória (A, B, C)",
+   "d": "A mintavételi módszer szerint: A kategóriában 1–5., B-ben 3–5., C-ben csak 5. osztályú minta nyerhető.",
+   "tp": "Talajfeltárás",
+   "a": "mintaveter"
+  },
+  {
+   "t": "Zavartalan minta",
+   "d": "A szerkezete nem vagy alig változott: minden laborvizsgálat elvégezhető rajta. Kohéziómentes szemcsés talajból nem vehető.",
+   "tp": "Talajfeltárás",
+   "a": "mintaveter"
+  },
+  {
+   "t": "Zavart minta",
+   "d": "Megbomlott szerkezetű minta: talajazonosításra, víztartalom-, Proctor- és szervesanyag-vizsgálatra alkalmas.",
+   "tp": "Talajfeltárás",
+   "a": "mintaveter"
+  },
+  {
+   "t": "Tervfázis",
+   "d": "Vázlatterv (előkészítő jelentés, akár adattári adatokból), engedélyezési terv (eldönthető: síkalap vagy mélyalap), kiviteli terv (minden geotechnikai feladat megtervezhető).",
+   "tp": "Feltárás mértéke",
+   "a": "mertek-attekintes"
+  },
+  {
+   "t": "Geotechnikai kategória",
+   "d": "Az altalaj összetettsége, az építmény jellemzői és a kockázatok szerinti besorolás (3 kategória); a feltárás mértékét is befolyásolja.",
+   "tp": "Feltárás mértéke",
+   "a": "mertek-attekintes"
+  },
+  {
+   "t": "Feltárási mélység",
+   "d": "A várható feszültségi határmélység (lehatási zóna) határozza meg; sáv- és pilléralapnál az alapozási sík alatt min. 4–6 m, de legalább 3B.",
+   "tp": "Feltárás mértéke",
+   "a": "melyseg"
+  },
+  {
+   "t": "Feltárások távolsága",
+   "d": "A feltárások egymástól mért távolsága: családi háznál min. 2–3 feltárás, magasépületnél, csarnoknál min. 3, legfeljebb 25–40 m-re egymástól.",
+   "tp": "Feltárás mértéke",
+   "a": "tavolsag"
+  },
+  {
+   "t": "Összefüggő talajvíz",
+   "d": "Az első vízzáró réteg feletti, a talaj hézagait teljesen kitöltő víz; szabad (nyílt) vagy zárt víztükrű.",
+   "tp": "Talajvíz",
+   "a": "talajviz-attekintes"
+  },
+  {
+   "t": "Lebegő talajvíz",
+   "d": "Vízzáró lencse tetején, a fő talajvíztől elszigetelten gyűlik össze; munkagödör kiemelésekor váratlanul elöntheti a munkaterületet.",
+   "tp": "Talajvíz",
+   "a": "talajviz-attekintes"
+  },
+  {
+   "t": "Nyomás alatti (artézi) víz",
+   "d": "Két vízzáró réteg közé szorult víz; a piezometrikus szint a vízzáró fölött van, a munkagödör alja felemelkedhet.",
+   "tp": "Talajvíz",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Szivárgó víz (rétegvíz)",
+   "d": "Vízzáró rétegek közötti, vékonyabb vízáteresztő rétegekben vándorol a völgy felé; csúszásveszélyt okozhat.",
+   "tp": "Talajvíz",
+   "a": "talajviz-attekintes"
+  },
+  {
+   "t": "Karszt- és hasadékvíz",
+   "d": "Karbonátos kőzetek üregeiben és sziklák hasadékaiban előforduló víz – ott jellemző, ahol nincs összefüggő talajvíz (pl. budai hegyek).",
+   "tp": "Talajvíz",
+   "a": "talajviz-attekintes"
+  },
+  {
+   "t": "Megütött vízszint",
+   "d": "A feltáráskor – fúráskor vagy kutatógödörben – először észlelt víz mélysége.",
+   "tp": "Talajvíz",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Nyugalmi vízszint",
+   "d": "A feltáráskor beállt vízszint, miután a víznyomás kiegyenlítődött.",
+   "tp": "Talajvíz",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Becsült maximális vízszint",
+   "d": "Az 50 éves gyakorisággal várható legmagasabb vízszint (karakterisztikus érték) – erre méretezünk. A mértékadó vízszint ennek biztonsági tartalékkal növelt értéke.",
+   "tp": "Talajvíz",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Építési vízszint",
+   "d": "A kivitelezéskor várható vízszint – a víztelenítés tervezésének alapja.",
+   "tp": "Talajvíz",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Vízjáték",
+   "d": "A talajvízszint ingadozásának mértéke: általában legfeljebb 0,5–1,0 m, élővizek közelében 6–8 m is lehet.",
+   "tp": "Talajvíz",
+   "a": "vizszintek"
+  },
+  {
+   "t": "Kitéti osztály (XA1–XA3)",
+   "d": "A talajvíz betonkárosító hatása a szulfátion-tartalom alapján (MSZ 4798-1:2016): XA1 200–600, XA2 600–3000, XA3 3000–6000 mg/l.",
+   "tp": "Talajvíz",
+   "a": "agresszivitas"
+  },
+  {
+   "t": "Talajvizsgálati jelentés",
+   "d": "A feltárási és laboratóriumi eredmények összefoglalása két fő részben: az információk bemutatása (helyszín, földtan, szeizmicitás, vizsgálatok, talajvíz) és azok értékelése.",
+   "tp": "Értékelés",
+   "a": "jelentes"
+  },
+  {
+   "t": "Feltárási helyszínrajz",
+   "d": "A feltárások jele, helye és a rétegszelvények nyomvonala (A–A′, B–B′); a pontos koordinátákat a jelentés szövege rögzíti.",
+   "tp": "Értékelés",
+   "a": "helyszinrajz"
+  },
+  {
+   "t": "Fúrásszelvény",
+   "d": "Egyetlen fúrás rétegsora, talajvíz-adatai és laboratóriumi vizsgálati eredményei egy ábrán.",
+   "tp": "Értékelés",
+   "a": "retegszelvenyek"
+  },
+  {
+   "t": "Rétegszelvény",
+   "d": "Több feltárási pont egyesített ábrázolása: a rétegeket lineáris interpolációval kötjük össze, általában torzított léptékben.",
+   "tp": "Értékelés",
+   "a": "retegszelvenyek"
+  },
+  {
+   "t": "Tervezési paraméterek",
+   "d": "Rétegenként táblázatba foglalt, közvetlenül felhasználható jellemzők: γ, φ′, c′, c<sub>u</sub>, E<sub>oed</sub>, K<sub>0</sub>, OCR.",
+   "tp": "Értékelés",
+   "a": "jelentes"
+  }
+ ],
+ "secs": [
+  {
+   "id": "bev",
+   "t": "Bevezetés",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "ch11",
+   "t": "Adatgyűjtés",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "ch12",
+   "t": "Talajfeltárás",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "ch13",
+   "t": "Feltárás mértéke",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "ch14",
+   "t": "Talajvíz",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "ch15",
+   "t": "Feltárási eredmények értékelése",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "tfquiz",
+   "t": "Teszt és fogalomtár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "szemle",
+   "t": "A helyszínen minden részlet információértékkel bír",
+   "k": "",
+   "lvl": 2,
+   "ch": "Adatgyűjtés",
+   "chid": "ch11"
+  },
+  {
+   "id": "terkepek",
+   "t": "Fedett földtani térkép",
+   "k": "",
+   "lvl": 2,
+   "ch": "Adatgyűjtés",
+   "chid": "ch11"
+  },
+  {
+   "id": "adattarak",
+   "t": "Korábbi feltárások és tematikus térképek",
+   "k": "",
+   "lvl": 2,
+   "ch": "Adatgyűjtés",
+   "chid": "ch11"
+  },
+  {
+   "id": "kviz",
+   "t": "Önellenőrző kérdések",
+   "k": "",
+   "lvl": 2,
+   "ch": "Adatgyűjtés",
+   "chid": "ch11"
+  },
+  {
+   "id": "feltaras-attekintes",
+   "t": "Közvetlen vs. közvetett módszerek",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajfeltárás",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetlen",
+   "t": "Talajmechanikai fúrások és kutatógödrök",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajfeltárás",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetlen-furasok",
+   "t": "Talajmechanikai fúrások",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajfeltárás",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetlen-godrok",
+   "t": "Kutatógödrök",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajfeltárás",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetett",
+   "t": "Geofizikai mérések és szondázások",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajfeltárás",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetett-geofiz",
+   "t": "Geofizikai módszerek",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajfeltárás",
+   "chid": "ch12"
+  },
+  {
+   "id": "kozvetett-szondazasok",
+   "t": "Szondázások",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajfeltárás",
+   "chid": "ch12"
+  },
+  {
+   "id": "videotar",
+   "t": "A feltárási technológiák kétperces animációkon",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajfeltárás",
+   "chid": "ch12"
+  },
+  {
+   "id": "mintaveter",
+   "t": "A mintaminőség határozza meg, mit tudunk vizsgálni",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajfeltárás",
+   "chid": "ch12"
+  },
+  {
+   "id": "kviz12",
+   "t": "Önellenőrző kérdések",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajfeltárás",
+   "chid": "ch12"
+  },
+  {
+   "id": "mertek-attekintes",
+   "t": "Tervfázisok és geotechnikai kategóriák",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feltárás mértéke",
+   "chid": "ch13"
+  },
+  {
+   "id": "melyseg",
+   "t": "A mélység az építmény típusától és méretétől függ",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feltárás mértéke",
+   "chid": "ch13"
+  },
+  {
+   "id": "tavolsag",
+   "t": "Hány feltárás, milyen sűrűn telepítve?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feltárás mértéke",
+   "chid": "ch13"
+  },
+  {
+   "id": "kviz13",
+   "t": "Önellenőrző kérdések",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feltárás mértéke",
+   "chid": "ch13"
+  },
+  {
+   "id": "talajviz-attekintes",
+   "t": "Miért lényeges a talajvíz?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajvíz",
+   "chid": "ch14"
+  },
+  {
+   "id": "vizszintek",
+   "t": "Az összefüggő talajvízszint mélysége nem állandó",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajvíz",
+   "chid": "ch14"
+  },
+  {
+   "id": "agresszivitas",
+   "t": "Vegyi összetétel és kitéti osztályok",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajvíz",
+   "chid": "ch14"
+  },
+  {
+   "id": "kviz14",
+   "t": "Önellenőrző kérdések",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajvíz",
+   "chid": "ch14"
+  },
+  {
+   "id": "jelentes",
+   "t": "A jelentés szerkezete",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feltárási eredmények értékelése",
+   "chid": "ch15"
+  },
+  {
+   "id": "helyszinrajz",
+   "t": "A feltárások térbeli elhelyezése",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feltárási eredmények értékelése",
+   "chid": "ch15"
+  },
+  {
+   "id": "retegszelvenyek",
+   "t": "A talajviszonyok grafikus ábrázolása",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feltárási eredmények értékelése",
+   "chid": "ch15"
+  },
+  {
+   "id": "kviz15",
+   "t": "Önellenőrző kérdések",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feltárási eredmények értékelése",
+   "chid": "ch15"
+  },
+  {
+   "id": "rendezo",
+   "t": "Közvetlen vagy közvetett?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "tfquiz"
+  },
+  {
+   "id": "igazhamis",
+   "t": "Igaz vagy hamis?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "tfquiz"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "A legfontosabb fogalmak",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "tfquiz"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Hordozható motoros talajfúrás",
+   "s": "Két kezelő, Ø 65 mm-es spirál tömör toldórudakkal; méterenkénti kiemelés földi hidraulikus emelővel, veréses magcső.",
+   "dur": "2:02",
+   "a": "videotar"
+  },
+  {
+   "t": "Gépi spirálfúrások — kis és nagy átmérő",
+   "s": "Lánctalpas kisgép 1 m-es menetekkel, tehergépkocsira szerelt Ø 130–180 mm-es folyamatos spirál; mintavétel a spirálról, Plóderer-mintavevő.",
+   "dur": "2:34",
+   "a": "videotar"
+  },
+  {
+   "t": "Üreges csőspirál (hollow stem auger)",
+   "s": "Fúráskor zárt belső vágófej, utána magminta és SPT a csőspirál által kitámasztott furatban.",
+   "dur": "1:56",
+   "a": "videotar"
+  },
+  {
+   "t": "Geobor S — folyamatos magmintavétel",
+   "s": "Hármasfalú magcső, köteles kiemelés: Ø 146 mm-es furat, Ø 101,6 mm-es mag PVC-bélésben, magláda.",
+   "dur": "2:09",
+   "a": "videotar"
+  },
+  {
+   "t": "CPTu szondázás",
+   "s": "Állandó, 2 cm/s-os lenyomás; q<sub>c</sub>, f<sub>s</sub> és u<sub>2</sub> görbe valós időben, talajtípus az R<sub>f</sub> arányból.",
+   "dur": "2:14",
+   "a": "videotar"
+  },
+  {
+   "t": "Dinamikus verőszondázások",
+   "s": "DPL · DPM · DPH · DPSH — láncos ejtősúly, N<sub>20</sub> ütésszám 20 cm-enként, szondadiagram.",
+   "dur": "2:02",
+   "a": "videotar"
+  },
+  {
+   "t": "SPT szondázás",
+   "s": "Fúrt lyukban: 63,5 kg-os kos, 76 cm-es ejtés, osztott mintavevő; N = ütésszám 2 × 15 cm-re.",
+   "dur": "2:00",
+   "a": "videotar"
+  },
+  {
+   "t": "Szárnyas nyírószondázás",
+   "s": "Négyszárnyú szonda, kézi forgatás, nyomatékmérés: csúcs- és maradó drénezetlen nyírószilárdság (c<sub>u</sub>).",
+   "dur": "2:04",
+   "a": "videotar"
+  },
+  {
+   "t": "Pressziométer — Ménard és önlefúró",
+   "s": "Ménard-féle előfúrt és önlefúró változat: lépcsős tágítás gázzal, E<sub>M</sub> modulus és p<sub>L</sub> határnyomás.",
+   "dur": "2:01",
+   "a": "videotar"
+  },
+  {
+   "t": "DMT lapdilatométer",
+   "s": "Acélpenge Ø 60 mm-es membránnal, 20–30 cm-enként: p<sub>0</sub>, p<sub>1</sub>, ebből c<sub>u</sub>, E<sub>oed</sub>, K<sub>0</sub>.",
+   "dur": "2:04",
+   "a": "videotar"
+  },
+  {
+   "t": "Elektromágneses indukció (EMI)",
+   "s": "Adó- és vevőtekercs egy rúdban, örvényáramok, vezetőképesség-szelvény és -térkép.",
+   "dur": "1:58",
+   "a": "videotar"
+  },
+  {
+   "t": "Földradar (GPR)",
+   "s": "Elektromágneses impulzus, visszaverődés réteghatárokról és tárgyakról, radarszelvény hiperbolákkal.",
+   "dur": "1:58",
+   "a": "videotar"
+  },
+  {
+   "t": "Geoelektromos tomográfia (ERT)",
+   "s": "Elektródasor, A–B áram, M–N feszültség, pszeudoszelvény, inverzió: ellenállás-szelvény.",
+   "dur": "1:58",
+   "a": "videotar"
+  },
+  {
+   "t": "Mágneses mérés",
+   "s": "Magnetométer hátikerettel, bázisállomás, anomáliatérkép: fémcsövek, kábelek, régészeti nyomok.",
+   "dur": "1:58",
+   "a": "videotar"
+  },
+  {
+   "t": "Szeizmikus refrakció és tomográfia",
+   "s": "Kalapácsütés, geofonsor, első beérkezések, futásidőgörbe, rétegvastagság és sebességmodell.",
+   "dur": "2:00",
+   "a": "videotar"
+  },
+  {
+   "t": "Szeizmikus reflexió",
+   "s": "Visszavert hullámok, kétutas futási idő, hiperbolák a lövésképen, reflexiós szelvény.",
+   "dur": "1:58",
+   "a": "videotar"
+  },
+  {
+   "t": "MASW — felületi hullámok analízise",
+   "s": "Rayleigh-hullámok, diszperzió, nyíróhullám-sebesség (V<sub>s</sub>) a mélység szerint, talajmerevség.",
+   "dur": "2:00",
+   "a": "videotar"
+  },
+  {
+   "t": "Downhole-mérés",
+   "s": "Palló a jármű kereke alatt, vízszintes ütés két irányból, 3 komponensű furatgeofon, korrigált menetidő, V<sub>s</sub>- és V<sub>p</sub>-profil.",
+   "dur": "2:02",
+   "a": "videotar"
+  },
+  {
+   "t": "Crosshole-mérés",
+   "s": "Három furat egy vonalban, lyukkalapács, ferdeségmérés, V<sub>s</sub> a két vevő időkülönbségéből, refrakció merev réteg közelében.",
+   "dur": "2:04",
+   "a": "videotar"
+  },
+  {
+   "t": "Szeizmikus CPT (SCPTu)",
+   "s": "CPTu-szonda szeizmikus modullal, acélgerenda a szintezőláb alatt, pszeudo-intervallum V<sub>s</sub>; q<sub>c</sub>, f<sub>s</sub>, u<sub>2</sub> és V<sub>s</sub> egy menetben.",
+   "dur": "2:00",
+   "a": "videotar"
+  }
+ ]
+}

@@ -1,0 +1,646 @@
+{
+ "lang": "en-GB",
+ "title": "External effects on shallow foundations",
+ "gloss": [
+  {
+   "t": "Backfilling",
+   "d": "Filling a redundant cavity with fly-ash concrete, cement mortar or by grouting.",
+   "tp": "CH3 · Cavities",
+   "a": "ureg-04"
+  },
+  {
+   "t": "Cavity excavation",
+   "d": "Formation or failure of a tunnel, mine or cellar beneath existing structures; the ground moves towards the cavity.",
+   "tp": "CH3 · Cavities",
+   "a": "ureg-01"
+  },
+  {
+   "t": "Critical gradient",
+   "d": "i<sub>cr</sub> = γ′/γ<sub>w</sub> ≈ 1; for upward flow the effective stress is then zero and a boil forms.",
+   "tp": "CH4 · Erosion",
+   "a": "kimosas-02"
+  },
+  {
+   "t": "Damage category (Burland)",
+   "d": "Classification of the expected damage to a building above a tunnel from the limiting tensile strain caused by the trough: negligible (&lt; 0.05 %), very slight, slight, moderate, severe (&gt; 0.3 %); the category gives the expected crack width.",
+   "tp": "CH3 · Cavities",
+   "a": "ureg-03"
+  },
+  {
+   "t": "DIN 4150‑3",
+   "d": "German standard on the effects of vibration on buildings; below 10 Hz the short-term limit of peak particle velocity is 5 mm/s for dwellings, 20 mm/s for industrial buildings and 3 mm/s for sensitive buildings.",
+   "tp": "CH1 · Vibration",
+   "a": "dinamikus-05"
+  },
+  {
+   "t": "Dynamic action",
+   "d": "A load that changes suddenly or continuously over time, typically acting for a short time, cyclically (blasting, piling, traffic, earthquakes, wind gusts).",
+   "tp": "CH1 · Vibration",
+   "a": "dinamikus-01"
+  },
+  {
+   "t": "Elastic response spectrum",
+   "d": "The maximum acceleration of single-degree-of-freedom oscillators as a function of their natural period; its shape depends on the ground type.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-04"
+  },
+  {
+   "t": "EMS‑98",
+   "d": "European Macroseismic Scale: a 12‑degree intensity scale that measures the effects of an earthquake on people, objects, nature and buildings.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-02"
+  },
+  {
+   "t": "Epicentre",
+   "d": "The point on the surface above the focus.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-01"
+  },
+  {
+   "t": "Erosion by water",
+   "d": "Flowing water tears away the fine grains of the soil, and cavities form under the foundations.",
+   "tp": "CH4 · Erosion",
+   "a": "kimosas-01"
+  },
+  {
+   "t": "Expansive clay",
+   "d": "High-plasticity clay that swells when it takes up water and shrinks when it dries; it lifts and lowers a lightly loaded house in a seasonal cycle. In detail: .",
+   "tp": "separate page",
+   "a": "fagy-agyag"
+  },
+  {
+   "t": "Filter rule",
+   "d": "Terzaghi’s conditions for the grain size of a filter layer: the filter must retain the protected soil and let water through freely.",
+   "tp": "CH4 · Erosion",
+   "a": "kimosas-02"
+  },
+  {
+   "t": "Focal depth",
+   "d": "The distance between the hypocentre and the epicentre; for the vast majority of earthquakes at most 30 km.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-01"
+  },
+  {
+   "t": "Freezing index",
+   "d": "The sum of the daily mean temperatures of the frost period (°C·day); the main determinant of frost penetration.",
+   "tp": "CH5 · Frost",
+   "a": "fagy-02"
+  },
+  {
+   "t": "Frost depth",
+   "d": "The depth to which frost penetrates the ground; the foundation must go below it (generally 0.8 m in Hungary).",
+   "tp": "CH5 · Frost",
+   "a": "fagy-02"
+  },
+  {
+   "t": "Frost heave",
+   "d": "The rise of the ground and the foundation caused by growing ice lenses; beneath cold stores it can reach several tens of centimetres over the years.",
+   "tp": "CH5 · Frost",
+   "a": "fagy-01"
+  },
+  {
+   "t": "Frost-susceptible soil",
+   "d": "A soil in which ice lenses can form – mainly silts and very fine silty sands (F4).",
+   "tp": "CH5 · Frost",
+   "a": "fagy-01"
+  },
+  {
+   "t": "Ground type",
+   "d": "The classification according to EC8 (A, B, C, D, E, S<sub>1</sub>, S<sub>2</sub>) on the basis of the shear wave velocity, N<sub>SPT</sub> value and c<sub>u</sub> of the upper 30 m.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-04"
+  },
+  {
+   "t": "Hydraulic gradient",
+   "d": "The fall in water level per unit length of flow path (i = Δh/L); the seepage force is proportional to it.",
+   "tp": "CH4 · Erosion",
+   "a": "kimosas-02"
+  },
+  {
+   "t": "Hypocentre (focus)",
+   "d": "The point deep in the Earth where the rupture or slip of the rock begins.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-01"
+  },
+  {
+   "t": "Ice lens",
+   "d": "A horizontal ice layer growing from water flowing by capillarity to below the frost front; the cause of large frost heave.",
+   "tp": "CH5 · Frost",
+   "a": "fagy-01"
+  },
+  {
+   "t": "In-situ freezing",
+   "d": "The pore water freezes in place; the volume increase of water of about 9 % gives only a small heave.",
+   "tp": "CH5 · Frost",
+   "a": "fagy-01"
+  },
+  {
+   "t": "Inflection point",
+   "d": "The steepest point of the trough (x = i = K · z<sub>0</sub>); tilt and tensile strain are greatest here.",
+   "tp": "CH3 · Cavities",
+   "a": "ureg-03"
+  },
+  {
+   "t": "Intensity",
+   "d": "The strength of the effect of the earthquake at a given place (MSK‑64, EMS‑98: 12 degrees).",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-02"
+  },
+  {
+   "t": "Isoseismal",
+   "d": "A line on the earthquake map connecting points of equal intensity.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-02"
+  },
+  {
+   "t": "Liquefaction",
+   "d": "In loose, saturated sand, cyclic shearing raises the pore water pressure to the effective stress, and the soil loses its shear strength.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-05"
+  },
+  {
+   "t": "Machine foundation",
+   "d": "A dynamically loaded foundation carrying machines; it is separated from the building by a movement joint, and the machine speed is detuned from the natural frequency.",
+   "tp": "CH1 · Vibration",
+   "a": "dinamikus-07"
+  },
+  {
+   "t": "Magnitude",
+   "d": "A logarithmic measure of the energy released at the focus; one unit ≈ 32 times the energy.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-02"
+  },
+  {
+   "t": "Natural frequency",
+   "d": "The frequency at which a system (soil mass, foundation, structure) responds to the smallest excitation with the largest amplitude.",
+   "tp": "CH1 · Vibration",
+   "a": "dinamikus-03"
+  },
+  {
+   "t": "P‑wave, S‑wave",
+   "d": "The faster compressional (P) and the slower shear (S) wave; the distance to the focus can be calculated from the difference in their arrival times.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-01"
+  },
+  {
+   "t": "Peak particle velocity",
+   "d": "The maximum velocity of motion of the particles of the soil or the structure (mm/s); the main measure of vibration damage.",
+   "tp": "CH1 · Vibration",
+   "a": "dinamikus-05"
+  },
+  {
+   "t": "Quicksand",
+   "d": "Sand that has lost its bearing capacity because of upward-flowing water and behaves like a liquid.",
+   "tp": "CH4 · Erosion",
+   "a": "kimosas-04"
+  },
+  {
+   "t": "Rapid drawdown",
+   "d": "The river level falls faster than the groundwater beneath the bank; a strong flow starts towards the river.",
+   "tp": "CH4 · Erosion",
+   "a": "kimosas-01"
+  },
+  {
+   "t": "Reference peak ground acceleration",
+   "d": "The basic design input according to EC8: a<sub>gR</sub> is the horizontal ground acceleration exceeded by an earthquake with a 10 % probability in 50 years; 0.08–0.15 g in Hungary.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-04"
+  },
+  {
+   "t": "Resonance",
+   "d": "The excitation frequency falls within the resonance range; the amplitude is amplified, and collapse-like settlement may occur on loose soil.",
+   "tp": "CH1 · Vibration",
+   "a": "dinamikus-03"
+  },
+  {
+   "t": "Return period",
+   "d": "The average time within which an earthquake of a given size occurs once. If the probability of exceedance is 10 % in 50 years, this is about 475 years.",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-04"
+  },
+  {
+   "t": "Rupture surface",
+   "d": "The slip surface bounding the moving soil mass above a cavity; it runs up from the lower corner of the cavity at about 45° + φ/2.",
+   "tp": "CH3 · Cavities",
+   "a": "ureg-01"
+  },
+  {
+   "t": "Sand boil",
+   "d": "A “spring” of soil carried to the surface by upward-flowing water; it forms when the gradient reaches the critical value (i<sub>cr</sub> ≈ 1) and the effective stress drops to zero.",
+   "tp": "CH4 · Erosion",
+   "a": "kimosas-02"
+  },
+  {
+   "t": "Scour",
+   "d": "The funnel dug into the bed by the vortex around a pier; if it reaches the foundation, the pier settles.",
+   "tp": "CH4 · Erosion",
+   "a": "kimosas-03"
+  },
+  {
+   "t": "Settlement crater",
+   "d": "A funnel-shaped settlement forming around a driven pile because of soil compaction; its radius is roughly 3·<i>D</i> + <i>L</i>/2 (<i>D</i> is the pile diameter, <i>L</i> its length).",
+   "tp": "CH1 · Vibration",
+   "a": "dinamikus-06"
+  },
+  {
+   "t": "Settlement trough",
+   "d": "The settlement forming at the surface above a cavity or tunnel; its shape is well approximated by a Gaussian curve.",
+   "tp": "CH3 · Cavities",
+   "a": "ureg-01"
+  },
+  {
+   "t": "Soil factor (S)",
+   "d": "The amplification factor of the EC8 elastic response spectrum that depends on the ground type: soft soil amplifies the shaking (S = 1.35 for ground type D).",
+   "tp": "CH2 · Earthquake",
+   "a": "foldrenges-04"
+  },
+  {
+   "t": "Sump pumping",
+   "d": "Dewatering by pumping from a sump formed at the lowest point of the pit; in quicksand it may also draw out the soil.",
+   "tp": "CH4 · Erosion",
+   "a": "kimosas-04"
+  },
+  {
+   "t": "Underfloor heating (cold stores)",
+   "d": "Heating pipes, cables or ventilation ducts placed below the thermal insulation, which keep the ground above freezing.",
+   "tp": "CH5 · Frost",
+   "a": "fagy-04"
+  },
+  {
+   "t": "Undermined area",
+   "d": "An area above working or abandoned mines, where the surface may settle for years.",
+   "tp": "CH3 · Cavities",
+   "a": "ureg-02"
+  },
+  {
+   "t": "Volume loss",
+   "d": "The volume of the surface trough as a percentage of the tunnel cross-section; typically 0.3–0.5 % for modern shields.",
+   "tp": "CH3 · Cavities",
+   "a": "ureg-03"
+  },
+  {
+   "t": "Zero isotherm",
+   "d": "The surface of points at 0 °C in the ground; beneath cold stores it can penetrate deeper year by year.",
+   "tp": "CH5 · Frost",
+   "a": "fagy-04"
+  },
+  {
+   "t": "Zone of influence",
+   "d": "The distance to which the vibration of a source travels harmfully in the subsoil; for construction vibration typically 20–30 m.",
+   "tp": "CH1 · Vibration",
+   "a": "dinamikus-05"
+  }
+ ],
+ "secs": [
+  {
+   "id": "videok",
+   "t": "Video library",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "attekintes",
+   "t": "What acts on the foundation?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "dinamikus",
+   "t": "Dynamic effects",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "dinamikus-01",
+   "t": "Where does the vibration come from?",
+   "k": "01 · sources",
+   "lvl": 2,
+   "ch": "Dynamic effects",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-02",
+   "t": "Which soil is sensitive to vibration?",
+   "k": "02 · sensitivity",
+   "lvl": 2,
+   "ch": "Dynamic effects",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-03",
+   "t": "Natural frequency and excitation",
+   "k": "03 · resonance",
+   "lvl": 2,
+   "ch": "Dynamic effects",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-04",
+   "t": "Two kinds of damage",
+   "k": "04 · damage",
+   "lvl": 2,
+   "ch": "Dynamic effects",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-05",
+   "t": "How far does the vibration reach?",
+   "k": "05 · zone of influence",
+   "lvl": 2,
+   "ch": "Dynamic effects",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-06",
+   "t": "Settlement crater around the pile",
+   "k": "06 · compaction",
+   "lvl": 2,
+   "ch": "Dynamic effects",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-07",
+   "t": "Machine foundations",
+   "k": "07 · machine foundations",
+   "lvl": 2,
+   "ch": "Dynamic effects",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "foldrenges",
+   "t": "Earthquakes",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "foldrenges-01",
+   "t": "From the focus to the surface",
+   "k": "01 · origin",
+   "lvl": 2,
+   "ch": "Earthquakes",
+   "chid": "foldrenges"
+  },
+  {
+   "id": "foldrenges-02",
+   "t": "Magnitude and intensity",
+   "k": "02 · size",
+   "lvl": 2,
+   "ch": "Earthquakes",
+   "chid": "foldrenges"
+  },
+  {
+   "id": "foldrenges-03",
+   "t": "Earthquakes in Hungary",
+   "k": "03 · at home",
+   "lvl": 2,
+   "ch": "Earthquakes",
+   "chid": "foldrenges"
+  },
+  {
+   "id": "foldrenges-04",
+   "t": "Design to EC8",
+   "k": "04 · design",
+   "lvl": 2,
+   "ch": "Earthquakes",
+   "chid": "foldrenges"
+  },
+  {
+   "id": "foldrenges-05",
+   "t": "Resonance and liquefaction – what the ground adds",
+   "k": "05 · site effects",
+   "lvl": 2,
+   "ch": "Earthquakes",
+   "chid": "foldrenges"
+  },
+  {
+   "id": "ureg",
+   "t": "Underground cavities",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "ureg-01",
+   "t": "What happens around the cavity?",
+   "k": "01 · mechanism",
+   "lvl": 2,
+   "ch": "Underground cavities",
+   "chid": "ureg"
+  },
+  {
+   "id": "ureg-02",
+   "t": "Cellars under the towns",
+   "k": "02 · cellar towns",
+   "lvl": 2,
+   "ch": "Underground cavities",
+   "chid": "ureg"
+  },
+  {
+   "id": "ureg-03",
+   "t": "Tunnelling under the houses",
+   "k": "03 · tunnels, mines",
+   "lvl": 2,
+   "ch": "Underground cavities",
+   "chid": "ureg"
+  },
+  {
+   "id": "ureg-04",
+   "t": "What to do if there is a cavity under the building?",
+   "k": "04 · protection",
+   "lvl": 2,
+   "ch": "Underground cavities",
+   "chid": "ureg"
+  },
+  {
+   "id": "kimosas",
+   "t": "Erosion by groundwater",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "kimosas-01",
+   "t": "When the river falls faster than the groundwater",
+   "k": "01 · rapid drawdown",
+   "lvl": 2,
+   "ch": "Erosion by groundwater",
+   "chid": "kimosas"
+  },
+  {
+   "id": "kimosas-02",
+   "t": "When does a grain start to move?",
+   "k": "02 · grains",
+   "lvl": 2,
+   "ch": "Erosion by groundwater",
+   "chid": "kimosas"
+  },
+  {
+   "id": "kimosas-03",
+   "t": "Scour around the bridge pier",
+   "k": "03 · bridges",
+   "lvl": 2,
+   "ch": "Erosion by groundwater",
+   "chid": "kimosas"
+  },
+  {
+   "id": "kimosas-04",
+   "t": "Quicksand and sump pumping",
+   "k": "04 · sump",
+   "lvl": 2,
+   "ch": "Erosion by groundwater",
+   "chid": "kimosas"
+  },
+  {
+   "id": "kimosas-05",
+   "t": "Burst pipe: washout beneath the road",
+   "k": "05 · utilities",
+   "lvl": 2,
+   "ch": "Erosion by groundwater",
+   "chid": "kimosas"
+  },
+  {
+   "id": "fagy",
+   "t": "Frost action",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "fagy-01",
+   "t": "In-situ freezing and ice lenses",
+   "k": "01 · mechanism",
+   "lvl": 2,
+   "ch": "Frost action",
+   "chid": "fagy"
+  },
+  {
+   "id": "fagy-02",
+   "t": "The foundation must go below the frost depth",
+   "k": "02 · frost depth",
+   "lvl": 2,
+   "ch": "Frost action",
+   "chid": "fagy"
+  },
+  {
+   "id": "fagy-03",
+   "t": "Where does the ground freeze under a building?",
+   "k": "03 · buildings",
+   "lvl": 2,
+   "ch": "Frost action",
+   "chid": "fagy"
+  },
+  {
+   "id": "fagy-04",
+   "t": "The soil beneath a cold store",
+   "k": "04 · cold store",
+   "lvl": 2,
+   "ch": "Frost action",
+   "chid": "fagy"
+  },
+  {
+   "id": "osszegzes",
+   "t": "Summary",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "osszegzes-01",
+   "t": "The effects in one table",
+   "k": "01 · comparison",
+   "lvl": 2,
+   "ch": "Summary",
+   "chid": "osszegzes"
+  },
+  {
+   "id": "osszegzes-02",
+   "t": "Which effect caused it?",
+   "k": "02 · game",
+   "lvl": 2,
+   "ch": "Summary",
+   "chid": "osszegzes"
+  },
+  {
+   "id": "teszt",
+   "t": "Test and glossary",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "teszt-01",
+   "t": "Protects or harms?",
+   "k": "01 · sorting game",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "teszt-02",
+   "t": "Forty statements",
+   "k": "02 · true/false",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "teszt-03",
+   "t": "Terms from A to Z",
+   "k": "03 · glossary",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "The ground vibrates",
+   "s": "Dynamic effects: sources, sensitive soils, natural frequency, zone of influence, machine foundations",
+   "dur": "2:37",
+   "a": "dinamikus"
+  },
+  {
+   "t": "Earthquakes",
+   "s": "Focus and epicentre, magnitude and intensity, Hungarian earthquakes, design to EC8",
+   "dur": "2:44",
+   "a": "foldrenges"
+  },
+  {
+   "t": "A cavity under the building",
+   "s": "Cellars, mines, tunnels: settlement trough, rupture surface, protection",
+   "dur": "2:32",
+   "a": "ureg"
+  },
+  {
+   "t": "Carried away by water",
+   "s": "Rapid drawdown, washout of grains, bridge piers, sump pumping in quicksand",
+   "dur": "2:28",
+   "a": "kimosas"
+  },
+  {
+   "t": "Lifted by frost",
+   "s": "Ice lens formation, external walls, basement windows, cold stores",
+   "dur": "2:42",
+   "a": "fagy"
+  },
+  {
+   "t": "Summary and quiz",
+   "s": "One town, five effects – six questions on the chapter",
+   "dur": "2:46",
+   "a": "osszegzes"
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+/* ===== Kereső és fogalomtár (a nyitóoldal arculatával; a betűk és a színek a nyitóoldal style.css-éből jönnek) ===== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(var(--hh) + var(--fbh, 0px) + 14px); -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--paper); color:var(--ink); font:400 17px/1.62 var(--fb); overflow-x:clip}
+a{color:inherit}
+button, input{font:inherit; color:inherit}
+.wrap{max-width:var(--w); margin:0 auto; padding-block:0; padding-left:max(var(--pad), env(safe-area-inset-left, 0px)); padding-right:max(var(--pad), env(safe-area-inset-right, 0px))}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:60; background:var(--night)}
+.sr{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.nw{white-space:nowrap; hyphens:none}
+sub, sup{font-size:.72em; line-height:0}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px}
+mark{background:rgba(242,165,49,.38); color:inherit; border-radius:3px; padding:0 1px; margin:0 -1px}
+
+/* sorkizárás (formázás) */
+main p, .klead, footer p{ text-align:justify; text-justify:inter-word; hyphens:manual; -webkit-hyphens:manual; text-wrap:pretty }
+h1,h2,h3,h4,.btn,.chip,label,button,.kick,.mono{hyphens:none; -webkit-hyphens:none}
+
+/* ===== fejléc ===== */
+.top{position:sticky; top:env(safe-area-inset-top, 0px); z-index:50; height:var(--hh); background:rgba(12,16,21,.9); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--nline); color:var(--nink)}
+.top .wrap{height:100%; display:flex; align-items:center; gap:14px}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--nink); min-width:0}
+.brand svg{width:34px; height:34px; flex:none}
+.brand span{display:flex; flex-direction:column; min-width:0}
+.brand small{font:500 10.5px/1.2 var(--fm); color:var(--nmuted); letter-spacing:.08em; text-transform:uppercase}
+.brand b{font:800 16px/1.15 var(--fd); letter-spacing:.01em; white-space:nowrap; margin-top:3px}
+.hlink{margin-left:auto; font:600 14px/1 var(--fb); color:var(--nmuted); text-decoration:none; padding:9px 13px; border-radius:999px; white-space:nowrap; transition:.2s}
+.hlink:hover{color:var(--nink); background:rgba(255,255,255,.07)}
+.tbtn{width:40px; height:40px; border-radius:999px; border:1px solid var(--nline); background:rgba(255,255,255,.04); display:grid; place-items:center; cursor:pointer; color:var(--nink); flex:none}
+.tbtn:hover{background:rgba(255,255,255,.1)}
+.tbtn svg{width:19px; height:19px}
+.lang{display:inline-flex; align-items:stretch; height:36px; padding:3px; gap:2px; border-radius:999px; border:1px solid var(--nline); background:rgba(255,255,255,.04); text-decoration:none; flex:none; font:800 11.5px/1 var(--fd); letter-spacing:.05em}
+.lang b, .lang span{display:grid; place-items:center; padding:0 9px; border-radius:999px; font:inherit}
+.lang b{background:var(--accent); color:#1a1206}
+.lang span{color:var(--nmuted); transition:.2s}
+.lang:hover span, .lang:focus-visible span{color:var(--nink); background:rgba(255,255,255,.1)}
+
+/* ===== hős: keresőmező ===== */
+.khero{position:relative; background:radial-gradient(900px 420px at 82% -10%, rgba(232,149,42,.2), transparent 62%), radial-gradient(700px 380px at 6% 110%, rgba(46,115,201,.16), transparent 60%), var(--night); color:var(--nink); overflow:hidden}
+.khero::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size:44px 44px; mask-image:linear-gradient(180deg, #000, transparent 85%); -webkit-mask-image:linear-gradient(180deg, #000, transparent 85%)}
+.khero .wrap{position:relative; z-index:1; padding-block:clamp(30px, 5vw, 58px) clamp(26px, 4vw, 44px)}
+.kick{font:500 12px/1.4 var(--fm); letter-spacing:.09em; text-transform:uppercase; color:var(--accent-2)}
+.khero h1{font:800 clamp(30px, 5.6vw, 62px)/1.04 var(--fd); letter-spacing:-.01em; margin:12px 0 0; text-wrap:balance; background:linear-gradient(100deg, #fff 20%, #f6cf8e 62%, #f2a531); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 .06em .12em 0; margin-right:-.06em}
+.klead{margin:14px 0 0; color:#cdd3da; font-size:clamp(15.5px, 1.5vw, 17.5px)}
+.sbox{position:relative; margin:24px 0 0; display:flex; align-items:center}
+.sbox > svg{position:absolute; left:20px; width:24px; height:24px; color:var(--accent-2); pointer-events:none}
+.sbox input{width:100%; height:66px; border-radius:20px; border:2px solid rgba(242,179,84,.55); background:rgba(255,255,255,.07); color:#fff; font:600 clamp(17px, 2.1vw, 21px)/1.2 var(--fb); padding:0 62px 0 58px; outline:none; box-shadow:0 18px 50px -22px rgba(232,149,42,.75); transition:border-color .2s, background .2s; -webkit-appearance:none; appearance:none}
+.sbox input::placeholder{color:#9fa7b0; font-weight:400}
+.sbox input:focus{border-color:var(--accent-2); background:rgba(255,255,255,.11)}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox button{position:absolute; right:13px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.12); color:#fff; cursor:pointer; display:none; place-items:center; font-size:16px; line-height:1}
+.sbox.has button{display:grid}
+.sbox button:hover{background:rgba(255,255,255,.22)}
+.sugg{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0 0}
+.sugg > span{font:500 12px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--nmuted); margin-right:2px}
+.sugg button{border:1px solid var(--nline); background:rgba(255,255,255,.05); color:var(--nink); border-radius:999px; padding:8px 13px; font:600 14px/1 var(--fb); cursor:pointer; transition:.2s; white-space:nowrap}
+.sugg button:hover{background:var(--accent); border-color:var(--accent); color:#1b1206}
+.kstats{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px 22px; margin:26px 0 0; padding-top:20px; border-top:1px solid var(--nline)}
+.stat b{display:block; font:800 clamp(24px, 3.2vw, 36px)/1 var(--fd); color:#fff}
+.stat span{display:block; margin-top:7px; font:500 11.5px/1.35 var(--fm); letter-spacing:.05em; text-transform:uppercase; color:var(--nmuted)}
+
+/* keresés közben a hős összehúzódik: a keresőmező és a találatok kerülnek előre */
+.searching .klead, .searching .sugg, .searching .kstats, .searching .khero .kick{display:none}
+.searching .khero .wrap{padding-block:12px 14px}
+.searching .khero h1{display:none}
+.searching .sbox{margin-top:0}
+
+/* ===== szűrősáv ===== */
+.fbar{position:sticky; top:calc(var(--hh) + env(safe-area-inset-top, 0px)); z-index:40; background:color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.fbar .wrap{padding-block:10px}
+.tabs{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin:0 calc(-1 * var(--pad)); padding:0 var(--pad)}
+.tabs::-webkit-scrollbar, .chips::-webkit-scrollbar{display:none}
+.tab{flex:none; display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line2); background:var(--card); color:var(--ink2); border-radius:999px; padding:9px 15px; font:700 14.5px/1 var(--fb); cursor:pointer; white-space:nowrap; transition:.15s}
+.tab i{font:700 11.5px/1 var(--fm); font-style:normal; background:var(--paper2); color:var(--muted); border-radius:999px; padding:4px 7px 3px}
+.tab:hover{border-color:var(--ink2)}
+.tab[aria-selected="true"]{background:var(--night); color:#fff; border-color:var(--night)}
+.tab[aria-selected="true"] i{background:var(--accent); color:#1b1206}
+:root[data-theme="dark"] .tab[aria-selected="true"]{background:var(--accent); color:#1b1206; border-color:var(--accent)}
+:root[data-theme="dark"] .tab[aria-selected="true"] i{background:#1b1206; color:var(--accent-2)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tab[aria-selected="true"]{background:var(--accent); color:#1b1206; border-color:var(--accent)} :root:not([data-theme="light"]) .tab[aria-selected="true"] i{background:#1b1206; color:var(--accent-2)} }
+.tab[hidden]{display:none}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px}
+.chip{flex:none; display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:transparent; color:var(--ink2); border-radius:999px; padding:5px 12px 5px 5px; font:600 13px/1 var(--fb); cursor:pointer; white-space:nowrap; transition:.15s}
+.chip.all{padding:5px 13px; min-height:32px}
+.chip i{font:700 11px/1 var(--fm); font-style:normal; min-width:22px; height:22px; padding:0 5px; border-radius:999px; display:grid; place-items:center; background:var(--c); color:#fff}
+.chip:hover{border-color:var(--c, var(--ink2))}
+.chip[aria-pressed="true"]{background:var(--c, var(--night)); border-color:var(--c, var(--night)); color:#fff}
+.chip[aria-pressed="true"] i{background:rgba(0,0,0,.28)}
+.chip.all[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.chip[disabled]{opacity:.38; cursor:default}
+
+/* ===== találatok ===== */
+.kbody > .wrap{padding-block:18px 76px}
+.kinfo{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 18px; margin:0 0 14px}
+.kinfo b{font:700 13px/1.3 var(--fm); letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.kinfo span{font-size:14.5px; color:var(--muted)}
+.abc{display:flex; flex-wrap:wrap; gap:5px; margin:0 0 18px; justify-content:center}
+.abc[hidden]{display:none}
+.abc button{width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:800 13px/1 var(--fd); cursor:pointer; transition:.15s}
+.abc button:hover{background:var(--accent); border-color:var(--accent); color:#1b1206}
+.rh{display:flex; align-items:center; gap:12px; margin:34px 0 14px; font:800 clamp(17px, 2vw, 21px)/1.2 var(--fd)}
+.rh:first-child{margin-top:4px}
+.rh i{font:700 12px/1 var(--fm); font-style:normal; background:var(--accent); color:#1b1206; border-radius:999px; padding:5px 9px 4px}
+.rh::after{content:""; flex:1; height:1px; background:var(--line2)}
+.morebtn{display:flex; margin:16px auto 0; border:1px solid var(--line2); background:var(--card); color:var(--ink); border-radius:999px; padding:11px 20px; font:700 14.5px/1 var(--fb); cursor:pointer; transition:.15s}
+.morebtn:hover{background:var(--night); color:#fff; border-color:var(--night)}
+
+/* fogalomkártyák: a cím és a szöveg középen, a több soros szöveg sorkizárt, az utolsó sor középen */
+.gg{display:flex; flex-wrap:wrap; gap:16px; justify-content:center}
+.gc{flex:0 0 calc((100% - 32px) / 3); min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--c); border-radius:var(--r); padding:15px 18px 15px; box-shadow:var(--shadow); scroll-margin-top:calc(var(--hh) + var(--fbh, 0px) + 14px)}
+.gc-st{display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin:0 0 9px}
+.stc{display:inline-flex; align-items:center; gap:6px; border:1px solid transparent; background:color-mix(in srgb, var(--c) 13%, transparent); color:var(--ink2); border-radius:999px; padding:3px 10px 3px 3px; font:600 12px/1 var(--fb); white-space:nowrap}
+.stc i{font:700 10.5px/1 var(--fm); font-style:normal; min-width:20px; height:20px; padding:0 4px; border-radius:999px; display:grid; place-items:center; background:var(--c); color:#fff}
+button.stc{cursor:pointer; background:transparent; border-color:var(--line2); color:var(--muted)}
+button.stc i{background:var(--muted)}
+button.stc:hover{border-color:var(--c)}
+button.stc.on{background:color-mix(in srgb, var(--c) 13%, transparent); border-color:var(--c); color:var(--ink2)}
+button.stc.on i{background:var(--c)}
+.gc h3{margin:0; font:800 17.5px/1.25 var(--fb); text-wrap:balance; text-align:center}
+.gc h3::first-letter{text-transform:uppercase}
+.gc-d{margin:8px 0 12px; width:100%; font-size:15px; line-height:1.56; color:var(--ink2); text-align:justify; text-align-last:center; text-justify:inter-word; hyphens:manual; -webkit-hyphens:manual; flex:1}
+.gc-d.few{text-align:center!important}
+.gc-go{margin-top:auto; display:inline-flex; align-items:center; gap:7px; text-decoration:none; font:700 13.5px/1 var(--fb); color:var(--accent-ink); border:1px solid color-mix(in srgb, var(--accent) 50%, transparent); border-radius:999px; padding:9px 14px; transition:.15s; white-space:nowrap}
+.gc-go:hover{background:var(--accent); border-color:var(--accent); color:#1b1206}
+.gc-go svg, .srow svg, .toc-h a svg{width:14px; height:14px; flex:none}
+
+/* fejezet-találatok (listasorok) */
+.sl{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px 16px}
+.srow{display:flex; align-items:center; gap:13px; text-decoration:none; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--c); border-radius:13px; padding:11px 15px 11px 12px; transition:.15s; min-width:0}
+.srow:hover{border-color:var(--c); transform:translateY(-1px); box-shadow:var(--shadow)}
+.srow > i{flex:none; font:700 12px/1 var(--fm); font-style:normal; min-width:30px; height:30px; padding:0 6px; border-radius:999px; display:grid; place-items:center; background:var(--c); color:#fff}
+.srow-t{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
+.srow-t b{font:700 15.5px/1.3 var(--fb)}
+.srow-t small{font:400 12.5px/1.35 var(--fb); color:var(--muted)}
+.srow > svg{color:var(--muted)}
+.srow .dur{flex:none; font:700 11.5px/1 var(--fm); color:var(--muted)}
+.srow .pl{flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--c); color:#fff}
+.srow .pl svg{width:12px; height:12px; margin-left:2px}
+
+/* tartalomjegyzék tananyagonként */
+.toc-app{background:var(--card); border:1px solid var(--line); border-radius:var(--r); margin:0 0 16px; overflow:hidden; box-shadow:var(--shadow)}
+.toc-h{display:flex; align-items:center; gap:12px; padding:12px 16px; background:color-mix(in srgb, var(--c) 12%, transparent); border-bottom:1px solid var(--line)}
+.toc-h > i{flex:none; font:700 12.5px/1 var(--fm); font-style:normal; min-width:32px; height:32px; padding:0 6px; border-radius:999px; display:grid; place-items:center; background:var(--c); color:#fff}
+.toc-h h3{flex:1; min-width:0; margin:0; font:800 clamp(15px, 1.7vw, 18px)/1.25 var(--fd)}
+.toc-h a{flex:none; display:inline-flex; align-items:center; gap:7px; text-decoration:none; font:700 13px/1 var(--fb); color:var(--ink); border:1px solid var(--line2); background:var(--card); border-radius:999px; padding:8px 13px; white-space:nowrap}
+.toc-h a:hover{background:var(--c); border-color:var(--c); color:#fff}
+.toc{list-style:none; margin:0; padding:14px 18px 16px; columns:3; column-gap:30px}
+.toc li{break-inside:avoid; margin:0; padding:0; text-align:left}
+.toc li.l1{margin-top:11px; font-weight:800; font-size:15.5px; line-height:1.3}
+.toc li.l1:first-child{margin-top:0}
+.toc li.l2{font-size:14px; line-height:1.35; padding-left:13px; border-left:2px solid color-mix(in srgb, var(--c) 45%, transparent); margin-left:2px}
+.toc a{display:block; padding:4px 0; text-decoration:none; color:inherit}
+.toc li.l2 a{color:var(--ink2)}
+.toc a:hover{color:var(--accent-ink); text-decoration:underline; text-underline-offset:3px}
+
+/* videókártyák (a hiányos sor is középen) */
+.vg{display:flex; flex-wrap:wrap; gap:14px 16px; justify-content:center}
+.vr{flex:0 0 calc((100% - 32px) / 3); min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; text-decoration:none; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--c); border-radius:var(--r); padding:15px 16px 14px; box-shadow:var(--shadow); transition:.15s}
+.vr:hover{transform:translateY(-2px); border-color:var(--c)}
+.vr .pl{width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--c); color:#fff; margin-bottom:9px}
+.vr .pl svg{width:15px; height:15px; margin-left:3px}
+.vr b{font:800 16px/1.28 var(--fb); text-wrap:balance}
+.vr-s{margin:6px 0 10px; width:100%; font-size:13.8px; line-height:1.5; color:var(--ink2); text-align:justify; text-align-last:center; hyphens:manual; -webkit-hyphens:manual; flex:1}
+.vr-s.few{text-align:center!important}
+.vr .stc{margin-top:auto}
+
+/* nincs találat */
+.none{max-width:none; text-align:center; background:var(--card); border:1px dashed var(--line2); border-radius:var(--r); padding:34px 20px}
+.none b{display:block; font:800 20px/1.2 var(--fd)}
+.none p{margin:10px 0 0; text-align:center!important; color:var(--ink2)}
+.near{margin:0 0 14px; font-weight:700; color:var(--accent-ink)}
+.knote{margin:30px 0 0; font-size:13.5px; color:var(--muted); text-align:center!important}
+
+@media (max-width: 1100px){
+  .gc, .vr{flex-basis:calc((100% - 16px) / 2)}
+  .toc{columns:2}
+}
+@media (max-width: 880px){
+  :root{--pad:22px}
+  .hlink{display:none}
+  .lang{margin-left:auto}
+  .sl{grid-template-columns:minmax(0, 1fr)}
+}
+@media (max-width: 640px){
+  :root{--pad:16px; --hh:58px}
+  body{font-size:16px}
+  .top .wrap{gap:8px}
+  .brand svg{width:30px; height:30px}
+  .brand b{font-size:13.5px}
+  .brand small{font-size:9.5px}
+  .lang{width:40px; height:40px; padding:0; justify-content:center}
+  .lang b{display:none}
+  .lang span{padding:0; width:100%; color:var(--nink); font-size:12px}
+  .sbox input{height:58px; border-radius:17px; padding:0 54px 0 50px}
+  .sbox > svg{left:16px; width:22px; height:22px}
+  .sbox button{right:9px}
+  .kstats{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px 20px}
+  .gc, .vr{flex-basis:100%}
+  .toc{columns:1; padding:12px 14px 14px}
+  .toc-h{flex-wrap:wrap; padding:11px 13px}
+  .toc-h h3{flex:1 1 calc(100% - 46px)}
+  .toc-h a{margin-left:44px}
+  .abc button{width:31px; height:31px; font-size:12px; border-radius:9px}
+  .fbar .wrap{padding-block:8px}
+  .chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 calc(-1 * var(--pad)) 14px; padding:0 var(--pad)}
+  .tab{padding:8px 12px; font-size:13.5px}
+  .kbody > .wrap{padding-block:14px 60px}
+}
+@media (max-width: 380px){ .brand small{display:none} .brand b{margin-top:0} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .srow, .vr, .gc-go, .tab, .chip{transition:none} }

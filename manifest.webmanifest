@@ -1,0 +1,22 @@
+{
+  "name": "BME Alapozás",
+  "short_name": "Alapozás",
+  "description": "Az Alapozás tárgy interaktív tananyagai: kilenc állomás, kereső és fogalomtár – net nélkül is.",
+  "lang": "hu",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c1015",
+  "theme_color": "#0c1015",
+  "icons": [
+    { "src": "/img/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Kereső és fogalomtár", "short_name": "Kereső", "url": "/kereso", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Alapozás AR labor", "short_name": "AR labor", "url": "/ar-labor", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tippelj, aztán számolj", "short_name": "Tippelj", "url": "/tippelj", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

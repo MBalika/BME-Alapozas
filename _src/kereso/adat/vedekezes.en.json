@@ -1,0 +1,546 @@
+{
+ "lang": "en-GB",
+ "title": "Protection against harmful settlement",
+ "gloss": [
+  {
+   "t": "Additional stress – p<sub>0</sub>",
+   "d": "The difference between the contact pressure and the geostatic stress at the foundation level: p<sub>0</sub> = σ<sub>base</sub> − σ<sub>g</sub>. This causes the compression – which is why excavation reduces it.",
+   "tp": "Basics",
+   "a": "talpnyomas"
+  },
+  {
+   "t": "Ballast",
+   "d": "A temporary load on the rigid substructure. At El Moro it was placed up to the weight of the building (concrete blocks instead of gravel), then each day as much was removed as had been built in.",
+   "tp": "Design measures",
+   "a": "eloterheles"
+  },
+  {
+   "t": "Bottom-feed deep vibrator",
+   "d": "A bottom-feed vibrator: it displaces the soil sideways and discharges the gravel at its tip; penetration is also helped by hydraulic pressure and compressed air.",
+   "tp": "Mechanical compaction",
+   "a": "t-mech"
+  },
+  {
+   "t": "Cases A and B",
+   "d": "Case A: soft clay on top, sand below – widening is effective. Case B: sand on top, soft clay below – under the wider footing the clay receives more stress, and the settlement may even increase.",
+   "tp": "Changing the foundation",
+   "a": "talpnyomas"
+  },
+  {
+   "t": "Cement injection",
+   "d": "Cement slurry or cement–sand mortar through perforated pipes (every 50–100 cm, 7–10 atm), from the bottom upwards. Only soil coarser than 0.8–1 mm can be grouted with cement.",
+   "tp": "Grouting, stabilisation",
+   "a": "tablazat"
+  },
+  {
+   "t": "Check at the bottom of the replacement layer",
+   "d": "Safety against bearing failure must be verified both in the replacement layer and in the soil below its bottom: σ<sub>2</sub> = P/(B + 2·v·tan ϑ) + γ<sub>1</sub>·v.",
+   "tp": "Changing the foundation",
+   "a": "talajcsere"
+  },
+  {
+   "t": "Compaction grouting",
+   "d": "Stiff mortar bulbs are formed in stages at higher pressure; they displace and compact the surrounding soil. It can also be used in silt and clay.",
+   "tp": "Grouting, stabilisation",
+   "a": "injmod"
+  },
+  {
+   "t": "Compensated foundation",
+   "d": "As much soil is excavated as the weight that the structure puts back. If the excavated soil is heavier, with a sufficiently stiff RC raft the structure hardly moves at all.",
+   "tp": "Changing the foundation",
+   "a": "alapsik"
+  },
+  {
+   "t": "Consolidation",
+   "d": "The time-dependent compression of a saturated clay as the pore water drains out. In the simulator: U(t) = 1 − e<sup>−t/5</sup>, with t in months.",
+   "tp": "Design measures",
+   "a": "plsim"
+  },
+  {
+   "t": "Construction sequence",
+   "d": "The parts of the structure that are sensitive to settlement are built as late as possible. On saturated clay the build-up of pore water pressure calls for a slower rate of construction.",
+   "tp": "Design measures",
+   "a": "sorrend"
+  },
+  {
+   "t": "Cost index",
+   "d": "In the 3D simulator, the concrete and earthworks compared with the initial design (= 100): it shows what the smaller settlement costs.",
+   "tp": "Changing the foundation",
+   "a": "szim3d"
+  },
+  {
+   "t": "Deep compaction (vibroflotation)",
+   "d": "A deep vibrator of 25–40 cm diameter penetrates with water jetting, then compacts the soil while being withdrawn and backfilled with gravel. For loose granular soil and fill (fines content below about 10–12 %).",
+   "tp": "Mechanical compaction",
+   "a": "t-mech"
+  },
+  {
+   "t": "Deep foundation",
+   "d": "Piles, diaphragm walls: if a shallow foundation would give unacceptable settlements, this is in many cases the simplest, fastest and cheapest solution.",
+   "tp": "Design measures",
+   "a": "melyalap"
+  },
+  {
+   "t": "Deep mixing",
+   "d": "Mixing the soil in place with a binder. Its types: column mixing, panel (partial) mixing and mass stabilisation.",
+   "tp": "Grouting, stabilisation",
+   "a": "t-inj"
+  },
+  {
+   "t": "Deep vibrator",
+   "d": "A vibrating tube suspended from a crane that penetrates under its own weight to the bottom of the zone to be improved; in vibroflotation it is helped by water jetting.",
+   "tp": "Mechanical compaction",
+   "a": "t-mech"
+  },
+  {
+   "t": "Deeper foundation level",
+   "d": "Considered when a less compressible, better bearing layer lies within a few metres. The embedment and the safety against bearing failure increase, and the footing width can be reduced.",
+   "tp": "Changing the foundation",
+   "a": "alapsik"
+  },
+  {
+   "t": "Differential settlement",
+   "d": "The difference between the settlements of two points of the foundation – it distorts the structure and cracks the walls. How much can be tolerated is covered in the Settlement of shallow foundations module.",
+   "tp": "Basics",
+   "a": "attekintes"
+  },
+  {
+   "t": "Drilling",
+   "d": "The first step of grouting: cased percussion drilling, bailer or chisel boring, rotary drilling, driving or vibrating in drill pipes.",
+   "tp": "Grouting, stabilisation",
+   "a": "t-inj"
+  },
+  {
+   "t": "Dynamic compaction",
+   "d": "Dropping a 6–30 t weight from 10–30 m; effective to a depth of at most 6–8 m, in loose granular deposits and fills, over large areas. Strong vibration – not next to buildings.",
+   "tp": "Mechanical compaction",
+   "a": "t-mech"
+  },
+  {
+   "t": "El Moro (Lotería Nacional)",
+   "d": "José A. Cuevas’s building in Mexico City from the 1930s: compensated foundation and ballast. After excavation the bottom of the pit heaved by up to 127 cm.",
+   "tp": "Design measures",
+   "a": "eloterheles"
+  },
+  {
+   "t": "Embedment",
+   "d": "The thickness of soil beside the footing above the foundation level. It is larger with a deeper foundation level, which increases the safety against bearing failure.",
+   "tp": "Changing the foundation",
+   "a": "alapsik"
+  },
+  {
+   "t": "Flexible service connection",
+   "d": "For a structure with large settlements: an oval wall opening, a flexible pipe and a protective sleeve – so the pipe can follow the movement.",
+   "tp": "Design measures",
+   "a": "szerkezet"
+  },
+  {
+   "t": "Fracture/compensation grouting",
+   "d": "The soil is fractured with a fast-setting grout under high pressure, and the grout sheets that form lift it. Most often used in tunnelling, for settlement compensation and lifting back.",
+   "tp": "Grouting, stabilisation",
+   "a": "injmod"
+  },
+  {
+   "t": "Geotextile, geogrid",
+   "d": "A separating and reinforcing synthetic layer: it may be needed under the replacement layer in soil replacement, and in the load transfer layer of mass stabilisation.",
+   "tp": "Changing the foundation",
+   "a": "talajcsere"
+  },
+  {
+   "t": "Gravel pile (vibro stone column)",
+   "d": "Similar to stone pillars, but granular columns of smaller diameter (Ø ≈ 0.6–1.0 m); a quiet, low-vibration method that also acts as a vertical drain.",
+   "tp": "Mechanical compaction",
+   "a": "t-mech"
+  },
+  {
+   "t": "Ground improvement",
+   "d": "Artificial improvement of the properties of soils below a foundation that are hazardous with regard to settlement – by introducing foreign material and/or by compacting the soil.",
+   "tp": "Basics",
+   "a": "tomorites"
+  },
+  {
+   "t": "Grouting",
+   "d": "Placing a binder into the pores, cracks and voids of soil or rock through drilled or driven pipes. As the void volume decreases, strength and deformation behaviour improve.",
+   "tp": "Grouting, stabilisation",
+   "a": "t-inj"
+  },
+  {
+   "t": "Infill masonry",
+   "d": "A stiff, brittle wall built into a frame: it cannot follow the distortion of the frame opening, so it cracks. A hinged design is really advantageous where there is no such wall.",
+   "tp": "Design measures",
+   "a": "szerkezet"
+  },
+  {
+   "t": "Influence depth",
+   "d": "The depth down to which the compression caused by the additional stress is taken into account: in Hungarian practice where Δσ<sub>z</sub> = σ<sub>g</sub>/5. Under a wider footing it is deeper.",
+   "tp": "Basics",
+   "a": "talpnyomas"
+  },
+  {
+   "t": "Kany’s stress calculation",
+   "d": "The additional vertical stress below a strip footing with the factors under the characteristic point: Δσ<sub>z</sub> = p<sub>0</sub> · k(z/B). The figures on this page use it.",
+   "tp": "Basics",
+   "a": "talpnyomas"
+  },
+  {
+   "t": "Load spread angle – ϑ",
+   "d": "In the replacement layer the load spreads at the angle ϑ and is distributed over a width of B + 2·v·tan ϑ at its bottom – so the excavation is v·tan ϑ wider than the footing on each side.",
+   "tp": "Changing the foundation",
+   "a": "tcssim"
+  },
+  {
+   "t": "Load-distributing layer",
+   "d": "The stabilised area does not reach its final bearing capacity immediately: if needed, a load transfer layer of geotextile, geogrid and granular material is placed on it.",
+   "tp": "Grouting, stabilisation",
+   "a": "t-inj"
+  },
+  {
+   "t": "Lower contact pressure",
+   "d": "A larger foundation area means lower contact pressure. Yet the settlement does not decrease proportionally: the footing is heavier, and the stress reaches deeper below it – the influence depth increases.",
+   "tp": "Changing the foundation",
+   "a": "talpnyomas"
+  },
+  {
+   "t": "Mass stabilisation",
+   "d": "Mixing the soil in place with a binder (lime, cement, gypsum, slag) using a mixing head mounted on an excavator. In peat and soft clay, usually not deeper than 5 m; it always starts from stable ground.",
+   "tp": "Grouting, stabilisation",
+   "a": "t-inj"
+  },
+  {
+   "t": "Ménard–Mayne estimate",
+   "d": "The depth of improvement of dynamic compaction: d ≈ n·√(W·H) (W in tonnes, H in metres), n ≈ 0.5 for most soils. An estimate – the actual depth is confirmed by trial compaction.",
+   "tp": "Mechanical compaction",
+   "a": "t-mech"
+  },
+  {
+   "t": "Mixing head",
+   "d": "The 1.5 m wide, Ø 0.95 m rotating head of mass stabilisation at the bottom of the mixing shaft: it covers ≈ 1.2 m² per step and mixes 0.5–0.8 m³ of soil per minute.",
+   "tp": "Grouting, stabilisation",
+   "a": "t-inj"
+  },
+  {
+   "t": "Oedometer modulus – E<sub>oed</sub>",
+   "d": "The compression modulus of soil without lateral strain; summation by layers: s = Σ Δσ<sub>z</sub> · Δh / E<sub>oed</sub>.",
+   "tp": "Basics",
+   "a": "szim3d"
+  },
+  {
+   "t": "Pad footings with ground beams",
+   "d": "A strip footing deeper than 2–2.5 m is no longer economical: pad footings (or caisson foundations) are used instead, tied together at the top by ground beams.",
+   "tp": "Changing the foundation",
+   "a": "alapsik"
+  },
+  {
+   "t": "Permeation grouting",
+   "d": "It fills the voids at low pressure with a low-viscosity grout; the structure and the void volume of the soil do not change. In granular soil and coarse silt.",
+   "tp": "Grouting, stabilisation",
+   "a": "injmod"
+  },
+  {
+   "t": "Preloading",
+   "d": "A load placed in advance forces at least part of the compression of the subsoil; afterwards the layer behaves as a preloaded one, and the compression under the final load is much smaller.",
+   "tp": "Design measures",
+   "a": "eloterheles"
+  },
+  {
+   "t": "Rest period",
+   "d": "The pause between the phases of dynamic compaction. Its duration is one of the design parameters, along with the weight, the drop height, the grid and the number of drops.",
+   "tp": "Mechanical compaction",
+   "a": "t-mech"
+  },
+  {
+   "t": "Rock fissure grouting",
+   "d": "Filling the crack network of fissured rock in the manner of permeation grouting, with a cement-based grout: for rock slopes, tunnels, rock under foundations and sealing.",
+   "tp": "Grouting, stabilisation",
+   "a": "injmod"
+  },
+  {
+   "t": "Settlement joint",
+   "d": "A structural separation between long parts of a building that are loaded differently, so that they can settle independently; it is needed anyway because of thermal expansion.",
+   "tp": "Design measures",
+   "a": "tablazat"
+  },
+  {
+   "t": "Soil replacement",
+   "d": "Replacing the highly compressible soil below the foundation level with sandy gravel, crushed stone or crushed concrete, compacted in layers of at most 30 cm, above the groundwater; usually 50–80 cm thick.",
+   "tp": "Changing the foundation",
+   "a": "talajcsere"
+  },
+  {
+   "t": "Staged loading",
+   "d": "For silos and liquid storage tanks the rate of loading can be controlled; for bridge abutments the settlement depends on the construction time of the backfill.",
+   "tp": "Design measures",
+   "a": "sorrend"
+  },
+  {
+   "t": "Statically determinate structure",
+   "d": "With hinged connections, columns, beams and slabs can rotate, so no additional internal forces develop under differential settlement. This is the aim on ground prone to settlement.",
+   "tp": "Design measures",
+   "a": "szerkezet"
+  },
+  {
+   "t": "Stiff or flexible structure",
+   "d": "The structure is either so stiff that it carries the stresses from differential settlement without damage, or so flexible that it follows the deformations without damage.",
+   "tp": "Design measures",
+   "a": "szerkezet"
+  },
+  {
+   "t": "Stone pillar",
+   "d": "During pounding, granular material is fed under the weight and worked into the very soft subsoil by the tamping rig: it compacts the soil, and load-bearing pillars of Ø 2.0–3.5 m are formed.",
+   "tp": "Mechanical compaction",
+   "a": "t-mech"
+  },
+  {
+   "t": "Stress bulb",
+   "d": "The onion-shaped surface below the footing joining points of equal additional stress. It can be switched on in the 3D simulator; under a wider footing it reaches deeper.",
+   "tp": "Basics",
+   "a": "szim3d"
+  },
+  {
+   "t": "Two-component resin",
+   "d": "An expanding grout that forms a hard geocomposite with the soil. It works in sandy and silty soil, not in clay; it is used for retrofit strengthening.",
+   "tp": "Grouting, stabilisation",
+   "a": "tablazat"
+  },
+  {
+   "t": "Twofold effect of a basement",
+   "d": "The foundation level may reach a deeper bearing layer, and the weight of the excavated soil relieves the subsoil.",
+   "tp": "Changing the foundation",
+   "a": "alapsik"
+  },
+  {
+   "t": "Vertical drain",
+   "d": "A drainage element built into the soil that shortens the drainage path of the pore water – so consolidation is faster and the waiting time of preloading shorter. A gravel pile acts in the same way.",
+   "tp": "Design measures",
+   "a": "eloterheles"
+  },
+  {
+   "t": "Void-filling grouting",
+   "d": "Filling an existing void – a cellar, mine gallery or shaft – by gravity or at low pressure, with improved cement mortar, supplemented by expanding polyurethane foam.",
+   "tp": "Grouting, stabilisation",
+   "a": "injmod"
+  },
+  {
+   "t": "Waiting time – t<sub>p</sub>",
+   "d": "The time for which the preload stays on the site. Afterwards the load is removed, and only then is the building placed.",
+   "tp": "Design measures",
+   "a": "plsim"
+  }
+ ],
+ "secs": [
+  {
+   "id": "attekintes",
+   "t": "Four method groups – from the ground to the structure",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "alapozas",
+   "t": "Changing the foundation",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "talpnyomas",
+   "t": "Using a lower contact pressure",
+   "k": "1/A",
+   "lvl": 2,
+   "ch": "Changing the foundation",
+   "chid": "alapozas"
+  },
+  {
+   "id": "alapsik",
+   "t": "Deeper foundation level – and the basement",
+   "k": "1/B",
+   "lvl": 2,
+   "ch": "Changing the foundation",
+   "chid": "alapozas"
+  },
+  {
+   "id": "szim3d",
+   "t": "Try it: 3D settlement simulator",
+   "k": "1/A–B",
+   "lvl": 2,
+   "ch": "Changing the foundation",
+   "chid": "alapozas"
+  },
+  {
+   "id": "talajcsere",
+   "t": "Soil replacement: out with the bad soil – in with the good",
+   "k": "1/C",
+   "lvl": 2,
+   "ch": "Changing the foundation",
+   "chid": "alapozas"
+  },
+  {
+   "id": "tcssim",
+   "t": "Try it: load spread in the replacement layer",
+   "k": "1/C",
+   "lvl": 2,
+   "ch": "Changing the foundation",
+   "chid": "alapozas"
+  },
+  {
+   "id": "tomorites",
+   "t": "Mechanical compaction",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "szilarditas",
+   "t": "Grouting, stabilisation",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "injmod",
+   "t": "Five grouting methods – what does the grout do to the soil?",
+   "k": "3/A–E",
+   "lvl": 2,
+   "ch": "Grouting, stabilisation",
+   "chid": "szilarditas"
+  },
+  {
+   "id": "injsim",
+   "t": "Try it: the five methods as an animation",
+   "k": "3/A–E",
+   "lvl": 2,
+   "ch": "Grouting, stabilisation",
+   "chid": "szilarditas"
+  },
+  {
+   "id": "tervezoi",
+   "t": "Design measures",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "eloterheles",
+   "t": "Preloading: let it settle first – without the building",
+   "k": "4/A",
+   "lvl": 2,
+   "ch": "Design measures",
+   "chid": "tervezoi"
+  },
+  {
+   "id": "plsim",
+   "t": "Try it: preloading and unloading",
+   "k": "4/A",
+   "lvl": 2,
+   "ch": "Design measures",
+   "chid": "tervezoi"
+  },
+  {
+   "id": "szerkezet",
+   "t": "Structural measures: if we cannot shape the ground, we shape the structure",
+   "k": "4/B",
+   "lvl": 2,
+   "ch": "Design measures",
+   "chid": "tervezoi"
+  },
+  {
+   "id": "sorrend",
+   "t": "The right construction sequence",
+   "k": "4/C",
+   "lvl": 2,
+   "ch": "Design measures",
+   "chid": "tervezoi"
+  },
+  {
+   "id": "melyalap",
+   "t": "Designing deep foundations",
+   "k": "4/D",
+   "lvl": 2,
+   "ch": "Design measures",
+   "chid": "tervezoi"
+  },
+  {
+   "id": "osszegzes",
+   "t": "Which method, when?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "valaszto",
+   "t": "Method selector – which ones are possible?",
+   "k": "★",
+   "lvl": 2,
+   "ch": "Which method, when?",
+   "chid": "osszegzes"
+  },
+  {
+   "id": "tablazat",
+   "t": "Summary table",
+   "k": "≡",
+   "lvl": 2,
+   "ch": "Which method, when?",
+   "chid": "osszegzes"
+  },
+  {
+   "id": "videok",
+   "t": "Animations and technology demonstration videos",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "teszt",
+   "t": "Test and glossary",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rendezo",
+   "t": "Good decision or mistake?",
+   "k": "01",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "igazhamis",
+   "t": "Forty true or false statements",
+   "k": "02",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "Terms from A to Z",
+   "k": "03",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Changing the foundation",
+   "s": "lower contact pressure, deeper foundation level, soil replacement",
+   "dur": "2:16",
+   "a": "alapozas"
+  },
+  {
+   "t": "Preloading – Mexico City",
+   "s": "ballast up to the building weight, waiting, phased removal",
+   "dur": "2:14",
+   "a": "tervezoi"
+  }
+ ]
+}

@@ -18,3 +18,18 @@ a tárgy útja kilenc állomásban (görgetésre felépülő, ráközelítő met
 ## Videók zenéje
 
 A videók zenéje (2026-11) valódi hangszerek felvett mintáiból készült – zongora, vonósok, akusztikus és elektromos gitár, basszusgitár, fúvósok, akusztikus dob –, ütemre igazítva a képhez; a gép- és effekthangok a korábbi hangkönyvtárból vannak. Hangminták: Salamander Grand Piano (Alexander Holm, CC BY 3.0); tonejs-instruments (nbrosowsky; VSCO2, Karoryfer, Iowa, Freesound – CC BY 3.0); Tone.js dobminták.
+
+## Kereső és fogalomtár (`kereso/`, 2026-12-26, HU + EN)
+
+A tíz állomás-app fogalomtára, fejezetei, alfejezetei és animációs videói egy helyről kereshetők: `/kereso` és `/kereso/en`. A találat a tananyag megfelelő horgonyára ugrik; keresés nélkül a teljes fogalomtár (betűrendben), a tartalomjegyzék és a videók lapozhatók, tananyag szerint szűrve. Az állapot az URL-ben van (`?q=…&t=all|f|s|v&a=<app>`). Belépési pontok: a nyitóoldal hősének keresőmezője, a fejléc „Kereső” pontja, a lenyíló menü, a „Kereső, fogalomtár – net nélkül is” blokk és a közös lábléc.
+
+- Adat: `node _src/kereso/scrape.mjs <a repók közös szülőmappája> [app,…]` – fej nélküli böngészővel megnyitja az appok kész `index.html` / `en.html` oldalát, és kiírja az `_src/kereso/adat/<app>.<hu|en>.json` fájlokat (fogalomtár-kártyák, azonosítós szakaszok és címsorok, `.vcard` videókártyák). Ha egy app fogalomtára, fejezetcíme vagy horgonya változik, ezt kell újrafuttatni.
+- Oldal: `python3 _src/kereso/build.py` → `kereso/index.html`, `kereso/en.html`, `kereso/adat-hu.js`, `kereso/adat-en.js`. Minden szöveg két nyelven a `build.py` `T` és `TX` táblájában; a betűk és a színek a nyitóoldal `style.css`-éből jönnek; a formázó őr (`fmt/`) a többi aloldaléval azonos.
+- Az appok listája, rövid neve, színe és címe a `build.py` `APPS` táblájában áll; a nem megnyitható horgonyok kiváltása az `ANCHOR_FIX` táblában.
+
+## Net nélküli használat és telepítés (2026-12-26)
+
+- `sw.js` (forrás: `_src/pwa/sw.js`): közös service worker, ugyanez a fájl áll minden állomás-app gyökerében is. **Hálózat az első**: online mindig a friss változat jön, a tároló (`alapozas-v1`) csak net nélkül szolgál ki – egy élesítés ezért azonnal látszik.
+- `offline.json`: az előre elmenthető fájlok listája (tananyag, magyar / angol videók). Készíti és a `sw.js`-t is bemásolja: `python3 _src/pwa/offline.py <repó mappája> […]`. Új vagy megszűnt fájl (kép, videó, aloldal) után érdemes újrafuttatni; a tartalmi változást a böngésző magától követi (ETag).
+- `alapozas-lablec.js`: a közös lábléc jegyzi be a service workert (minden appban, a saját címén), kirajzolja a „Net nélkül is” sávot (mentés, állapot), és a nyitóoldal címén a telepítést is kezeli. Kikapcsolni egy helyen lehet: ebben a fájlban a `register('/sw.js')` hívásnál.
+- `manifest.webmanifest`, `img/app/`: a telepíthető webalkalmazás jegyzéke és ikonjai (csak a nyitóoldal címén).

@@ -12,6 +12,8 @@
 <meta property="og:description" content="Bevezetés és tananyagtérkép: kilenc állomás a talajtól az épületig.">
 <meta property="og:image" content="img/poster-bevezeto.jpg?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1015'/%3E%3Crect x='14' y='14' width='36' height='18' rx='2' fill='%23f2a531'/%3E%3Crect x='8' y='36' width='48' height='7' fill='%23cfae74'/%3E%3Crect x='8' y='45' width='48' height='5' fill='%238a7f6e'/%3E%3Crect x='8' y='52' width='48' height='4' fill='%235d5046'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
 <link rel="alternate" hreflang="hu" href="https://bme-alapozas.vercel.app/">
 <link rel="alternate" hreflang="en" href="https://bme-alapozas.vercel.app/en">
 <link rel="alternate" hreflang="x-default" href="https://bme-alapozas.vercel.app/">
@@ -39,6 +41,7 @@
       <a href="#top">Bevezetés</a>
       <a href="#utvonal">A tárgy felépítése</a>
       <a href="#temakorok">Tananyagok</a>
+      <a class="nav-k" href="kereso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Kereső</a>
       <a class="nav-ar" href="https://bme-alapozas.vercel.app/ar-labor/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>AR labor</a>
     </nav>
     <a class="ar-tb" href="https://bme-alapozas.vercel.app/ar-labor/" target="_blank" rel="noopener" aria-label="Alapozás AR labor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>AR</a>
@@ -71,6 +74,7 @@
       <p class="hero-lead">Ez az oldal bemutatja, miről is szól a tárgy. Innen indul az út a talaj megismerésétől (felderítésétől) a síkalapokon és a mélyalapokon át a munkagödrökig – kilenc, egymásra épülő állomáson. Minden állomáshoz önálló, interaktív tananyag tartozik: 3D szimulátorokkal, animációs videókkal, kalkulátorokkal és kvízekkel.</p>
       <p class="hero-lead">A tárgy elsősorban a síkalapozásokra fókuszál, a mélyalapozásokról és a munkagödör-határolásokról részletesebben majd a „Földalatti műtárgyak, mélyalapozás” c.&nbsp;tárgyban hallhattok – aki olyan specializációt választ.</p>
     </div>
+    <form class="hsearch" action="kereso" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" name="q" placeholder="Keresés az egész tárgyban: fogalom, fejezet, videó" aria-label="Keresés az összes tananyagban" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit">Keresés</button></form>
     <div class="h-cs">
       <div class="ctas">
         <button class="btn pri" data-video><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>A tárgy 3 percben</button>
@@ -351,6 +355,19 @@
         <a href="https://bme-alapozas.vercel.app/ar-labor/#godor" target="_blank" rel="noopener"><img src="ar-labor/img/munkagodor.jpg" alt="" width="560" height="350" loading="lazy"><span><i>9</i>Munkagödör</span></a>
       </div>
     </div>
+    <div class="kbx" id="kereso-blokk" role="region" aria-labelledby="kbH">
+      <div class="kbx-t">
+        <div class="kick"><span class="new">Új</span>Készülj bárhol</div>
+        <h2 id="kbH">Kereső, fogalomtár – net nélkül is</h2>
+        <p class="lead">Egyetlen keresőből elérhető mind a tíz tananyag: az összes fogalom, a teljes tartalomjegyzék és az animációs videók – a találatról a tananyag megfelelő helyére ugrasz. Az oldal telefonra és gépre is telepíthető, és amit egyszer megnyitottál vagy előre elmentettél, az kapcsolat nélkül is megnyílik.</p>
+        <div class="kbx-b">
+          <a class="btn pri" href="kereso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Kereső és fogalomtár</a>
+          <button class="btn ghost" type="button" data-alf-install hidden>Telepítés alkalmazásként</button>
+        </div>
+        <p class="kbx-ios" data-alf-ios hidden></p>
+      </div>
+      <div class="kbx-o alf-off" data-alf-off data-info="Amit egyszer megnyitottál, az ezen az eszközön kapcsolat nélkül is megnyílik. A nyitóoldal, a kereső és az extrák itt előre is elmenthetők; az állomások tananyagai a saját oldaluk láblécében, ugyanilyen gombbal." hidden></div>
+    </div>
   </div>
 </section>
 
@@ -416,5 +433,6 @@
 <script>
 /*JS*/
 </script>
+<script src="alapozas-lablec.js" defer></script>
 </body>
 </html>

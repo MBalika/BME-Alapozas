@@ -1,0 +1,957 @@
+{
+ "lang": "en-GB",
+ "title": "Settlement of shallow foundations — a practical guide",
+ "gloss": [
+  {
+   "t": "Absolute settlement",
+   "d": "The vertical movement of the building as a whole; it governs for utility connections and adjoining buildings, and 50 mm is generally acceptable.",
+   "tp": "Settlement tolerance",
+   "a": "tu-1"
+  },
+  {
+   "t": "Additional settlement",
+   "d": "The additional settlement of an existing building when a new one is built next to it; it is always suffered by the house built earlier, which tilts towards its neighbour.",
+   "tp": "Superposition",
+   "a": "fh-film"
+  },
+  {
+   "t": "Additional stress (σ<sub>z,0</sub>, p<sub>0</sub>)",
+   "d": "The stress causing settlement at foundation level: σ<sub>z,0</sub> = σ<sub>base</sub> − σ<sub>g</sub>; for an excavation the weight of the removed soil is also deducted.",
+   "tp": "Stress distribution",
+   "a": "me-kiind"
+  },
+  {
+   "t": "Alert levels",
+   "d": "The alert level and the action level fixed in advance in the monitoring plan for settlement, differential settlement and rate of settlement.",
+   "tp": "Monitoring",
+   "a": "sm-riaszt"
+  },
+  {
+   "t": "Baseline reading",
+   "d": "The first measurement after the foundation is completed, before loading; if it is made later, the settlement up to then is missed.",
+   "tp": "Monitoring",
+   "a": "sm-terv"
+  },
+  {
+   "t": "Benchmark",
+   "d": "The stable reference of the measurement, outside the settlement trough; at least two are installed so that they check each other.",
+   "tp": "Monitoring",
+   "a": "sm-2"
+  },
+  {
+   "t": "Boussinesq solution",
+   "d": "The stress field of a homogeneous elastic half-space: the reference of the simulators, the “exact” picture against which the approximate methods are measured.",
+   "tp": "Superposition",
+   "a": "fh-hagyma"
+  },
+  {
+   "t": "Calculable settlement",
+   "d": "Settlement from compaction under static load and from the lateral spreading of the soil (lateral strain); it can be determined by calculation, and its acceptability can be assessed.",
+   "tp": "Basics",
+   "a": "al-mit"
+  },
+  {
+   "t": "Characteristic point",
+   "d": "The point (Grasshoff) below which the settlement of a flexible foundation is exactly equal to that of a rigid one; for a rectangle it lies 0.37 · B and 0.37 · L from the centre lines.",
+   "tp": "Stress distribution",
+   "a": "me-kp"
+  },
+  {
+   "t": "Coefficient of consolidation (c<sub>v</sub>)",
+   "d": "The soil parameter describing the rate of consolidation: the larger it is, the faster the settlement takes place (t = T<sub>v</sub> · h² / c<sub>v</sub>).",
+   "tp": "Basics",
+   "a": "al-ido"
+  },
+  {
+   "t": "Collapse",
+   "d": "The sudden strain of loess whose structure collapses on wetting; the additional settlement s<sub>r</sub> = Δε<sub>r</sub> · h is added to the static settlement.",
+   "tp": "Strain, influence depth",
+   "a": "me-ro"
+  },
+  {
+   "t": "Compression curve",
+   "d": "The strain (ε) as a function of the vertical stress; Δε is read from the initial stress of the layer up to the increased stress.",
+   "tp": "Strain, influence depth",
+   "a": "me-kompr"
+  },
+  {
+   "t": "Compression index (C<sub>c</sub>)",
+   "d": "The factor of the semi-logarithmic approximation: Δε<sub>z</sub> = C<sub>c</sub> / (1 + e<sub>0</sub>) · lg[(σ<sub>z0</sub> + Δσ<sub>z</sub>) / σ<sub>z0</sub>]; for soft, high-plasticity clay and organic soil.",
+   "tp": "Strain, influence depth",
+   "a": "me-kompr"
+  },
+  {
+   "t": "Consolidation",
+   "d": "The development of settlement over time in cohesive soil: the pore water seeps out only slowly, so settlement develops over months, years or even decades.",
+   "tp": "Basics",
+   "a": "al-ido"
+  },
+  {
+   "t": "Contact pressure (σ<sub>base</sub>)",
+   "d": "The mean stress transmitted at the base of the foundation: σ<sub>base</sub> = G<sub>z,k</sub> / (B · L); the load includes the self-weight of the foundation and of the backfill above it.",
+   "tp": "Stress distribution",
+   "a": "me-kiind"
+  },
+  {
+   "t": "Crack width",
+   "d": "The width of the crack: below 0.1 mm a hairline crack, between 5 and 15 mm moderate, above 25 mm very severe damage.",
+   "tp": "Settlement tolerance",
+   "a": "tu-8"
+  },
+  {
+   "t": "Differential settlement (Δs)",
+   "d": "The difference between the settlements of two foundation points; it causes tilting, sagging and additional internal forces – most often this is what damages the building.",
+   "tp": "Settlement tolerance",
+   "a": "tu-2"
+  },
+  {
+   "t": "Drainage path (h)",
+   "d": "The length of the seepage path of the pore water in the consolidation formula (t = T<sub>v</sub> · h² / c<sub>v</sub>); half the layer thickness for two-way drainage.",
+   "tp": "Basics",
+   "a": "al-ido"
+  },
+  {
+   "t": "Elastic half-space",
+   "d": "The model of the stress calculation: homogeneous, isotropic, elastic soil (Hooke’s law) with constant E<sub>oed</sub> and ν; this is why the effects of loads can be added.",
+   "tp": "Stress distribution",
+   "a": "me-fel"
+  },
+  {
+   "t": "Explicit method",
+   "d": "s = p · B · F / E<sub>oed</sub>: on homogeneous, linearly behaving ground it gives the settlement in one step; it is used for checking and quick estimates.",
+   "tp": "Strain, influence depth",
+   "a": "me-ex"
+  },
+  {
+   "t": "Failure load (P<sub>t</sub>)",
+   "d": "The load approaching which settlement increases rapidly; the working load stays well below it, so there the load–settlement curve is nearly linear.",
+   "tp": "Basics",
+   "a": "al-allapot"
+  },
+  {
+   "t": "Fröhlich concentration factor (n)",
+   "d": "n = 3 is the Boussinesq solution, a larger n (4–6) concentrates the stress along the axis; it is not the same as the n of the influence depth.",
+   "tp": "Superposition",
+   "a": "fh-hagyma"
+  },
+  {
+   "t": "Geostatic stress (σ<sub>g</sub>)",
+   "d": "The stress from the self-weight of the soil: σ<sub>g</sub> = Σ γ<sub>i</sub> · h<sub>i</sub>; at foundation level it is deducted from the contact pressure.",
+   "tp": "Stress distribution",
+   "a": "me-kiind"
+  },
+  {
+   "t": "Governing load",
+   "d": "The load of the settlement calculation: characteristic values, permanent loads, γ = 1.0; of the variable load only the part relevant to settlement.",
+   "tp": "Basics",
+   "a": "al-teher"
+  },
+  {
+   "t": "Governing proportion (η)",
+   "d": "The proportion of the variable load that governs settlement: small in residential and office buildings, large in libraries and warehouses; in a silo the fill acts permanently.",
+   "tp": "Basics",
+   "a": "al-teher"
+  },
+  {
+   "t": "Influence depth (m<sub>0</sub>)",
+   "d": "The depth below which the stress from the load no longer causes settlement; settlement is summed only down to this depth.",
+   "tp": "Strain, influence depth",
+   "a": "me-3"
+  },
+  {
+   "t": "Influence factor (I)",
+   "d": "The factor of the Steinbrenner formula, depending only on z/B and L/B; below the corner at the surface it is 0.25.",
+   "tp": "Stress distribution",
+   "a": "me-st"
+  },
+  {
+   "t": "Isobar",
+   "d": "The locus of points of equal Δσ<sub>z</sub>; inside the 0.1 · p isobar the stress is greater than 10 % of the contact pressure.",
+   "tp": "Superposition",
+   "a": "fh-bev"
+  },
+  {
+   "t": "Jáky method",
+   "d": "The stress decreases linearly from foundation level to the influence depth: σ<sub>z</sub> = σ<sub>z,0</sub> · (m<sub>0</sub> − z) / m<sub>0</sub>; a triangular distribution, so the settlement can even be worked out in your head.",
+   "tp": "Stress distribution",
+   "a": "me-jaky"
+  },
+  {
+   "t": "Jáky’s influence depth",
+   "d": "m<sub>0</sub> = 2 · B · (1 − B/(2L)): 2B for a strip footing, B for a square pad footing.",
+   "tp": "Strain, influence depth",
+   "a": "me-jaky"
+  },
+  {
+   "t": "Kany method",
+   "d": "The elastic stress distribution below the characteristic point of a rectangular foundation; from the table: σ<sub>z</sub> = (σ<sub>z</sub> / p<sub>0</sub>) · p<sub>0</sub>.",
+   "tp": "Stress distribution",
+   "a": "me-kany"
+  },
+  {
+   "t": "Kany table",
+   "d": "The multiplier σ<sub>z</sub> / p<sub>0</sub> as a function of z/B (row) and B/L (column): B/L = 0 for a strip footing, 1 for a square one; between the tabulated values we interpolate linearly.",
+   "tp": "Stress distribution",
+   "a": "me-kanytab"
+  },
+  {
+   "t": "Kögler method",
+   "d": "The stress spreads at the angle α (45° in Hungarian practice) and is uniform between the bounding lines; for a strip footing σ<sub>z</sub> = σ<sub>z,0</sub> · B / (B + 2 · z · tan α).",
+   "tp": "Stress distribution",
+   "a": "me-kogler"
+  },
+  {
+   "t": "Lateral stress spread (ξ)",
+   "d": "The width of the two side triangles of Jáky’s stress diagram at depth z, from vertical equilibrium: ξ = B · z / (m<sub>0</sub> − z).",
+   "tp": "Stress distribution",
+   "a": "me-jaky"
+  },
+  {
+   "t": "Levelling",
+   "d": "Measuring settlement with a staff and instrument accurate to 0.1 mm: H<sub>P</sub> = H<sub>A</sub> + a − b, where a is the backsight and b the foresight.",
+   "tp": "Monitoring",
+   "a": "sm-1"
+  },
+  {
+   "t": "n = 5 rule",
+   "d": "The Hungarian criterion (Hungarian National Annex to EC7): at the influence depth the stress from the load is one fifth of the overburden stress, σ<sub>z</sub> = σ<sub>g</sub> / 5.",
+   "tp": "Strain, influence depth",
+   "a": "me-hm"
+  },
+  {
+   "t": "Neighbour effect",
+   "d": "The bulbs of nearby foundations overlap, Δσ<sub>z</sub> increases in the soil between them, so the foundations may tilt towards each other.",
+   "tp": "Superposition",
+   "a": "fh-szuper"
+  },
+  {
+   "t": "Non-calculable settlement",
+   "d": "Collapse, shrinkage, swelling or dynamic effects arising from unexpected causes; they must be avoided by suitable structural design and measures.",
+   "tp": "Basics",
+   "a": "al-mit"
+  },
+  {
+   "t": "Observational method",
+   "d": "Under MSZ EN 1997‑1 the design may rely on monitoring, provided the limits of acceptable behaviour, the monitoring plan and the contingency plan are fixed in advance.",
+   "tp": "Monitoring",
+   "a": "sm-a"
+  },
+  {
+   "t": "Oedometer",
+   "d": "A compression test in which the ring holds the specimen: it cannot move sideways, it only compresses vertically.",
+   "tp": "Basics",
+   "a": "al-allapot"
+  },
+  {
+   "t": "Oedometer modulus (E<sub>oed</sub>)",
+   "d": "The modulus measured with lateral strain prevented: Δε<sub>z</sub> = Δσ<sub>z,mean</sub> / E<sub>oed</sub>; always greater than E, about 1.35 times E at ν = 0.3.",
+   "tp": "Strain, influence depth",
+   "a": "me-eoed"
+  },
+  {
+   "t": "Plaster pad",
+   "d": "A round or glass-slip plaster pad placed over the crack: if the movement continues it cracks, if it stays intact the movement has stopped.",
+   "tp": "Monitoring",
+   "a": "sm-gyp"
+  },
+  {
+   "t": "Pressure bulb",
+   "d": "The vivid name of the stress field below a foundation of finite size, spreading sideways and dying out with depth; the isobars trace bulb-shaped envelopes.",
+   "tp": "Superposition",
+   "a": "fh-bev"
+  },
+  {
+   "t": "Radar interferometry (InSAR)",
+   "d": "Comparison of radar satellite images: the movement of well-reflecting points can be followed to millimetre accuracy, even retrospectively.",
+   "tp": "Monitoring",
+   "a": "sm-sat"
+  },
+  {
+   "t": "Relative deflection (Δ)",
+   "d": "The largest deviation of a point from the straight line joining the two end points; the deflection ratio Δ/L is compared with the limit value.",
+   "tp": "Settlement tolerance",
+   "a": "tu-2"
+  },
+  {
+   "t": "Relative rotation (β)",
+   "d": "The rotation of adjacent points in addition to the rigid-body tilt, β = θ − ω; 1/500 is generally acceptable structurally, 1/150 may already cause failure.",
+   "tp": "Settlement tolerance",
+   "a": "tu-2"
+  },
+  {
+   "t": "Rigid and flexible foundations",
+   "d": "A flexible foundation with uniform contact pressure settles in a trough; a rigid foundation stays plane and settles uniformly, with higher contact pressure at the edges.",
+   "tp": "Stress distribution",
+   "a": "me-kp"
+  },
+  {
+   "t": "Serviceability limit state (SLS)",
+   "d": "Restricted use, aesthetic nuisance; the displacements are compared with limit values, and the load factor is γ = 1.0.",
+   "tp": "Basics",
+   "a": "al-teher"
+  },
+  {
+   "t": "Settlement factor (F)",
+   "d": "The factor of the explicit formula as a function of the relative influence depth H/B and the shape factor L/B; it is the depth integral of the ratio σ<sub>z</sub> / p below the characteristic point.",
+   "tp": "Strain, influence depth",
+   "a": "me-ex"
+  },
+  {
+   "t": "Settlement tolerance",
+   "d": "How much settlement the structure can take without damage; it depends on the structure, its dimensions, its use and the soil, and the criterion is set by the structural designer.",
+   "tp": "Settlement tolerance",
+   "a": "tu-3"
+  },
+  {
+   "t": "Slice",
+   "d": "Dividing the layers for the calculation: 20 cm slices just below the foundation, 40 cm slices deeper down to the influence depth; a new slice also starts at every layer boundary and at the groundwater level.",
+   "tp": "Stress distribution",
+   "a": "me-kanytab"
+  },
+  {
+   "t": "Steinbrenner method",
+   "d": "Closed-form formula for the vertical stress below the corner of a uniformly distributed rectangular load: σ<sub>z</sub> = I · q.",
+   "tp": "Stress distribution",
+   "a": "me-st"
+  },
+  {
+   "t": "Summation of strains",
+   "d": "The settlement is the sum of the products of slice thickness and mean strain down to the influence depth; the result is given in mm.",
+   "tp": "Strain, influence depth",
+   "a": "me-4"
+  },
+  {
+   "t": "Superposition",
+   "d": "In a linearly elastic soil the effects of several loads add up point by point, regardless of which was built first.",
+   "tp": "Superposition",
+   "a": "fh-bev"
+  }
+ ],
+ "secs": [
+  {
+   "id": "page-bevezetes",
+   "t": "Introduction",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-alapok",
+   "t": "Basics",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-menete",
+   "t": "The calculation procedure",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-szuperpozicio",
+   "t": "Stress superposition",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-turest",
+   "t": "Settlement tolerance",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-meres",
+   "t": "Measuring settlements",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-mintapeldak",
+   "t": "Worked examples",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-kalkulator",
+   "t": "Calculator",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-teszt",
+   "t": "Test and glossary",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "al-mit",
+   "t": "What does a settlement calculation check?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Basics",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "al-ido",
+   "t": "The role of consolidation time",
+   "k": "",
+   "lvl": 2,
+   "ch": "Basics",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "al-allapot",
+   "t": "Below foundations the state of stress is not one-dimensional compression",
+   "k": "",
+   "lvl": 2,
+   "ch": "Basics",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "al-ket",
+   "t": "Two routes to determining settlement",
+   "k": "",
+   "lvl": 2,
+   "ch": "Basics",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "al-teher",
+   "t": "The governing load and the partial factors",
+   "k": "",
+   "lvl": 2,
+   "ch": "Basics",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "al-kviz",
+   "t": "Quiz — basic concepts",
+   "k": "",
+   "lvl": 2,
+   "ch": "Basics",
+   "chid": "page-alapok"
+  },
+  {
+   "id": "me-1",
+   "t": "Step 1 — Stress distribution",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-kiind",
+   "t": "Starting point — contact pressure, geostatic stress, additional stress",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-kany",
+   "t": "A) Kany method — based on elasticity theory (exact calculation)",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-kanytab",
+   "t": "Using Kany’s stress calculation method in practice",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-kogler",
+   "t": "B) Kögler method — a closed region bounded by straight lines",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-jaky",
+   "t": "C) Jáky’s procedure",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-2",
+   "t": "Step 2 — Calculation of strains",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-eoed",
+   "t": "A) Calculation with the oedometer modulus",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-kompr",
+   "t": "B) Calculation with the compression curve",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-3",
+   "t": "Step 3 — Determination of the influence depth",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-4",
+   "t": "Step 4 — Summation of the deformations",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-ex",
+   "t": "Approximate route — the explicit method",
+   "k": "",
+   "lvl": 2,
+   "ch": "The calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "fh-bev",
+   "t": "How stress spreads",
+   "k": "",
+   "lvl": 2,
+   "ch": "Stress superposition",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "fh-hagyma",
+   "t": "Interactive pressure bulb",
+   "k": "",
+   "lvl": 2,
+   "ch": "Stress superposition",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "fh-szuper",
+   "t": "Superposition — the neighbour effect",
+   "k": "",
+   "lvl": 2,
+   "ch": "Stress superposition",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "fh-film",
+   "t": "Who builds when — and how does the stress build up?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Stress superposition",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "fh-kviz",
+   "t": "Quiz — 13 questions",
+   "k": "",
+   "lvl": 2,
+   "ch": "Stress superposition",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "fh-konv",
+   "t": "Calculation conventions",
+   "k": "",
+   "lvl": 2,
+   "ch": "Stress superposition",
+   "chid": "page-szuperpozicio"
+  },
+  {
+   "id": "tu-1",
+   "t": "Is the calculated settlement acceptable?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Settlement tolerance",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-2",
+   "t": "What must be checked? — characteristics of foundation movement",
+   "k": "",
+   "lvl": 2,
+   "ch": "Settlement tolerance",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-3",
+   "t": "Settlement criteria",
+   "k": "",
+   "lvl": 2,
+   "ch": "Settlement tolerance",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-5",
+   "t": "Tables of limit values",
+   "k": "",
+   "lvl": 2,
+   "ch": "Settlement tolerance",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-6",
+   "t": "Six basic cases of differential settlement",
+   "k": "",
+   "lvl": 2,
+   "ch": "Settlement tolerance",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-7",
+   "t": "A common cause of tilting: stress superposition",
+   "k": "",
+   "lvl": 2,
+   "ch": "Settlement tolerance",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-8",
+   "t": "Cracks: how to read settlement from them?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Settlement tolerance",
+   "chid": "page-turest"
+  },
+  {
+   "id": "tu-kviz",
+   "t": "Quiz — settlement tolerance and differential settlement",
+   "k": "",
+   "lvl": 2,
+   "ch": "Settlement tolerance",
+   "chid": "page-turest"
+  },
+  {
+   "id": "sm-ket",
+   "t": "Two situations: planned monitoring or retrospective investigation",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-a",
+   "t": "Why do we measure?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-riaszt",
+   "t": "Trigger levels: when must we intervene?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-terv",
+   "t": "Contents of the monitoring plan",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-1",
+   "t": "How do we measure? Levelling",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-2",
+   "t": "Monitoring points",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-modern",
+   "t": "Modern monitoring methods",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-cons",
+   "t": "Evaluation: is further settlement expected?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-iso",
+   "t": "Evaluation: lines of equal settlement",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-b",
+   "t": "Steps of the investigation",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-ref",
+   "t": "Differential settlement from once-horizontal lines",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-gyp",
+   "t": "Crack monitoring",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-sat",
+   "t": "Looking back: satellite radar data",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "sm-kviz",
+   "t": "Quiz — measuring settlements",
+   "k": "",
+   "lvl": 2,
+   "ch": "Measuring settlements",
+   "chid": "page-meres"
+  },
+  {
+   "id": "s-mp1",
+   "t": "Worked example 1 — Stress calculation by the Kögler method",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp2",
+   "t": "Worked example 2 — Settlement by the Jáky method with the oedometer modulus",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp3",
+   "t": "Worked example 3 — What does a doubled load change?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp4",
+   "t": "Worked example 4 — What does a narrower footing (B = 1.2 m) change?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp5",
+   "t": "Worked example 5 — Settlement by the Jáky method with the compression curve",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp6",
+   "t": "Worked example 6 — Strip footing on a different soil profile, with the compression curve",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp7",
+   "t": "Worked example 7 — Settlement by Kany’s layer-by-layer method",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp8",
+   "t": "Worked example 8 — Kögler both ways: depth from stress",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp9",
+   "t": "Worked example 9 — Kany table for a rectangular footing (two-way interpolation)",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp10",
+   "t": "Worked example 10 — Effect of a neighbouring footing: stress superposition",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp11",
+   "t": "Worked example 11 — Total, neutral and effective stress with groundwater",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp12",
+   "t": "Worked example 12 — Jáky or Kögler? Two influence depths, two settlements",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp13",
+   "t": "Worked example 13 — Allowable load from a settlement limit",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp14",
+   "t": "Worked example 14 — Settlement caused by lowering the water table",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp15",
+   "t": "Worked example 15 — A trap: layer boundary below the influence depth",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp16",
+   "t": "Worked example 16 — Settlement of an extensive fill",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp17",
+   "t": "Worked example 17 — Differential settlement and tilt between two columns",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp18",
+   "t": "Worked example 18 — Stress by Jáky’s method at an off-axis point",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp19",
+   "t": "Worked example 19 — Stress by Kany’s method below a rectangular pad footing",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "kk-konvenciok",
+   "t": "Calculation conventions",
+   "k": "",
+   "lvl": 2,
+   "ch": "Calculator",
+   "chid": "page-kalkulator"
+  },
+  {
+   "id": "tt-rendezo",
+   "t": "1. Does the settlement increase or decrease?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "page-teszt"
+  },
+  {
+   "id": "tt-igazhamis",
+   "t": "2. True or false?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "page-teszt"
+  },
+  {
+   "id": "tt-fogalomtar",
+   "t": "3. Glossary",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "page-teszt"
+  }
+ ],
+ "vids": []
+}

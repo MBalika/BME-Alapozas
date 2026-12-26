@@ -1,0 +1,870 @@
+{
+ "lang": "en-GB",
+ "title": "Deep foundations",
+ "gloss": [
+  {
+   "t": "Deep foundation",
+   "d": "A load-transferring element between the structure and the deeper bearing stratum that transfers load at its base and along its shaft. Types: pile, diaphragm wall, well and box foundations.",
+   "tp": "Basics",
+   "a": "alapok"
+  },
+  {
+   "t": "Tip resistance (base resistance)",
+   "d": "The load transferred at the base of the pile by compression, like a shallow foundation.",
+   "tp": "Basics",
+   "a": "rendszer"
+  },
+  {
+   "t": "Shaft (skin) resistance",
+   "d": "The load transferred along the side surface of the pile by shear. In a tension pile only this works.",
+   "tp": "Basics",
+   "a": "rendszer"
+  },
+  {
+   "t": "End-bearing pile",
+   "d": "At least 2/3 of the resistance comes from the tip resistance: the pile “stands” in a much better layer.",
+   "tp": "Basics",
+   "a": "rendszer"
+  },
+  {
+   "t": "Friction pile",
+   "d": "At least 2/3 of the resistance comes from the shaft resistance; there is no layer of better bearing capacity near the tip.",
+   "tp": "Basics",
+   "a": "rendszer"
+  },
+  {
+   "t": "Mixed (combined) pile",
+   "d": "The tip and the shaft resistance each contribute between 33 and 66 % of the resistance.",
+   "tp": "Basics",
+   "a": "rendszer"
+  },
+  {
+   "t": "Tension pile",
+   "d": "It transfers load only along its shaft, in the opposite direction – for example when anchoring against uplift or with a large eccentricity.",
+   "tp": "Basics",
+   "a": "rendszer"
+  },
+  {
+   "t": "Pile grillage, pile cap",
+   "d": "The reinforced concrete block, slab and/or grillage tying the pile heads together, which distributes the load of the superstructure onto the piles.",
+   "tp": "Basics",
+   "a": "alapok"
+  },
+  {
+   "t": "Replacement pile",
+   "d": "The soil is removed (bored out) and the hole is filled with concrete. Always cast in place; the surrounding soil may loosen slightly.",
+   "tp": "Basics",
+   "a": "rendszer"
+  },
+  {
+   "t": "Displacement pile",
+   "d": "A precast element is driven, vibrated, jacked or screwed into the ground, or the soil is pushed aside in place – the surroundings are compacted.",
+   "tp": "Basics",
+   "a": "rendszer"
+  },
+  {
+   "t": "Large-diameter pile",
+   "d": "A pile with a diameter greater than 80 cm; made exclusively with replacement technology.",
+   "tp": "Basics",
+   "a": "rendszer"
+  },
+  {
+   "t": "Pile driving",
+   "d": "Installing a precast pile into the ground with a hammer (mechanical, pneumatic, steam or diesel hammer). Noisy, causes vibration; of only limited use in rock and hard clay.",
+   "tp": "Displacement",
+   "a": "elore"
+  },
+  {
+   "t": "Vibrating",
+   "d": "By tuning the frequency to the natural frequency of the soil, the soil resistance temporarily drops to a minimum – mainly in granular soil.",
+   "tp": "Displacement",
+   "a": "elore"
+  },
+  {
+   "t": "Pile trimming",
+   "d": "After driving, the pile head is broken back to the design level.",
+   "tp": "Displacement",
+   "a": "elore"
+  },
+  {
+   "t": "Ground screw",
+   "d": "Steel element screwed into the ground without soil excavation: a ground screw with a tapered threaded tip, or a helical pile. Typically at most 2–4 m; for smaller loads, recoverable.",
+   "tp": "Displacement",
+   "a": "elore"
+  },
+  {
+   "t": "Franki pile",
+   "d": "A cased, cast-in-place driven concrete pile: the dry concrete plug placed in the tube is rammed with a drop hammer, and a “bulb” forms at the base.",
+   "tp": "Displacement",
+   "a": "helyszini"
+  },
+  {
+   "t": "Screw pile",
+   "d": "Displacement drilling head (FDP or Screwsol type) at the end of a hollow drill string, which pushes aside and compacts the soil while drilling; 300–700 mm, up to 18 (20) m.",
+   "tp": "Displacement",
+   "a": "helyszini"
+  },
+  {
+   "t": "CFA pile",
+   "d": "A pile drilled with a continuous auger: the concrete is placed in the bore through the drill stem under excess pressure; 40–120 cm, at most 22–24 m.",
+   "tp": "Bored",
+   "a": "furt"
+  },
+  {
+   "t": "Soil plug",
+   "d": "The soil remaining on the CFA auger, which supports the wall of the bore during drilling.",
+   "tp": "Bored",
+   "a": "furt"
+  },
+  {
+   "t": "Necking",
+   "d": "A local narrowing of the pile shaft, for example if the CFA drill stem is withdrawn faster than the concreting rate.",
+   "tp": "Bored",
+   "a": "furt"
+  },
+  {
+   "t": "Casing (temporary casing)",
+   "d": "A steel tube installed in parallel with soil removal, which prevents soil and water from breaking in until concreting.",
+   "tp": "Bored",
+   "a": "furt"
+  },
+  {
+   "t": "Bentonite slurry (drilling mud)",
+   "d": "Water with bentonite (montmorillonite) dispersed in it; it displaces the groundwater and supports the wall of the bore or trench. ρ = 1.03–1.12 g/cm³.",
+   "tp": "Bored",
+   "a": "resfal"
+  },
+  {
+   "t": "Tremie pipe",
+   "d": "A concreting pipe whose end stays in the fresh concrete throughout: it concretes from the bottom up and displaces the slurry or water.",
+   "tp": "Bored",
+   "a": "furt"
+  },
+  {
+   "t": "Drilling bucket",
+   "d": "A cylindrical drilling tool for removing soil, mainly in granular soil.",
+   "tp": "Bored",
+   "a": "furt"
+  },
+  {
+   "t": "Excavated block foundation",
+   "d": "A foundation excavated without support in cohesive soil above the groundwater, at most 5–6 m deep; also called a well foundation in Hungarian practice.",
+   "tp": "Bored",
+   "a": "furt"
+  },
+  {
+   "t": "Micropile",
+   "d": "A pile with a diameter of at most 300 mm when bored, at most 150 mm when driven; for underpinning, in places with difficult access. No base resistance is assumed.",
+   "tp": "Other",
+   "a": "egyeb"
+  },
+  {
+   "t": "Rigid core-bar micropile",
+   "d": "Hollow, extendable, permanent steel core bar with a sacrificial drill bit, through which thin cement grout is injected while drilling (e.g. Ischebeck Titan).",
+   "tp": "Other",
+   "a": "egyeb"
+  },
+  {
+   "t": "Jet-grouting",
+   "d": "A 350–400 bar fluid jet through a drill string breaks up and fragments the soil and mixes it with binder: a “soilcrete” column or panel is formed.",
+   "tp": "Other",
+   "a": "egyeb"
+  },
+  {
+   "t": "Deep mixing",
+   "d": "The soil of low bearing capacity is mixed in place with binder (lime, cement, gypsum, slag): soilcrete column, wall or mass stabilisation.",
+   "tp": "Other",
+   "a": "egyeb"
+  },
+  {
+   "t": "Diaphragm wall",
+   "d": "A wall in the ground built by reinforcing and concreting a vertical-sided trench supported by bentonite slurry; 40–120 cm thick.",
+   "tp": "Diaphragm wall",
+   "a": "resfal"
+  },
+  {
+   "t": "Panel (primary, secondary)",
+   "d": "The wall section excavated and concreted at once (typically 2.8–6.5 (8) m). First the primary panels are made, then the secondary panels between them.",
+   "tp": "Diaphragm wall",
+   "a": "resfal"
+  },
+  {
+   "t": "Bite",
+   "d": "One excavation cycle of the grab; its length is typically 2.8 m, the open width of the grab.",
+   "tp": "Diaphragm wall",
+   "a": "resfal"
+  },
+  {
+   "t": "Guide wall",
+   "d": "A reinforced concrete beam built on both sides of the trench: it protects the edge, guides the tool and the slurry, and is the reference base for setting out.",
+   "tp": "Diaphragm wall",
+   "a": "resfal"
+  },
+  {
+   "t": "Stop end",
+   "d": "The element marking the boundary between panels; it makes room for the swelling waterstop and protects the finished panel during the next excavation.",
+   "tp": "Diaphragm wall",
+   "a": "resfal"
+  },
+  {
+   "t": "Silo effect",
+   "d": "In a trench of finite length arching develops towards the two ends, so the earth pressure tends to a limit with depth (Schneebeli formula).",
+   "tp": "Diaphragm wall",
+   "a": "resfal"
+  },
+  {
+   "t": "Hydrofraise",
+   "d": "A reverse-circulation trenching machine with cutter wheels: it gives an accurate trench to great depth even in rock and very hard clay.",
+   "tp": "Diaphragm wall",
+   "a": "resfal"
+  },
+  {
+   "t": "Well foundation",
+   "d": "A large-diameter (0.8–3.0 m), 4–8 m long shell wall, open at the top and bottom, sunk by its own weight while the soil inside is removed.",
+   "tp": "Well, box",
+   "a": "kut"
+  },
+  {
+   "t": "Cutting edge",
+   "d": "The reinforced lower edge of the sunk shell wall that cuts into the soil.",
+   "tp": "Well, box",
+   "a": "kut"
+  },
+  {
+   "t": "Box foundation",
+   "d": "A sunk box matching the full plan of the structure (e.g. a bridge pier); it is built and sunk in stages.",
+   "tp": "Well, box",
+   "a": "kut"
+  },
+  {
+   "t": "Caisson",
+   "d": "A box closed at the top (“bell”), from which the water was expelled by an excess air pressure of at most 3.2–3.5 bar.",
+   "tp": "Well, box",
+   "a": "kut"
+  },
+  {
+   "t": "Airlock",
+   "d": "A pressure-equalising chamber of the caisson: there is a separate airlock for people (with slow pressure change) and for materials.",
+   "tp": "Well, box",
+   "a": "kut"
+  },
+  {
+   "t": "Subsidence crater",
+   "d": "A surface depression forming around the sunk box if the surrounding soil loosens.",
+   "tp": "Well, box",
+   "a": "kut"
+  }
+ ],
+ "secs": [
+  {
+   "id": "alapok",
+   "t": "What is a deep foundation?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "alap-mi",
+   "t": "What is a deep foundation? – base and shaft",
+   "k": "",
+   "lvl": 2,
+   "ch": "What is a deep foundation?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-fajtak",
+   "t": "Types of deep foundation",
+   "k": "",
+   "lvl": 2,
+   "ch": "What is a deep foundation?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tt-colop",
+   "t": "Pile foundation",
+   "k": "",
+   "lvl": 2,
+   "ch": "What is a deep foundation?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tt-resfal",
+   "t": "Diaphragm wall",
+   "k": "",
+   "lvl": 2,
+   "ch": "What is a deep foundation?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tt-kut",
+   "t": "Well foundation",
+   "k": "",
+   "lvl": 2,
+   "ch": "What is a deep foundation?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tt-szekreny",
+   "t": "Box foundation · caisson",
+   "k": "",
+   "lvl": 2,
+   "ch": "What is a deep foundation?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tt-atmeneti",
+   "t": "Transitional solutions",
+   "k": "",
+   "lvl": 2,
+   "ch": "What is a deep foundation?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-mikor",
+   "t": "When is a deep foundation needed?",
+   "k": "",
+   "lvl": 2,
+   "ch": "What is a deep foundation?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-tornyok",
+   "t": "Giants and their foundations",
+   "k": "",
+   "lvl": 2,
+   "ch": "What is a deep foundation?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-kimosas",
+   "t": "When water scours the foundation",
+   "k": "",
+   "lvl": 2,
+   "ch": "What is a deep foundation?",
+   "chid": "alapok"
+  },
+  {
+   "id": "alap-reszek",
+   "t": "Parts of a pile foundation",
+   "k": "",
+   "lvl": 2,
+   "ch": "What is a deep foundation?",
+   "chid": "alapok"
+  },
+  {
+   "id": "rendszer",
+   "t": "Classification of piles",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rsz-teheratadas",
+   "t": "By load transfer",
+   "k": "",
+   "lvl": 2,
+   "ch": "Classification of piles",
+   "chid": "rendszer"
+  },
+  {
+   "id": "rsz-igenybevetel",
+   "t": "By action",
+   "k": "",
+   "lvl": 2,
+   "ch": "Classification of piles",
+   "chid": "rendszer"
+  },
+  {
+   "id": "rsz-anyag",
+   "t": "By material",
+   "k": "",
+   "lvl": 2,
+   "ch": "Classification of piles",
+   "chid": "rendszer"
+  },
+  {
+   "id": "rsz-keszites",
+   "t": "By method of construction",
+   "k": "",
+   "lvl": 2,
+   "ch": "Classification of piles",
+   "chid": "rendszer"
+  },
+  {
+   "id": "rsz-atmero",
+   "t": "By size",
+   "k": "",
+   "lvl": 2,
+   "ch": "Classification of piles",
+   "chid": "rendszer"
+  },
+  {
+   "id": "rsz-fa",
+   "t": "The pile family tree",
+   "k": "",
+   "lvl": 2,
+   "ch": "Classification of piles",
+   "chid": "rendszer"
+  },
+  {
+   "id": "elore",
+   "t": "Precast piles",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "elore-anyag",
+   "t": "Timber, steel, reinforced concrete",
+   "k": "",
+   "lvl": 2,
+   "ch": "Precast piles",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-modok",
+   "t": "Installation methods",
+   "k": "",
+   "lvl": 2,
+   "ch": "Precast piles",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-veres",
+   "t": "Pile driving – blow by blow",
+   "k": "",
+   "lvl": 2,
+   "ch": "Precast piles",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-vibro",
+   "t": "Vibration – “fluidising” the soil",
+   "k": "",
+   "lvl": 2,
+   "ch": "Precast piles",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-rezges",
+   "t": "Vibration next door",
+   "k": "",
+   "lvl": 2,
+   "ch": "Precast piles",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-csavar",
+   "t": "Ground screw and helical pile",
+   "k": "",
+   "lvl": 2,
+   "ch": "Precast piles",
+   "chid": "elore"
+  },
+  {
+   "id": "elore-kviz",
+   "t": "Test yourself",
+   "k": "",
+   "lvl": 2,
+   "ch": "Precast piles",
+   "chid": "elore"
+  },
+  {
+   "id": "helyszini",
+   "t": "Franki and screw piles",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "hsz-franki",
+   "t": "Franki pile – rammed base, “bulb”",
+   "k": "",
+   "lvl": 2,
+   "ch": "Franki and screw piles",
+   "chid": "helyszini"
+  },
+  {
+   "id": "hsz-csavart",
+   "t": "Screw piles",
+   "k": "",
+   "lvl": 2,
+   "ch": "Franki and screw piles",
+   "chid": "helyszini"
+  },
+  {
+   "id": "hsz-osszevet",
+   "t": "Side by side",
+   "k": "",
+   "lvl": 2,
+   "ch": "Franki and screw piles",
+   "chid": "helyszini"
+  },
+  {
+   "id": "hsz-kviz",
+   "t": "Test yourself",
+   "k": "",
+   "lvl": 2,
+   "ch": "Franki and screw piles",
+   "chid": "helyszini"
+  },
+  {
+   "id": "furt",
+   "t": "Bored piles",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "furt-lepesek",
+   "t": "The three steps",
+   "k": "",
+   "lvl": 2,
+   "ch": "Bored piles",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-kiemeles",
+   "t": "Soil removal",
+   "k": "",
+   "lvl": 2,
+   "ch": "Bored piles",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-allek",
+   "t": "Bore stability",
+   "k": "",
+   "lvl": 2,
+   "ch": "Bored piles",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-beton",
+   "t": "Concreting and reinforcement",
+   "k": "",
+   "lvl": 2,
+   "ch": "Bored piles",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-cfa",
+   "t": "CFA pile – with a continuous auger",
+   "k": "",
+   "lvl": 2,
+   "ch": "Bored piles",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-kopeny",
+   "t": "Cased pile",
+   "k": "",
+   "lvl": 2,
+   "ch": "Bored piles",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-zagy",
+   "t": "Bentonite-supported (slurry-supported) pile",
+   "k": "",
+   "lvl": 2,
+   "ch": "Bored piles",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-nelkul",
+   "t": "Unsupported bore",
+   "k": "",
+   "lvl": 2,
+   "ch": "Bored piles",
+   "chid": "furt"
+  },
+  {
+   "id": "furt-valaszto",
+   "t": "Which one to choose?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Bored piles",
+   "chid": "furt"
+  },
+  {
+   "id": "egyeb",
+   "t": "Micropiles, jet grouting, deep mixing, gravel piles",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "egy-mikro",
+   "t": "Micropiles",
+   "k": "",
+   "lvl": 2,
+   "ch": "Micropiles, jet grouting, deep mixing, gravel piles",
+   "chid": "egyeb"
+  },
+  {
+   "id": "egy-jet",
+   "t": "Jet grouting",
+   "k": "",
+   "lvl": 2,
+   "ch": "Micropiles, jet grouting, deep mixing, gravel piles",
+   "chid": "egyeb"
+  },
+  {
+   "id": "egy-dsm",
+   "t": "Deep mixing",
+   "k": "",
+   "lvl": 2,
+   "ch": "Micropiles, jet grouting, deep mixing, gravel piles",
+   "chid": "egyeb"
+  },
+  {
+   "id": "egy-ko",
+   "t": "Gravel pile, vibro stone column",
+   "k": "",
+   "lvl": 2,
+   "ch": "Micropiles, jet grouting, deep mixing, gravel piles",
+   "chid": "egyeb"
+  },
+  {
+   "id": "resfal",
+   "t": "Diaphragm walls",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rf-fal",
+   "t": "A wall in the ground",
+   "k": "",
+   "lvl": 2,
+   "ch": "Diaphragm walls",
+   "chid": "resfal"
+  },
+  {
+   "id": "rf-lepesek",
+   "t": "Construction step by step",
+   "k": "",
+   "lvl": 2,
+   "ch": "Diaphragm walls",
+   "chid": "resfal"
+  },
+  {
+   "id": "rf-zagy",
+   "t": "Bentonite slurry",
+   "k": "",
+   "lvl": 2,
+   "ch": "Diaphragm walls",
+   "chid": "resfal"
+  },
+  {
+   "id": "rf-allek",
+   "t": "Trench stability – why doesn’t it collapse?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Diaphragm walls",
+   "chid": "resfal"
+  },
+  {
+   "id": "rf-beton",
+   "t": "Concreting, inspection",
+   "k": "",
+   "lvl": 2,
+   "ch": "Diaphragm walls",
+   "chid": "resfal"
+  },
+  {
+   "id": "rf-mikor",
+   "t": "When yes, when no?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Diaphragm walls",
+   "chid": "resfal"
+  },
+  {
+   "id": "kut",
+   "t": "Well, box and caisson foundations",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "kut-elv",
+   "t": "The principle of sinking",
+   "k": "",
+   "lvl": 2,
+   "ch": "Well, box and caisson foundations",
+   "chid": "kut"
+  },
+  {
+   "id": "kut-kut",
+   "t": "Well foundations",
+   "k": "",
+   "lvl": 2,
+   "ch": "Well, box and caisson foundations",
+   "chid": "kut"
+  },
+  {
+   "id": "kut-szekreny",
+   "t": "Box foundations",
+   "k": "",
+   "lvl": 2,
+   "ch": "Well, box and caisson foundations",
+   "chid": "kut"
+  },
+  {
+   "id": "kut-keszon",
+   "t": "Caisson – working underwater, under air pressure",
+   "k": "",
+   "lvl": 2,
+   "ch": "Well, box and caisson foundations",
+   "chid": "kut"
+  },
+  {
+   "id": "kut-ferde",
+   "t": "If it tilts…",
+   "k": "",
+   "lvl": 2,
+   "ch": "Well, box and caisson foundations",
+   "chid": "kut"
+  },
+  {
+   "id": "kut-osszevet",
+   "t": "Comparison",
+   "k": "",
+   "lvl": 2,
+   "ch": "Well, box and caisson foundations",
+   "chid": "kut"
+  },
+  {
+   "id": "szimulator",
+   "t": "3D pile builder",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "dontes",
+   "t": "Which one to choose?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "dontes-matrix",
+   "t": "Technologies side by side",
+   "k": "",
+   "lvl": 2,
+   "ch": "Which one to choose?",
+   "chid": "dontes"
+  },
+  {
+   "id": "dontes-fa",
+   "t": "Decision tree",
+   "k": "",
+   "lvl": 2,
+   "ch": "Which one to choose?",
+   "chid": "dontes"
+  },
+  {
+   "id": "videotar",
+   "t": "Video library",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "videotar-animaciok",
+   "t": "Explainer animations",
+   "k": "",
+   "lvl": 2,
+   "ch": "Video library",
+   "chid": "videotar"
+  },
+  {
+   "id": "videotar-utvonal",
+   "t": "What to watch when?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Video library",
+   "chid": "videotar"
+  },
+  {
+   "id": "videotar-valos",
+   "t": "What it looks like in reality",
+   "k": "",
+   "lvl": 2,
+   "ch": "Video library",
+   "chid": "videotar"
+  },
+  {
+   "id": "teszt",
+   "t": "Test and glossary",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rendezo",
+   "t": "Replacement or displacement?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "igazhamis",
+   "t": "True or false?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "Glossary",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Basics of deep foundations",
+   "s": "When is a deep foundation needed? Tip and shaft resistance, end-bearing, friction and mixed piles",
+   "dur": "2:31",
+   "a": "alapok"
+  },
+  {
+   "t": "Soil replacement vs. soil displacement",
+   "s": "",
+   "dur": "2:59",
+   "a": "rendszer"
+  },
+  {
+   "t": "Trench stability",
+   "s": "",
+   "dur": "2:19",
+   "a": "resfal"
+  },
+  {
+   "t": "Well, box, caisson",
+   "s": "Sinking under self-weight, cutting edge, cross walls, excess pressure and airlocks",
+   "dur": "2:50",
+   "a": "kut"
+  }
+ ]
+}

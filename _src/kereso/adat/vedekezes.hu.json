@@ -1,0 +1,546 @@
+{
+ "lang": "hu",
+ "title": "Védekezés a káros süllyedések ellen",
+ "gloss": [
+  {
+   "t": "A és B eset",
+   "d": "A eset: puha agyag felül, homok alul – a szélesítés hatásos. B eset: homok felül, puha agyag alul – a szélesebb alap alatt az agyag kap nagyobb feszültséget, a süllyedés akár nőhet is.",
+   "tp": "Alapozás átalakítása",
+   "a": "talpnyomas"
+  },
+  {
+   "t": "Ballaszt",
+   "d": "Ideiglenes teher a merev alapszerkezeten. Az El Morónál az épületsúlyig rakták (kavics helyett betontömbök), majd napról napra annyit vettek el, amennyi súly beépült.",
+   "tp": "Tervezői eszközök",
+   "a": "eloterheles"
+  },
+  {
+   "t": "Cementbesajtolás",
+   "d": "Cementtej vagy cement + homok habarcs perforált csöveken át (50–100 cm-enként, 7–10 atm), alulról felfelé. Cementtel csak 0,8–1 mm-nél durvább talaj injektálható.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "tablazat"
+  },
+  {
+   "t": "Dinamikus tömörítés",
+   "d": "6–30 t-s ejtősúly ejtegetése 10–30 m magasból; legfeljebb 6–8 m mélységig hatásos, laza szemcsés összletben és feltöltésben, nagy felületen. Erős rezgés – épületek mellett nem.",
+   "tp": "Mechanikai tömörítés",
+   "a": "t-mech"
+  },
+  {
+   "t": "El Moro (Lotería Nacional)",
+   "d": "José A. Cuevas mexikóvárosi épülete az 1930‑as évekből: kompenzált alapozás és ballaszt. A kiemelés után a gödörfenék legfeljebb 127 cm-t emelkedett.",
+   "tp": "Tervezői eszközök",
+   "a": "eloterheles"
+  },
+  {
+   "t": "Ellenőrzés a csereréteg alján",
+   "d": "A talajtöréssel szembeni biztonságot a csererétegen és a csereréteg alsó síkja alatti talajon is igazolni kell: σ<sub>2</sub> = P/(B + 2·v·tg ϑ) + γ<sub>1</sub>·v.",
+   "tp": "Alapozás átalakítása",
+   "a": "talajcsere"
+  },
+  {
+   "t": "Előterhelés",
+   "d": "Előzetesen felhordott terheléssel kikényszerítik az altalaj összenyomódásának legalább egy részét; utána a réteg előterheltként viselkedik, a végleges teher alatt jóval kisebb az összenyomódás.",
+   "tp": "Tervezői eszközök",
+   "a": "eloterheles"
+  },
+  {
+   "t": "Építési sorrend",
+   "d": "A süllyedésre érzékeny szerkezeti részeket minél később építjük meg. Telített agyagon a pórusvíznyomás-növekedés az ütem lassítását diktálja.",
+   "tp": "Tervezői eszközök",
+   "a": "sorrend"
+  },
+  {
+   "t": "Feszültséghagyma",
+   "d": "Az azonos többletfeszültségű pontokat összekötő, hagyma alakú felület az alap alatt. A 3D szimulátorban kapcsolható; a szélesebb alap alatt mélyebbre nyúlik.",
+   "tp": "Alapok",
+   "a": "szim3d"
+  },
+  {
+   "t": "Függőleges drén",
+   "d": "A talajba épített szivárgó elem, amely lerövidíti a pórusvíz útját – így gyorsabb a konszolidáció, rövidebb az előterhelés kivárási ideje. A kavicscölöp is így hat.",
+   "tp": "Tervezői eszközök",
+   "a": "eloterheles"
+  },
+  {
+   "t": "Furatkészítés",
+   "d": "Az injektálás első lépése: béléscsöves ütvefúrás, kanalas vagy vésős fúrás, rotary fúrás, fúrócsövek leverése vagy levibrálása.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "t-inj"
+  },
+  {
+   "t": "Geotextília, georács",
+   "d": "Elválasztó és erősítő műanyag réteg: talajcserénél a csereréteg alatt, tömegstabilizációnál a teherelosztó rétegben lehet rá szükség.",
+   "tp": "Alapozás átalakítása",
+   "a": "talajcsere"
+  },
+  {
+   "t": "Hajlékony közműbekötés",
+   "d": "Nagy süllyedésű építménynél ovális falnyílás, hajlékony vezeték és védőcső – így a vezeték követheti a mozgást.",
+   "tp": "Tervezői eszközök",
+   "a": "szerkezet"
+  },
+  {
+   "t": "Határmélység",
+   "d": "Az a mélység, ameddig a többletfeszültség okozta összenyomódást figyelembe vesszük: a hazai gyakorlatban ahol Δσ<sub>z</sub> = σ<sub>g</sub>/5. A szélesebb alap alatt mélyebbre ér.",
+   "tp": "Alapok",
+   "a": "talpnyomas"
+  },
+  {
+   "t": "Injektálás",
+   "d": "Kötőanyag bejuttatása a talaj vagy a kőzet pórusaiba, repedéseibe, üregeibe fúrt vagy vert csöveken át. A hézagtérfogat csökkenésével javul a szilárdság és az alakváltozási viselkedés.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "t-inj"
+  },
+  {
+   "t": "Itatásos injektálás",
+   "d": "Kis nyomással, kis viszkozitású anyaggal tölti ki a hézagokat; a talaj szerkezete és hézagtérfogata nem változik. Szemcsés talajban, durva iszapban.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "injmod"
+  },
+  {
+   "t": "Kany-féle feszültségszámítás",
+   "d": "A sávalap alatti függőleges többletfeszültség a karakterisztikus pont alatti szorzókkal: Δσ<sub>z</sub> = p<sub>0</sub> · k(z/B). Az oldal ábrái ezzel számolnak.",
+   "tp": "Alapok",
+   "a": "talpnyomas"
+  },
+  {
+   "t": "Kavicscölöp (vibrált kőoszlop)",
+   "d": "A kőtömzshöz hasonló, de kisebb átmérőjű (Ø ≈ 0,6–1,0 m) szemcsés oszlopok; csendes, kis vibrációjú eljárás, és függőleges drénként is hat.",
+   "tp": "Mechanikai tömörítés",
+   "a": "t-mech"
+  },
+  {
+   "t": "Kétkomponensű műgyanta",
+   "d": "Duzzadó injektálóanyag, amely a talajjal kemény geokompozitot alkot. Homokos, iszapos talajban hatásos, agyagban nem; utólagos megerősítésre használják.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "tablazat"
+  },
+  {
+   "t": "Keverőfej",
+   "d": "A tömegstabilizáció 1,5 m széles, Ø 0,95 m-es forgó feje a keverőszár alján: egy lépésben ≈ 1,2 m²-t fog át, percenként 0,5–0,8 m³ talajt kever át.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "t-inj"
+  },
+  {
+   "t": "Kisebb talpnyomás",
+   "d": "Nagyobb alapfelület, kisebb talpfeszültség. A süllyedés mégsem csökken arányosan: az alaptest nehezebb, és alatta mélyebbre jut a feszültség – nő a határmélység.",
+   "tp": "Alapozás átalakítása",
+   "a": "talpnyomas"
+  },
+  {
+   "t": "Kitöltő falazat",
+   "d": "A keretbe épített merev, rideg fal: a keret nyílásának torzulását nem tudja követni, ezért megreped. A csuklós kialakítás ott igazán előnyös, ahol nincs ilyen fal.",
+   "tp": "Tervezői eszközök",
+   "a": "szerkezet"
+  },
+  {
+   "t": "Kivárási idő – t<sub>p</sub>",
+   "d": "Ameddig az előterhelés a területen marad. Utána a terhet eltávolítják, és csak ezután kerül rá az épület.",
+   "tp": "Tervezői eszközök",
+   "a": "plsim"
+  },
+  {
+   "t": "Kompenzált alapozás",
+   "d": "Annyi talajt emelnek ki, amennyinek a súlyát az építmény visszapótolja. Ha a kiemelt talaj a nehezebb, kellően merev vb. lemezalappal az építmény gyakorlatilag mozdulatlan.",
+   "tp": "Alapozás átalakítása",
+   "a": "alapsik"
+  },
+  {
+   "t": "Konszolidáció",
+   "d": "A telített agyag időben lezajló összenyomódása a pórusvíz kiszivárgásával. A szimulátor lefutása: U(t) = 1 − e<sup>−t/5</sup>, t hónapban.",
+   "tp": "Tervezői eszközök",
+   "a": "plsim"
+  },
+  {
+   "t": "Kőtömzs",
+   "d": "Ejtegetés közben a súly alá szemcsés anyagot adagolnak, amelyet a döngölőgép a nagyon puha altalajba dolgoz: tömörít, és Ø 2,0–3,5 m-es teherbíró tömzsök alakulnak ki.",
+   "tp": "Mechanikai tömörítés",
+   "a": "t-mech"
+  },
+  {
+   "t": "Kőzet hézagkitöltő injektálás",
+   "d": "A repedezett kőzet repedéshálózatának kitöltése itatásos jelleggel, cementalapú anyaggal: sziklarézsűnél, alagútnál, alap alatti kőzetben, vízzárásra.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "injmod"
+  },
+  {
+   "t": "Mélyalapozás",
+   "d": "Cölöp, résfal: ha síkalapozással meg nem engedhető süllyedések adódnának, sok esetben ez a legegyszerűbb, leggyorsabb és legolcsóbb megoldás.",
+   "tp": "Tervezői eszközök",
+   "a": "melyalap"
+  },
+  {
+   "t": "Mélyebb alapsík",
+   "d": "Akkor jön szóba, ha pár méteren belül kevésbé összenyomódó, jobb teherbíró réteg van. Nő a takarás és a talajtöréssel szembeni biztonság, az alapszélesség csökkenthető.",
+   "tp": "Alapozás átalakítása",
+   "a": "alapsik"
+  },
+  {
+   "t": "Mélykeverés",
+   "d": "A talaj helyben, kötőanyaggal való keverése. Típusai: az oszlopszerű és a részszerinti keverés, valamint a tömegstabilizáció.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "t-inj"
+  },
+  {
+   "t": "Mélytömörítés (vibroflotáció)",
+   "d": "A 25–40 cm átmérőjű mélyvibrátor öblítéssel hatol le, majd felhúzás közben kaviccsal töltve tömöríti a talajt. Laza szemcsés talajhoz, feltöltéshez (finomszem-tartalom kb. 10–12 % alatt).",
+   "tp": "Mechanikai tömörítés",
+   "a": "t-mech"
+  },
+  {
+   "t": "Mélyvibrátor",
+   "d": "Daruval függesztett rezgéskeltő cső, amely önsúlyánál fogva hatol le a javítandó zóna aljáig; a vibroflotációnál vízbesajtolás (öblítés) segíti.",
+   "tp": "Mechanikai tömörítés",
+   "a": "t-mech"
+  },
+  {
+   "t": "Ménard–Mayne-becslés",
+   "d": "A dinamikus tömörítés hatásmélysége: d ≈ n·√(W·H) (W tonnában, H méterben), n ≈ 0,5 a legtöbb talajra. Becslés – a tényleges mélységet próbatömörítés igazolja.",
+   "tp": "Mechanikai tömörítés",
+   "a": "t-mech"
+  },
+  {
+   "t": "Merev vagy hajlékony szerkezet",
+   "d": "A szerkezet vagy olyan merev, hogy a süllyedéskülönbségből adódó feszültségeket károsodás nélkül elbírja, vagy olyan hajlékony, hogy az alakváltozásokat károsodás nélkül követi.",
+   "tp": "Tervezői eszközök",
+   "a": "szerkezet"
+  },
+  {
+   "t": "Ödométeres modulus – E<sub>oed</sub>",
+   "d": "A talaj összenyomódási modulusa oldalirányú alakváltozás nélkül; a rétegenkénti összegzés: s = Σ Δσ<sub>z</sub> · Δh / E<sub>oed</sub>.",
+   "tp": "Alapok",
+   "a": "szim3d"
+  },
+  {
+   "t": "Pihentetés",
+   "d": "A dinamikus tömörítés fázisai közötti várakozás. Időtartama a tervezett paraméterek része, az ejtősúly, az ejtési magasság, a raszter és az ejtésszám mellett.",
+   "tp": "Mechanikai tömörítés",
+   "a": "t-mech"
+  },
+  {
+   "t": "Pilléralap gerendaráccsal",
+   "d": "2–2,5 m-nél mélyebb sávalap már nem gazdaságos: ilyenkor pilléralapozás (vagy kútalapozás) készül, amelyet felül gerendarács köt össze.",
+   "tp": "Alapozás átalakítása",
+   "a": "alapsik"
+  },
+  {
+   "t": "Pince kettős hatása",
+   "d": "Az alapsík mélyebben fekvő teherbíró rétegre kerülhet, és a kiemelt földtömeg súlya tehermentesíti az altalajt.",
+   "tp": "Alapozás átalakítása",
+   "a": "alapsik"
+  },
+  {
+   "t": "Ráfordítás-index",
+   "d": "A 3D szimulátorban a beton és a földmunka összevetése a kiinduló tervvel (= 100): megmutatja, mennyibe kerül a kisebb süllyedés.",
+   "tp": "Alapozás átalakítása",
+   "a": "szim3d"
+  },
+  {
+   "t": "Repesztő/kompenzáló injektálás",
+   "d": "Nagy nyomással, gyorsan kötő anyaggal megrepesztik a talajt, a kialakuló anyaglemezek megemelik. Leggyakrabban alagútépítésnél, süllyedéskompenzálásra, visszaemelésre.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "injmod"
+  },
+  {
+   "t": "Statikailag határozott szerkezet",
+   "d": "Csuklós kapcsolatokkal a pillérek, gerendák, födémek el tudnak fordulni, így süllyedéskülönbségnél sem ébred többlet-igénybevétel. Süllyedésre gyanús területen ez a cél.",
+   "tp": "Tervezői eszközök",
+   "a": "szerkezet"
+  },
+  {
+   "t": "Süllyedési hézag",
+   "d": "Szerkezeti elválasztás a hosszú, különbözőképpen terhelt épületrészek között, hogy egymástól függetlenül süllyedhessenek; a hődilatáció miatt eleve szükséges.",
+   "tp": "Tervezői eszközök",
+   "a": "tablazat"
+  },
+  {
+   "t": "Süllyedéskülönbség",
+   "d": "Két alappont süllyedésének különbsége – ez torzítja a szerkezetet és repeszti a falakat. Hogy mennyi tűrhető el, azt a Síkalapok süllyedésszámítása tananyag mutatja be.",
+   "tp": "Alapok",
+   "a": "attekintes"
+  },
+  {
+   "t": "Takarás",
+   "d": "Az alap melletti talaj vastagsága az alapsík fölött. Mélyebb alapsíknál nagyobb, így nő a talajtöréssel szembeni biztonság.",
+   "tp": "Alapozás átalakítása",
+   "a": "alapsik"
+  },
+  {
+   "t": "Talajcsere",
+   "d": "Az alapsík alatti, erősen összenyomódó talaj cseréje homokos kavicsra, zúzottkőre vagy törtbetonra, legfeljebb 30 cm-es rétegekben tömörítve, talajvíz felett; szokásos vastagsága 50–80 cm.",
+   "tp": "Alapozás átalakítása",
+   "a": "talajcsere"
+  },
+  {
+   "t": "Talajszilárdítás",
+   "d": "Az alap alatti, a süllyedés szempontjából veszélyes talajok tulajdonságainak mesterséges javítása – idegen anyag bejuttatásával és/vagy a talaj tömörítésével.",
+   "tp": "Alapok",
+   "a": "tomorites"
+  },
+  {
+   "t": "Talajtömörítő injektálás",
+   "d": "Sűrű habarcsból szakaszosan, nagyobb nyomáson gömböket képeznek, amelyek kiszorítják és tömörítik a környező talajt; iszapban és agyagban is alkalmazható.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "injmod"
+  },
+  {
+   "t": "Teherelosztó réteg",
+   "d": "A stabilizált felület nem rögtön éri el végleges teherbírását: szükség esetén geotextíliából, georácsból és szemcsés anyagból teherelosztó réteg készül rá.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "t-inj"
+  },
+  {
+   "t": "Teherterjedési szög – ϑ",
+   "d": "A csererétegben a teher ϑ szögben terjed szét, és a réteg alján B + 2·v·tg ϑ szélességen oszlik el – ezért a gödör oldalanként v·tg ϑ-val szélesebb az alapnál.",
+   "tp": "Alapozás átalakítása",
+   "a": "tcssim"
+  },
+  {
+   "t": "Többletfeszültség – p<sub>0</sub>",
+   "d": "A talpfeszültség és az alapsíkon működő geosztatikus feszültség különbsége: p<sub>0</sub> = σ<sub>talp</sub> − σ<sub>g</sub>. Ez okozza az összenyomódást – a földkiemelés ezért csökkenti.",
+   "tp": "Alapok",
+   "a": "talpnyomas"
+  },
+  {
+   "t": "Tömegstabilizáció",
+   "d": "A talaj helyben átkeverése kötőanyaggal (mész, cement, gipsz, kohósalak) kotróra szerelt keverőfejjel. Tőzegben, puha agyagban, rendszerint legfeljebb 5 m mélyig; mindig állékony területről indul.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "t-inj"
+  },
+  {
+   "t": "Üregkitöltő injektálás",
+   "d": "Meglévő üreg – pince, bányajárat, akna – kitöltése gravitációsan vagy kis nyomással, javított cementhabarccsal, duzzadó poliuretán habbal kiegészítve.",
+   "tp": "Injektálás, szilárdítás",
+   "a": "injmod"
+  },
+  {
+   "t": "Ütemezett teherfelhordás",
+   "d": "Silóknál, folyadéktároló tartályoknál a teher felhordása szabályozható; hídfőknél a süllyedést a háttöltés építési ideje befolyásolja.",
+   "tp": "Tervezői eszközök",
+   "a": "sorrend"
+  },
+  {
+   "t": "Zsilipes mélyvibrátor",
+   "d": "Alsó adagolású vibrátor: a talajt oldalra kiszorítja, a kavicsot a csúcsán juttatja ki; a behatolást hidraulikus nyomás és sűrített levegő is segíti.",
+   "tp": "Mechanikai tömörítés",
+   "a": "t-mech"
+  }
+ ],
+ "secs": [
+  {
+   "id": "attekintes",
+   "t": "Négy módszercsoport – a talajtól a szerkezetig",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "alapozas",
+   "t": "Alapozás átalakítása",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "talpnyomas",
+   "t": "Kisebb talpnyomás alkalmazása",
+   "k": "1/A",
+   "lvl": 2,
+   "ch": "Alapozás átalakítása",
+   "chid": "alapozas"
+  },
+  {
+   "id": "alapsik",
+   "t": "Alapsík mélyebbre vitele – és a pince",
+   "k": "1/B",
+   "lvl": 2,
+   "ch": "Alapozás átalakítása",
+   "chid": "alapozas"
+  },
+  {
+   "id": "szim3d",
+   "t": "Próbáld ki: 3D süllyedés-szimulátor",
+   "k": "1/A–B",
+   "lvl": 2,
+   "ch": "Alapozás átalakítása",
+   "chid": "alapozas"
+  },
+  {
+   "id": "talajcsere",
+   "t": "Talajcsere alkalmazása: ki a rossz talajjal – be a jóval",
+   "k": "1/C",
+   "lvl": 2,
+   "ch": "Alapozás átalakítása",
+   "chid": "alapozas"
+  },
+  {
+   "id": "tcssim",
+   "t": "Próbáld ki: teherterjedés a csererétegben",
+   "k": "1/C",
+   "lvl": 2,
+   "ch": "Alapozás átalakítása",
+   "chid": "alapozas"
+  },
+  {
+   "id": "tomorites",
+   "t": "Mechanikai tömörítés",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "szilarditas",
+   "t": "Injektálás, szilárdítás",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "injmod",
+   "t": "Öt injektálási módszer – mit tesz az anyag a talajjal?",
+   "k": "3/A–E",
+   "lvl": 2,
+   "ch": "Injektálás, szilárdítás",
+   "chid": "szilarditas"
+  },
+  {
+   "id": "injsim",
+   "t": "Próbáld ki: az öt módszer animációban",
+   "k": "3/A–E",
+   "lvl": 2,
+   "ch": "Injektálás, szilárdítás",
+   "chid": "szilarditas"
+  },
+  {
+   "id": "tervezoi",
+   "t": "Tervezői eszközök",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "eloterheles",
+   "t": "Előterhelés alkalmazása: süllyedjen előbb – az épület nélkül",
+   "k": "4/A",
+   "lvl": 2,
+   "ch": "Tervezői eszközök",
+   "chid": "tervezoi"
+  },
+  {
+   "id": "plsim",
+   "t": "Próbáld ki: előterhelés és tehermentesítés",
+   "k": "4/A",
+   "lvl": 2,
+   "ch": "Tervezői eszközök",
+   "chid": "tervezoi"
+  },
+  {
+   "id": "szerkezet",
+   "t": "Szerkezeti megoldás: ha a talajt nem, a szerkezetet alakítjuk",
+   "k": "4/B",
+   "lvl": 2,
+   "ch": "Tervezői eszközök",
+   "chid": "tervezoi"
+  },
+  {
+   "id": "sorrend",
+   "t": "Helyes építési sorrend",
+   "k": "4/C",
+   "lvl": 2,
+   "ch": "Tervezői eszközök",
+   "chid": "tervezoi"
+  },
+  {
+   "id": "melyalap",
+   "t": "Mélyalapozás tervezése",
+   "k": "4/D",
+   "lvl": 2,
+   "ch": "Tervezői eszközök",
+   "chid": "tervezoi"
+  },
+  {
+   "id": "osszegzes",
+   "t": "Melyik módszer mikor?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "valaszto",
+   "t": "Módszerválasztó – melyik jöhet szóba?",
+   "k": "★",
+   "lvl": 2,
+   "ch": "Melyik módszer mikor?",
+   "chid": "osszegzes"
+  },
+  {
+   "id": "tablazat",
+   "t": "Összefoglaló táblázat",
+   "k": "≡",
+   "lvl": 2,
+   "ch": "Melyik módszer mikor?",
+   "chid": "osszegzes"
+  },
+  {
+   "id": "videok",
+   "t": "Animációk és technológiai bemutató videók",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "teszt",
+   "t": "Teszt és fogalomtár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rendezo",
+   "t": "Jó döntés vagy hiba?",
+   "k": "01",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "igazhamis",
+   "t": "Negyven igaz vagy hamis állítás",
+   "k": "02",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "Fogalmak A‑tól Z‑ig",
+   "k": "03",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Alapozás átalakítása",
+   "s": "kisebb talpnyomás, mélyebb alapsík, talajcsere",
+   "dur": "2:16",
+   "a": "alapozas"
+  },
+  {
+   "t": "Előterhelés – Mexikóváros",
+   "s": "ballaszt az épületsúlyig, kivárás, ütemezett eltávolítás",
+   "dur": "2:14",
+   "a": "tervezoi"
+  }
+ ]
+}

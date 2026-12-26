@@ -1,0 +1,646 @@
+{
+ "lang": "hu",
+ "title": "Síkalapokat érő hatások",
+ "gloss": [
+  {
+   "t": "Alábányászott terület",
+   "d": "Bányaművelés alatt álló vagy felhagyott bányák fölötti terület, ahol a felszín évekig süllyedhet.",
+   "tp": "CH3 · Üregek",
+   "a": "ureg-02"
+  },
+  {
+   "t": "Altalajosztály",
+   "d": "Az EC8 szerinti besorolás (A, B, C, D, E, S<sub>1</sub>, S<sub>2</sub>) a felső 30 m nyíróhullám-sebessége, N<sub>SPT</sub>-értéke és c<sub>u</sub>-ja alapján.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-04"
+  },
+  {
+   "t": "Buzgár",
+   "d": "A felfelé áramló víz által a felszínre hordott talaj „forrása”; akkor alakul ki, ha a gradiens eléri a kritikus értéket (i<sub>kr</sub> ≈ 1), és a hatékony feszültség nullára csökken.",
+   "tp": "CH4 · Kimosás",
+   "a": "kimosas-02"
+  },
+  {
+   "t": "Csúcs-rezgéssebesség",
+   "d": "A talaj vagy a szerkezet részecskéinek legnagyobb mozgási sebessége (mm/s); a rezgéskárok fő mérőszáma.",
+   "tp": "CH1 · Rezgés",
+   "a": "dinamikus-05"
+  },
+  {
+   "t": "DIN 4150‑3",
+   "d": "Német szabvány a rezgések épületekre gyakorolt hatásáról; 10 Hz alatt lakóépületre 5, ipari épületre 20, érzékeny épületre 3 mm/s a rövid idejű csúcs-rezgéssebesség határértéke.",
+   "tp": "CH1 · Rezgés",
+   "a": "dinamikus-05"
+  },
+  {
+   "t": "Dinamikus hatás",
+   "d": "Időben hirtelen vagy állandóan változó, jellemzően rövid ideig, ciklikusan működő teher (robbantás, cölöpözés, közlekedés, földrengés, széllökés).",
+   "tp": "CH1 · Rezgés",
+   "a": "dinamikus-01"
+  },
+  {
+   "t": "EMS‑98",
+   "d": "Európai makroszeizmikus skála: 12 fokozatú intenzitásskála, amely a rengés hatását az emberen, a tárgyakon, a természeten és az épületeken méri.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-02"
+  },
+  {
+   "t": "Epicentrum",
+   "d": "A fészek fölötti felszíni pont.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-01"
+  },
+  {
+   "t": "Fagyemelés",
+   "d": "A talaj és az alap emelkedése a növekvő jéglencsék miatt; hűtőházak alatt évek alatt több tíz centiméter is lehet.",
+   "tp": "CH5 · Fagy",
+   "a": "fagy-01"
+  },
+  {
+   "t": "Fagyérzékeny talaj",
+   "d": "Olyan talaj, amelyben jéglencsék képződhetnek – főként iszapok, nagyon finom iszapos homokok (F4).",
+   "tp": "CH5 · Fagy",
+   "a": "fagy-01"
+  },
+  {
+   "t": "Fagyhatár",
+   "d": "Az a mélység, ameddig a fagy a talajba hatol; az alapozás ez alá kerüljön (itthon általában 0,8 m).",
+   "tp": "CH5 · Fagy",
+   "a": "fagy-02"
+  },
+  {
+   "t": "Fagyindex",
+   "d": "A fagyos időszak napi középhőmérsékleteinek összege (°C·nap); a fagybehatolás fő meghatározója.",
+   "tp": "CH5 · Fagy",
+   "a": "fagy-02"
+  },
+  {
+   "t": "Fészekmélység",
+   "d": "A hipocentrum és az epicentrum távolsága; a rengések döntő többségénél legfeljebb 30 km.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-01"
+  },
+  {
+   "t": "Folyós homok",
+   "d": "Felfelé áramló víz hatására teherbírását vesztett, folyadékszerűen viselkedő homok.",
+   "tp": "CH4 · Kimosás",
+   "a": "kimosas-04"
+  },
+  {
+   "t": "Folyósodás",
+   "d": "Laza, telített homokban a ciklikus nyírás hatására a pórusvíznyomás eléri a hatékony feszültséget, és a talaj elveszíti a nyírószilárdságát.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-05"
+  },
+  {
+   "t": "Gépalap",
+   "d": "Gépeket hordozó, dinamikusan terhelt alap; az épülettől dilatációval elválasztják, és a gép fordulatszámát elhangolják a saját frekvenciától.",
+   "tp": "CH1 · Rezgés",
+   "a": "dinamikus-07"
+  },
+  {
+   "t": "Gyors apadás",
+   "d": "A folyó vízszintje gyorsabban csökken, mint a part alatti talajvízé; erős áramlás indul a meder felé.",
+   "tp": "CH4 · Kimosás",
+   "a": "kimosas-01"
+  },
+  {
+   "t": "Hatászóna",
+   "d": "Az a távolság, ameddig egy rezgésforrás rezgése károsan terjed az altalajban; építési rezgésnél jellemzően 20–30 m.",
+   "tp": "CH1 · Rezgés",
+   "a": "dinamikus-05"
+  },
+  {
+   "t": "Hidraulikus gradiens",
+   "d": "A vízszint esése egységnyi úthosszon (i = Δh/L); az áramlási erő ezzel arányos.",
+   "tp": "CH4 · Kimosás",
+   "a": "kimosas-02"
+  },
+  {
+   "t": "Hipocentrum (fészek)",
+   "d": "A Föld mélyében az a pont, ahol a kőzet törése vagy elmozdulása megindul.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-01"
+  },
+  {
+   "t": "Inflexiós pont",
+   "d": "A teknő legmeredekebb pontja (x = i = K · z<sub>0</sub>); itt a legnagyobb a dőlés és a megnyúlás.",
+   "tp": "CH3 · Üregek",
+   "a": "ureg-03"
+  },
+  {
+   "t": "Intenzitás",
+   "d": "A rengés hatásának erőssége egy adott helyen (MSK‑64, EMS‑98: 12 fokozat).",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-02"
+  },
+  {
+   "t": "Izoszeiszta",
+   "d": "Az azonos intenzitású pontokat összekötő vonal a rengés térképén.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-02"
+  },
+  {
+   "t": "Jéglencse",
+   "d": "A fagyfront alá kapillárisan áramló vízből növő, vízszintes jégréteg; a nagy fagyemelés okozója.",
+   "tp": "CH5 · Fagy",
+   "a": "fagy-01"
+  },
+  {
+   "t": "Kárkategória (Burland)",
+   "d": "Az alagút fölötti épület várható kárának besorolása a teknő okozta határ-alakváltozásból: elhanyagolható (&lt; 0,05 %), nagyon enyhe, enyhe, közepes, súlyos (&gt; 0,3 %); a kategória a várható repedéstágasságot adja.",
+   "tp": "CH3 · Üregek",
+   "a": "ureg-03"
+  },
+  {
+   "t": "Kimélyülés",
+   "d": "A pillér körüli örvény által a mederbe vájt tölcsér; ha eléri az alapot, a pillér megsüllyed.",
+   "tp": "CH4 · Kimosás",
+   "a": "kimosas-03"
+  },
+  {
+   "t": "Kimosó hatás",
+   "d": "Az áramló víz elragadja a talaj finom szemcséit, az alapok alatt üregek keletkeznek.",
+   "tp": "CH4 · Kimosás",
+   "a": "kimosas-01"
+  },
+  {
+   "t": "Kritikus gradiens",
+   "d": "i<sub>kr</sub> = γ′/γ<sub>w</sub> ≈ 1; felfelé áramlásnál ennél a hatékony feszültség nulla, buzgár alakul ki.",
+   "tp": "CH4 · Kimosás",
+   "a": "kimosas-02"
+  },
+  {
+   "t": "Magnitúdó",
+   "d": "A fészekben felszabadult energia logaritmikus mértéke; egy egység ≈ 32‑szeres energia.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-02"
+  },
+  {
+   "t": "Nullizoterma",
+   "d": "A 0 °C‑os hőmérsékletű pontok felülete a talajban; hűtőházak alatt évről évre mélyebbre hatolhat.",
+   "tp": "CH5 · Fagy",
+   "a": "fagy-04"
+  },
+  {
+   "t": "Önrezgésszám",
+   "d": "Az a frekvencia, amelyen a rendszer (talajösszlet, alap, építmény) a legkisebb gerjesztésre is a legnagyobb kitéréssel válaszol.",
+   "tp": "CH1 · Rezgés",
+   "a": "dinamikus-03"
+  },
+  {
+   "t": "P‑hullám, S‑hullám",
+   "d": "A gyorsabb, nyomó- (P) és a lassabb, nyíróhullám (S); beérkezésük időkülönbségéből számítható a fészek távolsága.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-01"
+  },
+  {
+   "t": "Padlófűtés (hűtőháznál)",
+   "d": "A hőszigetelés alatt elhelyezett fűtőcsövek, -kábelek vagy szellőzőcsatornák, amelyek a talajt fagypont fölött tartják.",
+   "tp": "CH5 · Fagy",
+   "a": "fagy-04"
+  },
+  {
+   "t": "Referencia-talajgyorsulás",
+   "d": "Az EC8 szerinti tervezés alapadata, a<sub>gR</sub> az a vízszintes talajgyorsulás, amelyet 50 év alatt 10 % valószínűséggel meghalad a rengés; itthon 0,08–0,15 g.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-04"
+  },
+  {
+   "t": "Rezonancia",
+   "d": "A gerjesztő rezgésszám az önrezgésszám környezetébe esik; a kitérés felnagyítódik, laza talajon roskadásszerű süllyedés léphet fel.",
+   "tp": "CH1 · Rezgés",
+   "a": "dinamikus-03"
+  },
+  {
+   "t": "Rugalmas válaszspektrum",
+   "d": "Az egyszabadságfokú lengők legnagyobb gyorsulása a saját periódusidő függvényében; alakja a talajosztálytól függ.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-04"
+  },
+  {
+   "t": "Süllyedési kráter",
+   "d": "A vert cölöp körül a talaj tömörödése miatt kialakuló tölcsér alakú süllyedés; sugara durván 3·<i>D</i> + <i>L</i>/2 (<i>D</i> a cölöp átmérője, <i>L</i> a hossza).",
+   "tp": "CH1 · Rezgés",
+   "a": "dinamikus-06"
+  },
+  {
+   "t": "Süllyedési teknő",
+   "d": "Az üreg vagy alagút fölött a felszínen kialakuló süllyedés; alakja jól közelíthető Gauss-görbével.",
+   "tp": "CH3 · Üregek",
+   "a": "ureg-01"
+  },
+  {
+   "t": "Szakadólap",
+   "d": "Az üreg fölötti mozgó földtömeget határoló csúszólap; az üreg alsó sarkából kb. 45° + φ/2 szögben fut fel.",
+   "tp": "CH3 · Üregek",
+   "a": "ureg-01"
+  },
+  {
+   "t": "Szűrőszabály",
+   "d": "Terzaghi feltételei a szűrőréteg szemcseméretére: a szűrő tartsa vissza a védett talajt, és jól engedje át a vizet.",
+   "tp": "CH4 · Kimosás",
+   "a": "kimosas-02"
+  },
+  {
+   "t": "Talajtényező (S)",
+   "d": "Az EC8 rugalmas válaszspektrumában az altalajosztálytól függő erősítő szorzó: a puha talaj felerősíti a rengést (D osztályban S = 1,35).",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-04"
+  },
+  {
+   "t": "Térfogatváltozó agyag",
+   "d": "Kövér, nagy plaszticitású agyag, amely víz felvételekor duzzad, kiszáradáskor zsugorodik; a kis terhelésű házat évszakos ciklusban emeli és süllyeszti. Részletesen: .",
+   "tp": "külön oldalon",
+   "a": "fagy-agyag"
+  },
+  {
+   "t": "Térfogatveszteség",
+   "d": "A felszíni teknő térfogata az alagút keresztmetszetének százalékában; modern pajzsoknál jellemzően 0,3–0,5 %.",
+   "tp": "CH3 · Üregek",
+   "a": "ureg-03"
+  },
+  {
+   "t": "Tömbfagyás",
+   "d": "A pórusvíz helyben megfagy; a víz kb. 9 %‑os térfogat-növekedése csak kis emelést ad.",
+   "tp": "CH5 · Fagy",
+   "a": "fagy-01"
+  },
+  {
+   "t": "Tömedékelés",
+   "d": "A felesleges üreg kitöltése pernyebetonnal, cementhabarccsal vagy injektálással.",
+   "tp": "CH3 · Üregek",
+   "a": "ureg-04"
+  },
+  {
+   "t": "Üregnyitás",
+   "d": "Alagút, bánya, pince kialakítása vagy tönkremenetele a meglévő építmények alatt; a föld az üreg felé mozdul.",
+   "tp": "CH3 · Üregek",
+   "a": "ureg-01"
+  },
+  {
+   "t": "Visszatérési idő",
+   "d": "Az az átlagos időtartam, amelyen belül egy adott nagyságú rengés egyszer fordul elő. Ha 50 év alatt 10 % a meghaladás valószínűsége, ez kb. 475 év.",
+   "tp": "CH2 · Földrengés",
+   "a": "foldrenges-04"
+  },
+  {
+   "t": "Zsompos víztelenítés",
+   "d": "Víztelenítés a gödör mélypontján kialakított zsompból szivattyúzva; folyós homokban a talajt is kiszívhatja.",
+   "tp": "CH4 · Kimosás",
+   "a": "kimosas-04"
+  }
+ ],
+ "secs": [
+  {
+   "id": "videok",
+   "t": "Videotár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "attekintes",
+   "t": "Mi éri az alapot?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "dinamikus",
+   "t": "Dinamikus hatások",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "dinamikus-01",
+   "t": "Honnan jön a rezgés?",
+   "k": "01 · források",
+   "lvl": 2,
+   "ch": "Dinamikus hatások",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-02",
+   "t": "Melyik talaj érzékeny a rezgésre?",
+   "k": "02 · érzékenység",
+   "lvl": 2,
+   "ch": "Dinamikus hatások",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-03",
+   "t": "Önrezgésszám és gerjesztés",
+   "k": "03 · rezonancia",
+   "lvl": 2,
+   "ch": "Dinamikus hatások",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-04",
+   "t": "Kétféle kár",
+   "k": "04 · kár",
+   "lvl": 2,
+   "ch": "Dinamikus hatások",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-05",
+   "t": "Meddig ér a rezgés?",
+   "k": "05 · hatászóna",
+   "lvl": 2,
+   "ch": "Dinamikus hatások",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-06",
+   "t": "Süllyedési kráter a cölöp körül",
+   "k": "06 · tömörödés",
+   "lvl": 2,
+   "ch": "Dinamikus hatások",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "dinamikus-07",
+   "t": "Gépalapok",
+   "k": "07 · gépalap",
+   "lvl": 2,
+   "ch": "Dinamikus hatások",
+   "chid": "dinamikus"
+  },
+  {
+   "id": "foldrenges",
+   "t": "Földrengések",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "foldrenges-01",
+   "t": "A fészektől a felszínig",
+   "k": "01 · keletkezés",
+   "lvl": 2,
+   "ch": "Földrengések",
+   "chid": "foldrenges"
+  },
+  {
+   "id": "foldrenges-02",
+   "t": "Magnitúdó és intenzitás",
+   "k": "02 · nagyság",
+   "lvl": 2,
+   "ch": "Földrengések",
+   "chid": "foldrenges"
+  },
+  {
+   "id": "foldrenges-03",
+   "t": "Földrengések Magyarországon",
+   "k": "03 · itthon",
+   "lvl": 2,
+   "ch": "Földrengések",
+   "chid": "foldrenges"
+  },
+  {
+   "id": "foldrenges-04",
+   "t": "Tervezés az EC8 szerint",
+   "k": "04 · tervezés",
+   "lvl": 2,
+   "ch": "Földrengések",
+   "chid": "foldrenges"
+  },
+  {
+   "id": "foldrenges-05",
+   "t": "Rezonancia és folyósodás – amit a talaj tesz hozzá",
+   "k": "05 · helyi hatás",
+   "lvl": 2,
+   "ch": "Földrengések",
+   "chid": "foldrenges"
+  },
+  {
+   "id": "ureg",
+   "t": "Földalatti üregnyitás",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "ureg-01",
+   "t": "Mi történik az üreg körül?",
+   "k": "01 · mechanizmus",
+   "lvl": 2,
+   "ch": "Földalatti üregnyitás",
+   "chid": "ureg"
+  },
+  {
+   "id": "ureg-02",
+   "t": "Pincék a városok alatt",
+   "k": "02 · pincevárosok",
+   "lvl": 2,
+   "ch": "Földalatti üregnyitás",
+   "chid": "ureg"
+  },
+  {
+   "id": "ureg-03",
+   "t": "Alagútépítés a házak alatt",
+   "k": "03 · alagút, bánya",
+   "lvl": 2,
+   "ch": "Földalatti üregnyitás",
+   "chid": "ureg"
+  },
+  {
+   "id": "ureg-04",
+   "t": "Mit tegyünk, ha üreg van az épület alatt?",
+   "k": "04 · védekezés",
+   "lvl": 2,
+   "ch": "Földalatti üregnyitás",
+   "chid": "ureg"
+  },
+  {
+   "id": "kimosas",
+   "t": "A talajvíz kimosó hatása",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "kimosas-01",
+   "t": "Amikor a folyó gyorsabban apad, mint a talajvíz",
+   "k": "01 · gyors apadás",
+   "lvl": 2,
+   "ch": "A talajvíz kimosó hatása",
+   "chid": "kimosas"
+  },
+  {
+   "id": "kimosas-02",
+   "t": "Mikor indul el a szemcse?",
+   "k": "02 · szemcsék",
+   "lvl": 2,
+   "ch": "A talajvíz kimosó hatása",
+   "chid": "kimosas"
+  },
+  {
+   "id": "kimosas-03",
+   "t": "Kimélyülés a hídpillér körül",
+   "k": "03 · hidak",
+   "lvl": 2,
+   "ch": "A talajvíz kimosó hatása",
+   "chid": "kimosas"
+  },
+  {
+   "id": "kimosas-04",
+   "t": "Folyós homok és zsompos víztelenítés",
+   "k": "04 · zsomp",
+   "lvl": 2,
+   "ch": "A talajvíz kimosó hatása",
+   "chid": "kimosas"
+  },
+  {
+   "id": "kimosas-05",
+   "t": "Csőtörés: kimosás az úttest alatt",
+   "k": "05 · közmű",
+   "lvl": 2,
+   "ch": "A talajvíz kimosó hatása",
+   "chid": "kimosas"
+  },
+  {
+   "id": "fagy",
+   "t": "Fagyhatás",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "fagy-01",
+   "t": "Tömbfagyás és jéglencse",
+   "k": "01 · mechanizmus",
+   "lvl": 2,
+   "ch": "Fagyhatás",
+   "chid": "fagy"
+  },
+  {
+   "id": "fagy-02",
+   "t": "Az alapozás a fagyhatár alá kerüljön",
+   "k": "02 · fagyhatár",
+   "lvl": 2,
+   "ch": "Fagyhatás",
+   "chid": "fagy"
+  },
+  {
+   "id": "fagy-03",
+   "t": "Hol fagy meg a talaj egy épület alatt?",
+   "k": "03 · épületek",
+   "lvl": 2,
+   "ch": "Fagyhatás",
+   "chid": "fagy"
+  },
+  {
+   "id": "fagy-04",
+   "t": "A hűtőház alatti talaj",
+   "k": "04 · hűtőház",
+   "lvl": 2,
+   "ch": "Fagyhatás",
+   "chid": "fagy"
+  },
+  {
+   "id": "osszegzes",
+   "t": "Összegzés",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "osszegzes-01",
+   "t": "A hatások egy táblázatban",
+   "k": "01 · összevetés",
+   "lvl": 2,
+   "ch": "Összegzés",
+   "chid": "osszegzes"
+  },
+  {
+   "id": "osszegzes-02",
+   "t": "Melyik hatás okozta?",
+   "k": "02 · játék",
+   "lvl": 2,
+   "ch": "Összegzés",
+   "chid": "osszegzes"
+  },
+  {
+   "id": "teszt",
+   "t": "Teszt és fogalomtár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "teszt-01",
+   "t": "Véd vagy árt?",
+   "k": "01 · rendező játék",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "teszt-02",
+   "t": "Negyven állítás",
+   "k": "02 · igaz/hamis",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "teszt-03",
+   "t": "Fogalmak A‑tól Z‑ig",
+   "k": "03 · fogalomtár",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Rezeg a talaj",
+   "s": "Dinamikus hatások: források, érzékeny talajok, önrezgésszám, hatászóna, gépalap",
+   "dur": "2:37",
+   "a": "dinamikus"
+  },
+  {
+   "t": "Földrengések",
+   "s": "Fészek és epicentrum, magnitúdó és intenzitás, hazai rengések, tervezés az EC8 szerint",
+   "dur": "2:44",
+   "a": "foldrenges"
+  },
+  {
+   "t": "Üreg az épület alatt",
+   "s": "Pincék, bányák, alagutak: süllyedési teknő, szakadólap, védekezés",
+   "dur": "2:32",
+   "a": "ureg"
+  },
+  {
+   "t": "Elhordja a víz",
+   "s": "Gyors apadás, szemcsekimosás, hídpillérek, zsompos víztelenítés folyós homokban",
+   "dur": "2:28",
+   "a": "kimosas"
+  },
+  {
+   "t": "Felemeli a fagy",
+   "s": "Jéglencse-képződés, külső falak, pinceablak, hűtőházak",
+   "dur": "2:42",
+   "a": "fagy"
+  },
+  {
+   "t": "Összefoglaló és kvíz",
+   "s": "Egy város, öt hatás – hat kérdés a fejezet anyagából",
+   "dur": "2:46",
+   "a": "osszegzes"
+  }
+ ]
+}

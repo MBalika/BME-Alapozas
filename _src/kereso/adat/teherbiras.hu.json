@@ -1,0 +1,637 @@
+{
+ "lang": "hu",
+ "title": "Síkalapok teherbírásszámítása — gyakorlati segédlet",
+ "gloss": [
+  {
+   "t": "Talajtörés",
+   "d": "Az alap alatti talaj nyírási tönkremenetele: amikor a teher eléri a teherbírást, az alap a csúszólap mentén kinyomott talajjal együtt megsüllyed, megdől.",
+   "tp": "Alapok, megfelelőség",
+   "a": "me-2"
+  },
+  {
+   "t": "Teherbírás",
+   "d": "A síkalap talajtöréssel szembeni ellenállása; karakterisztikus értéke R<sub>k</sub>, tervezési értéke R<sub>d</sub>.",
+   "tp": "Alapok, megfelelőség",
+   "a": "me-2"
+  },
+  {
+   "t": "GEO határállapot",
+   "d": "A talaj tönkremenetele vagy túlzott alakváltozása, amelyben a talaj szilárdsága a meghatározó; a teherbírás és az elcsúszás vizsgálata is ide tartozik.",
+   "tp": "Alapok, megfelelőség",
+   "a": "me-4"
+  },
+  {
+   "t": "Karakterisztikus ellenállás (R<sub>k</sub>)",
+   "d": "A teherbírási képletből, a talaj karakterisztikus jellemzőivel számolt ellenállás: a dolgozó keresztmetszet területe szorozva a három tag összegével.",
+   "tp": "Alapok, megfelelőség",
+   "a": "me-2"
+  },
+  {
+   "t": "Tervezési ellenállás (R<sub>d</sub>)",
+   "d": "A karakterisztikus ellenállás osztva az ellenállási részleges tényezővel: R<sub>d</sub> = R<sub>k</sub> / γ<sub>R</sub>.",
+   "tp": "Alapok, megfelelőség",
+   "a": "me-4"
+  },
+  {
+   "t": "Tervezési teher (V<sub>d</sub>)",
+   "d": "A függőleges teher tervezési értéke: V<sub>d</sub> = γ<sub>G</sub>·G<sub>k</sub> + γ<sub>Q</sub>·Q<sub>k</sub>, ahol γ<sub>G</sub> = 1,35 és γ<sub>Q</sub> = 1,5; a G<sub>k</sub> az alaptest és a leterhelő talaj súlyát is tartalmazza.",
+   "tp": "Alapok, megfelelőség",
+   "a": "me-4"
+  },
+  {
+   "t": "Ellenállási tényező (γ<sub>R</sub>)",
+   "d": "Az ellenállás részleges tényezője: síkalap talajtörésére γ<sub>R</sub> = 1,4, elcsúszásra γ<sub>R;h</sub> = 1,1.",
+   "tp": "Alapok, megfelelőség",
+   "a": "me-4"
+  },
+  {
+   "t": "Megfelelőség",
+   "d": "A teherbírási határállapot teljesül, ha a tervezési teher nem nagyobb a tervezési ellenállásnál: V<sub>d</sub> ≤ R<sub>d</sub>.",
+   "tp": "Alapok, megfelelőség",
+   "a": "me-4"
+  },
+  {
+   "t": "Alapozási sík (alapsík)",
+   "d": "Az alaptest alsó síkja, ezen adja át a terhet a talajnak; felvételét a teherbíró réteg, a talajvíz és a fagyhatár dönti el.",
+   "tp": "Alapok, megfelelőség",
+   "a": "me-1"
+  },
+  {
+   "t": "Sávalap",
+   "d": "Fal alatti, hosszú alaptest (L ≫ B); 1 m hosszú szakaszra, kN/m-ben számolunk, az alaki tényezők 1‑ek.",
+   "tp": "Alapok, megfelelőség",
+   "a": "kt-2"
+  },
+  {
+   "t": "Pilléralap",
+   "d": "Pillér alatti, B × L méretű alaptest; a véges hossz miatt alaki tényezőkkel számolunk, és vízszintes tehernél mindkét irányt vizsgálni kell.",
+   "tp": "Alapok, megfelelőség",
+   "a": "kt-2"
+  },
+  {
+   "t": "Külpontosság (e<sub>B</sub>, e<sub>L</sub>)",
+   "d": "Az eredő erő döféspontjának távolsága az alaptest közepétől; az alapsíkra felírt nyomatéki egyenletből: e<sub>B</sub> = |H<sub>k</sub>·h ∓ Q<sub>k</sub>·e<sub>q</sub>| / V<sub>k</sub>.",
+   "tp": "Külpontosság, talajvíz",
+   "a": "me-3"
+  },
+  {
+   "t": "Dolgozó keresztmetszet (A′)",
+   "d": "A csökkentett alapterület, amelynek középpontja az eredő erő döféspontja: A′ = B′·L′. A teherbírást erre számoljuk.",
+   "tp": "Külpontosság, talajvíz",
+   "a": "me-3"
+  },
+  {
+   "t": "Dolgozó szélesség (B′)",
+   "d": "B′ = B − 2·e<sub>B</sub> (és L′ = L − 2·e<sub>L</sub>); az alaki tényezőkben B′ a kisebbik hatékony oldal.",
+   "tp": "Külpontosság, talajvíz",
+   "a": "me-3"
+  },
+  {
+   "t": "B/3 határ",
+   "d": "Ha e<sub>B</sub> &gt; B/3 (vagy e<sub>L</sub> &gt; L/3), a dolgozó keresztmetszet modellje már nem érvényes – az alaptest méretét vagy a terhek elrendezését módosítani kell.",
+   "tp": "Külpontosság, talajvíz",
+   "a": "kk-megjegyzesek"
+  },
+  {
+   "t": "Hatékony térfogatsúly (γ′)",
+   "d": "A szélességi tag térfogatsúlya: ha a víz a törési zónában van, γ<sub>sat</sub> − γ<sub>w</sub>; ha mélyen, a nedves γ; közte lineáris átmenet.",
+   "tp": "Külpontosság, talajvíz",
+   "a": "me-3"
+  },
+  {
+   "t": "Talajvíz mélysége (t<sub>wd</sub>)",
+   "d": "A talajvíz alapsík alatti mélysége; a t<sub>wd</sub>/B′ arány dönti el a γ′‑t (≤ 0,5: víz alatti, ≥ 1,5: nedves). Negatív, ha a víz az alapsík fölött van.",
+   "tp": "Külpontosság, talajvíz",
+   "a": "me-3"
+  },
+  {
+   "t": "Törési zóna",
+   "d": "Az alap alatti talajtömb, amelyben a törési mechanizmus kialakul; nagyjából B′ mélységig terjed, ezért az itt lévő talajvíz csökkenti a teherbírást.",
+   "tp": "Külpontosság, talajvíz",
+   "a": "me-3"
+  },
+  {
+   "t": "Mértékadó talajvízszint (MTV)",
+   "d": "A számításban figyelembe vett talajvízszint; minél magasabb, annál kisebb a γ′ és a q′, és vele a teherbírás (MP3 ↔ MP4).",
+   "tp": "Külpontosság, talajvíz",
+   "a": "s-mp4"
+  },
+  {
+   "t": "Elcsúszás",
+   "d": "Az alaptest vízszintes elmozdulása az alapsík mentén; vizsgálni kell, ha a terhelésnek vízszintes összetevője van. Feltétel: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>.",
+   "tp": "Elcsúszás",
+   "a": "me-5"
+  },
+  {
+   "t": "Vízszintes tervezési teher (H<sub>d</sub>)",
+   "d": "Az alapsíkon működő vízszintes teher tervezési értéke; az alaptestre ható aktív földnyomást is tartalmazza.",
+   "tp": "Elcsúszás",
+   "a": "me-5"
+  },
+  {
+   "t": "Talp-súrlódás",
+   "d": "Drénezett elcsúszási ellenállás: R<sub>d</sub> = V′<sub>k</sub>·tg δ<sub>k</sub> / γ<sub>R;h</sub>; csak a biztosan egyidejű függőleges teher vehető bele, a c′‑t elhanyagoljuk.",
+   "tp": "Elcsúszás",
+   "a": "me-5"
+  },
+  {
+   "t": "Talp–talaj súrlódási szög (δ<sub>k</sub>)",
+   "d": "Monolit alaptestnél δ<sub>k</sub> = φ′<sub>k</sub>, előregyártottnál δ<sub>k</sub> = ⅔·φ′<sub>k</sub>.",
+   "tp": "Elcsúszás",
+   "a": "me-5"
+  },
+  {
+   "t": "Talp-adhézió",
+   "d": "Drénezetlen elcsúszási ellenállás: R<sub>d</sub> = A<sub>c</sub>·c<sub>u;k</sub> / γ<sub>R;h</sub>, legfeljebb 0,4·V<sub>d</sub> a talp–talaj hézag miatt.",
+   "tp": "Elcsúszás",
+   "a": "me-5"
+  },
+  {
+   "t": "Passzív földellenállás (R<sub>p;d</sub>)",
+   "d": "Az alaptest homlokfelülete előtti talaj ellenállása, K<sub>p</sub> = tg²(45° + φ/2); csak nagy elmozdulásra mobilizálódik teljesen, és a talaj el is tűnhet – óvatosan vehető figyelembe.",
+   "tp": "Elcsúszás",
+   "a": "me-5"
+  },
+  {
+   "t": "Nyugalmi földnyomás (K<sub>0</sub>)",
+   "d": "Elmozdulás nélküli földnyomás, K<sub>0</sub> = 1 − sin φ; az elcsúszásnál a biztonság javára a passzív helyett ezzel is számolhatunk (MP10).",
+   "tp": "Elcsúszás",
+   "a": "s-mp10"
+  },
+  {
+   "t": "Aktív földnyomás (K<sub>a</sub>)",
+   "d": "Az alaptestet toló földnyomás, K<sub>a</sub> = tg²(45° − φ/2); a tervezési értéke a vízszintes teherhez adódik.",
+   "tp": "Elcsúszás",
+   "a": "me-5"
+  },
+  {
+   "t": "Hatékony feszültség (σ′)",
+   "d": "A szemcseváz által viselt feszültség: σ′ = σ − u (Terzaghi). A nyírószilárdságot csak ez adja.",
+   "tp": "Drénezett vagy drénezetlen?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Pórusvíznyomás (u)",
+   "d": "A pórusokban lévő víz nyomása; gyors terhelésnél a többletet a víz veszi át (Δu ≈ Δσ), és csak lassan szivárog el.",
+   "tp": "Drénezett vagy drénezetlen?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Drénezett eset",
+   "d": "Lassú terhelés vagy jó vízáteresztő talaj: a víz elszökik (Δu ≈ 0); számítás c′, φ′, γ′ és q′ hatékony értékekkel.",
+   "tp": "Drénezett vagy drénezetlen?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Drénezetlen eset",
+   "d": "Gyors terhelés telített kötött talajon: a víz bent reked, a szilárdság nem nő; számítás teljes feszültségekkel, c<sub>u</sub>-val (φ<sub>u</sub> = 0).",
+   "tp": "Drénezett vagy drénezetlen?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Drénezetlen nyírószilárdság (c<sub>u</sub>)",
+   "d": "A telített kötött talaj nyírószilárdsága drénezetlen állapotban, laborból vagy szondázásból – a drénezetlen teherbírás egyetlen talajparamétere.",
+   "tp": "Drénezett vagy drénezetlen?",
+   "a": "dr-3"
+  },
+  {
+   "t": "Hatékony nyírószilárdsági jellemzők (c′, φ′)",
+   "d": "A hatékony feszültségekre vonatkozó kohézió és belső súrlódási szög; a drénezett számítás paraméterei.",
+   "tp": "Drénezett vagy drénezetlen?",
+   "a": "dr-3"
+  },
+  {
+   "t": "Teljes feszültség",
+   "d": "A szemcseváz és a pórusvíz együttes feszültsége; drénezetlen esetben ezzel számolunk, a q-t γ<sub>sat</sub>-tal, felhajtóerő nélkül.",
+   "tp": "Drénezett vagy drénezetlen?",
+   "a": "dr-3"
+  },
+  {
+   "t": "Konszolidáció",
+   "d": "A pórusvíznyomás-többlet lassú elszivárgása, és vele a hatékony feszültség növekedése; ideje t ∝ H² / c<sub>v</sub>, agyagban évek–évtizedek.",
+   "tp": "Drénezett vagy drénezetlen?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Tehermentesítés",
+   "d": "A talaj terhének csökkentése (munkagödör, bevágás); itt a hosszú távú, drénezett eset a mértékadó, mert a pórusvíznyomás idővel visszaáll.",
+   "tp": "Drénezett vagy drénezetlen?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Transconai gabonasiló",
+   "d": "Kanadai siló, amely 1913‑ban a gyors feltöltés miatti drénezetlen talajtörés következtében egy nap alatt mintegy 27°‑ot dőlt – a φ<sub>u</sub> = 0 számítás klasszikus igazolása.",
+   "tp": "Drénezett vagy drénezetlen?",
+   "a": "dr-4"
+  },
+  {
+   "t": "Mértékadó eset",
+   "d": "A drénezett és a drénezetlen számítás közül a kisebb ellenállást adó; a kalkulátor mindkettőt kiszámolja, és a kisebbet veszi.",
+   "tp": "Drénezett vagy drénezetlen?",
+   "a": "dr-3"
+  },
+  {
+   "t": "Prandtl-féle törési test",
+   "d": "Talajtöréskor kialakuló mechanizmus: aktív ék, radiális nyírási zóna (logaritmikus spirál) és passzív ék.",
+   "tp": "A képlet tagjai",
+   "a": "kt-1"
+  },
+  {
+   "t": "Aktív ék",
+   "d": "Az alaptest alatti, vele együtt lefelé mozgó talajék; oldalai 45° + φ/2 szöget zárnak be az alapsíkkal.",
+   "tp": "A képlet tagjai",
+   "a": "kt-1"
+  },
+  {
+   "t": "Radiális nyírási zóna",
+   "d": "Az aktív és a passzív ék közötti, logaritmikus spirállal határolt zóna (r = r<sub>0</sub>·e<sup>θ·tg φ</sup>); φ = 0‑nál körív.",
+   "tp": "A képlet tagjai",
+   "a": "kt-1"
+  },
+  {
+   "t": "Passzív ék",
+   "d": "A kifelé-felfelé kinyomott talajék (45° − φ/2); a felette lévő takarást is fel kell emelnie.",
+   "tp": "A képlet tagjai",
+   "a": "kt-1"
+  },
+  {
+   "t": "Szélességi tag",
+   "d": "0,5·B′·γ′·N<sub>γ</sub>·s<sub>γ</sub>·i<sub>γ</sub>·b<sub>γ</sub> – a kinyomott talajtest súlyából adódik, az alapszélességgel arányos.",
+   "tp": "A képlet tagjai",
+   "a": "kt-1"
+  },
+  {
+   "t": "Mélységi tag",
+   "d": "q′·N<sub>q</sub>·s<sub>q</sub>·i<sub>q</sub>·b<sub>q</sub> – az alapsík feletti takarás súlyából adódik, az alapozási mélységgel nő.",
+   "tp": "A képlet tagjai",
+   "a": "kt-4"
+  },
+  {
+   "t": "Kohéziós tag",
+   "d": "c·N<sub>c</sub>·s<sub>c</sub>·i<sub>c</sub>·b<sub>c</sub> – a csúszólap mentén működő kohézióból adódik; φ = 0 esetén is megvan.",
+   "tp": "A képlet tagjai",
+   "a": "kt-1"
+  },
+  {
+   "t": "Takarás (q′)",
+   "d": "Az alapsík feletti talaj; súlya q′ = γ′·D geosztatikus nyomásként hat a passzív ékre. A nyírószilárdságát az EC7 a biztonság javára elhanyagolja.",
+   "tp": "A képlet tagjai",
+   "a": "kt-4"
+  },
+  {
+   "t": "Teherbírási tényezők (N<sub>q</sub>, N<sub>c</sub>, N<sub>γ</sub>)",
+   "d": "Kizárólag φ-től függő szorzók, φ-vel exponenciálisan nőnek: N<sub>q</sub> = e<sup>π·tg φ</sup>·tg²(45° + φ/2), N<sub>c</sub> = (N<sub>q</sub> − 1)·ctg φ, N<sub>γ</sub> = 2·(N<sub>q</sub> − 1)·tg φ.",
+   "tp": "A képlet tagjai",
+   "a": "kt-5"
+  },
+  {
+   "t": "Alaki tényezők (s)",
+   "d": "A pilléralap térbeli törési testét veszik figyelembe a B′/L′ aránnyal: s<sub>q</sub>, s<sub>c</sub> &gt; 1, s<sub>γ</sub> &lt; 1; sávalapnál mind 1.",
+   "tp": "A képlet tagjai",
+   "a": "kt-2"
+  },
+  {
+   "t": "Teherferdeségi tényezők (i)",
+   "d": "Ferde tehernél 1‑nél kisebbek: i<sub>γ</sub> = (1 − f)<sup>m+1</sup>, i<sub>q</sub> = (1 − f)<sup>m</sup>; függőleges tehernél 1.",
+   "tp": "A képlet tagjai",
+   "a": "kt-3"
+  },
+  {
+   "t": "Teherferdeségi kitevő (m)",
+   "d": "Az i tényezők kitevője: sávalapnál 2, négyzetes pilléralapnál 1,5; a vízszintes erő irányától és a B′/L′ aránytól függ.",
+   "tp": "A képlet tagjai",
+   "a": "me-2"
+  },
+  {
+   "t": "Alapsík-dőlési tényezők (b)",
+   "d": "Dőlt alapsíknál 1‑nél kisebbek: b<sub>q</sub> = b<sub>γ</sub> = (1 − α·tg φ)², α radiánban; vízszintes alapsíknál 1.",
+   "tp": "A képlet tagjai",
+   "a": "kt-6"
+  },
+  {
+   "t": "Kihasználtság",
+   "d": "A teher és az ellenállás aránya (V<sub>d</sub> / R<sub>d</sub>); 100 % felett az alap nem felel meg. A kalkulátor minden ellenőrzésnél sávként mutatja.",
+   "tp": "Mintapéldák, kalkulátor",
+   "a": "kk-megjegyzesek"
+  },
+  {
+   "t": "Szükséges alapszélesség",
+   "d": "Az a B, amelynél éppen V<sub>d</sub> = R<sub>d</sub>; drénezett esetben B′‑re másodfokú egyenletből adódik, utána felfelé kerekítünk (MP9).",
+   "tp": "Mintapéldák, kalkulátor",
+   "a": "s-mp9"
+  },
+  {
+   "t": "Mértékadó oldal (pilléralap)",
+   "d": "Pilléralapnál mindkét irányt vizsgálni kell; az az oldal a mértékadó, amellyel a vízszintes erő párhuzamos, mert ott i &lt; 1 (MP8).",
+   "tp": "Mintapéldák, kalkulátor",
+   "a": "s-mp8"
+  }
+ ],
+ "secs": [
+  {
+   "id": "page-bevezetes",
+   "t": "Bevezetés",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-menete",
+   "t": "A számítás menete",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-drenezes",
+   "t": "Drénezett vagy drénezetlen?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-keplet",
+   "t": "A képlet tagjai",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-mintapeldak",
+   "t": "Mintapéldák",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-kalkulator",
+   "t": "Kalkulátor",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-teszt",
+   "t": "Teszt és fogalomtár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "me-1",
+   "t": "1. A számítás menete",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-2",
+   "t": "2. Teherbírás-számítás",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-3",
+   "t": "3. Dolgozó keresztmetszet és talajvíz kezelése",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-4",
+   "t": "4. A megfelelőség igazolása",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-5",
+   "t": "5. Elcsúszás-vizsgálat (GEO)",
+   "k": "",
+   "lvl": 2,
+   "ch": "A számítás menete",
+   "chid": "page-menete"
+  },
+  {
+   "id": "dr-1",
+   "t": "1. Miért kell kétféleképpen számolni?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Drénezett vagy drénezetlen?",
+   "chid": "page-drenezes"
+  },
+  {
+   "id": "dr-2",
+   "t": "2. Gyors vagy lassú feltöltés?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Drénezett vagy drénezetlen?",
+   "chid": "page-drenezes"
+  },
+  {
+   "id": "dr-3",
+   "t": "3. Így számolunk a két esetben",
+   "k": "",
+   "lvl": 2,
+   "ch": "Drénezett vagy drénezetlen?",
+   "chid": "page-drenezes"
+  },
+  {
+   "id": "dr-4",
+   "t": "4. Egy híres eset: a transconai gabonasiló, 1913",
+   "k": "",
+   "lvl": 2,
+   "ch": "Drénezett vagy drénezetlen?",
+   "chid": "page-drenezes"
+  },
+  {
+   "id": "kt-0",
+   "t": "A képlet tagjai — mi honnan jön?",
+   "k": "",
+   "lvl": 2,
+   "ch": "A képlet tagjai",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-1",
+   "t": "1. A törési mechanizmus és a három tag",
+   "k": "",
+   "lvl": 2,
+   "ch": "A képlet tagjai",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-2",
+   "t": "2. Alaki tényezők: sávalapból pilléralap",
+   "k": "",
+   "lvl": 2,
+   "ch": "A képlet tagjai",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-3",
+   "t": "3. Teherferdeség: miért csökken a teherbírás?",
+   "k": "",
+   "lvl": 2,
+   "ch": "A képlet tagjai",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-4",
+   "t": "4. A mélységi tag: a takarás súlya",
+   "k": "",
+   "lvl": 2,
+   "ch": "A képlet tagjai",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-5",
+   "t": "5. Az N tényezők",
+   "k": "",
+   "lvl": 2,
+   "ch": "A képlet tagjai",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-6",
+   "t": "6. Az alapsík dőlése: a b tényezők",
+   "k": "",
+   "lvl": 2,
+   "ch": "A képlet tagjai",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "s-mp1",
+   "t": "Mintapélda 1 — Drénezett sávalap ellenőrzése",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp2",
+   "t": "Mintapélda 2 — Drénezetlen sávalap ellenőrzése",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp3",
+   "t": "Mintapélda 3 — Külpontos és ferde teher, talajvízzel",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp4",
+   "t": "Mintapélda 4 — A mértékadó talajvíz mélységének hatása",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp5",
+   "t": "Mintapélda 5 — A vízszintes erő irányának hatása",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp6",
+   "t": "Mintapélda 6 — A külpontosság növelésének hatása",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp7",
+   "t": "Mintapélda 7 — A ferde alapsík hatása",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp8",
+   "t": "Mintapélda 8 — Pilléralap, két irányban vizsgálva",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp9",
+   "t": "Mintapélda 9 — A szükséges alapszélesség meghatározása",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp10",
+   "t": "Mintapélda 10 — Elcsúszás-vizsgálat (GEO, drénezett)",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp11",
+   "t": "Mintapélda 11 — Elcsúszás passzív földellenállással (GEO, drénezett)",
+   "k": "",
+   "lvl": 2,
+   "ch": "Mintapéldák",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "kk-megjegyzesek",
+   "t": "Számítási konvenciók",
+   "k": "",
+   "lvl": 2,
+   "ch": "Kalkulátor",
+   "chid": "page-kalkulator"
+  },
+  {
+   "id": "tt-rendezo",
+   "t": "1. Nő vagy csökken a teherbírás?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "page-teszt"
+  },
+  {
+   "id": "tt-igazhamis",
+   "t": "2. Igaz vagy hamis?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "page-teszt"
+  },
+  {
+   "id": "tt-fogalomtar",
+   "t": "3. Fogalomtár",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "page-teszt"
+  }
+ ],
+ "vids": []
+}

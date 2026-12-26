@@ -1,0 +1,886 @@
+{
+ "lang": "en-GB",
+ "title": "Excavation support",
+ "gloss": [
+  {
+   "t": "active slip surface (failure plane)",
+   "d": "The boundary of the soil wedge behind the wall that tends to slide; the fixed lengths of the anchors and the stockpiles should be outside it.",
+   "tp": "Support",
+   "a": "horgony"
+  },
+  {
+   "t": "anchor head",
+   "d": "The structure transferring the anchor force to the wall: bearing plate, locking element (wedge, nut).",
+   "tp": "Support",
+   "a": "horgony"
+  },
+  {
+   "t": "bar anchor",
+   "d": "A grouted anchor made with a threaded steel bar: for smaller loads; locked off at the head with a bearing plate and a nut.",
+   "tp": "Support",
+   "a": "horgonyfajtak"
+  },
+  {
+   "t": "bentonite slurry",
+   "d": "Water with bentonite dispersed in it (ρ = 1.03–1.12 g/cm³): it prevents groundwater inflow and counterbalances the water and earth pressure on the trench faces.",
+   "tp": "Walls",
+   "a": "resfal"
+  },
+  {
+   "t": "brine",
+   "d": "A calcium chloride solution, cooled by a refrigeration plant to about −25…−40 °C and circulated in a closed loop in the freeze pipes.",
+   "tp": "Special",
+   "a": "fagyasztas"
+  },
+  {
+   "t": "buckling",
+   "d": "The sideways deflection of a slender compressed strut before its capacity is exhausted; the critical force decreases with the square of the strut length: N<sub>cr</sub> = π²·E·I/L².",
+   "tp": "Shoring",
+   "a": "kihajlas"
+  },
+  {
+   "t": "capping beam",
+   "d": "A reinforced concrete beam tying together the tops of the piles (wall elements) – the supports can also connect to it.",
+   "tp": "Walls",
+   "a": "colopfal"
+  },
+  {
+   "t": "cellular cofferdam",
+   "d": "Steel cells of straight-web sheet piles filled with sand – a self-supporting gravity structure in open water.",
+   "tp": "Special",
+   "a": "gat"
+  },
+  {
+   "t": "cross-bracing",
+   "d": "In a wide pit the long struts are held by intermediate columns and ties; with two columns the buckling length is L/3, and the critical force is nine times greater in both directions.",
+   "tp": "Shoring",
+   "a": "osszetamasztas"
+  },
+  {
+   "t": "CSM / trenchmix / colmix",
+   "d": "Wet deep mixing methods: cutter panel (CSM, Cutter Soil Mixing), chain mixer (continuous trench), and column-type mixing with intersecting columns.",
+   "tp": "Walls",
+   "a": "dsmfal"
+  },
+  {
+   "t": "earth pressure at rest (K<sub>0</sub>)",
+   "d": "For a prestressed, stiff strutting where the wall can hardly move: K<sub>0</sub> = 1 − sin φ′ (József Jáky’s formula); cohesion does not reduce the pressure here.",
+   "tp": "Shoring",
+   "a": "ducnyomas"
+  },
+  {
+   "t": "embedded retaining structure",
+   "d": "A wall reaching below the bottom of the excavation, held partly or wholly by its embedment below the pit bottom; its four groups are spaced reinforced walls, sheet pile walls, pile walls and diaphragm walls.",
+   "tp": "Walls",
+   "a": "falak"
+  },
+  {
+   "t": "excavation, trench",
+   "d": "A pit excavated for a whole structure; a trench is a narrow excavation, typically at most 1–3 m wide, for linear works (utilities), backfilled at the end of the work.",
+   "tp": "Overview, slopes",
+   "a": "fogalmak"
+  },
+  {
+   "t": "expander body anchor",
+   "d": "A steel body placed in the borehole is “inflated” with cement grout; the anchor is held by passive earth resistance – favourable in soft clay.",
+   "tp": "Support",
+   "a": "horgonyfajtak"
+  },
+  {
+   "t": "fixed length",
+   "d": "The grouted body of the anchor (typically 4–9 m), which transfers the force to the soil beyond the active slip surface.",
+   "tp": "Support",
+   "a": "horgony"
+  },
+  {
+   "t": "free length",
+   "d": "The part of the anchor between the head and the fixed length – it slides in a sheath and transfers no force to the soil.",
+   "tp": "Support",
+   "a": "horgony"
+  },
+  {
+   "t": "freeboard",
+   "d": "How far the crest of the cofferdam rises above the design water level – at least about 0.9 m, or more than the expected wave height.",
+   "tp": "Special",
+   "a": "gat"
+  },
+  {
+   "t": "freeze pipe",
+   "d": "An outer pipe closed at the bottom with a down-pipe inside; the coolant (brine or liquid nitrogen) circulates in it.",
+   "tp": "Special",
+   "a": "fagyasztas"
+  },
+  {
+   "t": "frost heave",
+   "d": "Water expands by about 9 % when it freezes: around a frozen wall the ground may heave, and on thawing settlement may follow.",
+   "tp": "Special",
+   "a": "fagyasztas"
+  },
+  {
+   "t": "ground anchor",
+   "d": "A prestressed, drilled, grouted tension element: it transfers the force of the wall to the soil along the fixed length, beyond the active slip surface; inclined at 15–30°, at most 25–30 m long.",
+   "tp": "Support",
+   "a": "horgony"
+  },
+  {
+   "t": "guide wall",
+   "d": "A pair of reinforced concrete beams, 1.0–1.5 m high, built on both sides of the trench: it guides the grab, supports the loose upper soil, and it is the setting-out reference.",
+   "tp": "Walls",
+   "a": "resfal"
+  },
+  {
+   "t": "hydrofraise (trench cutter)",
+   "d": "Diaphragm wall rig with cutter wheels: it pumps out the disaggregated soil together with the bentonite slurry; at the plant the soil is separated, and the cleaned slurry is returned to the trench.",
+   "tp": "Walls",
+   "a": "resfal"
+  },
+  {
+   "t": "interlock",
+   "d": "The connection between sheet piles; it makes the wall continuous and watertight.",
+   "tp": "Walls",
+   "a": "szadfal"
+  },
+  {
+   "t": "jet-grout column",
+   "d": "A soil concrete column broken up by a high-pressure (350–400 bar) cement grout jet and mixed with binder (50–100 cm with single fluid jet, about 120 cm with double fluid jet); the element of a jet grout wall.",
+   "tp": "Walls",
+   "a": "jetfal"
+  },
+  {
+   "t": "lift (in soil nailing)",
+   "d": "One 0.9–1.8 m excavation lift; the next may only follow once the shotcrete is at least 72 hours old or has reached about 10.5 MPa.",
+   "tp": "Soil nailing",
+   "a": "szegezes-epites"
+  },
+  {
+   "t": "m₀ (unsupported depth)",
+   "d": "The depth to which a vertical soil face above the groundwater temporarily stands without support: m₀ = 4c/(nγ)·tan(45°+φ/2) − p/γ.",
+   "tp": "Shoring",
+   "a": "m0"
+  },
+  {
+   "t": "passive anchor",
+   "d": "An untensioned tie to a wall or row of piles set further back, outside the failure plane.",
+   "tp": "Support",
+   "a": "passziv"
+  },
+  {
+   "t": "permanent anchor",
+   "d": "An anchor made for the life of the structure: it sits in a corrugated sheath along its full length, grouted inside as well; it can be checked and restressed.",
+   "tp": "Support",
+   "a": "horgonyfajtak"
+  },
+  {
+   "t": "plank",
+   "d": "The (vertical or horizontal) element lining the soil face – formerly 48 mm timber, today mostly steel trench sheets.",
+   "tp": "Shoring",
+   "a": "ducolas"
+  },
+  {
+   "t": "prestressing",
+   "d": "Tensioning the anchor after hardening to 80–90% of the design load, then locking it at the head.",
+   "tp": "Support",
+   "a": "horgony"
+  },
+  {
+   "t": "primary / secondary pile",
+   "d": "In a secant wall, first the unreinforced (primary) piles are made, then the reinforced (secondary) piles between them, cutting into them.",
+   "tp": "Walls",
+   "a": "colopfal"
+  },
+  {
+   "t": "pull-out test",
+   "d": "A hollow jack pulls the nail out of the wall: first on test nails, then as spot checks on the installed nails (in German practice on at least 3 %).",
+   "tp": "Soil nailing",
+   "a": "szegezes-reszletek"
+  },
+  {
+   "t": "raking strut",
+   "d": "In a wide excavation, an inclined member supporting the wall on the bottom of the excavation or on the base slab; its vertical equilibrium also has to be checked.",
+   "tp": "Shoring",
+   "a": "ferde-duc"
+  },
+  {
+   "t": "removable anchor",
+   "d": "A temporary strand anchor whose strands can be pulled out of the fixed length one by one when the work is finished.",
+   "tp": "Support",
+   "a": "horgonyfajtak"
+  },
+  {
+   "t": "self-hardening slurry",
+   "d": "Bentonite slurry + cement: it supports the trench, then hardens by itself (0.5–1.4 MPa).",
+   "tp": "Walls",
+   "a": "zagyfal"
+  },
+  {
+   "t": "sheet pile",
+   "d": "An element driven, vibrated or pressed into the ground, connected to the next by interlocks (mainly steel: Larssen, Hoesch).",
+   "tp": "Walls",
+   "a": "szadfal"
+  },
+  {
+   "t": "shotcrete",
+   "d": "Concrete sprayed onto the face (8–15 (20) cm in nailing, with steel mesh).",
+   "tp": "Soil nailing",
+   "a": "szegezes"
+  },
+  {
+   "t": "sloped excavation",
+   "d": "Excavation support without a structure: it needs a lot of space and earthworks; in cohesionless soil β ≤ φ, slopes higher than 3–5 m get a berm, and no spoil is stored inside the failure plane.",
+   "tp": "Overview, slopes",
+   "a": "rezsu"
+  },
+  {
+   "t": "soil berm",
+   "d": "A soil support left beside the wall, which holds the wall by its passive resistance until the raking struts are installed.",
+   "tp": "Shoring",
+   "a": "ferde-duc"
+  },
+  {
+   "t": "soil concrete",
+   "d": "A material that hardens from soil mixed in place with binder: a column, panel or wall made by jet grouting or deep mixing.",
+   "tp": "Walls",
+   "a": "jetfal"
+  },
+  {
+   "t": "soil nail",
+   "d": "A reinforcing bar, typically 20–28 mm, driven (without grouting) or drilled and grouted into the soil face; it works along its whole length.",
+   "tp": "Soil nailing",
+   "a": "szegezes"
+  },
+  {
+   "t": "soldier pile (Siemens) wall",
+   "d": "Steel I, H or coupled U sections installed in the ground at close spacing, every 1.5–2.5 m; between them, keeping pace with the excavation, timber or concrete lagging, or shotcrete reinforced with steel mesh.",
+   "tp": "Walls",
+   "a": "berlini"
+  },
+  {
+   "t": "spaced / contiguous / secant pile wall",
+   "d": "Pile wall layouts: with gaps, with touching piles, or with piles drilled into each other (the last one watertight).",
+   "tp": "Walls",
+   "a": "colopfal"
+  },
+  {
+   "t": "steel tubular strut",
+   "d": "A large-diameter (30–150 cm) steel tube bracing opposite walls against each other – it also has to be designed for thermal expansion.",
+   "tp": "Support",
+   "a": "csotamasz"
+  },
+  {
+   "t": "stop-end",
+   "d": "An element placed at the end of a diaphragm wall panel; the water-swelling waterstop threaded into it seals the joint between panels.",
+   "tp": "Walls",
+   "a": "resfal"
+  },
+  {
+   "t": "strand",
+   "d": "High-strength steel strand; typically 3–7 in one anchor.",
+   "tp": "Support",
+   "a": "horgony"
+  },
+  {
+   "t": "strand anchor",
+   "d": "An anchor made of prestressing strands with a grouted fixed length: the general solution for large loads; the strands are locked off in the head with conical wedges.",
+   "tp": "Support",
+   "a": "horgonyfajtak"
+  },
+  {
+   "t": "strut",
+   "d": "A compression member bracing the opposite soil faces against each other (round timber, I‑beam, tube, steel screw strut).",
+   "tp": "Shoring",
+   "a": "ducolas"
+  },
+  {
+   "t": "strut pressure",
+   "d": "The horizontal earth and water pressure acting on the shoring. To EC7, p = K·σ′ + u, where K depends on the movement state of the wall (at rest or intermediate for preloaded shoring); the strut force is the product of the design pressure, the strut spacing and the tributary height.",
+   "tp": "Shoring",
+   "a": "ducnyomas"
+  },
+  {
+   "t": "temporary and permanent support",
+   "d": "A temporary support loses its role once the underground structure is complete; a permanent one becomes part of the structure (underground car park, underpass, tunnel).",
+   "tp": "Overview, slopes",
+   "a": "egyensuly"
+  },
+  {
+   "t": "top-down (Milan) method",
+   "d": "First the retaining walls and the top slab are built, and the excavation proceeds downwards under the slabs.",
+   "tp": "Support",
+   "a": "topdown"
+  },
+  {
+   "t": "tremie method",
+   "d": "Underwater concreting through a pipe in such a way that the end of the pipe stays in the fresh concrete throughout.",
+   "tp": "Special",
+   "a": "gat"
+  },
+  {
+   "t": "trench boxes",
+   "d": "A reusable shoring frame of prefabricated, stiffened steel panels and adjustable struts.",
+   "tp": "Shoring",
+   "a": "tablas"
+  },
+  {
+   "t": "trench sheet (Patria, Union)",
+   "d": "Thin-walled profiled steel sheet for lining trenches – its joints are not watertight.",
+   "tp": "Shoring",
+   "a": "ducolas"
+  },
+  {
+   "t": "underwater concrete slab",
+   "d": "The 1–1.5 m thick, underwater-concreted bottom of a pit excavated under water, held down against buoyancy by tension piles in a 2.5–3.5 m grid.",
+   "tp": "Special",
+   "a": "vizalatti"
+  },
+  {
+   "t": "uplift",
+   "d": "The upward lifting effect of water pressure on the bottom of the excavation; it is resisted by weight and/or tension piles (anchors).",
+   "tp": "Special",
+   "a": "vizalatti"
+  },
+  {
+   "t": "vertical, stepwise driven, horizontal, pre-driven planking",
+   "d": "The four planking methods, by the relationship between m₀ and H.",
+   "tp": "Shoring",
+   "a": "pallozas"
+  },
+  {
+   "t": "wale",
+   "d": "The beam (timber or steel I/U section) holding the planks together, at right angles to them; the struts bear on it.",
+   "tp": "Shoring",
+   "a": "ducolas"
+  },
+  {
+   "t": "waling beam",
+   "d": "At a deeper level, a load-spreading beam fixed to the side of the wall, to which anchors or tubular struts connect.",
+   "tp": "Support",
+   "a": "csotamasz"
+  }
+ ],
+ "secs": [
+  {
+   "id": "alapok",
+   "t": "Overview",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "fogalmak",
+   "t": "Pit, trench, working space",
+   "k": "",
+   "lvl": 2,
+   "ch": "Overview",
+   "chid": "alapok"
+  },
+  {
+   "id": "egyensuly",
+   "t": "What holds up the wall?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Overview",
+   "chid": "alapok"
+  },
+  {
+   "id": "technologiak",
+   "t": "The possible structures – a technology map",
+   "k": "",
+   "lvl": 2,
+   "ch": "Overview",
+   "chid": "alapok"
+  },
+  {
+   "id": "rezsu",
+   "t": "Sloped excavation",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "ducolas",
+   "t": "Trench shoring",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "ducolas-elemek",
+   "t": "The elements of the shoring",
+   "k": "",
+   "lvl": 2,
+   "ch": "Trench shoring",
+   "chid": "ducolas"
+  },
+  {
+   "id": "m0",
+   "t": "How deep will a vertical soil face stand?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Trench shoring",
+   "chid": "ducolas"
+  },
+  {
+   "id": "pallozas",
+   "t": "Four planking methods",
+   "k": "",
+   "lvl": 2,
+   "ch": "Trench shoring",
+   "chid": "ducolas"
+  },
+  {
+   "id": "ducnyomas",
+   "t": "Strut pressure and design",
+   "k": "",
+   "lvl": 2,
+   "ch": "Trench shoring",
+   "chid": "ducolas"
+  },
+  {
+   "id": "tablas",
+   "t": "Trench boxes",
+   "k": "",
+   "lvl": 2,
+   "ch": "Trench shoring",
+   "chid": "ducolas"
+  },
+  {
+   "id": "szeles",
+   "t": "Shoring a wide excavation",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "kihajlas",
+   "t": "The enemy of the long strut: buckling",
+   "k": "",
+   "lvl": 2,
+   "ch": "Shoring a wide excavation",
+   "chid": "szeles"
+  },
+  {
+   "id": "osszetamasztas",
+   "t": "Cross-bracing with intermediate supports and bracing",
+   "k": "",
+   "lvl": 2,
+   "ch": "Shoring a wide excavation",
+   "chid": "szeles"
+  },
+  {
+   "id": "ferde-duc",
+   "t": "Raking struts to the bottom of the excavation",
+   "k": "",
+   "lvl": 2,
+   "ch": "Shoring a wide excavation",
+   "chid": "szeles"
+  },
+  {
+   "id": "szeles-tovabb",
+   "t": "If there is room – or if the excavation is very wide",
+   "k": "",
+   "lvl": 2,
+   "ch": "Shoring a wide excavation",
+   "chid": "szeles"
+  },
+  {
+   "id": "falak",
+   "t": "Retaining walls",
+   "k": "(embedded retaining structures)",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "berlini",
+   "t": "Siemens (soldier pile) shoring",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "jetfal",
+   "t": "Jet grout wall",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "zagyfal",
+   "t": "Reinforced self-hardening slurry wall",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "dsmfal",
+   "t": "Reinforced deep mixed wall",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "szadfal",
+   "t": "Steel sheet pile wall",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "szadanyag",
+   "t": "Timber, reinforced concrete and plastic sheet piles",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "szadtipusok",
+   "t": "Sheet pile sections and materials – overview",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "colopfal",
+   "t": "Pile walls",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "resfal",
+   "t": "Diaphragm wall",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-fal",
+   "t": "A wall in the ground",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-lepesek",
+   "t": "Construction step by step",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-zagy",
+   "t": "Bentonite slurry",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-allek",
+   "t": "Trench stability – why doesn’t it collapse?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-beton",
+   "t": "Concreting, inspection",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-mikor",
+   "t": "When yes, when no?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Retaining walls",
+   "chid": "falak"
+  },
+  {
+   "id": "megtamasztas",
+   "t": "Support structures",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "statika",
+   "t": "Structural models of the walls",
+   "k": "",
+   "lvl": 2,
+   "ch": "Support structures",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "horgony",
+   "t": "Ground anchors",
+   "k": "",
+   "lvl": 2,
+   "ch": "Support structures",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "horgonyfajtak",
+   "t": "Types of anchors",
+   "k": "",
+   "lvl": 2,
+   "ch": "Support structures",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "passziv",
+   "t": "Passive tieback",
+   "k": "",
+   "lvl": 2,
+   "ch": "Support structures",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "csotamasz",
+   "t": "Steel tubular struts",
+   "k": "",
+   "lvl": 2,
+   "ch": "Support structures",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "topdown",
+   "t": "Supporting slab – the Milan (“top-down”) method",
+   "k": "",
+   "lvl": 2,
+   "ch": "Support structures",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "szegezes",
+   "t": "Soil nailing",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "szegezes-elv",
+   "t": "The principle: the soil holds itself up",
+   "k": "",
+   "lvl": 2,
+   "ch": "Soil nailing",
+   "chid": "szegezes"
+  },
+  {
+   "id": "szegezes-epites",
+   "t": "Construction lift by lift",
+   "k": "",
+   "lvl": 2,
+   "ch": "Soil nailing",
+   "chid": "szegezes"
+  },
+  {
+   "id": "szegezes-reszletek",
+   "t": "Nails, mesh, shotcrete, water",
+   "k": "",
+   "lvl": 2,
+   "ch": "Soil nailing",
+   "chid": "szegezes"
+  },
+  {
+   "id": "szegezes-alkalmazas",
+   "t": "Where can it be used?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Soil nailing",
+   "chid": "szegezes"
+  },
+  {
+   "id": "szegezes-vs-horgony",
+   "t": "Nail or anchor?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Soil nailing",
+   "chid": "szegezes"
+  },
+  {
+   "id": "kulonleges",
+   "t": "Special solutions",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "fagyasztas",
+   "t": "Frozen wall",
+   "k": "",
+   "lvl": 2,
+   "ch": "Special solutions",
+   "chid": "kulonleges"
+  },
+  {
+   "id": "gat",
+   "t": "Cofferdams in open water",
+   "k": "",
+   "lvl": 2,
+   "ch": "Special solutions",
+   "chid": "kulonleges"
+  },
+  {
+   "id": "vizalatti",
+   "t": "Underwater base slab with anchorage",
+   "k": "",
+   "lvl": 2,
+   "ch": "Special solutions",
+   "chid": "kulonleges"
+  },
+  {
+   "id": "tervezo",
+   "t": "3D excavation designer",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "dontes",
+   "t": "Which one to choose?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "videotar",
+   "t": "Video library",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "valos",
+   "t": "This is what it looks like in reality",
+   "k": "",
+   "lvl": 2,
+   "ch": "Video library",
+   "chid": "videotar"
+  },
+  {
+   "id": "teszt",
+   "t": "Test and glossary",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rendezo",
+   "t": "Watertight or not?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "igazhamis",
+   "t": "True or false?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "Glossary",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Trench shoring",
+   "s": "m₀, vertical · stepwise driven · horizontal · pre-driven planking, EC7 strut pressure, pipe laying",
+   "dur": "2:53",
+   "a": "ducolas"
+  },
+  {
+   "t": "Trench boxes",
+   "s": "Prefabricated shoring panels, sinking while digging, slide rail system",
+   "dur": "2:36",
+   "a": "ducolas"
+  },
+  {
+   "t": "Shoring a wide excavation with raking struts",
+   "s": "Buckling, bracing in several directions, raking struts to the base slab, earth berm",
+   "dur": "2:34",
+   "a": "szeles"
+  },
+  {
+   "t": "Trench stability",
+   "s": "",
+   "dur": "2:19",
+   "a": "falak"
+  },
+  {
+   "t": "Grouted strand ground anchor",
+   "s": "Tendon, drilling, installation, grouting, proof stressing, lock-off at 80–90% of the final anchor load",
+   "dur": "2:53",
+   "a": "megtamasztas"
+  },
+  {
+   "t": "Passive tieback",
+   "s": "Anchor wall outside the failure plane, no prestress – a few cm of movement",
+   "dur": "2:33",
+   "a": "megtamasztas"
+  },
+  {
+   "t": "Steel tubular struts",
+   "s": "Buckling, thermal expansion, waling, deep urban excavations",
+   "dur": "2:35",
+   "a": "megtamasztas"
+  },
+  {
+   "t": "Supporting slab (top-down)",
+   "s": "The five stages of the Milan method, excavation under the slab",
+   "dur": "2:48",
+   "a": "megtamasztas"
+  },
+  {
+   "t": "Soil nailing",
+   "s": "Excavation in lifts, nails, mesh, shotcrete, pull-out test",
+   "dur": "2:43",
+   "a": "szegezes"
+  },
+  {
+   "t": "Frozen wall",
+   "s": "Brine or liquid nitrogen, freeze pipes, cylinders freezing together",
+   "dur": "2:42",
+   "a": "kulonleges"
+  },
+  {
+   "t": "Underwater base slab with anchorage",
+   "s": "Sheet pile enclosure, anchors, underwater concreting, against uplift",
+   "dur": "2:39",
+   "a": "kulonleges"
+  }
+ ]
+}

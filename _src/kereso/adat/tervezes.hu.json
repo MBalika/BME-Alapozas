@@ -1,0 +1,420 @@
+{
+ "lang": "hu",
+ "title": "Síkalapok tervezése",
+ "gloss": [
+  {
+   "t": "Síkalap",
+   "d": "A terhet közvetlenül a felszín közeli (1–2 m-en belüli) teherbíró rétegre átadó alap.",
+   "tp": "Síkalap vagy mélyalap",
+   "a": "mikor"
+  },
+  {
+   "t": "Mélyalap",
+   "d": "Teherközvetítő elemmel (cölöp, résfal, kút- és szekrényalap) a mélyebb teherbíró rétegre alapozó rendszer.",
+   "tp": "Síkalap vagy mélyalap",
+   "a": "mikor"
+  },
+  {
+   "t": "Mélyített síkalap",
+   "d": "3–5 m mélyen, síkalap-technológiával készülő alap. Síkalapként számítjuk, köpenymenti ellenállás nélkül.",
+   "tp": "Síkalap vagy mélyalap",
+   "a": "mikor"
+  },
+  {
+   "t": "Vegyes (hibrid) alapozás",
+   "d": "A sík- és mélyalapozás ötvözete, pl. cölöppel gyámolított lemezalap.",
+   "tp": "Síkalap vagy mélyalap",
+   "a": "mikor"
+  },
+  {
+   "t": "Sávalap",
+   "d": "Falak folyamatos alátámasztására szolgáló, általában kiszélesített alaptest.",
+   "tp": "Alaptípusok",
+   "a": "lab-sav"
+  },
+  {
+   "t": "Úsztatott beton",
+   "d": "Terméskővel kevert beton („francia beton”). A kő a magasság kb. felében.",
+   "tp": "Alaptípusok",
+   "a": "lab-sav"
+  },
+  {
+   "t": "Csömöszölt beton",
+   "d": "Földpartok közé rétegesen bedolgozott beton; zsaluzat csak ott kell, ahol a szemcsés talajban nem állnak meg a közel függőleges földpartok.",
+   "tp": "Alaptípusok",
+   "a": "lab-sav"
+  },
+  {
+   "t": "Válaszfal alapozása",
+   "d": "A válaszfalakat is le kell alapozni: külön sávalappal, padozatvastagítással vagy vasbeton gerendával.",
+   "tp": "Alaptípusok",
+   "a": "lab-valaszfal"
+  },
+  {
+   "t": "Pilléralap (tömbalap)",
+   "d": "Pillérek, oszlopok alatti, általában négyzetes alaptest (L/B = 1–3,5).",
+   "tp": "Alaptípusok",
+   "a": "lab-kapcs"
+  },
+  {
+   "t": "Kehelyalap, kehelynyak",
+   "d": "Előregyártott oszlop befogására szolgáló kehely. Ma monolit tömbalapra helyezett kehelynyak.",
+   "tp": "Alaptípusok",
+   "a": "lab-kapcs"
+  },
+  {
+   "t": "Tőcsavaros lekötés",
+   "d": "Az acélpillér rögzítése az alaptesthez: az esetleges húzóerőket adja át, és nyomatékbíró kapcsolatot is adhat.",
+   "tp": "Alaptípusok",
+   "a": "lab-kapcs"
+  },
+  {
+   "t": "Szalagalap",
+   "d": "Pillérsort egy irányban összekötő, erősen vasalt talpgerenda.",
+   "tp": "Alaptípusok",
+   "a": "lab-types"
+  },
+  {
+   "t": "Gerendarács-alap",
+   "d": "Egymást metsző szalagalapok. Mindkét irányban csökkenti a süllyedéskülönbséget.",
+   "tp": "Alaptípusok",
+   "a": "lab-types"
+  },
+  {
+   "t": "Lemezalap",
+   "d": "Az építmény alatt átmenő, összefüggő vasbeton lemez. Falakat és pilléreket is alátámaszt.",
+   "tp": "Alaptípusok",
+   "a": "lab-lemez"
+  },
+  {
+   "t": "Rejtettbordás lemez",
+   "d": "A bordák helyén csak erősítő vasalás van, a vastagság azonos.",
+   "tp": "Alaptípusok",
+   "a": "lab-lemez"
+  },
+  {
+   "t": "Gombafödém-jellegű lemezalap",
+   "d": "Pillérvázas épületeknél, nagyobb terheknél a pillérek alatt megvastagított lemez: az átszúródást akadályozza meg.",
+   "tp": "Alaptípusok",
+   "a": "lab-lemez"
+  },
+  {
+   "t": "Ellenfödém",
+   "d": "Alápincézett épület vasbeton alaplemeze magas talajvíz esetén.",
+   "tp": "Alaptípusok",
+   "a": "lab-lemez"
+  },
+  {
+   "t": "Térszíni lemezalap",
+   "d": "Tömörített szemcsés ágyazatra helyezett vasbeton lemez, alsó síkja a fagyhatár felett maradhat.",
+   "tp": "Alaptípusok",
+   "a": "lab-lemez"
+  },
+  {
+   "t": "Dobozalap",
+   "d": "Az alaplemez, a pincefalak és a födém együttdolgozó, monolit szekrénytartója.",
+   "tp": "Alaptípusok",
+   "a": "lab-types"
+  },
+  {
+   "t": "Héjalap",
+   "d": "Görbült felületű lemez, amelyben csak normálerők ébrednek. Ma már nem alkalmazzák.",
+   "tp": "Alaptípusok",
+   "a": "lab-types"
+  },
+  {
+   "t": "Talajvizsgálati jelentés",
+   "d": "A tervezés első lépése annak ellenőrzése, hogy a jelentés megfelelő-e – ha nem, kiegészítő feltárás kell.",
+   "tp": "Tervezés menete",
+   "a": "lab-flow"
+  },
+  {
+   "t": "A tervezés folyamata",
+   "d": "Típusválasztás és alapsík, az alapfelület méretezése teherbírási határállapotban, süllyedésvizsgálat, helyzeti állékonyság és felúszás, végül szilárdsági méretezés (betonminőség, vasalás).",
+   "tp": "Tervezés menete",
+   "a": "lab-flow"
+  },
+  {
+   "t": "Alapozási sík (alapsík)",
+   "d": "A síkalap alsó támaszkodó felülete, ahol a terhet az altalajnak átadja.",
+   "tp": "Alapsík",
+   "a": "alapsik"
+  },
+  {
+   "t": "Alapozási mélység",
+   "d": "Az alapsík és a végleges térszín közötti függőleges távolság.",
+   "tp": "Alapsík",
+   "a": "alapsik"
+  },
+  {
+   "t": "Fagyhatár",
+   "d": "A télen 0 °C alá hűlő talajréteg legnagyobb vastagsága (hazánkban 0,5–1,0 m).",
+   "tp": "Alapsík",
+   "a": "lab-fagy"
+  },
+  {
+   "t": "Jéglencse",
+   "d": "A fagyfronthoz kapillárisan szivárgó vízből növő jégréteg. A fagyemelés fő oka.",
+   "tp": "Alapsík",
+   "a": "lab-fagy"
+  },
+  {
+   "t": "Kiszáradási határ",
+   "d": "Az a mélység (kb. 2 m), ameddig a térfogatváltozó agyag évszakosan kiszárad és duzzad.",
+   "tp": "Alapsík",
+   "a": "lab-alapsik"
+  },
+  {
+   "t": "Természetes rézsű",
+   "d": "Az a hajlás, amellyel a talaj még magától megáll. Részleges pincénél a próbavonal.",
+   "tp": "Alapsík",
+   "a": "lab-resz"
+  },
+  {
+   "t": "Lépcsőzetes mélyítés",
+   "d": "Két eltérő mélységű alapsík lépcsős összekötése: a sarokpontokat összekötő egyenes legfeljebb 30°‑os, lejtős terepen egy lépcső legfeljebb 50 cm magas.",
+   "tp": "Alapsík",
+   "a": "lab-lepcso"
+  },
+  {
+   "t": "Melléépítés",
+   "d": "Új épület a régi mellett: az új alapsík nem kerülhet a régi fölé; ha mélyebb, a régi alapot alá kell támasztani.",
+   "tp": "Alapsík",
+   "a": "lab-szom"
+  },
+  {
+   "t": "Alábetonozás",
+   "d": "A szomszédos régi alap szakaszos alábetonozása, ha az új alapsík mélyebb.",
+   "tp": "Alapsík",
+   "a": "lab-szom"
+  },
+  {
+   "t": "Jet-grouting",
+   "d": "Nagynyomású talajinjektálás, amely talajbeton oszlopot hoz létre. Régi alapok megerősítésére is.",
+   "tp": "Alapsík",
+   "a": "lab-szom"
+  },
+  {
+   "t": "Teherbírási határállapot (ULS)",
+   "d": "Tönkremenetel vagy súlyos károsodás; GEO, STR, EQU, UPL, HYD.",
+   "tp": "Határállapotok",
+   "a": "hatar"
+  },
+  {
+   "t": "Használhatósági határállapot (SLS)",
+   "d": "Túlzott süllyedés, süllyedéskülönbség, rezgés vagy megemelkedés.",
+   "tp": "Határállapotok",
+   "a": "hatar"
+  },
+  {
+   "t": "GEO",
+   "d": "A talaj törése vagy túlzott alakváltozása.",
+   "tp": "Határállapotok",
+   "a": "hatar"
+  },
+  {
+   "t": "STR",
+   "d": "A szerkezeti elemek belső törése vagy túlzott alakváltozása.",
+   "tp": "Határállapotok",
+   "a": "hatar"
+  },
+  {
+   "t": "EQU",
+   "d": "A helyzeti állékonyság elvesztése merev testként.",
+   "tp": "Határállapotok",
+   "a": "hatar"
+  },
+  {
+   "t": "UPL",
+   "d": "Felúszás miatti egyensúlyvesztés.",
+   "tp": "Határállapotok",
+   "a": "hatar"
+  },
+  {
+   "t": "HYD",
+   "d": "Hidraulikus talajtörés: a felfelé áramló víz megbontja a talajt.",
+   "tp": "Határállapotok",
+   "a": "hatar"
+  },
+  {
+   "t": "Süllyedéskülönbség",
+   "d": "Az alaptestek eltérő süllyedése; a szerkezet elferdülését, repedését okozhatja – használhatósági határállapot.",
+   "tp": "Határállapotok",
+   "a": "lab-letra"
+  },
+  {
+   "t": "Transcona-siló",
+   "d": "Kanada, 1913: az első feltöltéskor a gabonasiló lemezalapja alatt mély talajtörés alakult ki az agyagban – a GEO határállapot klasszikus példája.",
+   "tp": "Határállapotok",
+   "a": "hatar"
+  },
+  {
+   "t": "Közvetlen tervezési eljárás",
+   "d": "Minden határállapotra külön számítási modell (törési mechanizmus, süllyedésszámítás).",
+   "tp": "Határállapotok",
+   "a": "lab-eljaras"
+  },
+  {
+   "t": "Közvetett tervezési eljárás",
+   "d": "Tapasztalatok és mérések (pl. szondázás) alapján, tapasztalati képletekkel.",
+   "tp": "Határállapotok",
+   "a": "lab-eljaras"
+  },
+  {
+   "t": "Szokáson alapuló eljárás",
+   "d": "Valószínűsített talajtörési ellenállással, elsősorban kőzetre alapozásnál.",
+   "tp": "Határállapotok",
+   "a": "lab-eljaras"
+  },
+  {
+   "t": "Következményosztály (CC)",
+   "d": "A tönkremenetel következményei szerinti besorolás (CC0–CC4).",
+   "tp": "Határállapotok",
+   "a": "lab-gc"
+  },
+  {
+   "t": "Geotechnikai kategória",
+   "d": "Az építmény geotechnikai besorolása (GC1–GC3). Az új EC7‑ben a CC és a geotechnikai komplexitás együtt adja.",
+   "tp": "Határállapotok",
+   "a": "lab-gc"
+  },
+  {
+   "t": "MFA / RFA",
+   "d": "Anyagtényezős, illetve ellenállástényezős igazolási eljárás az új EC7‑ben.",
+   "tp": "Határállapotok",
+   "a": "lab-gc"
+  },
+  {
+   "t": "Általános nyírási törés",
+   "d": "A felszínig kifutó csúszólap, felpúposodás, csúcs a teher–süllyedés görbén.",
+   "tp": "Talajtörés",
+   "a": "lab-toro"
+  },
+  {
+   "t": "Helyi nyírási törés",
+   "d": "Részlegesen kifejlődő törési felület, nagyobb süllyedés, csúcs nélkül.",
+   "tp": "Talajtörés",
+   "a": "lab-toro"
+  },
+  {
+   "t": "Benyomódás (befúródás)",
+   "d": "Törési felület nélküli, nagy süllyedéssel járó tönkremenetel laza vagy puha talajban.",
+   "tp": "Talajtörés",
+   "a": "lab-toro"
+  },
+  {
+   "t": "Relatív tömörség (T<sub>re</sub>)",
+   "d": "T<sub>re</sub> = (e<sub>max</sub> − e)/(e<sub>max</sub> − e<sub>min</sub>). A szemcsés talaj tömörségi állapota.",
+   "tp": "Talajtörés",
+   "a": "lab-toro"
+  },
+  {
+   "t": "Teher–süllyedés görbe",
+   "d": "Általános nyírási törésnél határozott csúcsa van; helyi nyírási törésnél és benyomódásnál nincs csúcs, a görbe egyre meredekebben halad.",
+   "tp": "Talajtörés",
+   "a": "lab-toro"
+  },
+  {
+   "t": "Vesić-térkép",
+   "d": "Mikor melyik tönkremeneteli mód várható a relatív tömörség és a relatív mélység (D/B*) függvényében.",
+   "tp": "Talajtörés",
+   "a": "lab-toro"
+  },
+  {
+   "t": "Prandtl-mechanizmus",
+   "d": "Aktív ék, radiális nyírási zóna és passzív ék – a teherbírási képlet alapja.",
+   "tp": "Talajtörés",
+   "a": "toro"
+  }
+ ],
+ "secs": [
+  {
+   "id": "mikor",
+   "t": "Síkalap vagy mélyalap?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "tipusok",
+   "t": "A síkalapok fajtái és szerkezete",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "menet",
+   "t": "A síkalapok tervezésének menete",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "alapsik",
+   "t": "Az alapozási sík felvétele",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "hatar",
+   "t": "Határállapotok és tervezési eljárások",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "toro",
+   "t": "A síkalapok talajtörési mechanizmusa",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "onell",
+   "t": "Teszt és fogalomtár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rendezo",
+   "t": "Síkalap vagy mélyalap?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "onell"
+  },
+  {
+   "id": "igazhamis",
+   "t": "Igaz vagy hamis?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "onell"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "Fogalomtár",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "onell"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Videó: hogyan adja át a síkalap a terhet?",
+   "s": "",
+   "dur": "",
+   "a": "tipusok"
+  }
+ ]
+}

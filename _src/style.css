@@ -88,7 +88,7 @@ html[lang^=en] .brand b{display:block; font-size:13px; line-height:1.15; letter-
 .hero{position:relative; background:var(--night); color:var(--nink); overflow:hidden; isolation:isolate}
 .hero::before{content:""; position:absolute; inset:-20% -10% auto; height:120%; background:radial-gradient(60% 50% at 18% 30%, rgba(232,149,42,.22), transparent 70%), radial-gradient(50% 45% at 85% 25%, rgba(46,115,201,.22), transparent 70%), radial-gradient(40% 40% at 60% 90%, rgba(178,58,147,.16), transparent 70%); z-index:-1}
 .hero .strata{position:absolute; left:0; right:0; bottom:0; height:120px; z-index:-1; opacity:.9}
-.hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"t v" "x x" "c c"; column-gap:56px; row-gap:30px; align-items:center; padding-top:72px; padding-bottom:64px}
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"t v" "x x" "s s" "c c"; column-gap:56px; row-gap:30px; align-items:center; padding-top:72px; padding-bottom:64px}
 .h-t{grid-area:t} .h-v{grid-area:v} .h-txt{grid-area:x; columns:2; column-gap:56px} .h-cs{grid-area:c}
 .h-txt .hero-lead{margin:0 0 12px} .h-txt .hero-lead:last-child{margin-bottom:0}
 .h-cs{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:56px; align-items:center; padding-top:26px; border-top:1px solid var(--nline)}
@@ -450,7 +450,7 @@ footer .fb{max-width:46ch}
 @media (max-width: 1100px){
   :root{--pad:22px}
   .hero h1{font-size:clamp(44px, 12vw, 108px)}
-  .hero .wrap{grid-template-columns:1fr; grid-template-areas:"t" "v" "x" "c"; row-gap:30px; padding-top:48px}
+  .hero .wrap{grid-template-columns:1fr; grid-template-areas:"t" "s" "v" "x" "c"; row-gap:30px; padding-top:48px}
   .h-txt{columns:1}
   .h-cs{grid-template-columns:1fr; row-gap:24px}
   .h-cs .ctas{flex-wrap:wrap}
@@ -734,3 +734,37 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
 .verdict { text-align:center !important }
 .ksh-side .seg button, .seg button { text-align:center }
 @media (max-width: 560px){ .jhud{left:10px; top:8px; gap:6px; font-size:10.5px} .jhud i{width:21px; height:21px; font-size:10.5px} }
+
+/* ===== kereső a fejlécben és a hősben; kereső + telepítés + net nélküli használat blokk (2026-12-26) ===== */
+.nav a.nav-k{display:inline-flex; align-items:center; gap:7px; color:var(--accent-2); border:1px solid rgba(242,179,84,.45); background:rgba(242,179,84,.08)}
+.nav a.nav-k:hover{color:#1b1206; background:var(--accent); border-color:var(--accent)}
+.nav a.nav-k svg{width:15px; height:15px; flex:none}
+.drawer a.d-k{color:var(--accent-2)}
+.drawer a.d-k i{background:var(--accent); color:#1b1206}
+.drawer a.d-k i svg{width:15px; height:15px}
+.hsearch{grid-area:s; position:relative; display:flex; align-items:center; margin:0}
+@media (min-width: 1101px){ .hsearch{padding-top:26px; border-top:1px solid var(--nline)} .h-cs{padding-top:0; border-top:0} }
+.hsearch > svg{position:absolute; left:20px; width:22px; height:22px; color:var(--accent-2); pointer-events:none}
+.hsearch input{flex:1; min-width:0; width:100%; height:60px; border-radius:18px; border:2px solid rgba(242,179,84,.5); background:rgba(255,255,255,.06); color:#fff; font:600 clamp(16px, 1.5vw, 18.5px)/1.2 var(--fb); padding:0 132px 0 54px; outline:none; box-shadow:0 16px 44px -22px rgba(232,149,42,.7); transition:border-color .2s, background .2s; -webkit-appearance:none; appearance:none}
+.hsearch input::placeholder{color:#9fa7b0; font-weight:400}
+.hsearch input:focus{border-color:var(--accent-2); background:rgba(255,255,255,.1)}
+.hsearch input::-webkit-search-cancel-button{display:none}
+.hsearch button{position:absolute; right:8px; height:44px; padding:0 20px; border-radius:13px; border:0; background:var(--accent); color:#1b1206; font:700 15px/1 var(--fb); cursor:pointer; transition:background .2s}
+.hsearch button:hover{background:var(--accent-2)}
+.kbx{position:relative; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:34px; align-items:center; padding:30px; border-radius:22px; overflow:hidden; isolation:isolate; color:var(--nink); background:radial-gradient(700px 320px at 0% 0%, rgba(232,149,42,.2), transparent 62%), linear-gradient(135deg, #171d26, #0c1015 70%); border:1px solid rgba(242,179,84,.38); box-shadow:0 24px 60px -34px rgba(232,149,42,.55)}
+.kbx .kick{color:var(--accent-2); display:flex; align-items:center; gap:10px}
+.kbx .kick .new{font:800 11px/1 var(--fd); letter-spacing:.08em; color:#1b1206; background:var(--accent-2); padding:5px 8px; border-radius:6px}
+.kbx h2{font:800 clamp(26px, 3.2vw, 42px)/1.04 var(--fd); letter-spacing:-.02em; margin:14px 0 14px; color:#fff; text-wrap:balance}
+.kbx .lead{color:#c9d3da; font-size:16.5px; line-height:1.6; margin:0 0 22px; text-align:justify; hyphens:manual; -webkit-hyphens:manual}
+.kbx-b{display:flex; flex-wrap:wrap; gap:12px}
+.kbx-ios{margin:14px 0 0!important; font-size:14px; color:var(--nmuted); text-align:left!important}
+.kbx .alf-off{grid-template-columns:minmax(0,1fr); gap:14px; padding:22px; border:1px solid var(--nline); border-radius:18px; background:rgba(255,255,255,.045); font-size:15px}
+.kbx .alf-off .alf-off-b{justify-content:flex-start}
+.kbx .alf-off .alf-off-t b{font:800 17px/1.2 var(--fd); margin-bottom:8px; text-align:center}
+.kbx .alf-off .alf-off-b{justify-content:center}
+.kbx .alf-off .alf-off-s{text-align:center}
+.kbx .alf-off .alf-off-t p{text-align-last:center}
+.kbx .btn[hidden], .kbx-ios[hidden]{display:none}
+@media (max-width: 1100px){ .nav a.nav-k{padding:9px 10px} }
+@media (max-width: 980px){ .kbx{grid-template-columns:minmax(0,1fr); gap:24px} .kbx-t{text-align:center} .kbx .kick{justify-content:center} .kbx-b{justify-content:center} .kbx-ios{text-align:center!important} }
+@media (max-width: 640px){ .hsearch input{height:56px; border-radius:16px; padding:0 104px 0 46px; font-size:16px} .hsearch > svg{left:15px; width:20px; height:20px} .hsearch button{height:42px; padding:0 14px; font-size:14.5px} .kbx{padding:20px 18px; border-radius:18px} .kbx .lead{font-size:15.5px} .kbx .btn{width:100%; justify-content:center} .kbx .alf-off{padding:16px 14px} }

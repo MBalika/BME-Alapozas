@@ -1,0 +1,646 @@
+{
+ "lang": "hu",
+ "title": "Alapozás kedvezőtlen altalajon",
+ "gloss": [
+  {
+   "t": "Aktív zóna",
+   "d": "Az agyag felső része, amelynek víztartalma évszakosan változik, ezért duzzad és zsugorodik. Alatta az agyag már nem mozog – ide kell levinni a terhet.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "alapmegerosites"
+  },
+  {
+   "t": "Állapotváltozó talaj",
+   "d": "A térfogatváltozó agyag és a roskadékony lösz: ránézésre teherbíró, de az építés után külső hatásra – főleg a víztartalom változására – megváltozik az állapota, és az épület egyenlőtlenül mozdul el.",
+   "tp": "Alapok",
+   "a": "bevezeto"
+  },
+  {
+   "t": "Cementinjektálás feltöltésben",
+   "d": "Kis mennyiségű bentonittal, felülről lefelé kell végezni – a talajba juttatott cement kitölti a feltöltés hézagait.",
+   "tp": "Feltöltés",
+   "a": "javitas"
+  },
+  {
+   "t": "Duzzadási nyomás",
+   "d": "Az a nyomás, amellyel a duzzadó agyag a terhet megemeli; ezeknél az agyagoknál 100 kPa fölött van. A nagyobb talpfeszültség ellensúlyozza, ezért sérülnek főleg a kis házak.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "kis-hazak"
+  },
+  {
+   "t": "Ejtett döngölőlap",
+   "d": "Nehéz lap ejtegetése: 2–4 m vastag feltöltés tömöríthető vele. Roskadékony talajon 3–5 tonnás lapot ejtenek 3–5 m magasról.",
+   "tp": "Feltöltés",
+   "a": "javitas"
+  },
+  {
+   "t": "Elárasztás és előterhelés",
+   "d": "A területet alacsony gátak között elárasztják, majd töltést hordanak rá, így a roskadás még az építés előtt lejátszódik.",
+   "tp": "Roskadékony talaj",
+   "a": "vedekezes-losz"
+  },
+  {
+   "t": "Elárasztásos ödométeres vizsgálat",
+   "d": "A mintát természetes víztartalmán terhelik, majd a választott terhelési fokozaton elárasztják; a roskadékony minta ekkor hirtelen többletösszenyomódást szenved.",
+   "tp": "Roskadékony talaj",
+   "a": "odometer"
+  },
+  {
+   "t": "Eleve gyenge talaj",
+   "d": "A szerves talaj és a feltöltés: kis szilárdságú, nagyon összenyomódó, általában alkalmatlan a terhek viselésére. Felismerése viszonylag egyszerű, ha a feltárás elég alapos.",
+   "tp": "Alapok",
+   "a": "bevezeto"
+  },
+  {
+   "t": "Ellensúlyozó padka",
+   "d": "A töltés lábához épített oldalsó terhelés, amely a talajtörés ellen véd. Kaposváron a töltés lépcsőkben, padkákkal épült a tőzegen.",
+   "tp": "Szerves talaj",
+   "a": "kaposvar"
+  },
+  {
+   "t": "Évszakos mozgás",
+   "d": "Télen-tavasszal a duzzadó agyag megemeli a kis terhelésű épületet, a repedések záródnak; nyár végére, ősszel a zsugorodás miatt süllyed, a repedések kinyílnak.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "evszakos"
+  },
+  {
+   "t": "Fedőréteg",
+   "d": "A szerves réteget takaró jó állapotú talaj, gyakran homok vagy iszapos homok. Ilyenkor először a kis mélységű síkalapozás lehetőségét kell megvizsgálni.",
+   "tp": "Szerves talaj",
+   "a": "fedoreteg"
+  },
+  {
+   "t": "Feltöltés",
+   "d": "Mesterségesen létrehozott, heterogén réteg: téglagyári gödrök, bányák, várárkok, salakhányók, szemétlerakók helyén. Tömörsége és összenyomhatósága tág határok között változik.",
+   "tp": "Feltöltés",
+   "a": "feltoltes"
+  },
+  {
+   "t": "Feszültséghagyma",
+   "d": "Az alap alatti azonos σ<sub>z</sub>/q arányú pontokat összekötő, hagyma alakú görbék (Boussinesq szerint); a 0,2 q izobár mélysége a keskeny alapnál kisebb.",
+   "tp": "Szerves talaj",
+   "a": "fedoreteg"
+  },
+  {
+   "t": "Feszültségi határmélység",
+   "d": "Az a mélység, ameddig a teher számottevő feszültséget okoz. Keskenyebb alap alatt kisebb, így kevesebb feszültség jut a szerves rétegre.",
+   "tp": "Szerves talaj",
+   "a": "fedoreteg"
+  },
+  {
+   "t": "Friss feltöltés",
+   "d": "A 8–10 évnél fiatalabb, tömörítetlen feltöltés: nagyon veszélyes, és roskadhat is.",
+   "tp": "Feltöltés",
+   "a": "veszelyesseg"
+  },
+  {
+   "t": "Hazai kárstatisztika",
+   "d": "A károsodott szerkezeti elemek 40%‑a, a válaszfalak 57%‑a, a padozatok 70%‑a állt feltöltésen; a károk 87%‑át víz váltotta ki.",
+   "tp": "Feltöltés",
+   "a": "statisztika"
+  },
+  {
+   "t": "Hulladéklerakó-gáz",
+   "d": "A lebomló szerves anyagból képződő gáz, nagyjából fele-fele arányban metán és szén-dioxid; mérgező gázok (pl. cián) is fejlődhetnek.",
+   "tp": "Feltöltés",
+   "a": "gazok"
+  },
+  {
+   "t": "Kaolinit és illit",
+   "d": "Kevésbé aktív agyagásványok: a kaolinit alig, az illit közepesen duzzad – a montmorillonit a legerősebben.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "agyagasvanyok"
+  },
+  {
+   "t": "Kedvezőtlen altalaj",
+   "d": "Olyan talaj, amelyre nem lehet „csak úgy” alapozni: a térfogatváltozó agyag, a roskadékony lösz, a feltöltés és a szerves talaj. Csak kellő óvatossággal és szakszerűséggel szabad rájuk alapozni.",
+   "tp": "Alapok",
+   "a": "bevezeto"
+  },
+  {
+   "t": "Kommunális hulladék",
+   "d": "A házi szemetet tartalmazó feltöltés mindig nagyon veszélyes: bomlik, gázt termel, és sokáig süllyed.",
+   "tp": "Feltöltés",
+   "a": "veszelyesseg"
+  },
+  {
+   "t": "Konszolidáció",
+   "d": "A telített talaj időben lezajló összenyomódása a pórusvíz kiszivárgásával; szerves talajban a kis k miatt lassú.",
+   "tp": "Szerves talaj",
+   "a": "idobeli"
+  },
+  {
+   "t": "Korlátozott talpfeszültség",
+   "d": "Feltöltésen a talpfeszültség – a feltöltés állapotától függően – ne haladja meg a 150–200 kPa értéket.",
+   "tp": "Feltöltés",
+   "a": "iranyelvek"
+  },
+  {
+   "t": "Lineáris zsugorodás – z<sub>sl</sub>",
+   "d": "A kiszáradáskor bekövetkező hosszváltozás aránya; térfogatváltozó agyagnál &gt; 5%. A felismerés további jellemzői: térfogatváltozás &gt; 15%, fajlagos duzzadás &gt; 0,04.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "felismeres-agyag"
+  },
+  {
+   "t": "Lösz",
+   "d": "Szél hordta, laza vázú iszapos finomhomok makropórusos szerkezettel. Magyarország területének mintegy harmadát borítja; szárazon függőleges falban is megáll.",
+   "tp": "Roskadékony talaj",
+   "a": "roskadasveszelyes"
+  },
+  {
+   "t": "Makropórus",
+   "d": "A lösz nagy, csőszerű pórusai. A vázat gyenge mész- és agyaghidak tartják, amelyeket a víz meggyengít – ekkor a váz összeroskad.",
+   "tp": "Roskadékony talaj",
+   "a": "harom-feltetel"
+  },
+  {
+   "t": "Másodlagos kompresszió",
+   "d": "A konszolidáció után, a szerves anyag bomlása miatt hosszan – akár évtizedekig – tartó összenyomódás.",
+   "tp": "Szerves talaj",
+   "a": "idobeli"
+  },
+  {
+   "t": "Melléépítés",
+   "d": "Feltöltésen kerülni kell: az új épületrész a régitől eltérően süllyed, és a csatlakozásnál megreped.",
+   "tp": "Feltöltés",
+   "a": "iranyelvek"
+  },
+  {
+   "t": "Mélyített síkalap",
+   "d": "Ha a tőzeg a felszín közelében van, a szerves réteg alatti, megfelelő teherbírású talajra alapozunk vele – vagy (részleges) talajcserét alkalmazunk.",
+   "tp": "Szerves talaj",
+   "a": "szabalyok-szerves"
+  },
+  {
+   "t": "Mélytömörítés (vibroflotáció)",
+   "d": "Nagy felületű terhelésnél – például csarnokpadozat alatt – a roskadékony talaj javításának egyik módja; a feltöltésnél is szóba jön.",
+   "tp": "Roskadékony talaj",
+   "a": "vedekezes-losz"
+  },
+  {
+   "t": "Metán",
+   "d": "A levegővel 5 és 15 térfogatszázalék között robbanóképes elegyet alkot; pincékben, padló alatt, közműbevezetéseknél gyűlik össze. Loscoe, 1986: egy ház felrobbant.",
+   "tp": "Feltöltés",
+   "a": "gazok"
+  },
+  {
+   "t": "Meteorológiai határmélység",
+   "d": "Kb. 2–2,5 m: alatta a talaj víztartalma már nem változik évszakosan. Térfogatváltozó agyagon az alapsík ne legyen ennél közelebb a terepszinthez.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "szabalyok-agyag"
+  },
+  {
+   "t": "Montmorillonit (szmektit)",
+   "d": "Lemezes agyagásvány, amelynek rétegei közé víz épül be: a rács „szétnyílik”, a talaj erősen duzzad, kiszáradáskor zsugorodik és összerepedezik.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "agyagasvanyok"
+  },
+  {
+   "t": "Nagy vízigényű fa",
+   "d": "Nyárfa, fűz, tölgy: a gyökere kiszívja a vizet az alapok alól, az agyag zsugorodik. Brit tapasztalat szerint akár 25 m távolságból is károsíthat.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "szabalyok-agyag"
+  },
+  {
+   "t": "Összenyomódási modulus – E<sub>oed</sub>",
+   "d": "A talaj összenyomhatóságát jellemző modulus oldalirányú alakváltozás nélkül. Tőzegben csak 300–2000 kPa, ezért ugyanaz a teher sokszoros süllyedést okoz.",
+   "tp": "Szerves talaj",
+   "a": "szamokban"
+  },
+  {
+   "t": "Plaszticitási index – I<sub>p</sub>",
+   "d": "A folyási és a sodrási határ különbsége. Térfogatváltozó agyagnál I<sub>p</sub> &gt; 30–35%.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "felismeres-agyag"
+  },
+  {
+   "t": "Részleges alápincézés",
+   "d": "Térfogatváltozó agyagon a legrosszabb megoldás: a pincés rész mélyen, a többi sekélyen áll, így a két rész eltérően mozog. Teljes alápincézés kell.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "szabalyok-agyag"
+  },
+  {
+   "t": "Roskadás",
+   "d": "Átázás hatására, terhelés alatt bekövetkező hirtelen, egyszeri, visszafordíthatatlan összenyomódás. A telített lösz már a puszta terhelés hatására is roskadhat.",
+   "tp": "Roskadékony talaj",
+   "a": "harom-feltetel"
+  },
+  {
+   "t": "A roskadás három feltétele",
+   "d": "Roskadékony talaj, terhelés és víz együtt. Ha mindhárom megvan, az alapszélesítés – a talajtörés elleni biztonság növelése – sem védi meg az épületet.",
+   "tp": "Roskadékony talaj",
+   "a": "harom-feltetel"
+  },
+  {
+   "t": "Roskadási tényező – i<sub>r</sub>",
+   "d": "i<sub>r</sub> = Δh / h: az elárasztáskor bekövetkező összenyomódás és a minta magasságának aránya. Ha i<sub>r</sub> &gt; 0,01 (1%), a talaj roskadásveszélyes.",
+   "tp": "Roskadékony talaj",
+   "a": "odometer"
+  },
+  {
+   "t": "Roskadékony talaj",
+   "d": "Szárazon teherbíró, átázva hirtelen összeroskadó talaj; a mozgás egyszeri és visszafordíthatatlan. Ilyen a lösz, a laza finomhomok és a friss feltöltés.",
+   "tp": "Roskadékony talaj",
+   "a": "roskadekony"
+  },
+  {
+   "t": "Szakaszos alábetonozás",
+   "d": "A megrepedt ház alapjának mélyítése 1 m‑es szakaszokban, felváltva: a gödör fölött a fal boltívként hidal át, és a teher az aktív zóna alá kerül.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "alapmegerosites"
+  },
+  {
+   "t": "Szerves iszap és agyag",
+   "d": "A nagyobb szervesanyag-tartalmú iszapok és agyagok: a tőzegnél kevésbé veszélyesek, de szintén kedvezőtlenek – nagy a víztartalmuk és az összenyomhatóságuk.",
+   "tp": "Szerves talaj",
+   "a": "szerves"
+  },
+  {
+   "t": "Szerves talaj",
+   "d": "Sötét színű, könnyű, nagy víztartalmú, gyakran rostos talaj. A feltöltés mellett ez okozza a legtöbb károsodást.",
+   "tp": "Szerves talaj",
+   "a": "szerves"
+  },
+  {
+   "t": "Talajcsere",
+   "d": "A rossz talaj kiemelése és jól tömöríthető szemcsés anyag (homokos kavics, kőzúzalék, törtbeton) beépítése rétegenként tömörítve; csak a talajvízszint felett végezhető.",
+   "tp": "Alapok",
+   "a": "javitas"
+  },
+  {
+   "t": "Talajégetés",
+   "d": "Hőkezelés, amely a roskadékony talaj szerkezetét szilárdítja; környezetvédelmi okokból háttérbe szorult.",
+   "tp": "Roskadékony talaj",
+   "a": "vedekezes-losz"
+  },
+  {
+   "t": "Talajjavítás",
+   "d": "A talaj állapotának javítása tömörítéssel, szilárdítással, cserével vagy kiszorításos cölöpökkel – roskadékony talajon és feltöltésen hasonló módszerekkel.",
+   "tp": "Alapok",
+   "a": "javitas"
+  },
+  {
+   "t": "Talajkiszorításos cölöp",
+   "d": "Kiszorítja és tömöríti a környező talajt, és egyben merevítő elemként is működik az építmény alatt.",
+   "tp": "Feltöltés",
+   "a": "javitas"
+  },
+  {
+   "t": "Térbeli merevség",
+   "d": "Koszorúk, födémtárcsák, talpkoszorú vagy vasalt alap: az épület együtt dolgozik, és az egyenlőtlen süllyedést kár nélkül áthidalhatja. Löszön, feltöltésen és szerves talajon is szabály.",
+   "tp": "Alapok",
+   "a": "iranyelvek"
+  },
+  {
+   "t": "Térfogatváltozó agyag",
+   "d": "Kövér agyag, amely átnedvesedéskor duzzad, kiszáradáskor zsugorodik. A kis terhelésű, nem kellő mélységben alapozott épületek legtöbbje előbb-utóbb megsérül rajta.",
+   "tp": "Térfogatváltozó agyag",
+   "a": "terfogatvaltozo"
+  },
+  {
+   "t": "Tőzeg",
+   "d": "A legveszélyesebb szerves talaj: vízzel teli, rostos váz, víztartalma több száz százalék – rostos tőzegnél akár 2000% – is lehet.",
+   "tp": "Szerves talaj",
+   "a": "felismeres-tozeg"
+  },
+  {
+   "t": "Vibrolap, vibrohenger",
+   "d": "Felszíni tömörítő eszközök: vibrolappal 10–30 cm, vibrohengerrel 30–50 cm vastag réteg tömöríthető.",
+   "tp": "Feltöltés",
+   "a": "javitas"
+  },
+  {
+   "t": "Vízáteresztő képesség – k",
+   "d": "Megmutatja, milyen gyorsan szivároghat ki a víz a talajból. Szerves talajban kicsi, ezért a konszolidáció lassú.",
+   "tp": "Szerves talaj",
+   "a": "idobeli"
+  },
+  {
+   "t": "Víztartalom – w",
+   "d": "A talajban lévő víz tömegének és a száraz szemcsék tömegének aránya. Változása duzzadást, zsugorodást, roskadást okoz – a négy talaj közös nevezője a víz.",
+   "tp": "Alapok",
+   "a": "bevezeto"
+  },
+  {
+   "t": "Vízüveges szilárdítás",
+   "d": "Talajszilárdítás vízüveggel: a roskadékony talaj nagy felületű javításának egyik eljárása.",
+   "tp": "Roskadékony talaj",
+   "a": "vedekezes-losz"
+  }
+ ],
+ "secs": [
+  {
+   "id": "bevezeto",
+   "t": "Mi a közös a négy talajban?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "terfogatvaltozo",
+   "t": "Térfogatváltozó talajok",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "agyagasvanyok",
+   "t": "Mi történik a talajban?",
+   "k": "agyagásványok",
+   "lvl": 2,
+   "ch": "Térfogatváltozó talajok",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "felismeres-agyag",
+   "t": "Hogyan ismerjük fel?",
+   "k": "határértékek",
+   "lvl": 2,
+   "ch": "Térfogatváltozó talajok",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "evszakos",
+   "t": "Az épület egész évben mozog",
+   "k": "évszakos ciklus",
+   "lvl": 2,
+   "ch": "Térfogatváltozó talajok",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "kis-hazak",
+   "t": "Miért a kis házak sérülnek?",
+   "k": "83 / 13 / 4 %",
+   "lvl": 2,
+   "ch": "Térfogatváltozó talajok",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "sim-clay",
+   "t": "3D talajlabor: ház duzzadó agyagon",
+   "k": "szimulátor",
+   "lvl": 2,
+   "ch": "Térfogatváltozó talajok",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "szabalyok-agyag",
+   "t": "Tervezési szabályok",
+   "k": "ellenőrzőlista",
+   "lvl": 2,
+   "ch": "Térfogatváltozó talajok",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "alapmegerosites",
+   "t": "Ha a ház már megrepedt: szakaszos alábetonozás",
+   "k": "egy lehetséges megoldás",
+   "lvl": 2,
+   "ch": "Térfogatváltozó talajok",
+   "chid": "terfogatvaltozo"
+  },
+  {
+   "id": "roskadekony",
+   "t": "Roskadékony talajok",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "harom-feltetel",
+   "t": "A roskadás három feltétele",
+   "k": "kapcsold be őket",
+   "lvl": 2,
+   "ch": "Roskadékony talajok",
+   "chid": "roskadekony"
+  },
+  {
+   "id": "odometer",
+   "t": "Laborban: elárasztásos ödométeres vizsgálat",
+   "k": "roskadási tényező",
+   "lvl": 2,
+   "ch": "Roskadékony talajok",
+   "chid": "roskadekony"
+  },
+  {
+   "id": "roskadasveszelyes",
+   "t": "Melyik talaj roskadásveszélyes?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Roskadékony talajok",
+   "chid": "roskadekony"
+  },
+  {
+   "id": "sim-loess",
+   "t": "3D talajlabor: csőtörés a ház mellett",
+   "k": "szimulátor",
+   "lvl": 2,
+   "ch": "Roskadékony talajok",
+   "chid": "roskadekony"
+  },
+  {
+   "id": "vedekezes-losz",
+   "t": "Hogyan védekezzünk?",
+   "k": "6 + 5 + 1",
+   "lvl": 2,
+   "ch": "Roskadékony talajok",
+   "chid": "roskadekony"
+  },
+  {
+   "id": "feltoltes",
+   "t": "Feltöltések",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "veszelyesseg",
+   "t": "Mennyire veszélyes?",
+   "k": "osztályozd",
+   "lvl": 2,
+   "ch": "Feltöltések",
+   "chid": "feltoltes"
+  },
+  {
+   "id": "statisztika",
+   "t": "Hol és miért sérülnek az épületek?",
+   "k": "hazai statisztika",
+   "lvl": 2,
+   "ch": "Feltöltések",
+   "chid": "feltoltes"
+  },
+  {
+   "id": "gazok",
+   "t": "Láthatatlan veszély: gázok",
+   "k": "metán · cián",
+   "lvl": 2,
+   "ch": "Feltöltések",
+   "chid": "feltoltes"
+  },
+  {
+   "id": "iranyelvek",
+   "t": "Tervezési irányelvek",
+   "k": "",
+   "lvl": 2,
+   "ch": "Feltöltések",
+   "chid": "feltoltes"
+  },
+  {
+   "id": "javitas",
+   "t": "Hogyan javítsuk a feltöltést?",
+   "k": "módszerválasztó",
+   "lvl": 2,
+   "ch": "Feltöltések",
+   "chid": "feltoltes"
+  },
+  {
+   "id": "szerves",
+   "t": "Szerves talajok",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "kaposvar",
+   "t": "Töltés a tőzegen",
+   "k": "Kaposvár, 1999–2003",
+   "lvl": 2,
+   "ch": "Szerves talajok",
+   "chid": "szerves"
+  },
+  {
+   "id": "felismeres-tozeg",
+   "t": "Felismerés",
+   "k": "melyik a tőzeg?",
+   "lvl": 2,
+   "ch": "Szerves talajok",
+   "chid": "szerves"
+  },
+  {
+   "id": "szamokban",
+   "t": "Számokban",
+   "k": "víztartalom · modulus",
+   "lvl": 2,
+   "ch": "Szerves talajok",
+   "chid": "szerves"
+  },
+  {
+   "id": "sullyedes",
+   "t": "Mennyit süllyed?",
+   "k": "s = Δσ · h / Eoed",
+   "lvl": 2,
+   "ch": "Szerves talajok",
+   "chid": "szerves"
+  },
+  {
+   "id": "idobeli",
+   "t": "Lassan és sokáig",
+   "k": "konszolidáció + másodlagos kompresszió",
+   "lvl": 2,
+   "ch": "Szerves talajok",
+   "chid": "szerves"
+  },
+  {
+   "id": "fedoreteg",
+   "t": "Ha jó a fedőréteg: keskeny, sekély síkalap",
+   "k": "feszültségi határmélység",
+   "lvl": 2,
+   "ch": "Szerves talajok",
+   "chid": "szerves"
+  },
+  {
+   "id": "dontes",
+   "t": "Alapozási döntés",
+   "k": "válaszolj a kérdésekre",
+   "lvl": 2,
+   "ch": "Szerves talajok",
+   "chid": "szerves"
+  },
+  {
+   "id": "sim-peat",
+   "t": "3D talajlabor: ház tőzeglencsén",
+   "k": "szimulátor",
+   "lvl": 2,
+   "ch": "Szerves talajok",
+   "chid": "szerves"
+  },
+  {
+   "id": "szabalyok-szerves",
+   "t": "További szabályok",
+   "k": "",
+   "lvl": 2,
+   "ch": "Szerves talajok",
+   "chid": "szerves"
+  },
+  {
+   "id": "osszevetes",
+   "t": "Négy talaj egymás mellett",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "teszt",
+   "t": "Teszt és fogalomtár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rendezo",
+   "t": "Segít vagy árt?",
+   "k": "01 · rendező játék",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "igazhamis",
+   "t": "Negyven állítás",
+   "k": "02 · igaz/hamis",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "Fogalmak A‑tól Z‑ig",
+   "k": "03 · fogalomtár",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Térfogatváltozó agyagok",
+   "s": "",
+   "dur": "2:56",
+   "a": "terfogatvaltozo"
+  },
+  {
+   "t": "Roskadékony talajok",
+   "s": "",
+   "dur": "3:07",
+   "a": "roskadekony"
+  },
+  {
+   "t": "Feltöltések",
+   "s": "",
+   "dur": "2:57",
+   "a": "feltoltes"
+  },
+  {
+   "t": "Szerves talajok",
+   "s": "",
+   "dur": "2:51",
+   "a": "szerves"
+  }
+ ]
+}

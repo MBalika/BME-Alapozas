@@ -1,0 +1,637 @@
+{
+ "lang": "en-GB",
+ "title": "Bearing resistance of shallow foundations — practical guide",
+ "gloss": [
+  {
+   "t": "Bearing failure",
+   "d": "Shear failure of the soil beneath the foundation: when the load reaches the bearing resistance, the foundation sinks and tilts together with the soil pushed out along the slip surface.",
+   "tp": "Basics, verification",
+   "a": "me-2"
+  },
+  {
+   "t": "Bearing resistance",
+   "d": "The resistance of a shallow foundation against bearing failure; its characteristic value is R<sub>k</sub>, its design value R<sub>d</sub>.",
+   "tp": "Basics, verification",
+   "a": "me-2"
+  },
+  {
+   "t": "GEO limit state",
+   "d": "Failure or excessive deformation of the ground in which the strength of the soil is decisive; both bearing resistance and sliding are checked here.",
+   "tp": "Basics, verification",
+   "a": "me-4"
+  },
+  {
+   "t": "Characteristic resistance (R<sub>k</sub>)",
+   "d": "The resistance from the bearing resistance formula with the characteristic soil parameters: the effective area multiplied by the sum of the three terms.",
+   "tp": "Basics, verification",
+   "a": "me-2"
+  },
+  {
+   "t": "Design resistance (R<sub>d</sub>)",
+   "d": "The characteristic resistance divided by the partial resistance factor: R<sub>d</sub> = R<sub>k</sub> / γ<sub>R</sub>.",
+   "tp": "Basics, verification",
+   "a": "me-4"
+  },
+  {
+   "t": "Design load (V<sub>d</sub>)",
+   "d": "The design value of the vertical load: V<sub>d</sub> = γ<sub>G</sub>·G<sub>k</sub> + γ<sub>Q</sub>·Q<sub>k</sub>, with γ<sub>G</sub> = 1.35 and γ<sub>Q</sub> = 1.5; G<sub>k</sub> also includes the weight of the footing and of the backfill on it.",
+   "tp": "Basics, verification",
+   "a": "me-4"
+  },
+  {
+   "t": "Partial resistance factor (γ<sub>R</sub>)",
+   "d": "The partial factor on resistance: γ<sub>R</sub> = 1.4 for bearing failure of a shallow foundation, γ<sub>R;h</sub> = 1.1 for sliding.",
+   "tp": "Basics, verification",
+   "a": "me-4"
+  },
+  {
+   "t": "Verification",
+   "d": "The bearing resistance limit state is satisfied if the design load does not exceed the design resistance: V<sub>d</sub> ≤ R<sub>d</sub>.",
+   "tp": "Basics, verification",
+   "a": "me-4"
+  },
+  {
+   "t": "Foundation base (foundation level)",
+   "d": "The underside of the footing, through which the load is transferred to the ground; its level is set by the bearing stratum, the groundwater and the frost depth.",
+   "tp": "Basics, verification",
+   "a": "me-1"
+  },
+  {
+   "t": "Strip footing",
+   "d": "A long footing under a wall (L ≫ B); calculations are made for a 1 m length, in kN/m, and the shape factors are 1.",
+   "tp": "Basics, verification",
+   "a": "kt-2"
+  },
+  {
+   "t": "Pad footing",
+   "d": "A B × L footing under a column; because of its finite length shape factors are used, and with a horizontal load both directions must be checked.",
+   "tp": "Basics, verification",
+   "a": "kt-2"
+  },
+  {
+   "t": "Eccentricity (e<sub>B</sub>, e<sub>L</sub>)",
+   "d": "The distance of the point where the resultant meets the base from the centre of the footing; from the moment equation about the base: e<sub>B</sub> = |H<sub>k</sub>·h ∓ Q<sub>k</sub>·e<sub>q</sub>| / V<sub>k</sub>.",
+   "tp": "Eccentricity, groundwater",
+   "a": "me-3"
+  },
+  {
+   "t": "Effective foundation area (A′)",
+   "d": "The reduced base area centred on the point where the resultant meets the base: A′ = B′·L′. Bearing resistance is calculated for this area.",
+   "tp": "Eccentricity, groundwater",
+   "a": "me-3"
+  },
+  {
+   "t": "Effective width (B′)",
+   "d": "B′ = B − 2·e<sub>B</sub> (and L′ = L − 2·e<sub>L</sub>); in the shape factors B′ is the smaller effective side.",
+   "tp": "Eccentricity, groundwater",
+   "a": "me-3"
+  },
+  {
+   "t": "B/3 limit",
+   "d": "If e<sub>B</sub> &gt; B/3 (or e<sub>L</sub> &gt; L/3), the effective-area model is no longer valid – the footing size or the load arrangement must be changed.",
+   "tp": "Eccentricity, groundwater",
+   "a": "kk-megjegyzesek"
+  },
+  {
+   "t": "Effective unit weight (γ′)",
+   "d": "The unit weight in the width term: γ<sub>sat</sub> − γ<sub>w</sub> if the water is in the failure zone, the moist γ if it is deep; linear transition in between.",
+   "tp": "Eccentricity, groundwater",
+   "a": "me-3"
+  },
+  {
+   "t": "Groundwater depth (t<sub>wd</sub>)",
+   "d": "The depth of the groundwater below the foundation base; the ratio t<sub>wd</sub>/B′ decides γ′ (≤ 0.5: submerged, ≥ 1.5: moist). Negative if the water is above the base.",
+   "tp": "Eccentricity, groundwater",
+   "a": "me-3"
+  },
+  {
+   "t": "Failure zone",
+   "d": "The soil mass beneath the foundation in which the failure mechanism forms; it extends to a depth of roughly B′, so groundwater within it reduces the bearing resistance.",
+   "tp": "Eccentricity, groundwater",
+   "a": "me-3"
+  },
+  {
+   "t": "Design groundwater level (GWL)",
+   "d": "The groundwater level used in the calculation; the higher it is, the smaller γ′ and q′, and with them the bearing resistance (WE3 ↔ WE4).",
+   "tp": "Eccentricity, groundwater",
+   "a": "s-mp4"
+  },
+  {
+   "t": "Sliding",
+   "d": "Horizontal movement of the footing along its base; it must be checked whenever the load has a horizontal component. Condition: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>.",
+   "tp": "Sliding",
+   "a": "me-5"
+  },
+  {
+   "t": "Horizontal design load (H<sub>d</sub>)",
+   "d": "The design value of the horizontal load acting on the base; it also includes the active earth pressure on the footing.",
+   "tp": "Sliding",
+   "a": "me-5"
+  },
+  {
+   "t": "Base friction",
+   "d": "Drained sliding resistance: R<sub>d</sub> = V′<sub>k</sub>·tan δ<sub>k</sub> / γ<sub>R;h</sub>; only vertical load that certainly acts at the same time may be included, and c′ is neglected.",
+   "tp": "Sliding",
+   "a": "me-5"
+  },
+  {
+   "t": "Base friction angle (δ<sub>k</sub>)",
+   "d": "For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>k</sub>, for a precast one δ<sub>k</sub> = ⅔·φ′<sub>k</sub>.",
+   "tp": "Sliding",
+   "a": "me-5"
+  },
+  {
+   "t": "Base adhesion",
+   "d": "Undrained sliding resistance: R<sub>d</sub> = A<sub>c</sub>·c<sub>u;k</sub> / γ<sub>R;h</sub>, at most 0.4·V<sub>d</sub> because of a possible gap between base and soil.",
+   "tp": "Sliding",
+   "a": "me-5"
+  },
+  {
+   "t": "Passive earth resistance (R<sub>p;d</sub>)",
+   "d": "The resistance of the soil in front of the footing, K<sub>p</sub> = tan²(45° + φ/2); it is fully mobilised only after a large displacement, and the soil may be removed – use it with caution.",
+   "tp": "Sliding",
+   "a": "me-5"
+  },
+  {
+   "t": "At-rest earth pressure (K<sub>0</sub>)",
+   "d": "Earth pressure without displacement, K<sub>0</sub> = 1 − sin φ; for sliding it may be used instead of the passive value, on the safe side (WE10).",
+   "tp": "Sliding",
+   "a": "s-mp10"
+  },
+  {
+   "t": "Active earth pressure (K<sub>a</sub>)",
+   "d": "The earth pressure pushing the footing, K<sub>a</sub> = tan²(45° − φ/2); its design value is added to the horizontal load.",
+   "tp": "Sliding",
+   "a": "me-5"
+  },
+  {
+   "t": "Effective stress (σ′)",
+   "d": "The stress carried by the soil skeleton: σ′ = σ − u (Terzaghi). Only this provides shear strength.",
+   "tp": "Drained or undrained?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Pore water pressure (u)",
+   "d": "The pressure of the water in the pores; under rapid loading the water takes the increment (Δu ≈ Δσ), which dissipates only slowly.",
+   "tp": "Drained or undrained?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Drained case",
+   "d": "Slow loading or free-draining soil: the water escapes (Δu ≈ 0); calculation with the effective values c′, φ′, γ′ and q′.",
+   "tp": "Drained or undrained?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Undrained case",
+   "d": "Rapid loading of saturated cohesive soil: the water is trapped and the strength does not increase; calculation with total stresses and c<sub>u</sub> (φ<sub>u</sub> = 0).",
+   "tp": "Drained or undrained?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Undrained shear strength (c<sub>u</sub>)",
+   "d": "The shear strength of saturated cohesive soil in the undrained state, from laboratory tests or probing – the only soil parameter of undrained bearing resistance.",
+   "tp": "Drained or undrained?",
+   "a": "dr-3"
+  },
+  {
+   "t": "Effective shear strength parameters (c′, φ′)",
+   "d": "Cohesion and angle of shearing resistance in terms of effective stress; the parameters of the drained calculation.",
+   "tp": "Drained or undrained?",
+   "a": "dr-3"
+  },
+  {
+   "t": "Total stress",
+   "d": "The combined stress of the soil skeleton and the pore water; the undrained case uses it, with q calculated from γ<sub>sat</sub>, without buoyancy.",
+   "tp": "Drained or undrained?",
+   "a": "dr-3"
+  },
+  {
+   "t": "Consolidation",
+   "d": "The slow dissipation of excess pore water pressure and the resulting increase in effective stress; its time is t ∝ H² / c<sub>v</sub>, years to decades in clay.",
+   "tp": "Drained or undrained?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Unloading",
+   "d": "Reducing the load on the ground (excavation, cutting); here the long-term drained case governs, because the pore water pressure recovers over time.",
+   "tp": "Drained or undrained?",
+   "a": "dr-1"
+  },
+  {
+   "t": "Transcona grain elevator",
+   "d": "A Canadian grain elevator that tilted by about 27° within a day in 1913, due to undrained bearing failure caused by rapid filling – a classic confirmation of the φ<sub>u</sub> = 0 analysis.",
+   "tp": "Drained or undrained?",
+   "a": "dr-4"
+  },
+  {
+   "t": "Governing case",
+   "d": "Of the drained and undrained calculations, the one giving the lower resistance; the calculator computes both and takes the smaller.",
+   "tp": "Drained or undrained?",
+   "a": "dr-3"
+  },
+  {
+   "t": "Prandtl failure mechanism",
+   "d": "The mechanism that forms in bearing failure: active wedge, radial shear zone (logarithmic spiral) and passive wedge.",
+   "tp": "The terms of the formula",
+   "a": "kt-1"
+  },
+  {
+   "t": "Active wedge",
+   "d": "The soil wedge beneath the footing that moves down with it; its sides make an angle of 45° + φ/2 with the base.",
+   "tp": "The terms of the formula",
+   "a": "kt-1"
+  },
+  {
+   "t": "Radial shear zone",
+   "d": "The zone between the active and passive wedges, bounded by a logarithmic spiral (r = r<sub>0</sub>·e<sup>θ·tan φ</sup>); a circular arc at φ = 0.",
+   "tp": "The terms of the formula",
+   "a": "kt-1"
+  },
+  {
+   "t": "Passive wedge",
+   "d": "The soil wedge pushed outwards and upwards (45° − φ/2); it must also lift the overburden above it.",
+   "tp": "The terms of the formula",
+   "a": "kt-1"
+  },
+  {
+   "t": "Width (self-weight) term",
+   "d": "0.5·B′·γ′·N<sub>γ</sub>·s<sub>γ</sub>·i<sub>γ</sub>·b<sub>γ</sub> – comes from the weight of the soil body pushed out; proportional to the footing width.",
+   "tp": "The terms of the formula",
+   "a": "kt-1"
+  },
+  {
+   "t": "Surcharge (depth) term",
+   "d": "q′·N<sub>q</sub>·s<sub>q</sub>·i<sub>q</sub>·b<sub>q</sub> – comes from the weight of the overburden above the base; it grows with the foundation depth.",
+   "tp": "The terms of the formula",
+   "a": "kt-4"
+  },
+  {
+   "t": "Cohesion term",
+   "d": "c·N<sub>c</sub>·s<sub>c</sub>·i<sub>c</sub>·b<sub>c</sub> – comes from the cohesion acting along the slip surface; present even at φ = 0.",
+   "tp": "The terms of the formula",
+   "a": "kt-1"
+  },
+  {
+   "t": "Overburden (q′)",
+   "d": "The soil above the foundation base; its weight acts on the passive wedge as the overburden pressure q′ = γ′·D. EC7 neglects its shear strength, on the safe side.",
+   "tp": "The terms of the formula",
+   "a": "kt-4"
+  },
+  {
+   "t": "Bearing resistance factors (N<sub>q</sub>, N<sub>c</sub>, N<sub>γ</sub>)",
+   "d": "Multipliers that depend solely on φ and rise exponentially with it: N<sub>q</sub> = e<sup>π·tan φ</sup>·tan²(45° + φ/2), N<sub>c</sub> = (N<sub>q</sub> − 1)·cot φ, N<sub>γ</sub> = 2·(N<sub>q</sub> − 1)·tan φ.",
+   "tp": "The terms of the formula",
+   "a": "kt-5"
+  },
+  {
+   "t": "Shape factors (s)",
+   "d": "They account for the three-dimensional failure body of a pad footing through the ratio B′/L′: s<sub>q</sub>, s<sub>c</sub> &gt; 1, s<sub>γ</sub> &lt; 1; all are 1 for a strip footing.",
+   "tp": "The terms of the formula",
+   "a": "kt-2"
+  },
+  {
+   "t": "Load-inclination factors (i)",
+   "d": "Smaller than 1 for an inclined load: i<sub>γ</sub> = (1 − f)<sup>m+1</sup>, i<sub>q</sub> = (1 − f)<sup>m</sup>; 1 for a vertical load.",
+   "tp": "The terms of the formula",
+   "a": "kt-3"
+  },
+  {
+   "t": "Load-inclination exponent (m)",
+   "d": "The exponent of the factors i: 2 for a strip footing, 1.5 for a square pad footing; it depends on the direction of the horizontal force and on B′/L′.",
+   "tp": "The terms of the formula",
+   "a": "me-2"
+  },
+  {
+   "t": "Base-inclination factors (b)",
+   "d": "Smaller than 1 for an inclined base: b<sub>q</sub> = b<sub>γ</sub> = (1 − α·tan φ)², with α in radians; 1 for a horizontal base.",
+   "tp": "The terms of the formula",
+   "a": "kt-6"
+  },
+  {
+   "t": "Utilisation",
+   "d": "The ratio of load to resistance (V<sub>d</sub> / R<sub>d</sub>); above 100 % the foundation is not adequate. The calculator shows it as a bar for every check.",
+   "tp": "Worked examples, calculator",
+   "a": "kk-megjegyzesek"
+  },
+  {
+   "t": "Required footing width",
+   "d": "The B for which V<sub>d</sub> = R<sub>d</sub> exactly; in the drained case B′ is found from a quadratic equation, then rounded up (WE9).",
+   "tp": "Worked examples, calculator",
+   "a": "s-mp9"
+  },
+  {
+   "t": "Governing side (pad footing)",
+   "d": "For a pad footing both directions must be checked; the side parallel to the horizontal force governs, because there i &lt; 1 (WE8).",
+   "tp": "Worked examples, calculator",
+   "a": "s-mp8"
+  }
+ ],
+ "secs": [
+  {
+   "id": "page-bevezetes",
+   "t": "Introduction",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-menete",
+   "t": "Calculation procedure",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-drenezes",
+   "t": "Drained or undrained?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-keplet",
+   "t": "The terms of the formula",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-mintapeldak",
+   "t": "Worked examples",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-kalkulator",
+   "t": "Calculator",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "page-teszt",
+   "t": "Test and glossary",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "pane": 1
+  },
+  {
+   "id": "me-1",
+   "t": "1. The calculation procedure",
+   "k": "",
+   "lvl": 2,
+   "ch": "Calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-2",
+   "t": "2. Bearing resistance calculation",
+   "k": "",
+   "lvl": 2,
+   "ch": "Calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-3",
+   "t": "3. Effective foundation area and treatment of groundwater",
+   "k": "",
+   "lvl": 2,
+   "ch": "Calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-4",
+   "t": "4. Verification of adequacy",
+   "k": "",
+   "lvl": 2,
+   "ch": "Calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "me-5",
+   "t": "5. Sliding check (GEO)",
+   "k": "",
+   "lvl": 2,
+   "ch": "Calculation procedure",
+   "chid": "page-menete"
+  },
+  {
+   "id": "dr-1",
+   "t": "1. Why calculate in two ways?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Drained or undrained?",
+   "chid": "page-drenezes"
+  },
+  {
+   "id": "dr-2",
+   "t": "2. Fast or slow filling?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Drained or undrained?",
+   "chid": "page-drenezes"
+  },
+  {
+   "id": "dr-3",
+   "t": "3. How we calculate in the two cases",
+   "k": "",
+   "lvl": 2,
+   "ch": "Drained or undrained?",
+   "chid": "page-drenezes"
+  },
+  {
+   "id": "dr-4",
+   "t": "4. A famous case: the Transcona grain elevator, 1913",
+   "k": "",
+   "lvl": 2,
+   "ch": "Drained or undrained?",
+   "chid": "page-drenezes"
+  },
+  {
+   "id": "kt-0",
+   "t": "The terms of the formula — where does each one come from?",
+   "k": "",
+   "lvl": 2,
+   "ch": "The terms of the formula",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-1",
+   "t": "1. The failure mechanism and the three terms",
+   "k": "",
+   "lvl": 2,
+   "ch": "The terms of the formula",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-2",
+   "t": "2. Shape factors: from strip footing to pad footing",
+   "k": "",
+   "lvl": 2,
+   "ch": "The terms of the formula",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-3",
+   "t": "3. Load inclination: why does the bearing resistance decrease?",
+   "k": "",
+   "lvl": 2,
+   "ch": "The terms of the formula",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-4",
+   "t": "4. The depth term: the weight of the overburden",
+   "k": "",
+   "lvl": 2,
+   "ch": "The terms of the formula",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-5",
+   "t": "5. The N factors",
+   "k": "",
+   "lvl": 2,
+   "ch": "The terms of the formula",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "kt-6",
+   "t": "6. Inclination of the foundation base: the b factors",
+   "k": "",
+   "lvl": 2,
+   "ch": "The terms of the formula",
+   "chid": "page-keplet"
+  },
+  {
+   "id": "s-mp1",
+   "t": "Worked Example 1 — Checking a drained strip footing",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp2",
+   "t": "Worked Example 2 — Checking an undrained strip footing",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp3",
+   "t": "Worked Example 3 — Eccentric and inclined load, with groundwater",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp4",
+   "t": "Worked Example 4 — Effect of the design groundwater depth",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp5",
+   "t": "Worked Example 5 — Effect of the direction of the horizontal force",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp6",
+   "t": "Worked Example 6 — Effect of increasing the eccentricity",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp7",
+   "t": "Worked Example 7 — Effect of an inclined foundation base",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp8",
+   "t": "Worked Example 8 — Pad footing, checked in both directions",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp9",
+   "t": "Worked Example 9 — Determining the required foundation width",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp10",
+   "t": "Worked Example 10 — Sliding check (GEO, drained)",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "s-mp11",
+   "t": "Worked Example 11 — Sliding with passive earth resistance (GEO, drained)",
+   "k": "",
+   "lvl": 2,
+   "ch": "Worked examples",
+   "chid": "page-mintapeldak"
+  },
+  {
+   "id": "kk-megjegyzesek",
+   "t": "Calculation conventions",
+   "k": "",
+   "lvl": 2,
+   "ch": "Calculator",
+   "chid": "page-kalkulator"
+  },
+  {
+   "id": "tt-rendezo",
+   "t": "1. Does the bearing resistance increase or decrease?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "page-teszt"
+  },
+  {
+   "id": "tt-igazhamis",
+   "t": "2. True or false?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "page-teszt"
+  },
+  {
+   "id": "tt-fogalomtar",
+   "t": "3. Glossary",
+   "k": "",
+   "lvl": 2,
+   "ch": "Test and glossary",
+   "chid": "page-teszt"
+  }
+ ],
+ "vids": []
+}

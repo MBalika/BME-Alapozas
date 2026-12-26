@@ -1,0 +1,886 @@
+{
+ "lang": "hu",
+ "title": "Munkatérhatárolások",
+ "gloss": [
+  {
+   "t": "acél csőtámasz",
+   "d": "Nagy átmérőjű (30–150 cm) acélcső, amely a szemközti falakat támasztja össze – hőtágulásra is méretezni kell.",
+   "tp": "Megtámasztás",
+   "a": "csotamasz"
+  },
+  {
+   "t": "aktív csúszólap (szakadólap)",
+   "d": "A fal mögötti megcsúszni hajlamos talajék határa; a horgonyok befogott szakasza és a depóniák ezen kívül legyenek.",
+   "tp": "Megtámasztás",
+   "a": "horgony"
+  },
+  {
+   "t": "állandó (tartós) horgony",
+   "d": "A szerkezet élettartamára készülő horgony: teljes hosszán bordás védőcsőben van, belül is habarccsal feltöltve; ellenőrizhető és utánfeszíthető.",
+   "tp": "Megtámasztás",
+   "a": "horgonyfajtak"
+  },
+  {
+   "t": "állított, utánhajtott, vízszintes, előrevert pallózás",
+   "d": "A pallózás négy módja az m₀ és a H viszonya szerint.",
+   "tp": "Dúcolás",
+   "a": "pallozas"
+  },
+  {
+   "t": "befogott szakasz",
+   "d": "A horgony injektált teste (jellemzően 4–9 m), amely az aktív csúszólapon túl adja át az erőt a talajnak.",
+   "tp": "Megtámasztás",
+   "a": "horgony"
+  },
+  {
+   "t": "befogott támszerkezet",
+   "d": "A munkatér feneke alá nyúló fal, amelyet részben vagy egészben a gödörfenék alatti befogás tart; négy csoportja a hézagos erősítésű fal, a szádfal, a cölöpfal és a résfal.",
+   "tp": "Falak",
+   "a": "falak"
+  },
+  {
+   "t": "bentonitos résiszap",
+   "d": "Víz és benne diszpergált bentonit (ρ = 1,03–1,12 g/cm³): megakadályozza a talajvíz beáramlását, és ellensúlyozza a rés falára ható víz- és talajnyomást.",
+   "tp": "Falak",
+   "a": "resfal"
+  },
+  {
+   "t": "berlini (Siemens) dúcolat",
+   "d": "Sűrűn, 1,5–2,5 m‑enként a talajba juttatott acél I, H vagy összekapcsolt U szelvények; közöttük a kiemeléssel lépést tartva fa- vagy betonpallók, illetve acélhálóval erősített lőttbeton.",
+   "tp": "Falak",
+   "a": "berlini"
+  },
+  {
+   "t": "cellás gát",
+   "d": "Homokkal töltött, egyenes gerincű szádpallókból álló acélcellák – önálló gravitációs szerkezet élővízben.",
+   "tp": "Különleges",
+   "a": "gat"
+  },
+  {
+   "t": "csatornapalló (Pátria, Union)",
+   "d": "Vékony falú, profilos acél szádlemez árkok beterítésére – nem vízzáró kapcsolatú.",
+   "tp": "Dúcolás",
+   "a": "ducolas"
+  },
+  {
+   "t": "CSM / trenchmix / colmix",
+   "d": "Nedves mélykeverési eljárások: marókerekes tábla (CSM, Cutter Soil Mixing), láncos keverő (folyamatos árok), illetve oszlopszerű keverés egymásba metsző oszlopokkal.",
+   "tp": "Falak",
+   "a": "dsmfal"
+  },
+  {
+   "t": "dúc",
+   "d": "Nyomott elem, amely a szemközti talajfalakat egymásnak támasztja (gömbfa, I‑tartó, cső, csavaros acéldúc).",
+   "tp": "Dúcolás",
+   "a": "ducolas"
+  },
+  {
+   "t": "dúcnyomás",
+   "d": "A dúcolatra ható vízszintes talaj- és víznyomás. Az EC7 szerint p = K·σ′ + u, ahol K a fal mozgási állapotától függ (befeszített dúcolatnál nyugalmi vagy közbenső); a dúcerő a tervezési nyomás, a dúcok távolsága és a tehermagasság szorzata.",
+   "tp": "Dúcolás",
+   "a": "ducnyomas"
+  },
+  {
+   "t": "előfeszítés",
+   "d": "A horgony megfeszítése szilárdulás után a tervezett igénybevétel 80–90%‑ára, majd rögzítése a fejen.",
+   "tp": "Megtámasztás",
+   "a": "horgony"
+  },
+  {
+   "t": "expandált testű horgony",
+   "d": "A furatba helyezett acéltestet cementhabarccsal „felfújják”; a horgonyt a passzív talajellenállás tartja – puha agyagban kedvező.",
+   "tp": "Megtámasztás",
+   "a": "horgonyfajtak"
+  },
+  {
+   "t": "fagyasztócső",
+   "d": "Zárt végű külső cső benne ejtőcsővel; a hűtőközeg (sólé vagy folyékony nitrogén) ebben kering.",
+   "tp": "Különleges",
+   "a": "fagyasztas"
+  },
+  {
+   "t": "fagyemelés",
+   "d": "A víz fagyáskor kb. 9 %‑kal tágul: a fagyasztott fal környezetében a talaj megemelkedhet, felengedéskor pedig olvadási süllyedés jöhet.",
+   "tp": "Különleges",
+   "a": "fagyasztas"
+  },
+  {
+   "t": "fejgerenda",
+   "d": "A cölöpök (falelemek) felső síkját összefogó vasbeton gerenda – a megtámasztások ide is kapcsolódhatnak.",
+   "tp": "Falak",
+   "a": "colopfal"
+  },
+  {
+   "t": "felúszás",
+   "d": "A víznyomás felfelé emelő hatása a munkagödör alján; ellene súly és/vagy húzott cölöpök (horgonyok) tartanak.",
+   "tp": "Különleges",
+   "a": "vizalatti"
+  },
+  {
+   "t": "ferde dúc",
+   "d": "Széles munkagödörben a falat a gödör aljához vagy az alaplemezhez támasztó ferde elem; függőleges egyensúlyát is ellenőrizni kell.",
+   "tp": "Dúcolás",
+   "a": "ferde-duc"
+  },
+  {
+   "t": "fogás (talajszegezésnél)",
+   "d": "Egy-egy 0,9–1,8 m‑es kiemelési lépcső; a következő csak akkor jöhet, ha a lőttbeton legalább 72 órás, vagy elérte a kb. 10,5 MPa szilárdságot.",
+   "tp": "Talajszegezés",
+   "a": "szegezes-epites"
+  },
+  {
+   "t": "heveder",
+   "d": "A pallókat összefogó, rájuk merőleges gerenda (fa vagy I/U acélszelvény); erre támaszkodnak a dúcok.",
+   "tp": "Dúcolás",
+   "a": "ducolas"
+  },
+  {
+   "t": "hézagos / érintkező / összemetsző cölöpfal",
+   "d": "Cölöpfal-kialakítások: résekkel, egymást érintő, illetve egymásba fúrt cölöpökkel (ez utóbbi vízzáró).",
+   "tp": "Falak",
+   "a": "colopfal"
+  },
+  {
+   "t": "horgonyfej",
+   "d": "A horgonyerőt a falra átadó szerkezet: alátét, lehorgonyzó elem (ék, anya).",
+   "tp": "Megtámasztás",
+   "a": "horgony"
+  },
+  {
+   "t": "hydrofraise (réshasító)",
+   "d": "Marókerekes résfalgép: a felaprózott talajt a bentonitos zaggyal együtt szivattyúzza ki; a telepen a talajt leválasztják, a megtisztított zagy visszakerül a résbe.",
+   "tp": "Falak",
+   "a": "resfal"
+  },
+  {
+   "t": "ideiglenes és végleges határolás",
+   "d": "Az ideiglenes határolás szerepe a felszín alatti építmény elkészültével megszűnik; a végleges az építmény része lesz (mélygarázs, aluljáró, alagút).",
+   "tp": "Áttekintés, rézsű",
+   "a": "egyensuly"
+  },
+  {
+   "t": "jet-oszlop",
+   "d": "Nagy nyomású (350–400 bar) cementhabarcs-sugárral felaprózott és kötőanyaggal kevert talajbeton oszlop (szimpla jettel 50–100 cm, dupla jettel kb. 120 cm); a jet-grouting fal eleme.",
+   "tp": "Falak",
+   "a": "jetfal"
+  },
+  {
+   "t": "kábelhorgony (pászmás horgony)",
+   "d": "Feszítőkábelekből (pászmákból) álló, injektált szakasszal befogott horgony: általános, nagy erőre; a fejben kúpos ékek rögzítik.",
+   "tp": "Megtámasztás",
+   "a": "horgonyfajtak"
+  },
+  {
+   "t": "kihajlás",
+   "d": "A karcsú, nyomott dúc oldalirányú kitérése a teherbírás kimerülése előtt; a kritikus erő a dúchossz négyzetével csökken: N<sub>cr</sub> = π²·E·I/L².",
+   "tp": "Dúcolás",
+   "a": "kihajlas"
+  },
+  {
+   "t": "kihúzó próba",
+   "d": "A szeget üreges sajtó húzza ki a falból: előbb próbaszegeken, majd szúrópróbaszerűen a beépített szegeken (a német gyakorlatban legalább 3 %‑on).",
+   "tp": "Talajszegezés",
+   "a": "szegezes-reszletek"
+  },
+  {
+   "t": "kontraktor eljárás",
+   "d": "Víz alatti betonozás csövön át úgy, hogy a cső vége végig a friss betonban marad.",
+   "tp": "Különleges",
+   "a": "gat"
+  },
+  {
+   "t": "lőttbeton",
+   "d": "Felületre lőtt beton (szegezésnél 8–15 (20) cm, betonacél hálóval).",
+   "tp": "Talajszegezés",
+   "a": "szegezes"
+  },
+  {
+   "t": "m₀ (megtámasztás nélküli mélység)",
+   "d": "Az a mélység, ameddig a függőleges talajfal talajvíz felett ideiglenesen megtámasztás nélkül megáll: m₀ = 4c/(nγ)·tg(45°+φ/2) − p/γ.",
+   "tp": "Dúcolás",
+   "a": "m0"
+  },
+  {
+   "t": "mellgerenda",
+   "d": "Mélyebb szinten a fal oldalára rögzített teherelosztó gerenda, amelyhez horgonyok vagy csőtámaszok kapcsolódnak.",
+   "tp": "Megtámasztás",
+   "a": "csotamasz"
+  },
+  {
+   "t": "munkagödör, munkaárok",
+   "d": "Egy egész építmény számára kiemelt gödör; a munkaárok keskeny, jellemzően legfeljebb 1–3 m széles munkagödör vonalas létesítményekhez (közművekhez), amelyet a munka végén visszatemetnek.",
+   "tp": "Áttekintés, rézsű",
+   "a": "fogalmak"
+  },
+  {
+   "t": "nyugalmi talajnyomás (K<sub>0</sub>)",
+   "d": "Befeszített, merev dúcolatnál, ha a fal alig mozdulhat el: K<sub>0</sub> = 1 − sin φ′ (Jáky József képlete); a kohézió itt nem csökkenti a nyomást.",
+   "tp": "Dúcolás",
+   "a": "ducnyomas"
+  },
+  {
+   "t": "önszilárduló zagy",
+   "d": "Bentonitzagy + cement: a rést megtámasztja, majd maga szilárdul meg (0,5–1,4 MPa).",
+   "tp": "Falak",
+   "a": "zagyfal"
+  },
+  {
+   "t": "összetámasztás",
+   "d": "Széles gödörben a hosszú dúcokat közbenső oszlopok és összekötések fogják meg; két oszloppal a kihajlási hossz L/3, a kritikus erő mindkét irányban kilencszeres.",
+   "tp": "Dúcolás",
+   "a": "osszetamasztas"
+  },
+  {
+   "t": "palló",
+   "d": "A talajfalat beterítő (függőleges vagy vízszintes) elem – régen 48 mm‑es fa, ma többnyire acél csatornapalló.",
+   "tp": "Dúcolás",
+   "a": "ducolas"
+  },
+  {
+   "t": "pászma",
+   "d": "Nagy szilárdságú acél sodrony; egy horgonyban jellemzően 3–7 db.",
+   "tp": "Megtámasztás",
+   "a": "horgony"
+  },
+  {
+   "t": "passzív horgony",
+   "d": "Feszítés nélküli kikötés egy hátrébb, a szakadólapon kívül lévő falhoz vagy cölöpsorhoz.",
+   "tp": "Megtámasztás",
+   "a": "passziv"
+  },
+  {
+   "t": "primer / szekunder cölöp",
+   "d": "Összemetsző falnál előbb a vasalatlan (primer) cölöpök, majd közéjük, átfúrással a vasalt (szekunder) cölöpök készülnek.",
+   "tp": "Falak",
+   "a": "colopfal"
+  },
+  {
+   "t": "résvezető gerenda",
+   "d": "A rés két oldalán készülő, 1,0–1,5 m magas vasbeton gerendapár: vezeti a réskanalat, megtámasztja a felső laza talajt, és ez a kitűzési alapbázis.",
+   "tp": "Falak",
+   "a": "resfal"
+  },
+  {
+   "t": "rézsűs kiemelés",
+   "d": "Szerkezet nélküli munkatérhatárolás: sok helyet és nagy talajkiemelést igényel; kohéziómentes talajban β ≤ φ, a 3–5 m‑nél magasabb rézsűbe padka kerül, és a szakadólapon belül nem deponálunk.",
+   "tp": "Áttekintés, rézsű",
+   "a": "rezsu"
+  },
+  {
+   "t": "rúdhorgony",
+   "d": "Csavarbordás acél magrúddal készülő injektált horgony: kisebb erőre; a fejben alátét és anya rögzíti.",
+   "tp": "Megtámasztás",
+   "a": "horgonyfajtak"
+  },
+  {
+   "t": "sólé",
+   "d": "Kalcium-klorid-oldat, amelyet hűtőgép kb. −25…−40 °C‑ra hűt, és zárt körben áramoltat a fagyasztócsövekben.",
+   "tp": "Különleges",
+   "a": "fagyasztas"
+  },
+  {
+   "t": "szabad szakasz",
+   "d": "A horgony fej és befogott szakasz közötti része – védőcsőben csúszik, nem ad át erőt a talajnak.",
+   "tp": "Megtámasztás",
+   "a": "horgony"
+  },
+  {
+   "t": "szabadmagasság",
+   "d": "Amennyivel a gát koronája a mértékadó vízszint fölé ér – legalább kb. 0,9 m, illetve a várható hullámmagasságnál több.",
+   "tp": "Különleges",
+   "a": "gat"
+  },
+  {
+   "t": "szádpalló",
+   "d": "Hornyos zárakkal egymáshoz kapcsolt, a talajba vert/vibrált/sajtolt elem (főleg acél: Larssen, Hoesch).",
+   "tp": "Falak",
+   "a": "szadfal"
+  },
+  {
+   "t": "szakaszoló palló",
+   "d": "A réstábla végére beemelt elem; a belefűzött vízzáró duzzadószalag zárja a táblák közti hézagot.",
+   "tp": "Falak",
+   "a": "resfal"
+  },
+  {
+   "t": "táblás dúcolat",
+   "d": "Előregyártott, merevített acéltáblákból és állítható dúcokból álló, sokszor felhasználható dúcolókeret.",
+   "tp": "Dúcolás",
+   "a": "tablas"
+  },
+  {
+   "t": "talajbeton",
+   "d": "Helyben, kötőanyaggal összekevert talajból megszilárduló anyag: jet-groutinggal vagy mélykeveréssel előállított oszlop, tábla (panel), fal.",
+   "tp": "Falak",
+   "a": "jetfal"
+  },
+  {
+   "t": "talajhorgony",
+   "d": "Előfeszített, fúrt, injektált húzott elem: a fal erejét a befogott szakaszon, az aktív csúszólapon túl adja át a talajnak; 15–30°‑os hajlású, legfeljebb 25–30 m hosszú.",
+   "tp": "Megtámasztás",
+   "a": "horgony"
+  },
+  {
+   "t": "talajpadka",
+   "d": "A fal mellett hagyott talajtámasz, amely a ferde dúcok beépítéséig a passzív ellenállásával tartja a falat.",
+   "tp": "Dúcolás",
+   "a": "ferde-duc"
+  },
+  {
+   "t": "talajszeg",
+   "d": "A talajfalba vert (injektálás nélküli) vagy fúrt és injektált, jellemzően 20–28 mm‑es betonacél; a teljes hosszán dolgozik.",
+   "tp": "Talajszegezés",
+   "a": "szegezes"
+  },
+  {
+   "t": "top-down (milánói) módszer",
+   "d": "Előbb a munkatér-határoló falak és a felső födém készül, a kiemelés a födémek alatt halad lefelé.",
+   "tp": "Megtámasztás",
+   "a": "topdown"
+  },
+  {
+   "t": "visszabontható horgony",
+   "d": "Olyan ideiglenes kábelhorgony, amelynek kábelei a munka végén egyenként kihúzhatók a befogott szakaszból.",
+   "tp": "Megtámasztás",
+   "a": "horgonyfajtak"
+  },
+  {
+   "t": "víz alatti betonlemez",
+   "d": "A víz alatt kiemelt gödör 1–1,5 m vastag, víz alatt betonozott alja, amelyet 2,5–3,5 m‑es rácsban húzott cölöpök tartanak lent a felhajtóerő ellen.",
+   "tp": "Különleges",
+   "a": "vizalatti"
+  },
+  {
+   "t": "zár (horony)",
+   "d": "A szádpallók kapcsolata; ez teszi a falat folytonossá és vízzáróvá.",
+   "tp": "Falak",
+   "a": "szadfal"
+  }
+ ],
+ "secs": [
+  {
+   "id": "alapok",
+   "t": "Áttekintés",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "fogalmak",
+   "t": "Gödör, árok, munkatér",
+   "k": "",
+   "lvl": 2,
+   "ch": "Áttekintés",
+   "chid": "alapok"
+  },
+  {
+   "id": "egyensuly",
+   "t": "Mi tartja meg a falat?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Áttekintés",
+   "chid": "alapok"
+  },
+  {
+   "id": "technologiak",
+   "t": "A lehetséges szerkezetek – technológia-térkép",
+   "k": "",
+   "lvl": 2,
+   "ch": "Áttekintés",
+   "chid": "alapok"
+  },
+  {
+   "id": "rezsu",
+   "t": "Rézsűs munkatérhatárolás",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "ducolas",
+   "t": "Munkaárok dúcolása",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "ducolas-elemek",
+   "t": "A dúcolat elemei",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkaárok dúcolása",
+   "chid": "ducolas"
+  },
+  {
+   "id": "m0",
+   "t": "Meddig áll meg a függőleges talajfal?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkaárok dúcolása",
+   "chid": "ducolas"
+  },
+  {
+   "id": "pallozas",
+   "t": "Négy pallózási mód",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkaárok dúcolása",
+   "chid": "ducolas"
+  },
+  {
+   "id": "ducnyomas",
+   "t": "Dúcnyomás és méretezés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkaárok dúcolása",
+   "chid": "ducolas"
+  },
+  {
+   "id": "tablas",
+   "t": "Táblás dúcolat",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkaárok dúcolása",
+   "chid": "ducolas"
+  },
+  {
+   "id": "szeles",
+   "t": "Széles munkagödör dúcolása",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "kihajlas",
+   "t": "A hosszú dúc ellensége: a kihajlás",
+   "k": "",
+   "lvl": 2,
+   "ch": "Széles munkagödör dúcolása",
+   "chid": "szeles"
+  },
+  {
+   "id": "osszetamasztas",
+   "t": "Összetámasztás közbenső alátámasztással és merevítéssel",
+   "k": "",
+   "lvl": 2,
+   "ch": "Széles munkagödör dúcolása",
+   "chid": "szeles"
+  },
+  {
+   "id": "ferde-duc",
+   "t": "Ferde dúcok a gödör aljára",
+   "k": "",
+   "lvl": 2,
+   "ch": "Széles munkagödör dúcolása",
+   "chid": "szeles"
+  },
+  {
+   "id": "szeles-tovabb",
+   "t": "Ha van hely – vagy ha nagyon széles a gödör",
+   "k": "",
+   "lvl": 2,
+   "ch": "Széles munkagödör dúcolása",
+   "chid": "szeles"
+  },
+  {
+   "id": "falak",
+   "t": "Munkatér-határoló falak",
+   "k": "(befogott támszerkezetek)",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "berlini",
+   "t": "Siemens (berlini) dúcolat",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "jetfal",
+   "t": "Jet-grouting fal",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "zagyfal",
+   "t": "Erősített önszilárduló zagyfal",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "dsmfal",
+   "t": "Erősített mélykeveréssel előállított fal",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "szadfal",
+   "t": "Acél szádfal",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "szadanyag",
+   "t": "Fa, vasbeton és műanyag szádfal",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "szadtipusok",
+   "t": "Szádfal-keresztmetszetek és anyagok – áttekintés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "colopfal",
+   "t": "Cölöpfalak",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "resfal",
+   "t": "Réselt fal (résfal)",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-fal",
+   "t": "Fal a talajban",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-lepesek",
+   "t": "Építés lépésről lépésre",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-zagy",
+   "t": "A bentonitzagy",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-allek",
+   "t": "Résállékonyság – miért nem omlik be?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-beton",
+   "t": "Betonozás, ellenőrzés",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "rf-mikor",
+   "t": "Mikor igen, mikor nem?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Munkatér-határoló falak",
+   "chid": "falak"
+  },
+  {
+   "id": "megtamasztas",
+   "t": "Megtámasztó szerkezetek",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "statika",
+   "t": "A falak statikai vázai",
+   "k": "",
+   "lvl": 2,
+   "ch": "Megtámasztó szerkezetek",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "horgony",
+   "t": "Talajhorgonyok",
+   "k": "",
+   "lvl": 2,
+   "ch": "Megtámasztó szerkezetek",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "horgonyfajtak",
+   "t": "A horgonyok fajtái",
+   "k": "",
+   "lvl": 2,
+   "ch": "Megtámasztó szerkezetek",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "passziv",
+   "t": "Passzív hátrahorgonyzás",
+   "k": "",
+   "lvl": 2,
+   "ch": "Megtámasztó szerkezetek",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "csotamasz",
+   "t": "Acél csőtámaszok",
+   "k": "",
+   "lvl": 2,
+   "ch": "Megtámasztó szerkezetek",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "topdown",
+   "t": "Támaszfödém – a milánói („top-down”) módszer",
+   "k": "",
+   "lvl": 2,
+   "ch": "Megtámasztó szerkezetek",
+   "chid": "megtamasztas"
+  },
+  {
+   "id": "szegezes",
+   "t": "Talajszegezés",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "szegezes-elv",
+   "t": "Az elv: a talaj tartja meg önmagát",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajszegezés",
+   "chid": "szegezes"
+  },
+  {
+   "id": "szegezes-epites",
+   "t": "Építés fogásról fogásra",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajszegezés",
+   "chid": "szegezes"
+  },
+  {
+   "id": "szegezes-reszletek",
+   "t": "Szegek, háló, lőttbeton, víz",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajszegezés",
+   "chid": "szegezes"
+  },
+  {
+   "id": "szegezes-alkalmazas",
+   "t": "Hol alkalmazható?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajszegezés",
+   "chid": "szegezes"
+  },
+  {
+   "id": "szegezes-vs-horgony",
+   "t": "Szeg vagy horgony?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Talajszegezés",
+   "chid": "szegezes"
+  },
+  {
+   "id": "kulonleges",
+   "t": "Különleges megoldások",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "fagyasztas",
+   "t": "Fagyasztott fal",
+   "k": "",
+   "lvl": 2,
+   "ch": "Különleges megoldások",
+   "chid": "kulonleges"
+  },
+  {
+   "id": "gat",
+   "t": "Gátak élővízben",
+   "k": "",
+   "lvl": 2,
+   "ch": "Különleges megoldások",
+   "chid": "kulonleges"
+  },
+  {
+   "id": "vizalatti",
+   "t": "Víz alatti alaplemez lehorgonyzással",
+   "k": "",
+   "lvl": 2,
+   "ch": "Különleges megoldások",
+   "chid": "kulonleges"
+  },
+  {
+   "id": "tervezo",
+   "t": "3D gödörtervező",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "dontes",
+   "t": "Melyiket válasszam?",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "videotar",
+   "t": "Videótár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "valos",
+   "t": "Így néz ki a valóságban",
+   "k": "",
+   "lvl": 2,
+   "ch": "Videótár",
+   "chid": "videotar"
+  },
+  {
+   "id": "teszt",
+   "t": "Teszt és fogalomtár",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "rendezo",
+   "t": "Vízzáró vagy nem vízzáró?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "igazhamis",
+   "t": "Igaz vagy hamis?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  },
+  {
+   "id": "fogalomtar",
+   "t": "Fogalomtár",
+   "k": "",
+   "lvl": 2,
+   "ch": "Teszt és fogalomtár",
+   "chid": "teszt"
+  }
+ ],
+ "vids": [
+  {
+   "t": "Munkaárok dúcolása",
+   "s": "m₀, állított · utánhajtott · vízszintes · előrevert pallózás, EC7 dúcnyomás, csőfektetés",
+   "dur": "2:53",
+   "a": "ducolas"
+  },
+  {
+   "t": "Táblás dúcolat",
+   "s": "Előregyártott dúcolótáblák, süllyesztés ásással együtt, csúszósínes rendszer",
+   "dur": "2:36",
+   "a": "ducolas"
+  },
+  {
+   "t": "A széles munkagödör dúcolása ferde dúcokkal",
+   "s": "Kihajlás, több irányú merevítés, ferde dúcok az alaplemezhez, talajpadka",
+   "dur": "2:34",
+   "a": "szeles"
+  },
+  {
+   "t": "Résállékonyság",
+   "s": "",
+   "dur": "2:19",
+   "a": "falak"
+  },
+  {
+   "t": "Injektált pászmás talajhorgony",
+   "s": "Acéltest, fúrás, beépítés, injektálás, ellenőrző feszítés, rögzítés a végső horgonyerő 80–90%‑án",
+   "dur": "2:53",
+   "a": "megtamasztas"
+  },
+  {
+   "t": "Passzív hátrahorgonyzás",
+   "s": "Horgonyfal a szakadólapon kívül, feszítés nélkül – néhány cm mozgás",
+   "dur": "2:33",
+   "a": "megtamasztas"
+  },
+  {
+   "t": "Acél csőtámaszok",
+   "s": "Kihajlás, hőtágulás, mellgerenda, mély városi munkaterek",
+   "dur": "2:35",
+   "a": "megtamasztas"
+  },
+  {
+   "t": "Támaszfödém (top-down)",
+   "s": "A milánói módszer öt fázisa, talajkiemelés a födém alatt",
+   "dur": "2:48",
+   "a": "megtamasztas"
+  },
+  {
+   "t": "Talajszegezés",
+   "s": "Lépcsős mélyítés, szegek, háló, lőttbeton, kihúzóvizsgálat",
+   "dur": "2:43",
+   "a": "szegezes"
+  },
+  {
+   "t": "Fagyasztott fal",
+   "s": "Sólé vagy folyékony nitrogén, fagyasztócsövek, összefagyó hengerek",
+   "dur": "2:42",
+   "a": "kulonleges"
+  },
+  {
+   "t": "Víz alatti alaplemez lehorgonyzással",
+   "s": "Szádfalas körbezárás, horgonyok, víz alatti betonozás, felúszás ellen",
+   "dur": "2:39",
+   "a": "kulonleges"
+  }
+ ]
+}
