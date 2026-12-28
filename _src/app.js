@@ -394,7 +394,7 @@ $('#themeBtn').addEventListener('click', toggleTheme);
    (biztos = a 3. doboztól, azaz egyszer már jól felelt rá; ismétlendő = látta, de még nem biztos).
    Az adat a Napi 10 oldalé (localStorage 'alap-n10-v1', csak ebben a böngészőben); itt csak olvassuk.
    N10T: az állítások száma tananyagonként – a python3 _src/napi10/build.py ellenőrzi, hogy egyezik-e az adatokkal. */
-const N10T = { talaj: 50, tervezes: 40, teherbiras: 40, allekonysag: 40, sullyedes: 40, vedekezes: 40, kedvezotlen: 40, hatasok: 40, mely: 40, munkater: 43 };
+const N10T = { talaj: 50, tervezes: 50, teherbiras: 40, allekonysag: 40, sullyedes: 40, vedekezes: 40, kedvezotlen: 40, hatasok: 40, mely: 40, munkater: 43 };
 const N10S = { 2: ['talaj'], 3: ['tervezes', 'teherbiras'], 4: ['allekonysag'], 5: ['sullyedes', 'vedekezes'], 6: ['kedvezotlen'], 7: ['hatasok'], 8: ['mely'], 9: ['munkater'] };
 { const PT = {
     none: 'Az állomások a Napi 10 kérdés válaszaival telnek fel.',

@@ -29,7 +29,7 @@ A tíz állomás-app fogalomtára, fejezetei, alfejezetei és animációs videó
 
 ## Napi 10 kérdés (`napi10/`, 2026-12-26, HU + EN)
 
-Napi vegyes kör a tíz állomás-app igaz–hamis állításaiból (413 állítás, magyarázattal): `/napi10` és `/napi10/en`. Új kérdést nem kell írni hozzá – a kör az appok meglévő állításaiból áll össze.
+Napi vegyes kör a tíz állomás-app igaz–hamis állításaiból (423 állítás, magyarázattal): `/napi10` és `/napi10/en`. Új kérdést nem kell írni hozzá – a kör az appok meglévő állításaiból áll össze.
 
 - Működés: a nap köre megnyitáskor összeáll (10 állítás), félbehagyva folytatható. A rossz válasz másnap visszajön; a jó válasz egyre ritkábban (Leitner-dobozok: 1, 3, 7, 16, 35, 90 nap; az elsőre tudott állítás 7 nap múlva). Egy körben a korábban elrontott esedékesek mennek előre (legfeljebb 8), a már tudott esedékesekkel együtt legfeljebb 5 ismétlés, a többi új állítás – a tananyagok között felváltva. „Még 10 kérdés” gombbal aznap további kör kérhető.
 - A tananyagok a „Miből kérdezzen?” panelen ki- és bekapcsolhatók (pl. zárthelyi előtt csak az érintett előadások); a sáv a már biztosan tudott állításokat mutatja.

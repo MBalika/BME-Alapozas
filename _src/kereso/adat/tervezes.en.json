@@ -325,6 +325,78 @@
    "d": "Active wedge, radial shear zone and passive wedge – the basis of the bearing resistance formula.",
    "tp": "Bearing failure",
    "a": "toro"
+  },
+  {
+   "t": "Contact pressure",
+   "d": "The stress acting on the foundation base; its resultant is in equilibrium with the external load.",
+   "tp": "Structural design",
+   "a": "szerk"
+  },
+  {
+   "t": "Rigid footing",
+   "d": "Its base does not bend under load; the contact pressure is governed by the position of the resultant.",
+   "tp": "Structural design",
+   "a": "merev-hajlekony"
+  },
+  {
+   "t": "Flexible foundation",
+   "d": "A foundation that is large compared with its thickness: it bends, and its contact pressure undulates, following the position of the loads.",
+   "tp": "Structural design",
+   "a": "merev-hajlekony"
+  },
+  {
+   "t": "Stiffness ratio (K<sub>s</sub>)",
+   "d": "The ratio of the stiffness of the foundation to that of the ground: K<sub>s</sub> = (1/12)·(E<sub>b</sub>·I<sub>ta</sub>)/(E<sub>oed</sub>·I<sub>sa</sub>). Rigid above 0.1, flexible below 0.01.",
+   "tp": "Structural design",
+   "a": "merev-hajlekony"
+  },
+  {
+   "t": "Saddle-shaped contact pressure",
+   "d": "Under a rigid footing at small loads: about two thirds of the average in the middle, peaks under the edges.",
+   "tp": "Structural design",
+   "a": "lab-talp"
+  },
+  {
+   "t": "Simplified contact pressure",
+   "d": "A linear distribution for design: uniform for a central load, trapezoidal for e &lt; B/6, triangular for e ≥ B/6.",
+   "tp": "Structural design",
+   "a": "egyszerusites"
+  },
+  {
+   "t": "Middle third (kern)",
+   "d": "The middle third of the foundation base: if the resultant acts within it (e &lt; B/6), the whole base is in compression.",
+   "tp": "Structural design",
+   "a": "egyszerusites"
+  },
+  {
+   "t": "Soil–structure interaction",
+   "d": "The distribution of settlements depends on the distribution of contact pressures, and vice versa; the stiffness of the raft and of the building also plays a part.",
+   "tp": "Structural design",
+   "a": "hajlekony-alap"
+  },
+  {
+   "t": "Winkler’s hypothesis",
+   "d": "The displacement of a point depends only on the pressure acting there and is proportional to it: e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>.",
+   "tp": "Structural design",
+   "a": "winkler"
+  },
+  {
+   "t": "Modulus of subgrade reaction",
+   "d": "The spring constant of the Winkler model (kN/m³): the ratio of contact pressure to settlement. It is not a soil constant; it also depends on the width of the foundation.",
+   "tp": "Structural design",
+   "a": "agyazasi"
+  },
+  {
+   "t": "Beam on an elastic foundation",
+   "d": "A beam supported on a row of springs: this is how a continuous beam foundation is designed in the longitudinal direction.",
+   "tp": "Structural design",
+   "a": "agyazasi"
+  },
+  {
+   "t": "Projection (k)",
+   "d": "The cantilever projection of the footing beyond the face of the wall: k = (B − b) / 2. The footing depth follows from the k : h ratio.",
+   "tp": "Structural design",
+   "a": "magassag"
   }
  ],
  "secs": [
@@ -375,6 +447,78 @@
    "lvl": 1,
    "ch": "",
    "chid": ""
+  },
+  {
+   "id": "szerk",
+   "t": "Structural design of shallow foundations",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "merev-hajlekony",
+   "t": "Rigid or flexible foundation?",
+   "k": "",
+   "lvl": 2,
+   "ch": "Structural design of shallow foundations",
+   "chid": "szerk"
+  },
+  {
+   "id": "merev-alap",
+   "t": "Rigid footings: contact pressure and load",
+   "k": "",
+   "lvl": 2,
+   "ch": "Structural design of shallow foundations",
+   "chid": "szerk"
+  },
+  {
+   "id": "egyszerusites",
+   "t": "Simplification in practice",
+   "k": "",
+   "lvl": 2,
+   "ch": "Structural design of shallow foundations",
+   "chid": "szerk"
+  },
+  {
+   "id": "hajlekony-alap",
+   "t": "Flexible foundations: the stiffness of the raft and of the building",
+   "k": "",
+   "lvl": 2,
+   "ch": "Structural design of shallow foundations",
+   "chid": "szerk"
+  },
+  {
+   "id": "winkler",
+   "t": "Winkler’s hypothesis and the spring model",
+   "k": "",
+   "lvl": 2,
+   "ch": "Structural design of shallow foundations",
+   "chid": "szerk"
+  },
+  {
+   "id": "agyazasi",
+   "t": "The modulus of subgrade reaction is not a soil constant",
+   "k": "",
+   "lvl": 2,
+   "ch": "Structural design of shallow foundations",
+   "chid": "szerk"
+  },
+  {
+   "id": "magassag",
+   "t": "The depth of strip and pad footings",
+   "k": "",
+   "lvl": 2,
+   "ch": "Structural design of shallow foundations",
+   "chid": "szerk"
+  },
+  {
+   "id": "ot-kerdes",
+   "t": "Five questions – five answers",
+   "k": "",
+   "lvl": 2,
+   "ch": "Structural design of shallow foundations",
+   "chid": "szerk"
   },
   {
    "id": "onell",
@@ -656,6 +800,66 @@
    "s": "In punching shear failure there is a distinct peak on the load–settlement curve.",
    "a": 0,
    "e": "There is no peak there; the curve continues ever more steeply.",
+   "chk": "ok"
+  },
+  {
+   "s": "The resultant of the contact pressures has to be in equilibrium with the external load.",
+   "a": 1,
+   "e": "The magnitude and position of the resultant are therefore given; only the shape of the distribution is in question.",
+   "chk": "ok"
+  },
+  {
+   "s": "Under a rigid footing, the contact pressure distribution depends on how the load is distributed over the footing.",
+   "a": 0,
+   "e": "For a rigid footing only the position of the resultant matters; the arrangement of the loads is important for a flexible foundation.",
+   "chk": "ok"
+  },
+  {
+   "s": "Under a rigid footing at small loads, the contact pressure increases towards the edges.",
+   "a": 1,
+   "e": "This is the saddle-shaped distribution; about two thirds of the average acts in the middle.",
+   "chk": "ok"
+  },
+  {
+   "s": "As the load increases, the shape of the contact pressure distribution under a rigid footing does not change, only its magnitude.",
+   "a": 0,
+   "e": "The ground yields under the edges, the peaks are cut off, and close to failure the distribution becomes convex.",
+   "chk": "ok"
+  },
+  {
+   "s": "If the resultant acts outside the middle third (e ≥ B/6), part of the foundation base does not work.",
+   "a": 1,
+   "e": "The ground cannot take tension: the simplified distribution is triangular and the compressed length is 3c.",
+   "chk": "ok"
+  },
+  {
+   "s": "The same raft appears stiffer on soft ground than on dense ground.",
+   "a": 1,
+   "e": "The stiffness ratio contains the ratio of the moduli of concrete and ground: K<sub>s</sub> is larger for a smaller E<sub>oed</sub>.",
+   "chk": "ok"
+  },
+  {
+   "s": "Under a flexible raft the contact pressure is largest at mid-span.",
+   "a": 0,
+   "e": "The other way round: extra pressure develops under the columns and walls, and at mid-span the contact pressure is lower than average.",
+   "chk": "ok"
+  },
+  {
+   "s": "The modulus of subgrade reaction is a soil constant: a given soil has a single value.",
+   "a": 0,
+   "e": "It depends on the deformation parameters of the ground, the stiffness of the structure, the extent of the foundation and of the loading, and even on the duration of loading.",
+   "chk": "ok"
+  },
+  {
+   "s": "In the Winkler spring model the ground does not settle beside the loaded area.",
+   "a": 1,
+   "e": "The springs are independent of one another; on real ground a settlement trough forms around the load.",
+   "chk": "ok"
+  },
+  {
+   "s": "On ground of better bearing resistance, a shallower plain concrete footing is enough for the same projection.",
+   "a": 0,
+   "e": "The other way round: a higher contact pressure bends the cantilever more, so on dense ground k : h = 1 : 2, on ground of low bearing resistance 1 : 1.",
    "chk": "ok"
   }
  ]

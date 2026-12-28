@@ -325,6 +325,78 @@
    "d": "Aktív ék, radiális nyírási zóna és passzív ék – a teherbírási képlet alapja.",
    "tp": "Talajtörés",
    "a": "toro"
+  },
+  {
+   "t": "Talpfeszültség",
+   "d": "Az alapsíkon működő feszültség; az eredője egyensúlyt tart a külső teherrel.",
+   "tp": "Szerkezeti méretezés",
+   "a": "szerk"
+  },
+  {
+   "t": "Merev alaptest",
+   "d": "Alsó síkja a terhelés hatására sem görbül meg; a talpfeszültséget az eredő helye szabja meg.",
+   "tp": "Szerkezeti méretezés",
+   "a": "merev-hajlekony"
+  },
+  {
+   "t": "Hajlékony alaptest",
+   "d": "A magasságához képest nagy kiterjedésű alap: meggörbül, a talpfeszültsége a terhek helyét követve hullámzik.",
+   "tp": "Szerkezeti méretezés",
+   "a": "merev-hajlekony"
+  },
+  {
+   "t": "Merevségi viszonyszám (K<sub>s</sub>)",
+   "d": "Az alap és a talaj merevségének aránya: K<sub>s</sub> = (1/12)·(E<sub>b</sub>·I<sub>ta</sub>)/(E<sub>oed</sub>·I<sub>sa</sub>). 0,1 felett merev, 0,01 alatt hajlékony.",
+   "tp": "Szerkezeti méretezés",
+   "a": "merev-hajlekony"
+  },
+  {
+   "t": "Nyereg alakú talpfeszültség",
+   "d": "Merev alap alatt, kis tehernél: középen az átlag mintegy kétharmada, a szélek alatt csúcs.",
+   "tp": "Szerkezeti méretezés",
+   "a": "lab-talp"
+  },
+  {
+   "t": "Egyszerűsített talpfeszültség",
+   "d": "Lineáris eloszlás a méretezéshez: központos tehernél egyenletes, e &lt; B/6 esetén trapéz, e ≥ B/6 esetén háromszög.",
+   "tp": "Szerkezeti méretezés",
+   "a": "egyszerusites"
+  },
+  {
+   "t": "Belső mag",
+   "d": "Az alapsík középső harmada: ha az eredő ezen belül hat (e &lt; B/6), az egész alapsík nyomott.",
+   "tp": "Szerkezeti méretezés",
+   "a": "egyszerusites"
+  },
+  {
+   "t": "Talaj–szerkezet kölcsönhatás",
+   "d": "A süllyedések eloszlása függ a talpfeszültségek eloszlásától, és fordítva; a lemez és az épület merevsége is beleszól.",
+   "tp": "Szerkezeti méretezés",
+   "a": "hajlekony-alap"
+  },
+  {
+   "t": "Winkler-elv",
+   "d": "Egy pont elmozdulása csak az ott ható feszültségtől függ, és azzal arányos: e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>.",
+   "tp": "Szerkezeti méretezés",
+   "a": "winkler"
+  },
+  {
+   "t": "Ágyazási tényező",
+   "d": "A Winkler-modell rugóállandója (kN/m³): a talpfeszültség és a süllyedés hányadosa. Nem talajállandó, az alap szélességétől is függ.",
+   "tp": "Szerkezeti méretezés",
+   "a": "agyazasi"
+  },
+  {
+   "t": "Rugalmas ágyazású gerenda",
+   "d": "Rugósorra támaszkodó gerenda: így méretezzük hosszirányban a szalagalapot.",
+   "tp": "Szerkezeti méretezés",
+   "a": "agyazasi"
+  },
+  {
+   "t": "Kinyúlás (k)",
+   "d": "Az alaptest konzolos túlnyúlása a fal síkján túl: k = (B − b) / 2. Az alapmagasságot a k : h arány adja meg.",
+   "tp": "Szerkezeti méretezés",
+   "a": "magassag"
   }
  ],
  "secs": [
@@ -375,6 +447,78 @@
    "lvl": 1,
    "ch": "",
    "chid": ""
+  },
+  {
+   "id": "szerk",
+   "t": "A síkalapok szerkezeti méretezése",
+   "k": "",
+   "lvl": 1,
+   "ch": "",
+   "chid": ""
+  },
+  {
+   "id": "merev-hajlekony",
+   "t": "Merev vagy hajlékony alaptest?",
+   "k": "",
+   "lvl": 2,
+   "ch": "A síkalapok szerkezeti méretezése",
+   "chid": "szerk"
+  },
+  {
+   "id": "merev-alap",
+   "t": "Merev alapok: a talpfeszültség és a teher",
+   "k": "",
+   "lvl": 2,
+   "ch": "A síkalapok szerkezeti méretezése",
+   "chid": "szerk"
+  },
+  {
+   "id": "egyszerusites",
+   "t": "Egyszerűsítés a gyakorlatban",
+   "k": "",
+   "lvl": 2,
+   "ch": "A síkalapok szerkezeti méretezése",
+   "chid": "szerk"
+  },
+  {
+   "id": "hajlekony-alap",
+   "t": "Hajlékony alapok: a lemez és az épület merevsége",
+   "k": "",
+   "lvl": 2,
+   "ch": "A síkalapok szerkezeti méretezése",
+   "chid": "szerk"
+  },
+  {
+   "id": "winkler",
+   "t": "A Winkler-elv és a rugómodell",
+   "k": "",
+   "lvl": 2,
+   "ch": "A síkalapok szerkezeti méretezése",
+   "chid": "szerk"
+  },
+  {
+   "id": "agyazasi",
+   "t": "Az ágyazási tényező nem talajállandó",
+   "k": "",
+   "lvl": 2,
+   "ch": "A síkalapok szerkezeti méretezése",
+   "chid": "szerk"
+  },
+  {
+   "id": "magassag",
+   "t": "A sáv- és pilléralapok magassága",
+   "k": "",
+   "lvl": 2,
+   "ch": "A síkalapok szerkezeti méretezése",
+   "chid": "szerk"
+  },
+  {
+   "id": "ot-kerdes",
+   "t": "Öt kérdés – öt válasz",
+   "k": "",
+   "lvl": 2,
+   "ch": "A síkalapok szerkezeti méretezése",
+   "chid": "szerk"
   },
   {
    "id": "onell",
@@ -656,6 +800,66 @@
    "s": "Benyomódásos törésnél határozott csúcs van a teher–süllyedés görbén.",
    "a": 0,
    "e": "Ott nincs csúcs; a görbe folyamatosan, egyre meredekebben halad.",
+   "chk": "ok"
+  },
+  {
+   "s": "A talpfeszültségek eredőjének egyensúlyt kell tartania a külső teherrel.",
+   "a": 1,
+   "e": "Az eredő nagysága és helye ezért adott; csak az eloszlás alakja kérdés.",
+   "chk": "ok"
+  },
+  {
+   "s": "Merev alaptest alatt a talpfeszültség eloszlása attól függ, hogy a teher az alaptesten belül hogyan oszlik el.",
+   "a": 0,
+   "e": "A merev alapnál csak az eredő helye számít; a terhek elrendezése a hajlékony alapnál lényeges.",
+   "chk": "ok"
+  },
+  {
+   "s": "Merev alap alatt, kis tehernél a talpfeszültség a szélek felé nő.",
+   "a": 1,
+   "e": "Ez a nyereg alakú eloszlás; középen az átlag mintegy kétharmada hat.",
+   "chk": "ok"
+  },
+  {
+   "s": "A teher növelésével a merev alap alatti talpfeszültség-eloszlás alakja nem változik, csak a nagysága.",
+   "a": 0,
+   "e": "A szélek alatt a talaj megfolyik, a csúcsok letörnek, a törés közelében az eloszlás domború lesz.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ha az eredő a belső magon kívül hat (e ≥ B/6), az alapsík egy része nem dolgozik.",
+   "a": 1,
+   "e": "A talaj húzást nem vesz fel: az egyszerűsített eloszlás háromszög, a nyomott hossz 3c.",
+   "chk": "ok"
+  },
+  {
+   "s": "Ugyanaz a lemez puha talajon merevebbnek mutatkozik, mint tömör talajon.",
+   "a": 1,
+   "e": "A merevségi viszonyszámban a beton és a talaj modulusának aránya szerepel: K<sub>s</sub> a kisebb E<sub>oed</sub> mellett nagyobb.",
+   "chk": "ok"
+  },
+  {
+   "s": "Hajlékony lemez alatt a talpfeszültség a nyílások közepén a legnagyobb.",
+   "a": 0,
+   "e": "Fordítva: a pillérek és a falak alatt ébred feszültségtöbblet, a nyílások közepén az átlagosnál kisebb a talpfeszültség.",
+   "chk": "ok"
+  },
+  {
+   "s": "Az ágyazási tényező talajállandó: egy adott talajra egyetlen értéke van.",
+   "a": 0,
+   "e": "Függ a talaj alakváltozási paramétereitől, a szerkezet merevségétől, az alap és a terhelés kiterjedésétől, sőt a terhelés időtartamától is.",
+   "chk": "ok"
+  },
+  {
+   "s": "A Winkler-féle rugómodellben a terhelt felület mellett a talaj nem süllyed.",
+   "a": 1,
+   "e": "A rugók egymástól függetlenek; a valódi talajon a teher körül süllyedési teknő alakul ki.",
+   "chk": "ok"
+  },
+  {
+   "s": "Jobb teherbírású talajon ugyanahhoz a kinyúláshoz alacsonyabb vasalatlan beton alaptest elég.",
+   "a": 0,
+   "e": "Fordítva: a nagyobb talpfeszültség jobban hajlítja a konzolt, ezért tömör talajon k : h = 1 : 2, kis teherbírású talajon 1 : 1.",
    "chk": "ok"
   }
  ]
