@@ -1,15 +1,16 @@
 /* „Mi ez?” – képfelismerő kvíz. Nézetek: kezdő (témakör + indítás) → tíz kép → eredmény.
    A kép mozaik alól tárul fel (CSS-animáció, T másodperc); minél előbb jó a válasz, annál több a pont (100 → 10).
-   Állapot: localStorage 'alap-miez-v1' = { v:1, best:{<témakör|all>:pont}, n:körök száma } – belépés nélkül. */
-const KEY = 'alap-miez-v1', T = 9, ROUND = 10;
+   Állapot: localStorage 'alap-miez-v1' = { v:1, best:{'<témakör|all>:<képszám>':[pont, elérhető]}, n:körök száma } – belépés nélkül. */
+const KEY = 'alap-miez-v1', T = 9, LENS = [10, 25, 50];
 const load = () => { let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} return s && s.v === 1 && s.best ? s : { v: 1, best: {}, n: 0 }; };
 let S = load(); const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const view = $('#view'); let cat = ''; try { cat = sessionStorage.getItem('alap-miez-c') || ''; } catch (e) {}
+const view = $('#view'); let cat = '', ROUND = 10; try { cat = sessionStorage.getItem('alap-miez-c') || ''; ROUND = +sessionStorage.getItem('alap-miez-n') || 10; } catch (e) {}
 const setText = (e, t) => { if (e && e.textContent !== String(t)) e.textContent = t; };
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const catOf = (k) => D.cats.find((c) => c[0] === k);
-const bestAll = () => Math.max(0, ...Object.values(S.best));
-function hero() { const b = bestAll(); setText($('#okN'), b); const ring = $('#ring'), off = (282.74 * (1 - b / (ROUND * 100))).toFixed(2); if (ring.getAttribute('stroke-dashoffset') !== off) ring.setAttribute('stroke-dashoffset', off); }
+const bestAll = () => Math.max(0, ...Object.values(S.best).map((v) => (typeof v === 'number' ? v : v[0])));
+const bestMax = () => { let m = 1000, b = 0; Object.values(S.best).forEach((v) => { const p = typeof v === 'number' ? [v, 1000] : v; if (p[0] > b) { b = p[0]; m = p[1]; } }); return m; };
+function hero() { const b = bestAll(); setText($('#okN'), b); const ring = $('#ring'), off = (282.74 * (1 - Math.min(1, b / bestMax()))).toFixed(2); if (ring.getAttribute('stroke-dashoffset') !== off) ring.setAttribute('stroke-dashoffset', off); }
 let key = null; document.addEventListener('keydown', (e) => { if (key && !e.altKey && !e.ctrlKey && !e.metaKey) key(e); });
 
 function start() {
@@ -17,10 +18,13 @@ function start() {
   const n = (k) => D.items.filter((x) => !k || x.c === k).length;
   view.innerHTML = '<div class="mcard"><h2>' + TX.sTitle + '</h2><p>' + TX.sLead + '</p><div class="mcats"><button type="button" class="mcat all" data-c=""><i>' + n('') + '</i>' + TX.all + '</button>'
     + D.cats.map((c) => '<button type="button" class="mcat" data-c="' + c[0] + '" style="--c:var(--c' + c[1] + ')"><i>' + n(c[0]) + '</i>' + c[2] + '</button>').join('') + '</div>'
+    + '<div class="mlen"><span>' + TX.len + '</span>' + LENS.map((n) => '<button type="button" class="mln" data-n="' + n + '">' + n + '</button>').join('') + '</div>'
     + '<div class="mhow"><div><b>1</b><span>' + TX.h1 + '</span></div><div><b>2</b><span>' + TX.h2 + '</span></div><div><b>3</b><span>' + TX.h3 + '</span></div></div>'
     + '<button type="button" class="mstart" id="go">' + TX.go + '</button></div>';
-  const mark = () => $$('.mcat', view).forEach((b) => { const on = b.dataset.c === cat; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-  $$('.mcat', view).forEach((b) => b.addEventListener('click', () => { cat = b.dataset.c; try { sessionStorage.setItem('alap-miez-c', cat); } catch (e) {} mark(); }));
+  const mark = () => { $$('.mcat', view).forEach((b) => { const on = b.dataset.c === cat; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    const mx = n(cat); $$('.mln', view).forEach((b) => { const v = +b.dataset.n, on = v === ROUND; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.disabled = v > 10 && v > mx; }); };
+  $$('.mln', view).forEach((b) => b.addEventListener('click', () => { ROUND = +b.dataset.n; try { sessionStorage.setItem('alap-miez-n', ROUND); } catch (e) {} mark(); }));
+  $$('.mcat', view).forEach((b) => b.addEventListener('click', () => { cat = b.dataset.c; if (ROUND > 10 && ROUND > n(cat)) ROUND = 10; try { sessionStorage.setItem('alap-miez-c', cat); } catch (e) {} mark(); }));
   if (cat && !catOf(cat)) cat = ''; mark(); $('#go').addEventListener('click', play); hero();
   if (window.__kfmt) window.__kfmt.rag();
 }
@@ -56,8 +60,8 @@ function play() {
   };
   const nextQ = () => { i++; if (i < items.length) { q(); view.scrollIntoView({ block: 'start', behavior: 'instant' }); } else end(); };
   const end = () => {
-    clearInterval(iv); const ck = cat || 'all', ok = res.filter(Boolean).length, rec = score > (S.best[ck] || 0); if (rec) S.best[ck] = score; S.n++; save(); hero();
-    const rank = TX.ranks[score >= 800 ? 3 : score >= 550 ? 2 : score >= 300 ? 1 : 0], miss = items.filter((_, k) => !res[k]);
+    clearInterval(iv); const ck = (cat || 'all') + ':' + items.length, ok = res.filter(Boolean).length, old = S.best[ck] ? S.best[ck][0] : 0, rec = score > old; if (rec) S.best[ck] = [score, items.length * 100]; S.n++; save(); hero();
+    const rr = score / (items.length * 100), rank = TX.ranks[rr >= .8 ? 3 : rr >= .55 ? 2 : rr >= .3 ? 1 : 0], miss = items.filter((_, k) => !res[k]);
     view.innerHTML = '<div class="mcard mend"><div class="mtop" style="justify-content:center"><span>' + (cat ? catOf(cat)[2] : TX.all) + '</span></div><b class="big">' + score + '<small> / ' + items.length * 100 + '</small></b><span class="mrank">' + rank + '</span>'
       + '<p>' + TX.endLine.replace('{k}', ok).replace('{n}', items.length) + (rec ? ' ' + TX.record : '') + '</p>'
       + (miss.length ? '<h2 class="mq">' + TX.missed + '</h2><div class="mmiss">' + miss.map((x) => '<a href="' + x.l + '" target="_blank" rel="noopener"><img src="' + D.base + x.f + '" alt="" loading="lazy"><span>' + x.n + '</span></a>').join('') + '</div>' : '')
@@ -67,7 +71,7 @@ function play() {
   };
   q(); view.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
-$('#heroGo').addEventListener('click', (e) => { e.preventDefault(); cat = ''; play(); });
+$('#heroGo').addEventListener('click', (e) => { e.preventDefault(); cat = ''; ROUND = 10; play(); });
 $('#themeBtn').addEventListener('click', () => { const r = document.documentElement; const cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const nx = cur === 'dark' ? 'light' : 'dark'; r.dataset.theme = nx; try { localStorage.setItem('alap-theme', nx); } catch (e) {} });
 $('#langSw').addEventListener('click', () => { try { localStorage.setItem('alap-lang', EN ? 'hu' : 'en'); } catch (e) {} });
 start();

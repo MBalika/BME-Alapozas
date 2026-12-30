@@ -33,7 +33,7 @@ MZ = _load('miez_adat', os.path.join(here, 'miez.py'))
 
 T = {
     'title': ('Mi ez? – képfelismerő kvíz – Alapozás', 'What is this? – picture quiz – Foundation Engineering'),
-    'desc': ('Felismered a fúrógépet, a szondát, a dúcolatot? Képfelismerő kvíz az Alapozás tárgyhoz: a kép mozaik alól tárul fel, és minél előbb tudod, annál több pontot kapsz.',
+    'desc': ('Felismered a fúrógépet, a szondát, a réselőgépet, a dúcolatot? Képfelismerő kvíz az Alapozás tárgy egész tananyagából: a kép mozaik alól tárul fel, és minél előbb tudod, annál több pontot kapsz.',
              'Can you recognise the drilling rig, the probe, the shoring? A picture quiz for Foundation Engineering: the image is revealed from under a mosaic, and the sooner you know it, the more points you get.'),
     'name': ('Mi ez?', 'What is this?'),
     'course': ('Alapozás', 'Foundation Engineering'),
@@ -54,7 +54,9 @@ T = {
 TX = {
     'all': ('Minden témakör', 'All topics'),
     'sTitle': ('Válassz témakört!', 'Choose a topic!'),
-    'sLead': ('Egy kör tíz kép. Négy válasz közül választasz – koppintással vagy az 1–4 billentyűvel.', 'A round is ten images. You choose from four answers – by tapping or with the 1–4 keys.'),
+    'sLead': ('Válaszd ki a témakört és a kör hosszát. Minden képnél négy válasz közül választasz – koppintással vagy az 1–4 billentyűvel.', 'Choose the topic and the length of the round. For each image you choose from four answers – by tapping or with the 1–4 keys.'),
+    'len': ('Hány kép legyen?', 'How many images?'),
+    'img': ('kép', 'images'),
     'h1': ('A kép kilenc másodperc alatt tárul fel', 'The image is revealed in nine seconds'),
     'h2': ('Minél előbb jó a válasz, annál több a pont', 'The sooner you are right, the more points'),
     'h3': ('A végén megnézheted, amit elrontottál', 'At the end you can review your misses'),
@@ -64,7 +66,7 @@ TX = {
     'more': ('Megnézem a tananyagban', 'See it in the module'),
     'next': ('Következő kép', 'Next image'),
     'result': ('Eredmény', 'Result'),
-    'endLine': ('Tízből {k} képet ismertél fel.', 'You recognised {k} of the {n} images.'),
+    'endLine': ('{n} képből {k} képet ismertél fel.', 'You recognised {k} of the {n} images.'),
     'record': ('Ez az eddigi legjobb eredményed!', 'This is your best score so far!'),
     'missed': ('Ezeket érdemes megnézni', 'These are worth a look'),
     'again': ('Új kör', 'New round'),
@@ -104,9 +106,10 @@ def image(src):
 def collect(li):
     lang = ('hu', 'en')[li]; data = {}; items = []
     for iid, cat, ihu, ien, src, nhu, nen in MZ.ITEMS:
-        kind, app, n = src
+        kind, app, n = src[0], src[1], src[li + 2] if len(src) > 3 else src[2]
         if app not in data: data[app] = json.loads(read(ksrc, 'adat', '%s.%s.json' % (app, lang)))
         e = data[app]['vids' if kind == 'v' else 'gloss'][n]; a = APPS[app]
+        if ien and not os.path.exists(os.path.join(up, ien)) and not os.path.exists(os.path.join(img_dir, 'k' + hashlib.sha1(ien.encode()).hexdigest()[:7] + '.webp')): ien = None
         anc = ANCHOR_FIX.get(app, {}).get(e['a'], e['a'])
         items.append({'c': cat, 'n': (nhu, nen)[li], 'd': clean(e['s'] if kind == 'v' else e['d']), 'l': a[7 + li] + ('#' + anc if anc else ''), 'f': image(ien if (li and ien) else ihu)})
     for c in MZ.CATS:

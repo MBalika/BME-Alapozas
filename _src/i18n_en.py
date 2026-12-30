@@ -428,8 +428,8 @@ JS = [
     # „Mi ez?” képfelismerő kvíz (2026-12-30)
     ('<i>?</i>Mi ez? – képkvíz`);',
      '<i>?</i>What is this? – picture quiz`);'),
-    ("{ t: 'Mi ez? – képfelismerő kvíz', u: 'bme-alapozas.vercel.app/miez', en: 'bme-alapozas.vercel.app/miez/en', img: 'miez', lab: '1–9', d: 'Felismered a fúrógépet, a szondát, a dúcolatot? Képfelismerő kvíz negyvenkét képpel: a kép mozaik alól tárul fel, és minél előbb tudod a választ, annál több pontot kapsz. Minden kép után ott a magyarázat és az ugrás a tananyagba.' },",
-     "{ t: 'What is this? – picture quiz', u: 'bme-alapozas.vercel.app/miez', en: 'bme-alapozas.vercel.app/miez/en', img: 'miez-en', lab: '1–9', d: 'Can you recognise the drilling rig, the probe, the shoring? A picture quiz with forty-two images: the image is revealed from under a mosaic, and the sooner you know the answer, the more points you get. Each image is followed by an explanation and a jump to the module.' },"),
+    ("{ t: 'Mi ez? – képfelismerő kvíz', u: 'bme-alapozas.vercel.app/miez', en: 'bme-alapozas.vercel.app/miez/en', img: 'miez', lab: '1–9', d: 'Felismered a fúrógépet, a szondát, a réselőgépet, a dúcolatot? Képfelismerő kvíz közel kilencven képpel az egész tananyagból: a kép mozaik alól tárul fel, és minél előbb tudod a választ, annál több pontot kapsz. Minden kép után ott a magyarázat és az ugrás a tananyagba.' },",
+     "{ t: 'What is this? – picture quiz', u: 'bme-alapozas.vercel.app/miez', en: 'bme-alapozas.vercel.app/miez/en', img: 'miez-en', lab: '1–9', d: 'Can you recognise the drilling rig, the probe, the trench cutter, the shoring? A picture quiz with nearly ninety images from the whole course: the image is revealed from under a mosaic, and the sooner you know the answer, the more points you get. Each image is followed by an explanation and a jump to the module.' },"),
     # „Ne keverd össze!” fogalompárok (2026-12-30)
     ('<i>↔</i>Ne keverd össze!`);',
      '<i>↔</i>Don’t mix them up!`);'),

@@ -4,12 +4,13 @@
 Egy kép: (azonosító, témakör, kép HU, kép EN vagy None, forrás, rövid név HU, rövid név EN)
   kép     a testvér-repókban lévő fájl (a szülőmappához képest) – a build kicsinyítve a miez/img mappába másolja
   forrás  ('v', app, n)  az app n. animációs videója: a magyarázat a videó alcíme, az ugrás a videó szakasza
-          ('g', app, n)  az app fogalomtárának n. fogalma (a két nyelven azonos sorrendű appoknál): a magyarázat a meghatározás
+          ('g', app, n[, n_en])  az app fogalomtárának n. fogalma (ha az angol fogalomtár sorrendje más, az angol sorszám külön): a magyarázat a meghatározás
   A magyarázat és az ugrás tehát a tananyagból jön (../kereso/adat/<app>.<nyelv>.json); itt csak a kép és a gombra írt rövid név áll.
 A válaszlehetőségek mindig ugyanabból a témakörből kerülnek ki. Csak olyan kép kerüljön be, amelyen nincs az eszközt megnevező felirat.
 """
-CATS = [('fel', 2, 'Fúrás és szondázás', 'Boring and probing'), ('geo', 7, 'Geofizika', 'Geophysics'),
-        ('mun', 9, 'Munkatérhatárolás', 'Excavation support'), ('val', 4, 'A valóságban', 'In real life')]
+CATS = [('fel', 2, 'Fúrás és szondázás', 'Boring and probing'), ('geo', 2, 'Geofizika', 'Geophysics'), ('val', 2, 'Feltárás a valóságban', 'Investigation in real life'),
+        ('sik', 3, 'Síkalapok és állékonyság', 'Shallow foundations and stability'), ('hat', 7, 'Külső hatások és talajjavítás', 'External effects and ground improvement'),
+        ('col', 8, 'Cölöpök és gépeik', 'Piles and piling rigs'), ('res', 8, 'Résfal, jet, mélykeverés', 'Diaphragm wall, jet grouting, deep mixing'), ('mun', 9, 'Munkatérhatárolás', 'Excavation support')]
 P, M, I = 'talajfelderites/video/poster/', 'munkaterhatarolasok/img/thumb/', 'talajfelderites/img/'
 ITEMS = [
  ('hordozhato', 'fel', P + 'hordozhato.jpg', None, ('v', 'talaj', 0), 'Hordozható motoros fúrás', 'Portable powered auger'),
@@ -53,5 +54,59 @@ ITEMS = [
  ('v-zavartalan', 'val', I + 'zavartalan-mintavetel.jpg', None, ('g', 'talaj', 32), 'Zavartalan mintavétel', 'Undisturbed sampling'),
  ('v-zavart', 'val', I + 'zavart-minta-zacskoban.jpg', None, ('g', 'talaj', 33), 'Zavart minta', 'Disturbed sample'),
  ('v-spiral', 'val', I + 'furogep-folyamatos-spiral.jpg', None, ('g', 'talaj', 14), 'Gépi spirálfúrás', 'Machine auger boring'),
- ('v-cfa', 'val', 'melyalapozasok/img/yt/wqOU4bcUiCk/p1.jpg', None, ('g', 'mely', 17), 'CFA-cölöp fúrása', 'CFA piling'),
+]
+T, A, H, V, Y = 'sikalapoktervezese/img/ppt/', 'sikalapokallekonysagvizsgalata/img/', 'sikalapokaterohatasok/img/poster/', 'vedekezesakarossullyedesekellen/img/', 'melyalapozasok/img/ppt/'
+ITEMS += [
+ # síkalapok (a Síkalapok tervezése fényképei) és állékonyság (az animációs videók képei)
+ ('t-sav', 'sik', T + 's10_4.jpg', None, ('g', 'tervezes', 4), 'Sávalapok zsaluzata', 'Formwork of strip foundations'),
+ ('t-sav2', 'sik', T + 's05_1.jpg', None, ('g', 'tervezes', 4), 'Tégla sávalap', 'Brick strip foundation'),
+ ('t-pill', 'sik', T + 's15_4.jpg', None, ('g', 'tervezes', 8), 'Pilléralapok (tömbalapok)', 'Pad foundations'),
+ ('t-kehely', 'sik', T + 's21_1.jpg', None, ('g', 'tervezes', 9), 'Kehelyalapok', 'Pocket foundations'),
+ ('t-lemez', 'sik', T + 's26_1.jpg', None, ('g', 'tervezes', 13), 'Lemezalap vasszerelése', 'Reinforcement of a raft foundation'),
+ ('t-siló', 'sik', T + 's53_1.jpg', None, ('g', 'tervezes', 40), 'A megdőlt transconai siló', 'The tilted Transcona silo'),
+ ('a-v1', 'sik', A + 'thumb-v1.jpg', None, ('v', 'allekonysag', 0), 'Elcsúszás az alapsíkon', 'Sliding along the base'),
+ ('a-v2', 'sik', A + 'thumb-v2.jpg', None, ('v', 'allekonysag', 1), 'Felborulás', 'Overturning'),
+ ('a-v3', 'sik', A + 'thumb-v3.jpg', None, ('v', 'allekonysag', 2), 'Felúszás', 'Uplift'),
+ ('a-v4', 'sik', A + 'thumb-v4.jpg', None, ('v', 'allekonysag', 3), 'Általános állékonyság', 'Overall stability'),
+ # külső hatások (a Síkalapokat érő hatások videói) és talajjavítás (a Védekezés videói és fényképei)
+ ('h1', 'hat', H + 'h1.jpg', None, ('v', 'hatasok', 0), 'Dinamikus hatás: rezgés', 'Dynamic effect: vibration'),
+ ('h2', 'hat', H + 'h2.jpg', None, ('v', 'hatasok', 1), 'Földrengés', 'Earthquake'),
+ ('h3', 'hat', H + 'h3.jpg', None, ('v', 'hatasok', 2), 'Üreg az épület alatt', 'A cavity below the building'),
+ ('h4', 'hat', H + 'h4.jpg', None, ('v', 'hatasok', 3), 'Kimosás', 'Scour'),
+ ('h5', 'hat', H + 'h5.jpg', None, ('v', 'hatasok', 4), 'Fagyemelés', 'Frost heave'),
+ ('j1', 'hat', V + 'thumb-tj1.jpg', V + 'en/thumb-tj1.jpg', ('g', 'vedekezes', 44, 43), 'Talajcsere', 'Soil replacement'),
+ ('j2', 'hat', V + 'thumb-tj2.jpg', V + 'en/thumb-tj2.jpg', ('g', 'vedekezes', 30, 11), 'Mélytömörítés (vibroflotáció)', 'Deep compaction (vibroflotation)'),
+ ('j3', 'hat', V + 'thumb-tj3.jpg', V + 'en/thumb-tj3.jpg', ('g', 'vedekezes', 3, 18), 'Dinamikus tömörítés', 'Dynamic compaction'),
+ ('j4', 'hat', V + 'thumb-tj4.jpg', V + 'en/thumb-tj4.jpg', ('g', 'vedekezes', 17, 24), 'Kavicscölöpök', 'Gravel piles'),
+ ('j6', 'hat', V + 'thumb-tj6.jpg', V + 'en/thumb-tj6.jpg', ('g', 'vedekezes', 29, 13), 'Mélykeverés', 'Deep mixing'),
+ ('j7', 'hat', V + 'thumb-tj7.jpg', V + 'en/thumb-tj7.jpg', ('g', 'vedekezes', 6, 39), 'Előterhelés', 'Preloading'),
+ ('jf1', 'hat', V + 'melytomorites-foto1.jpg', None, ('g', 'vedekezes', 31, 14), 'Mélyvibrátor', 'Deep vibrator'),
+ ('jf2', 'hat', V + 'dinamikus-foto1.jpg', None, ('g', 'vedekezes', 3, 18), 'Dinamikus tömörítés', 'Dynamic compaction'),
+ # cölöpök és gépeik (a Mélyalapozások fényképei)
+ ('c-furt', 'col', Y + 's004-1.jpg', None, ('g', 'mely', 10), 'Nagyátmérőjű fúrt cölöpök', 'Large-diameter bored piles'),
+ ('c-acel', 'col', Y + 's015-2.jpg', None, ('g', 'mely', 9), 'Acél csőcölöpök', 'Steel tubular piles'),
+ ('c-porg', 'col', Y + 's018-2.jpg', None, ('g', 'mely', 9), 'Pörgetett vasbeton csőcölöpök', 'Spun concrete tubular piles'),
+ ('c-vero', 'col', Y + 's020-2.jpg', None, ('g', 'mely', 11), 'Cölöpverő gép', 'Pile-driving rig'),
+ ('c-fej', 'col', Y + 's022-2.jpg', None, ('g', 'mely', 13), 'Cölöpfejezés', 'Pile trimming'),
+ ('c-csavar', 'col', Y + 's023-4.jpg', None, ('g', 'mely', 14), 'Talajcsavar', 'Ground screw'),
+ ('c-franki', 'col', Y + 's028-1.jpg', None, ('g', 'mely', 15), 'Kiásott Franki-cölöpök', 'Excavated Franki piles'),
+ ('c-spiral', 'col', Y + 's034-2.jpg', None, ('g', 'mely', 17), 'Folyamatos spirál (CFA)', 'Continuous flight auger (CFA)'),
+ ('c-dob', 'col', Y + 's034-4.jpg', None, ('g', 'mely', 23), 'Dobfúró', 'Drilling bucket'),
+ ('c-monitor', 'col', Y + 's042-1.jpg', None, ('g', 'mely', 17), 'A CFA-gép monitora', 'The CFA rig monitor'),
+ ('c-mikro', 'col', Y + 's057-2.jpg', None, ('g', 'mely', 26), 'Mikrocölöpök feje', 'Micropile heads'),
+ ('c-cfa', 'col', 'melyalapozasok/img/yt/wqOU4bcUiCk/p1.jpg', None, ('g', 'mely', 17), 'CFA-cölöp fúrása', 'CFA piling'),
+ # résfal, jet-grouting, mélykeverés (a Mélyalapozások fényképei)
+ ('r-jetfej', 'res', Y + 's062-2.jpg', None, ('g', 'mely', 27), 'Jet-grouting fúrófej', 'Jet grouting monitor'),
+ ('r-jetoszl', 'res', Y + 's065-1.jpg', None, ('g', 'mely', 27), 'Kibontott jet-oszlopok', 'Exposed jet-grouted columns'),
+ ('r-kevero', 'res', Y + 's073-1.jpg', None, ('g', 'mely', 28), 'Mélykeverő szárak', 'Deep mixing shafts'),
+ ('r-kevert', 'res', Y + 's073-2.jpg', None, ('g', 'mely', 28), 'Kibontott kevert oszlopok', 'Exposed mixed columns'),
+ ('r-vezeto', 'res', Y + 's079-2.jpg', None, ('g', 'mely', 32), 'Résvezető gerenda', 'Guide wall'),
+ ('r-koteles', 'res', Y + 's080-2.jpg', None, ('g', 'mely', 29), 'Köteles réselőgép', 'Cable grab rig'),
+ ('r-kanal', 'res', Y + 's080-1.jpg', None, ('g', 'mely', 31), 'Réskanalak', 'Trench grabs'),
+ ('r-hydro', 'res', Y + 's081-1.jpg', None, ('g', 'mely', 35), 'Hydrofraise', 'Hydrofraise'),
+ ('r-maro', 'res', Y + 's081-2.jpg', None, ('g', 'mely', 35), 'A hydrofraise marótárcsái', 'Hydrofraise cutter wheels'),
+ ('r-zagy', 'res', Y + 's083-2.jpg', None, ('g', 'mely', 21), 'Zagykezelő telep', 'Slurry plant'),
+ ('r-pallo', 'res', Y + 's086-2.jpg', None, ('g', 'mely', 33), 'Szakaszoló palló', 'Stop-end'),
+ ('r-arm', 'res', Y + 's088-2.jpg', None, ('g', 'mely', 30), 'Armatúra beemelése a résbe', 'Lowering the cage into the trench'),
+ ('r-hiba', 'res', Y + 's091-3.jpg', None, ('g', 'mely', 29), 'Résfal hibahelye', 'Defect in a diaphragm wall'),
 ]
