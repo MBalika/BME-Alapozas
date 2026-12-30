@@ -10,7 +10,8 @@ A válaszlehetőségek mindig ugyanabból a témakörből kerülnek ki. Csak oly
 """
 CATS = [('fel', 2, 'Fúrás és szondázás', 'Boring and probing'), ('geo', 2, 'Geofizika', 'Geophysics'), ('val', 2, 'Feltárás a valóságban', 'Investigation in real life'),
         ('sik', 3, 'Síkalapok és állékonyság', 'Shallow foundations and stability'), ('hat', 7, 'Külső hatások és talajjavítás', 'External effects and ground improvement'),
-        ('col', 8, 'Cölöpök és gépeik', 'Piles and piling rigs'), ('res', 8, 'Résfal, jet, mélykeverés', 'Diaphragm wall, jet grouting, deep mixing'), ('mun', 9, 'Munkatérhatárolás', 'Excavation support')]
+        ('col', 8, 'Cölöpök és gépeik', 'Piles and piling rigs'), ('res', 8, 'Résfal, jet, mélykeverés', 'Diaphragm wall, jet grouting, deep mixing'), ('mun', 9, 'Munkatérhatárolás', 'Excavation support'),
+        ('mgv', 9, 'Munkagödrök a valóságban', 'Excavations in real life')]
 P, M, I = 'talajfelderites/video/poster/', 'munkaterhatarolasok/img/thumb/', 'talajfelderites/img/'
 ITEMS = [
  ('hordozhato', 'fel', P + 'hordozhato.jpg', None, ('v', 'talaj', 0), 'Hordozható motoros fúrás', 'Portable powered auger'),
@@ -109,4 +110,17 @@ ITEMS += [
  ('r-pallo', 'res', Y + 's086-2.jpg', None, ('g', 'mely', 33), 'Szakaszoló palló', 'Stop-end'),
  ('r-arm', 'res', Y + 's088-2.jpg', None, ('g', 'mely', 30), 'Armatúra beemelése a résbe', 'Lowering the cage into the trench'),
  ('r-hiba', 'res', Y + 's091-3.jpg', None, ('g', 'mely', 29), 'Résfal hibahelye', 'Defect in a diaphragm wall'),
-]
+# munkagödrök a valóságban: a Munkatérhatárolások fényképei (2026-12-30, a kvíz 100 képre bővítve)
+] + [(i, 'mgv', 'munkaterhatarolasok/img/ppt/' + f, None, ('g', 'munkater', a, b), hu, en) for i, f, a, b, hu, en in [
+ ('g-rezsu', 's08-06.jpg', 43, 37, 'Rézsűs munkagödör', 'Sloped excavation'),
+ ('g-fa', 's12-14.jpg', 11, 47, 'Hagyományos fa dúcolat', 'Traditional timber shoring'),
+ ('g-doboz', 's16-18.jpg', 50, 52, 'Dúcolódoboz (táblás dúcolat)', 'Trench box'),
+ ('g-colopfal', 's22-25.jpg', 22, 42, 'Hézagos cölöpfal', 'Spaced pile wall'),
+ ('g-horgonyzott', 's23-28.jpg', 33, 58, 'Több sorban horgonyzott cölöpfal', 'Pile wall anchored in several rows'),
+ ('g-szadfal', 's25-34.jpg', 48, 35, 'Szádfalas munkagödör', 'Sheet pile excavation'),
+ ('g-zar', 's28-41.jpg', 58, 22, 'Szádpallók zárja', 'Sheet pile interlock'),
+ ('g-berlini', 's33-53.jpg', 7, 41, 'Berlini dúcolat', 'Soldier pile (Berlin) wall'),
+ ('g-jetfal', 's34-55.jpg', 26, 23, 'Jet-oszlopfal', 'Jet column wall'),
+ ('g-szegezett', 's42-69.jpg', 54, 40, 'Szegezett fal', 'Soil-nailed wall'),
+ ('g-csotamasz', 's63-92.jpg', 0, 43, 'Acél csőtámaszok a gödörben', 'Steel tubular struts in the pit'),
+]]

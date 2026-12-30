@@ -49,9 +49,9 @@ Az útvonaltérkép („Kilenc állomás, egy félév”) állomásai annyira te
 
 ## „Mi ez?” – képfelismerő kvíz (`miez/`, 2026-12-30, HU + EN)
 
-`/miez` és `/miez/en`: 10, 25 vagy 50 képes körök nyolc témakörből (fúrás és szondázás, geofizika, feltárás a valóságban, síkalapok és állékonyság, külső hatások és talajjavítás, cölöpök és gépeik, résfal–jet–mélykeverés, munkatérhatárolás) vagy vegyesen; a képek hét tananyagból valók. A kép kilenc másodperc alatt, mozaik alól tárul fel; a pont a gyorsasággal csökken (100 → 10), négy válaszlehetőség ugyanabból a témakörből. Válasz után a magyarázat (a videó alcíme vagy a fogalom meghatározása a tananyagból) és ugrás a tananyagba; a végén pontszám, rang és az elrontott képek. Állapot: `localStorage` `alap-miez-v1` (legjobb eredmény témakörönként), belépés nélkül.
+`/miez` és `/miez/en`: 10, 25 vagy 50 képes körök kilenc témakörből (fúrás és szondázás, geofizika, feltárás a valóságban, síkalapok és állékonyság, külső hatások és talajjavítás, cölöpök és gépeik, résfal–jet–mélykeverés, munkatérhatárolás) vagy vegyesen; a képek hét tananyagból valók. A kép kilenc másodperc alatt, mozaik alól tárul fel; a pont a gyorsasággal csökken (100 → 10), négy válaszlehetőség ugyanabból a témakörből. Válasz után a magyarázat (a videó alcíme vagy a fogalom meghatározása a tananyagból) és ugrás a tananyagba; a végén pontszám, rang és az elrontott képek. Állapot: `localStorage` `alap-miez-v1` (legjobb eredmény témakörönként), belépés nélkül.
 
-- `_src/miez/miez.py` – a 89 kép válogatása: forrásfájl a testvér-repókban, témakör, forrás (videó vagy fogalom sorszáma), rövid név két nyelven. Csak olyan kép kerüljön be, amelyen nincs az eszközt megnevező felirat.
+- `_src/miez/miez.py` – a 100 kép válogatása: forrásfájl a testvér-repókban, témakör, forrás (videó vagy fogalom sorszáma), rövid név két nyelven. Csak olyan kép kerüljön be, amelyen nincs az eszközt megnevező felirat.
 - `python3 _src/miez/build.py` → `miez/index.html`, `miez/en.html`, `miez/img/k….webp` (960 × 600; az álló kép mögé a saját elmosott mása kerül). A testvér-repók csak új képhez kellenek.
 - `node _src/miez/tile.mjs` → `img/apps/miez.jpg`, `miez-en.jpg`.
 - Belépési pontok: a nyitóoldal lenyíló menüje, teljes szélességű kártya a tananyagrács végén, a közös lábléc, a kereső, a net nélküli fájllista.
