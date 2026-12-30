@@ -65,10 +65,52 @@ def nb(s):
     return s.replace('~', '\u00a0')
 
 
+OPS = set('=≤≥<>≈·×/+−±∝:→')
+_SYM = re.compile(r"[\d_′²³⁰-⁹α-ωΑ-Ωσ]")
+_FN = re.compile(r'(^|[^a-záéíóöőúüű])(tg|ctg|sin|cos|ln|log)$')
+_UNIT = re.compile(r'^(g/cm³|t/m³|kN/m³|kN/m²|kN/m|kNm|kPa|MPa|MN|mBf|m/s|m²|m³|mm|cm|km|kN|m|°|%|db)(?![a-záéíóöőúüűA-Z])')
+
+
+def _sym(t):
+    t = t.strip('(),.;:!?„”')
+    return bool(_SYM.search(t)) or len(t) <= 2 or t in ('tg', 'ctg')
+
+
+def formulas(s):
+    """képletek védelme: az operátor körüli szóköz nem törhet (indexhatáron sem), az egész képlet egy egység:
+    \x01…\x02 = .nw (rövid), \x03…\x02 = .fx (hosszú: keskeny kijelzőn görgethető)"""
+    t = s.split(' '); n = len(t); j = [False] * n
+    for i in range(n - 2):
+        if t[i + 1] in OPS and t[i] and t[i + 2]:
+            a, b = _sym(t[i]), _sym(t[i + 2])
+            if (a and b) if t[i + 1] == '→' else (a or b): j[i] = j[i + 1] = True
+    for i in range(n - 1):
+        if _FN.search(t[i]) and t[i + 1]: j[i] = True
+    for i in range(n - 1):                                   # a képlet végén álló szám + mértékegység
+        if not j[i] and i and j[i - 1] and re.search(r'[\d⁰-⁹²³]$', t[i]) and _UNIT.match(t[i + 1]): j[i] = True
+    out = []; i = 0
+    while i < n:
+        k = i
+        while k < n - 1 and j[k]: k += 1
+        if k > i:
+            run = '\u00a0'.join(t[i:k + 1]); m = re.match(r'^(.*?)([.,;:!?)”]*)$', run, re.S)
+            body, tail = m.group(1), m.group(2)
+            while tail.startswith(')') and body.count('(') > body.count(')'): body += ')'; tail = tail[1:]
+            vis = len(re.sub(r'[_{}^]', '', body))
+            out.append(('\x03' if vis > 26 else '\x01') + body + '\x02' + tail)
+        else: out.append(t[i])
+        i = k + 1
+    return ' '.join(out)
+
+
 def fmt(s):
+    parts = re.split(r'(\[\[.+?\]\])', s)
+    s = ''.join(x if x.startswith('[[') else formulas(x) for x in parts)
     s = _html.escape(s, quote=False)
     s = re.sub(r'\[\[(.+?)\]\]', r'<span class="fx">\1</span>', s)
+    s = s.replace('\x01', '<span class="nw">').replace('\x03', '<span class="fx">').replace('\x02', '</span>')
     s = NAMES.sub(r'<span class="nw">\1</span>', s)
+    s = re.sub(r'\^\{([^}]+)\}', r'<sup>\1</sup>', s)
     return nb(re.sub(r'_(\{[^}]+\}|\w)', lambda m: '<sub>' + m.group(1).strip('{}') + '</sub>', s)).replace('|', '\u00ad')
 
 
