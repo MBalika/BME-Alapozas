@@ -844,3 +844,9 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
 .vq-tb{display:none; width:40px; height:40px; margin-left:auto; border-radius:999px; place-items:center; flex:none; color:#04231d; background:linear-gradient(135deg, #8ff0d8, #12a396); text-decoration:none}
 .vq-tb svg{width:19px; height:19px}
 @media (max-width: 880px) and (min-width: 390px){ .vq-tb{display:grid} .vq-tb + .ar-tb{margin-left:0} }   /* 390 px alatt nem fér el: ott a hős tetején álló sáv viszi */
+/* ===== „Mi ez?” képkvíz: gyorsgomb a hősben, a Napi 10 kérdés mellett (2026-12-30) ===== */
+.hmz{color:#150c38; background:linear-gradient(135deg, #cfc4ff, #8f72f4); box-shadow:0 16px 44px -22px rgba(143,114,244,.95)}
+.hmz > i{background:#150c38; color:#cfc4ff; transform:rotate(4deg); font-size:21px}
+@media (max-width: 1100px) and (min-width: 641px){ .hrow{flex-wrap:wrap} .hrow .hsearch{flex:1 1 100%} .hrow .hn10{flex:1 1 0; justify-content:center} }
+@media (max-width: 640px){ .hrow{flex-direction:row; flex-wrap:wrap} .hrow .hsearch{flex:1 1 100%} .hrow .hn10{flex:1 1 150px; min-width:0; padding:0 12px 0 8px; gap:10px} .hrow .hn10 b{font-size:14.5px} .hrow .hn10 small{font-size:11.5px} .hrow .hn10 > i{width:38px; height:38px; border-radius:12px} .hrow .hn10 span{min-width:0} .hrow .hn10 b{white-space:normal; line-height:1.14} }
+@media (max-width: 400px){ .hrow .hn10 small{display:none} }

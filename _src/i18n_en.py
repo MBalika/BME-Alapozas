@@ -217,6 +217,9 @@ HTML = [
     ('data-info="Amit egyszer megnyitottál, az ezen az eszközön kapcsolat nélkül is megnyílik. A nyitóoldal, a kereső és az extrák itt előre is elmenthetők; az állomások tananyagai a saját oldaluk láblécében, ugyanilyen gombbal."',
      'data-info="Whatever you have opened once also opens without a connection on this device. The home page, the search and the extras can be saved in advance here; the station modules in the footer of their own pages, with the same button."'),
     # Napi 10 kérdés (2026-12-26)
+    # „Mi ez?” képkvíz gyorsgombja a hősben, a Napi 10 mellett (2026-12-30)
+    ('<a class="hn10 hmz" href="miez"><i aria-hidden="true">?</i><span><b>Mi ez? képkvíz</b><small>100 kép, pontra</small></span></a>',
+     '<a class="hn10 hmz" href="miez/en"><i aria-hidden="true">?</i><span><b>What is this? quiz</b><small>100 images, for points</small></span></a>'),
     # Vizsgakérdések: gomb a fejlécben és kiemelt sáv a hős tetején (2026-12-30) – egyelőre a magyar oldalra visz
     ('Vizsgakérdések</a>\n', 'Exam questions</a>\n'),
     ('aria-label="Vizsgakérdések" title="Vizsgakérdések"', 'aria-label="Exam questions" title="Exam questions"'),
