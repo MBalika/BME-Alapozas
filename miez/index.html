@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<script>
+/* keep-pos: frissítéskor (és vissza/előre lépéskor) az oldal ugyanott marad, ahol volt.
+   A helyzetet a fejléc alatti sorban álló elemhez kötve menti (a legközelebbi azonosítós őstől induló útvonallal
+   és eltolással, nem csak képpontban), és betöltés után néhány másodpercig oda igazít, amíg a lustán betöltődő
+   tartalmak (widgetek, képek, betűk) a helyükre kerülnek. Görgetés, kattintás vagy billentyű leállítja az
+   igazítást. Közös az Alapozás-appokban. */
+(function () {
+  if (window.__keepPos) return;
+  var KP = (window.__keepPos = { restoring: false });
+  var KEY = 'keep-pos:' + location.pathname;
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+  var type = nav ? nav.type : (performance.navigation && performance.navigation.type === 1 ? 'reload' : 'navigate');
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { }
+
+  function fixedish(n) { for (; n && n !== document.body; n = n.parentElement) { var p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return true; } return false; }
+  function headerLine() {
+    if (!document.body) return 0;
+    // egymás alatti ragadós sávok (fejléc + fejezetsáv, igazolólap stb.) együttes alja
+    var y = 0;
+    for (var k = 0; k < 5 && document.elementsFromPoint; k++) {
+      var els = document.elementsFromPoint(innerWidth / 2, y + 2), nb = y;
+      for (var i = 0; i < els.length; i++) {
+        var p = getComputedStyle(els[i]).position;
+        if (p === 'fixed' || p === 'sticky') nb = Math.max(nb, els[i].getBoundingClientRect().bottom);
+      }
+      if (nb <= y + 0.5) break;
+      y = nb;
+    }
+    return Math.max(0, Math.min(y, innerHeight * 0.4));
+  }
+  // a fejléc alatti sorban (L + 2 px) álló, nem rögzített legmélyebb elem; SVG-n belül maga az svg
+  function pick(L) {
+    var xs = [0.5, 0.35, 0.65, 0.2, 0.8];
+    for (var k = 0; k < xs.length; k++) {
+      var st = document.elementsFromPoint(innerWidth * xs[k], Math.min(innerHeight - 1, L + 2));
+      for (var i = 0; i < st.length; i++) {
+        var n = st[i]; if (n === document.documentElement || n === document.body) break;
+        if (fixedish(n)) continue;
+        var s = n.closest && n.closest('svg'); if (s) { while (s.parentElement && s.parentElement.closest('svg')) s = s.parentElement.closest('svg'); n = s; }
+        return n;
+      }
+    }
+    return null;
+  }
+  function state() {
+    var L = headerLine(), el = pick(L), chain = [], n = el;
+    while (n && n !== document.body) { chain.push(n); if (n.id && !n.closest('svg')) break; n = n.parentElement; }
+    var base = chain.length && chain[chain.length - 1].id ? chain.pop() : document.body;
+    chain.reverse();
+    var path = [], offs = [L - base.getBoundingClientRect().top];
+    for (var i = 0; i < chain.length; i++) { path.push(Array.prototype.indexOf.call(chain[i].parentElement.children, chain[i])); offs.push(L - chain[i].getBoundingClientRect().top); }
+    return { id: base === document.body ? '' : base.id, path: path, offs: offs, y: Math.round(scrollY), t: Date.now() };
+  }
+  var timer = 0;
+  function save() {
+    if (KP.restoring || !document.body) return;
+    try { sessionStorage.setItem(KEY, JSON.stringify(state())); } catch (e) { }
+  }
+  addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(save, 250); }, { passive: true });
+  addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
+
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { }
+  if (!saved || !saved.offs || (type !== 'reload' && type !== 'back_forward')) {
+    // új megnyitás: a böngésző (és a #horgony) dönt; a mentés innentől fut
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'auto'; } catch (e) { }
+    return;
+  }
+  KP.restoring = true;
+  var root = document.documentElement, sb = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';               // a CSS „smooth” görgetés ne lassítsa a visszaállást
+  var t0 = performance.now(), last = -1, still = 0;
+  var EV = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+  function stop() { if (!KP.restoring) return; KP.restoring = false; root.style.scrollBehavior = sb; EV.forEach(function (e) { removeEventListener(e, stop, true); }); }
+  EV.forEach(function (e) { addEventListener(e, stop, { passive: true, capture: true }); });
+  function target() {
+    var node = saved.id ? document.getElementById(saved.id) : document.body;
+    if (!node) return saved.y;
+    var off = saved.offs[0], i = 0;
+    for (; i < saved.path.length; i++) { var c = node.children[saved.path[i]]; if (!c) break; node = c; off = saved.offs[i + 1]; }
+    var r = node.getBoundingClientRect();
+    KP.full = i === saved.path.length;
+    // ha a mentett elem még nem létezik (lusta widget), a szülőjét hozzuk a képbe, hogy a widget kirajzolódjon
+    if (!KP.full) off = Math.max(0, Math.min(off, r.height - 1));
+    return r.top + scrollY - headerLine() + off;
+  }
+  function tick() {
+    if (!KP.restoring) return;
+    var y = Math.max(0, Math.round(target()));
+    if (Math.abs(scrollY - y) > 1) scrollTo(0, y);
+    still = KP.full && Math.abs(y - last) < 1 && Math.abs(scrollY - y) <= 1 ? still + 1 : 0; last = y;
+    var dt = performance.now() - t0;
+    // legalább 1,5 s-ig, legfeljebb 8 s-ig igazít; kész, ha az oldal betöltött és a cél kb. 1 s óta nem mozdul
+    if (dt < 8000 && (dt < 1500 || still < 60 || document.readyState !== 'complete')) requestAnimationFrame(tick);
+    else stop();
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi ez? – képfelismerő kvíz – Alapozás</title>
+<meta name="description" content="Felismered a fúrógépet, a szondát, a dúcolatot? Képfelismerő kvíz az Alapozás tárgyhoz: a kép mozaik alól tárul fel, és minél előbb tudod, annál több pontot kapsz.">
+<meta name="theme-color" content="#0c1015">
+<meta property="og:title" content="Mi ez? – képfelismerő kvíz – Alapozás">
+<meta property="og:description" content="Felismered a fúrógépet, a szondát, a dúcolatot? Képfelismerő kvíz az Alapozás tárgyhoz: a kép mozaik alól tárul fel, és minél előbb tudod, annál több pontot kapsz.">
+<meta property="og:image" content="https://bme-alapozas.vercel.app/img/apps/miez.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1015'/%3E%3Crect x='14' y='14' width='36' height='18' rx='2' fill='%23f2a531'/%3E%3Crect x='8' y='36' width='48' height='7' fill='%23cfae74'/%3E%3Crect x='8' y='45' width='48' height='5' fill='%238a7f6e'/%3E%3Crect x='8' y='52' width='48' height='4' fill='%235d5046'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<link rel="alternate" hreflang="hu" href="https://bme-alapozas.vercel.app/miez">
+<link rel="alternate" hreflang="en" href="https://bme-alapozas.vercel.app/miez/en">
+<link rel="alternate" hreflang="x-default" href="https://bme-alapozas.vercel.app/miez">
+<script>/*nyelv*/try{if(localStorage.getItem('alap-lang')==='en'&&!/[?&]hu\b/.test(location.search))location.replace('/miez/en'+location.search+location.hash)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('alap-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/vendor/hyphenopoly/Hyphenopoly_Loader.js"></script>
+<script>Hyphenopoly.config({ require: { "hu": "FORCEHYPHENOPOLY" }, setup: { hide: "none", selectors: { ".hyphenate": { minWordLength: 6, compound: "auto" } } } });</script>
+<style>
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/unbounded-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/unbounded-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/unbounded-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/unbounded-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/unbounded-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/unbounded-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/manrope-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/manrope-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/manrope-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/manrope-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JBMono';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JBMono';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/jetbrains-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JBMono';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JBMono';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/jetbrains-mono-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --paper:#f4f0e6; --paper2:#ebe5d6; --card:#fffdf7; --ink:#15181c; --ink2:#363c44; --muted:#5f666e; --line:rgba(21,24,28,.13); --line2:rgba(21,24,28,.22);
+  --night:#0c1015; --night2:#121820; --night3:#19212b; --nink:#eeeae1; --nmuted:#a6adb5; --nline:rgba(255,255,255,.11);
+  --accent:#e8952a; --accent-2:#f2b354; --accent-ink:#8a4f08; --ok:#2f9d62; --bad:#d4483a; --water:#3d9ad6; --holo:#5fe3ff;
+  --c1:#f2a531; --c2:#ee7a33; --c3:#e4553f; --c4:#d23c6a; --c5:#b23a93; --c6:#8446b8; --c7:#5552c9; --c8:#2e73c9; --c9:#158e9c;
+  --r:16px; --w:1200px; --pad:28px; --hh:64px;
+  --fd:'Unbounded', 'Arial Black', system-ui, sans-serif; --fb:'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif; --fm:'JBMono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --shadow:0 1px 2px rgba(0,0,0,.06), 0 8px 28px rgba(18,20,24,.08);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#10151b; --paper2:#151c23; --card:#18202a; --ink:#ebe7de; --ink2:#cdc8be; --muted:#9aa2aa; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.2);
+  --accent-ink:#f5c06e; --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  --c6:#9a63d9; --c7:#7673e6; --c8:#4b8fe0; --c9:#22a9b8; color-scheme: dark; } }
+:root[data-theme="dark"]{
+  --paper:#10151b; --paper2:#151c23; --card:#18202a; --ink:#ebe7de; --ink2:#cdc8be; --muted:#9aa2aa; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.2);
+  --accent-ink:#f5c06e; --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  --c6:#9a63d9; --c7:#7673e6; --c8:#4b8fe0; --c9:#22a9b8; color-scheme: dark; }
+
+/* ===== „Ne keverd össze!” – fogalompárok (a betűk és a színek a nyitóoldal style.css-éből jönnek) =====
+   A két oldal színe: A = --pa (narancs), B = --pb (ibolya). Az ábrák (svg.fg) színei az --f-… változók. */
+:root{ --pa:#e25a17; --pb:#5b46e0; --pa-s:#fde9dc; --pb-s:#e8e4fd;
+  --fi:#27313c; --f-mu:#8a94a0; --f-bg:#eef3f8; --f-conc:#cfd5dd; --f-steel:#6f7f92; --f-bld:#f1d8b8; --f-roof:#b5533c; --f-win:#8fc3e8; --f-mach:#f4b63f;
+  --f-water:rgba(64,156,224,.30); --f-water2:#3d9ad6; --f-sand:#ecd49c; --f-clay:#c99d7b; --f-grav:#c5bcab; --f-soft:#a3978b; --f-rock:#929cab; --f-loess:#e6cf8f; --f-fill:#d3c2a2; --f-pp:rgba(40,30,20,.34) }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --pa:#ff8a47; --pb:#a391ff; --pa-s:#3a2418; --pb-s:#27224a;
+  --fi:#e6ebf1; --f-mu:#8d97a3; --f-bg:#121a23; --f-conc:#8c96a3; --f-steel:#aab7c6; --f-bld:#c9a983; --f-roof:#a8503c; --f-win:#5d9dcb; --f-mach:#e0a332;
+  --f-water:rgba(80,170,240,.34); --f-water2:#58b2ee; --f-sand:#a98f56; --f-clay:#8a644a; --f-grav:#857d70; --f-soft:#6a6058; --f-rock:#5d6775; --f-loess:#a08a4e; --f-fill:#8b7c62; --f-pp:rgba(0,0,0,.36) } }
+:root[data-theme="dark"]{ --pa:#ff8a47; --pb:#a391ff; --pa-s:#3a2418; --pb-s:#27224a;
+  --fi:#e6ebf1; --f-mu:#8d97a3; --f-bg:#121a23; --f-conc:#8c96a3; --f-steel:#aab7c6; --f-bld:#c9a983; --f-roof:#a8503c; --f-win:#5d9dcb; --f-mach:#e0a332;
+  --f-water:rgba(80,170,240,.34); --f-water2:#58b2ee; --f-sand:#a98f56; --f-clay:#8a644a; --f-grav:#857d70; --f-soft:#6a6058; --f-rock:#5d6775; --f-loess:#a08a4e; --f-fill:#8b7c62; --f-pp:rgba(0,0,0,.36) }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(var(--hh) + 64px); -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--paper); color:var(--ink); font:400 17px/1.6 var(--fb); overflow-x:clip}
+a{color:inherit}
+button{font:inherit; color:inherit}
+.wrap{max-width:var(--w); margin:0 auto; padding-block:0; padding-left:max(var(--pad), env(safe-area-inset-left, 0px)); padding-right:max(var(--pad), env(safe-area-inset-right, 0px))}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:60; background:var(--night)}
+.sr{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.nw{white-space:nowrap; hyphens:none}
+sub, sup{font-size:.72em; line-height:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px}
+main p, .plead, footer p{ text-align:justify; text-justify:inter-word; hyphens:manual; -webkit-hyphens:manual; text-wrap:pretty }
+h1,h2,h3,h4,label,button,.kick,.mono{hyphens:none; -webkit-hyphens:none}
+
+/* ===== fejléc ===== */
+.top{position:sticky; top:env(safe-area-inset-top, 0px); z-index:50; height:var(--hh); background:rgba(12,16,21,.9); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--nline); color:var(--nink)}
+.top .wrap{height:100%; display:flex; align-items:center; gap:14px}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--nink); min-width:0}
+.brand svg{width:34px; height:34px; flex:none}
+.brand span{display:flex; flex-direction:column; min-width:0}
+.brand small{font:500 10.5px/1.2 var(--fm); color:var(--nmuted); letter-spacing:.08em; text-transform:uppercase}
+.brand b{font:800 16px/1.15 var(--fd); letter-spacing:.01em; white-space:nowrap; margin-top:3px}
+.hlink{margin-left:auto; font:600 14px/1 var(--fb); color:var(--nmuted); text-decoration:none; padding:9px 13px; border-radius:999px; white-space:nowrap; transition:.2s}
+.hlink:hover{color:var(--nink); background:rgba(255,255,255,.07)}
+.tbtn{width:40px; height:40px; border-radius:999px; border:1px solid var(--nline); background:rgba(255,255,255,.04); display:grid; place-items:center; cursor:pointer; color:var(--nink); flex:none}
+.tbtn:hover{background:rgba(255,255,255,.1)}
+.tbtn svg{width:19px; height:19px}
+.lang{display:inline-flex; align-items:stretch; height:36px; padding:3px; gap:2px; border-radius:999px; border:1px solid var(--nline); background:rgba(255,255,255,.04); text-decoration:none; flex:none; font:800 11.5px/1 var(--fd); letter-spacing:.05em}
+.lang b, .lang span{display:grid; place-items:center; padding:0 9px; border-radius:999px; font:inherit}
+.lang b{background:var(--accent); color:#1a1206}
+.lang span{color:var(--nmuted); transition:.2s}
+.lang:hover span, .lang:focus-visible span{color:var(--nink); background:rgba(255,255,255,.1)}
+@media (max-width: 560px){ .hlink{display:none} .lang{margin-left:auto} .brand b{font-size:14px} .top .wrap{gap:9px} }
+@media (max-width: 430px){ .brand b{font-size:12.5px} .brand small{font-size:9.5px} .brand{gap:8px} .brand svg{width:30px; height:30px} }
+
+/* ===== hős ===== */
+.phero{position:relative; background:radial-gradient(760px 420px at 6% -30%, rgba(226,90,23,.34), transparent 62%), radial-gradient(760px 420px at 96% 130%, rgba(91,70,224,.42), transparent 62%), var(--night); color:var(--nink); overflow:hidden}
+.phero::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size:44px 44px; mask-image:linear-gradient(180deg, #000, transparent 88%); -webkit-mask-image:linear-gradient(180deg, #000, transparent 88%)}
+.phero .wrap{position:relative; z-index:1; display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:26px; align-items:center; padding-block:clamp(24px, 3.2vw, 40px)}
+.kick{font:500 12px/1.4 var(--fm); letter-spacing:.09em; text-transform:uppercase; color:var(--accent-2)}
+.phero h1{font:800 clamp(30px, 4.5vw, 58px)/1.06 var(--fd); letter-spacing:-.015em; margin:12px 0 0; color:#fff}
+:lang(en) .phero h1{font-size:clamp(25px, 3.9vw, 50px)}
+.phero h1 em{font-style:normal; color:#fff; background:linear-gradient(120deg, #e25a17 0 49%, #5b46e0 51% 100%); border-radius:.2em; padding:0 .16em .05em; display:inline-block; transform:rotate(-2.5deg); box-shadow:0 14px 34px -14px rgba(91,70,224,.9); white-space:nowrap}
+.plead{margin:16px 0 0; color:#cdd3da; font-size:clamp(15.5px, 1.5vw, 17.5px)}
+.pstat{display:grid; grid-template-columns:auto 1fr; gap:6px 18px; align-items:center; padding:18px 20px; border:1px solid var(--nline); border-radius:22px; background:rgba(255,255,255,.05)}
+.pring{grid-row:1 / 3; position:relative; width:104px; height:104px}
+.pring svg{width:100%; height:100%; transform:rotate(-90deg)}
+.pring circle{fill:none; stroke-width:9}
+.pring .r0{stroke:rgba(255,255,255,.12)}
+.pring .r1{stroke:url(#prg); stroke-linecap:round; transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)}
+.pring b{position:absolute; inset:0; display:grid; place-items:center; font:800 25px/1 var(--fd); color:#fff}
+.pring b small{font:600 .46em/1 var(--fm); color:var(--nmuted); margin-left:2px}
+.pstat .pl{font:500 11.5px/1.4 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--nmuted); align-self:end; text-align:center}
+.pgo{align-self:start; display:flex; align-items:center; justify-content:center; gap:9px; min-height:48px; padding:10px 16px; border:0; border-radius:14px; cursor:pointer; font:800 14.5px/1.2 var(--fb); color:#fff; background:linear-gradient(120deg, #e25a17, #5b46e0); box-shadow:0 12px 30px -14px rgba(91,70,224,.95); text-decoration:none; text-align:center; transition:transform .18s, filter .18s}
+.pgo:hover{transform:translateY(-2px); filter:brightness(1.08)}
+.pgo svg{width:18px; height:18px; flex:none}
+@media (max-width: 880px){ .phero .wrap{grid-template-columns:1fr; gap:18px} .pstat{grid-template-columns:auto 1fr} .pring{width:84px; height:84px} .pring b{font-size:20px} }
+
+/* ===== „Mi ez?” – képfelismerő kvíz (az alap, a fejléc és a hős a parok.css elejéből jön) ===== */
+.phero{background:radial-gradient(760px 420px at 6% -30%, rgba(232,149,42,.34), transparent 62%), radial-gradient(760px 420px at 96% 130%, rgba(21,142,156,.42), transparent 62%), var(--night)}
+.phero h1 em{background:linear-gradient(120deg, #e8952a, #158e9c); box-shadow:0 14px 34px -14px rgba(21,142,156,.9)}
+.pgo{background:linear-gradient(120deg, #e8952a, #158e9c); box-shadow:0 12px 30px -14px rgba(21,142,156,.95); border:0}
+.pring b{font-size:21px}
+.mz{padding-block:24px 70px}
+.mcard{position:relative; background:var(--card); border:1px solid var(--line); border-top:5px solid var(--c, var(--accent)); border-radius:26px; box-shadow:var(--shadow); padding:clamp(14px, 2.4vw, 28px); display:flex; flex-direction:column; align-items:center; text-align:center}
+@media (prefers-reduced-motion: no-preference){ .mcard{animation:mz-in .4s cubic-bezier(.2,.7,.2,1)} @keyframes mz-in{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}} }
+.mcard h2{margin:0; font:800 clamp(20px, 2.8vw, 32px)/1.15 var(--fd); letter-spacing:-.01em; text-wrap:balance}
+.mcard p{margin:10px 0 0; text-align:justify; text-align-last:center; width:100%}
+.mcats{display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:18px 0 0}
+.mcat{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:6px 16px 6px 8px; border-radius:999px; border:2px solid var(--line2); background:var(--card); cursor:pointer; font:700 14.5px/1.2 var(--fb); color:var(--ink2); transition:.18s}
+.mcat i{font:800 11px/1 var(--fd); font-style:normal; display:grid; place-items:center; min-width:28px; height:28px; padding:0 6px; border-radius:999px; background:var(--c, var(--ink)); color:#fff}
+.mcat:hover{border-color:var(--c, var(--ink)); color:var(--ink)}
+.mcat.on{background:var(--c, var(--ink)); border-color:transparent; color:#fff} .mcat.on i{background:rgba(255,255,255,.26)}
+.mcat.all.on{color:var(--paper)} .mcat.all.on i{color:var(--paper)}
+.mhow{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; width:100%; margin:20px 0 0}
+.mhow div{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:14px 12px; border-radius:16px; background:var(--paper2); min-height:96px}
+.mhow b{font:800 22px/1 var(--fd); color:var(--accent-ink)} .mhow span{font:600 14px/1.35 var(--fb); text-wrap:balance}
+.mstart{margin:22px 0 2px; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:58px; padding:10px 34px; border:0; border-radius:999px; cursor:pointer; font:800 18px/1.2 var(--fb); color:#fff; background:linear-gradient(120deg, #e8952a, #158e9c); box-shadow:0 16px 34px -14px rgba(21,142,156,.9); transition:transform .18s, filter .18s}
+.mstart:hover{transform:translateY(-2px) scale(1.02); filter:brightness(1.08)}
+/* kérdés */
+.mtop{display:flex; align-items:center; gap:10px; width:100%; font:700 12.5px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.mtop .mcatn{display:inline-flex; align-items:center; height:26px; padding:0 11px; border-radius:999px; background:color-mix(in srgb, var(--c) 16%, var(--card)); color:var(--ink); letter-spacing:.03em}
+.mtop .msc{margin-left:auto; color:var(--ink)} .mtop .msc b{font:800 17px/1 var(--fd); letter-spacing:0}
+.mdots{display:flex; gap:5px; width:100%; margin:10px 0 0} .mdots i{flex:1; height:6px; border-radius:6px; background:var(--line2)} .mdots i.on{background:var(--ink)} .mdots i.ok{background:var(--ok)} .mdots i.bad{background:var(--bad)}
+.mpic{position:relative; width:100%; max-width:860px; margin:14px 0 0; aspect-ratio:16 / 10; border-radius:20px; overflow:hidden; background:var(--night); box-shadow:0 20px 44px -22px rgba(0,0,0,.6)}
+.mpic img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(7px); transform:scale(1.12)}
+.mpic.run img{animation:mz-img var(--T) linear forwards} .mpic.done img{filter:none; transform:none; animation:none; transition:filter .35s, transform .5s}
+@keyframes mz-img{to{filter:blur(0); transform:scale(1)}}
+.mmos{position:absolute; inset:0; display:grid; grid-template-columns:repeat(8, 1fr); grid-template-rows:repeat(5, 1fr)}
+.mmos i{background:linear-gradient(135deg, #1b2530, #0f151c); box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mpic.run .mmos i{animation:mz-tile .55s cubic-bezier(.4,0,.2,1) forwards; animation-delay:calc(var(--o) * var(--T) / 44)}
+@keyframes mz-tile{to{opacity:0; transform:scale(.4) rotate(12deg)}}
+.mpic.done .mmos{opacity:0; transition:opacity .3s}
+.mpts{position:absolute; right:12px; top:12px; display:flex; align-items:baseline; gap:4px; padding:7px 12px; border-radius:999px; background:rgba(12,16,21,.82); color:#fff; font:800 20px/1 var(--fd)} .mpts small{font:600 11px/1 var(--fm); color:#cdd3da}
+.mpic.done .mpts{background:var(--ok)} .mpic.done.bad .mpts{background:var(--bad)}
+.mbar{width:100%; max-width:860px; height:7px; margin:10px 0 0; border-radius:7px; background:var(--line2); overflow:hidden} .mbar i{display:block; height:100%; width:100%; border-radius:7px; background:linear-gradient(90deg, #e8952a, #158e9c); transform-origin:0 50%}
+.mbar.run i{animation:mz-bar var(--T) linear forwards} .mbar.stop i{animation-play-state:paused} @keyframes mz-bar{to{transform:scaleX(0)}}
+.mq{margin:14px 0 0!important; font:800 clamp(17px, 2.1vw, 23px)/1.2 var(--fd)!important}
+.mopts{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; max-width:860px; margin:12px 0 0}
+.mo{display:flex; align-items:center; justify-content:center; gap:9px; min-height:60px; padding:9px 12px; border-radius:16px; border:2px solid var(--line2); background:var(--card); cursor:pointer; font:700 clamp(14px, 1.6vw, 17px)/1.25 var(--fb); color:var(--ink); text-align:center; transition:.15s}
+.mo span{text-wrap:balance; min-width:0}
+.mo kbd{flex:none; font:700 11px/1 var(--fm); padding:4px 7px; border-radius:6px; background:var(--paper2); color:var(--muted)} @media (hover: none){ .mo kbd{display:none} }
+.mo:hover:not(:disabled){border-color:var(--accent); transform:translateY(-2px); box-shadow:0 10px 22px -14px rgba(0,0,0,.5)}
+.mo:disabled{cursor:default} .mo.dim{opacity:.4}
+.mo.ok{border-color:var(--ok); background:color-mix(in srgb, var(--ok) 16%, var(--card))} .mo.no{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 14%, var(--card))}
+@media (prefers-reduced-motion: no-preference){ .mo.ok{animation:mz-pop .4s cubic-bezier(.3,1.6,.5,1)} .mo.no{animation:mz-shk .36s} @keyframes mz-pop{50%{transform:scale(1.05)}} @keyframes mz-shk{20%{transform:translateX(-7px)} 40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(4px)}} }
+.mfb{width:100%; max-width:860px; margin:14px 0 0; padding:14px 16px; border-radius:18px; background:var(--paper2); display:flex; flex-direction:column; align-items:center}
+.mfb b{font:800 17px/1.25 var(--fb)} .mfb p{margin:6px 0 0; font-size:15.5px; line-height:1.55}
+.mact{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:12px 0 0}
+.mact a, .mact button{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:8px 18px; border-radius:999px; border:1px solid var(--line2); background:var(--card); cursor:pointer; font:700 14.5px/1.2 var(--fb); color:var(--ink); text-decoration:none; text-align:center; transition:.18s}
+.mact .pri{border:0; color:#fff; background:linear-gradient(120deg, #e8952a, #158e9c)} .mact a:hover, .mact button:hover{filter:brightness(1.08); transform:translateY(-1px)}
+@media (prefers-reduced-motion: no-preference){ .mpic.done::after{content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 7px var(--ok); animation:mz-ring .9s ease-out forwards; pointer-events:none} .mpic.done.bad::after{box-shadow:inset 0 0 0 7px var(--bad)} @keyframes mz-ring{0%{opacity:1; transform:scale(1.04)} 100%{opacity:0; transform:scale(1)}} }
+/* eredmény */
+.mend b.big{font:800 clamp(44px, 8vw, 76px)/1 var(--fd); background:linear-gradient(120deg, #e8952a, #158e9c); -webkit-background-clip:text; background-clip:text; color:transparent}
+.mend b.big small{font:600 .3em/1 var(--fm); color:var(--muted); -webkit-text-fill-color:var(--muted)}
+.mrank{margin:8px 0 0; display:inline-flex; align-items:center; height:34px; padding:0 16px; border-radius:999px; background:var(--night); color:#fff; font:800 13px/1 var(--fd); letter-spacing:.02em}
+.mmiss{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; width:100%; margin:16px 0 0}
+.mmiss a{flex:0 1 220px; display:flex; flex-direction:column; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:var(--card); text-decoration:none; box-shadow:var(--shadow); transition:.2s}
+.mmiss a:hover{transform:translateY(-3px)} .mmiss img{display:block; width:100%; aspect-ratio:16 / 10; object-fit:cover} .mmiss span{display:grid; place-items:center; min-height:46px; padding:7px 8px; font:700 13.5px/1.25 var(--fb); text-align:center; text-wrap:balance}
+@media (max-width: 640px){ .mhow{grid-template-columns:1fr} .mhow div{min-height:0; flex-direction:row; justify-content:flex-start; gap:12px; text-align:left} .mopts{grid-template-columns:1fr} .mo{min-height:52px} .mpic{border-radius:14px} .mcard{border-radius:20px} .mmiss a{flex-basis:calc(50% - 6px)} .mtop .mcatn{display:none} }
+@media (max-width: 380px){ .mmiss span{font-size:12.5px} .mmiss a{flex-basis:100%} }
+html body .mz p.fj.fj.fj.fj.fj-l, html body .pnote.fj.fj.fj.fj.fj-l{text-align-last:center!important}
+.mz p.few.few, .pnote.few.few{text-align:center!important; text-wrap:balance!important; hyphens:none!important; -webkit-hyphens:none!important}
+.pnote{margin:22px 0 0; color:var(--muted); font-size:14.5px; text-align:justify; text-align-last:center}
+
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="sr" href="#jatek">Ugrás a játékhoz</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Alapozás – nyitóoldal">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#151c24"/><rect x="18" y="10" width="28" height="22" rx="2" fill="none" stroke="#f2a531" stroke-width="3"/><rect x="14" y="32" width="36" height="5" fill="#f2a531"/><rect x="8" y="39" width="48" height="6" fill="#cfae74"/><rect x="8" y="47" width="48" height="5" fill="#8a7f6e"/><rect x="8" y="54" width="48" height="4" fill="#5d5046"/></svg>
+      <span><small>Alapozás</small><b>Mi ez?</b></span>
+    </a>
+    <a class="hlink" href="/">← Nyitóoldal</a>
+    <a class="lang" id="langSw" href="/miez/en" hreflang="en" lang="en" aria-label="English version"><b>HU</b><span>EN</span></a>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Világos vagy sötét téma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="prg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2b354"/><stop offset="1" stop-color="#22a9b8"/></linearGradient></defs></svg>
+<main id="top">
+<section class="phero" id="hero">
+  <div class="wrap">
+    <div>
+      <div class="kick">BME Alapozás · képfelismerő kvíz</div>
+      <h1>Mi <em>ez?</em></h1>
+      <p class="plead">Felismered a fúrógépet, a szondát, a dúcolatot? A kép mozaik alól, lassan tárul fel: minél előbb rávágod a jó választ, annál több pontot kapsz. Minden kép után ott a magyarázat, és egy ugrással a tananyagban vagy.</p>
+    </div>
+    <div class="pstat">
+      <div class="pring"><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="r0" cx="52" cy="52" r="45"/><circle class="r1" id="ring" cx="52" cy="52" r="45" stroke-dasharray="282.74" stroke-dashoffset="282.74"/></svg><b><span id="okN">0</span></b></div>
+      <div class="pl">legjobb eredményed</div>
+      <a class="pgo" id="heroGo" href="#jatek"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>Vegyes kör indítása</a>
+    </div>
+  </div>
+</section>
+
+<section class="pbody" id="jatek">
+  <div class="wrap mz">
+    <div id="view"></div>
+    <p class="pnote">A képek a tananyagok animációs videóiból és fényképeiből valók. Az eredményedet csak ez a böngésző tárolja, belépés nélkül.</p>
+  </div>
+</section>
+</main>
+
+<footer class="alf" data-app="miez" style="--alf-w:1200px; --alf-pad:28px"></footer>
+<script src="https://bme-alapozas.vercel.app/alapozas-lablec.js" defer></script>
+
+<script>
+const D = {"base":"/miez/img/","cats":[["fel",2,"Fúrás és szondázás"],["geo",7,"Geofizika"],["mun",9,"Munkatérhatárolás"],["val",4,"A valóságban"]],"items":[{"c":"fel","n":"Hordozható motoros fúrás","d":"Két kezelő, Ø 65 mm-es spirál tömör toldórudakkal; méterenkénti kiemelés földi hidraulikus emelővel, veréses magcső.","l":"https://talajfelderites.vercel.app/#videotar","f":"ka431f2a.webp"},{"c":"fel","n":"Gépi spirálfúrás","d":"Lánctalpas kisgép 1 m-es menetekkel, tehergépkocsira szerelt Ø 130–180 mm-es folyamatos spirál; mintavétel a spirálról, Plóderer-mintavevő.","l":"https://talajfelderites.vercel.app/#videotar","f":"ke80b8ec.webp"},{"c":"fel","n":"Üreges csőspirál","d":"Fúráskor zárt belső vágófej, utána magminta és SPT a csőspirál által kitámasztott furatban.","l":"https://talajfelderites.vercel.app/#videotar","f":"k2849cb4.webp"},{"c":"fel","n":"Geobor S magfúrás","d":"Hármasfalú magcső, köteles kiemelés: Ø 146 mm-es furat, Ø 101,6 mm-es mag PVC-bélésben, magláda.","l":"https://talajfelderites.vercel.app/#videotar","f":"kaa5e124.webp"},{"c":"fel","n":"CPTu szondázás","d":"Állandó, 2 cm/s-os lenyomás; q<sub>c<\/sub>, f<sub>s<\/sub> és u<sub>2<\/sub> görbe valós időben, talajtípus az R<sub>f<\/sub> arányból.","l":"https://talajfelderites.vercel.app/#videotar","f":"k0c33057.webp"},{"c":"fel","n":"Dinamikus verőszondázás","d":"DPL · DPM · DPH · DPSH — láncos ejtősúly, N<sub>20<\/sub> ütésszám 20 cm-enként, szondadiagram.","l":"https://talajfelderites.vercel.app/#videotar","f":"k05e8456.webp"},{"c":"fel","n":"SPT szondázás","d":"Fúrt lyukban: 63,5 kg-os kos, 76 cm-es ejtés, osztott mintavevő; N = ütésszám 2 × 15 cm-re.","l":"https://talajfelderites.vercel.app/#videotar","f":"kee08afe.webp"},{"c":"fel","n":"Szárnyas nyírószondázás","d":"Négyszárnyú szonda, kézi forgatás, nyomatékmérés: csúcs- és maradó drénezetlen nyírószilárdság (c<sub>u<\/sub>).","l":"https://talajfelderites.vercel.app/#videotar","f":"kdd57d55.webp"},{"c":"fel","n":"Presszióméteres mérés","d":"Ménard-féle előfúrt és önlefúró változat: lépcsős tágítás gázzal, E<sub>M<\/sub> modulus és p<sub>L<\/sub> határnyomás.","l":"https://talajfelderites.vercel.app/#videotar","f":"kf19b104.webp"},{"c":"fel","n":"DMT lapdilatométer","d":"Acélpenge Ø 60 mm-es membránnal, 20–30 cm-enként: p<sub>0<\/sub>, p<sub>1<\/sub>, ebből c<sub>u<\/sub>, E<sub>oed<\/sub>, K<sub>0<\/sub>.","l":"https://talajfelderites.vercel.app/#videotar","f":"k873e461.webp"},{"c":"geo","n":"Elektromágneses indukció","d":"Adó- és vevőtekercs egy rúdban, örvényáramok, vezetőképesség-szelvény és -térkép.","l":"https://talajfelderites.vercel.app/#videotar","f":"kd2b8c90.webp"},{"c":"geo","n":"Földradar (GPR)","d":"Elektromágneses impulzus, visszaverődés réteghatárokról és tárgyakról, radarszelvény hiperbolákkal.","l":"https://talajfelderites.vercel.app/#videotar","f":"k8b0a94c.webp"},{"c":"geo","n":"Geoelektromos tomográfia","d":"Elektródasor, A–B áram, M–N feszültség, pszeudoszelvény, inverzió: ellenállás-szelvény.","l":"https://talajfelderites.vercel.app/#videotar","f":"k353b6f9.webp"},{"c":"geo","n":"Mágneses mérés","d":"Magnetométer hátikerettel, bázisállomás, anomáliatérkép: fémcsövek, kábelek, régészeti nyomok.","l":"https://talajfelderites.vercel.app/#videotar","f":"k882c084.webp"},{"c":"geo","n":"MASW","d":"Rayleigh-hullámok, diszperzió, nyíróhullám-sebesség (V<sub>s<\/sub>) a mélység szerint, talajmerevség.","l":"https://talajfelderites.vercel.app/#videotar","f":"k7fe640b.webp"},{"c":"geo","n":"Downhole-mérés","d":"Palló a jármű kereke alatt, vízszintes ütés két irányból, 3 komponensű furatgeofon, korrigált menetidő, V<sub>s<\/sub>- és V<sub>p<\/sub>-profil.","l":"https://talajfelderites.vercel.app/#videotar","f":"k6aef74b.webp"},{"c":"geo","n":"Crosshole-mérés","d":"Három furat egy vonalban, lyukkalapács, ferdeségmérés, V<sub>s<\/sub> a két vevő időkülönbségéből, refrakció merev réteg közelében.","l":"https://talajfelderites.vercel.app/#videotar","f":"kc43c816.webp"},{"c":"mun","n":"Munkaárok dúcolása","d":"m₀, állított · utánhajtott · vízszintes · előrevert pallózás, EC7 dúcnyomás, csőfektetés","l":"https://munkaterhatarolasok.vercel.app/#ducolas","f":"kdde3bfc.webp"},{"c":"mun","n":"Táblás dúcolat","d":"Előregyártott dúcolótáblák, süllyesztés ásással együtt, csúszósínes rendszer","l":"https://munkaterhatarolasok.vercel.app/#ducolas","f":"kb347910.webp"},{"c":"mun","n":"Ferde dúcos megtámasztás","d":"Kihajlás, több irányú merevítés, ferde dúcok az alaplemezhez, talajpadka","l":"https://munkaterhatarolasok.vercel.app/#szeles","f":"k68e4ebc.webp"},{"c":"mun","n":"Pászmás talajhorgony","d":"Acéltest, fúrás, beépítés, injektálás, ellenőrző feszítés, rögzítés a végső horgonyerő 80–90%‑án","l":"https://munkaterhatarolasok.vercel.app/#megtamasztas","f":"k0e69c15.webp"},{"c":"mun","n":"Passzív hátrahorgonyzás","d":"Horgonyfal a szakadólapon kívül, feszítés nélkül – néhány cm mozgás","l":"https://munkaterhatarolasok.vercel.app/#megtamasztas","f":"k854cf99.webp"},{"c":"mun","n":"Acél csőtámaszok","d":"Kihajlás, hőtágulás, mellgerenda, mély városi munkaterek","l":"https://munkaterhatarolasok.vercel.app/#megtamasztas","f":"k38861ec.webp"},{"c":"mun","n":"Támaszfödém (top-down)","d":"A milánói módszer öt fázisa, talajkiemelés a födém alatt","l":"https://munkaterhatarolasok.vercel.app/#megtamasztas","f":"k6656e9a.webp"},{"c":"mun","n":"Talajszegezés","d":"Lépcsős mélyítés, szegek, háló, lőttbeton, kihúzóvizsgálat","l":"https://munkaterhatarolasok.vercel.app/#szegezes","f":"kfa89532.webp"},{"c":"mun","n":"Fagyasztott fal","d":"Sólé vagy folyékony nitrogén, fagyasztócsövek, összefagyó hengerek","l":"https://munkaterhatarolasok.vercel.app/#kulonleges","f":"k9ba8b08.webp"},{"c":"mun","n":"Víz alatti alaplemez","d":"Szádfalas körbezárás, horgonyok, víz alatti betonozás, felúszás ellen","l":"https://munkaterhatarolasok.vercel.app/#kulonleges","f":"k895a572.webp"},{"c":"val","n":"CPT-szondázó jármű","d":"Kúpos csúcsot 2 cm/s sebességgel nyomnak a talajba; folyamatosan méri a q<sub>c<\/sub> csúcsellenállást, az f<sub>s<\/sub> köpenysúrlódást és a pórusvíznyomást.","l":"https://talajfelderites.vercel.app/#kozvetett","f":"kc1230a0.webp"},{"c":"val","n":"CPT-szondacsúcs","d":"Kúpos csúcsot 2 cm/s sebességgel nyomnak a talajba; folyamatosan méri a q<sub>c<\/sub> csúcsellenállást, az f<sub>s<\/sub> köpenysúrlódást és a pórusvíznyomást.","l":"https://talajfelderites.vercel.app/#kozvetett","f":"ka0af7a1.webp"},{"c":"val","n":"Dinamikus verőszondázás","d":"Ejtett súllyal vert kúpos csúcs; az ütésszám (N<sub>10<\/sub>, N<sub>20<\/sub>) a talaj ellenállásának mércéje. DPH: 50 kg, 50 cm; főként szemcsés talajban.","l":"https://talajfelderites.vercel.app/#kozvetett","f":"k884aeae.webp"},{"c":"val","n":"SPT-mintavevő","d":"Fúrólyukban vert, szétnyitható mintavevő: 63,5 kg-os kos, 76 cm-es ejtés, a 30 cm-es behatoláshoz tartozó N ütésszám. Mintát is ad.","l":"https://talajfelderites.vercel.app/#kozvetett","f":"k5fe45c4.webp"},{"c":"val","n":"Szárnyas nyírószonda","d":"Kereszt alakú szárnyat forgatnak puha kötött vagy szerves talajban; a nyomatékból a drénezetlen nyírószilárdság (c<sub>u<\/sub>) számítható.","l":"https://talajfelderites.vercel.app/#kozvetett","f":"k86503d0.webp"},{"c":"val","n":"Presszióméter","d":"Fúrólyukban kitágított hengeres mérőcella; a nyomás és a térfogatváltozás kapcsolatából alakváltozási és szilárdsági jellemzők becsülhetők. Hazánkban ritka.","l":"https://talajfelderites.vercel.app/#kozvetett","f":"k3e40aa8.webp"},{"c":"val","n":"Lapdilatométer (DMT)","d":"Acélpenge oldalán felfújható, 60 mm-es membrán, 20–30 cm-enként mér; finomszemcsés talajban sok paramétert ad (c<sub>u<\/sub>, E<sub>oed<\/sub>, K<sub>0<\/sub>, OCR).","l":"https://talajfelderites.vercel.app/#kozvetett","f":"k52f74bd.webp"},{"c":"val","n":"Földradar (GPR)","d":"Nagyfrekvenciás elektromágneses hullámok visszaverődése a réteghatárokról: közművek, eltemetett tárgyak, talajvízszint, karszt.","l":"https://talajfelderites.vercel.app/#kozvetett","f":"k875e9b2.webp"},{"c":"val","n":"Magládák (GEOBOR S)","d":"Triplafalú magmintavételi eljárás: 146 mm-es furat, 102 mm-es minta, A kategória (1–2. osztály) lágy talajban és kőzetben is.","l":"https://talajfelderites.vercel.app/#kozvetlen","f":"ka765bc9.webp"},{"c":"val","n":"Kutatógödör","d":"Kézzel vagy markolóval kiemelt gödör: nagy szelvényben látjuk a rétegződést, és könnyű zavartalan mintát venni – csak a talajvízszintig.","l":"https://talajfelderites.vercel.app/#kozvetlen","f":"kfbf55c2.webp"},{"c":"val","n":"Alapfeltárás","d":"Meglévő épület alapozásának feltárása (alapozási sík, alapszélesség) – emeletráépítésnél, közvetlenül szomszédos építkezésnél elengedhetetlen.","l":"https://talajfelderites.vercel.app/#kozvetlen","f":"kb8862a0.webp"},{"c":"val","n":"Zavartalan mintavétel","d":"A szerkezete nem vagy alig változott: minden laborvizsgálat elvégezhető rajta. Kohéziómentes szemcsés talajból nem vehető.","l":"https://talajfelderites.vercel.app/#mintaveter","f":"kac7e82e.webp"},{"c":"val","n":"Zavart minta","d":"Megbomlott szerkezetű minta: talajazonosításra, víztartalom-, Proctor- és szervesanyag-vizsgálatra alkalmas.","l":"https://talajfelderites.vercel.app/#mintaveter","f":"k13511af.webp"},{"c":"val","n":"Gépi spirálfúrás","d":"Gépi forgatással és előtolással, 65–80 vagy 130–180 mm-es átmérővel készül; a minta zavart, mintavevővel kvázi-zavartalan is vehető.","l":"https://talajfelderites.vercel.app/#kozvetlen","f":"k8a8bf6f.webp"},{"c":"val","n":"CFA-cölöp fúrása","d":"Folyamatos (végtelenített) spirállal fúrt cölöp: a betont a fúrószáron át, túlnyomással juttatják a furatba; 40–120 cm, legfeljebb 22–24 m.","l":"https://melyalapozasok.vercel.app/#furt","f":"k7ee280c.webp"}]};
+</script>
+<script>
+(() => {
+'use strict';
+const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const TX = {"all": "Minden témakör", "sTitle": "Válassz témakört!", "sLead": "Egy kör tíz kép. Négy válasz közül választasz – koppintással vagy az 1–4 billentyűvel.", "h1": "A kép kilenc másodperc alatt tárul fel", "h2": "Minél előbb jó a válasz, annál több a pont", "h3": "A végén megnézheted, amit elrontottál", "go": "Indítás", "pts": "pont", "q": "Mi látható a képen?", "more": "Megnézem a tananyagban", "next": "Következő kép", "result": "Eredmény", "endLine": "Tízből {k} képet ismertél fel.", "record": "Ez az eddigi legjobb eredményed!", "missed": "Ezeket érdemes megnézni", "again": "Új kör", "other": "Másik témakör", "ranks": ["Gyakornok", "Terepi technikus", "Geotechnikus", "Vezető tervező"]};
+const GUARD = (() => {
+  const NB = '\u00A0', WJ = '\u2060', NNB = '\u202F', NBH = '\u2011';
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'CODE', 'PRE', 'svg', 'SVG', 'CANVAS', 'SELECT', 'OPTION']);
+  const BLOCK = 'main p, .plead, footer p, footer li';
+  const HYPH = 'main p, .plead, footer p';
+  const NOHY = 'sub, sup, code, button, label, output, td, th, .nw, h1, h2, h3, h4, h5, .kick, .mono, small, .mtop, .mhow span, .mrank, .pl, .pgo, .mact a, .mmiss span, .mfb b';
+  const TERMS = ['talaj és szerkezet', 'teherbíró réteg', 'talajvíz-viszonyok', 'egyenlőtlen süllyedés', 'egyenlőtlen süllyedések', 'általános állékonyság', 'teherbírási határállapot', 'használhatósági határállapot', 'puha lencse', 'szerves talaj', 'szerves agyag', 'roskadékony lösz', 'térfogatváltozó agyag', 'kút- és szekrényalapok', 'cölöppel gyámolított lemezalap', 'mélyített síkalap', 'házi feladat', 'pisai torony'];
+  const termRx = new RegExp('(' + TERMS.sort((a, b) => b.length - a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '[ \\u00A0]')).join('|') + ')', 'giu');
+  const MULT_SYM = /^(tg|ctg|sin|cos|tan|exp|ln|log)\b/;
+  const NUMW = EN ? /(^|[\s(\u00A0\u2060“])((?:[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|[Ss]ix|[Ss]even|[Ee]ight|[Nn]ine|[Tt]en|[Ff]ourteen|[Ff]irst|[Ss]econd|[Tt]hird|[Ff]ourth|[Bb]oth|[Aa]ll|[Ss]everal|[Aa] few))(?=\s\S)\s/g : /(^|[\s(\u00A0\u2060„])((?:[Kk]ét|[Hh]árom|[Nn]égy|[Öö]t|[Hh]at|[Hh]ét|[Nn]yolc|[Kk]ilenc|[Tt]íz|[Tt]izennégy|[Ee]lső|[Mm]ásodik|[Hh]armadik|[Nn]egyedik|[Mm]indkét|[Mm]indhárom|[Nn]éhány|[Ee]gyik))(?=\s\S)\s/g;
+  function textPass(s) {
+    if (!/[ \-–·]/.test(s)) return s;
+    s = s.replace(/(^|[^\d,.])(\d{1,3}) (\d{3})(?!\d)/g, '$1$2' + NNB + '$3');
+    s = s.replace(/ ([=≤≥≈→←×±<>⇒↔]) /g, NB + '$1' + NB);
+    s = s.replace(/([\p{N}\p{L})\]′″°²³]) ([+−]) (?=[\p{N}\p{L}(])/gu, '$1' + NB + '$2' + NB);
+    s = s.replace(/(^|[(\[„])([=≤≥≈<>±~]) (?=\S)/g, '$1$2' + NB);
+    s = s.replace(/ · (?=(\S+))/g, (m, nxt) => { const w = nxt.replace(/^[(„"]/, ''); if (/^\p{L}{3,}/u.test(w) && !MULT_SYM.test(w)) return m; return NB + '·' + NB; });
+    s = s.replace(/(\d)-(\d)/g, '$1' + NBH + '$2');
+    s = s.replace(/\b([A-Z]{2,5})-(\d)/g, '$1' + NBH + '$2');
+    s = s.replace(/([^\s\u2060])–([^\s\u2060])/g, '$1' + WJ + '–' + WJ + '$2');
+    s = s.replace(/(\S) ([–—]) /g, '$1' + NB + '$2 ');   // a gondolatjel nem kezdhet sort
+    s = s.replace(/(^|[\s(\u00A0])(pl\.|kb\.|ill\.|ún\.|max\.|min\.|Dr\.|e\.g\.|i\.e\.|approx\.|cf\.|No\.) (?=\S)/g, '$1$2' + NB);
+    s = s.replace(/(^|[\s(\u00A0\u2060~≈≤≥=<>−+])(\d+(?:[,.]\d+)?\.?%?) (?=\S)/g, '$1$2' + NB);
+    s = s.replace(/(^|[\s(\u00A0\u2060~≈≤≥=<>−+])(\d+(?:[,.]\d+)?\.?%?) (?=\S)/g, '$1$2' + NB);
+    for (let i = 0; i < 2; i++) s = s.replace(EN ? /(^|[\s(\u00A0\u2060“‘])(a|an|the|A|An|The|&) (?=\S)/g : /(^|[\s(\u00A0\u2060„])(a|az|A|Az|s|e|egy|Egy|és|És) (?=\S)/g, '$1$2' + NB);
+    s = s.replace(NUMW, '$1$2' + NB);
+    s = s.replace(/([\d°′″%)\]\p{Lu}])-(\p{Ll}{1,6})(?=$|[\s.,;:!?)”\u00A0\u2060])/gu, '$1' + NBH + '$2');
+    s = s.replace(/(\d[\u00A0 ](?:mm|cm|m|kPa|MPa|kN|m²|m³))-(\p{Ll}{1,7})(?=$|[\s.,;:!?)”\u00A0\u2060])/gu, '$1' + NBH + '$2');
+    return s;
+  }
+  const SHORTEND = EN ? new RegExp('(^|[\\s(\u00A0\u2060“‘])(a|an|the|A|An|The|e\\.g\\.|i\\.e\\.|approx\\.|\\d+(?:[,.]\\d+)?\\.?%?) $') : new RegExp('(^|[\\s(\u00A0\u2060„])(a|az|A|Az|s|e|egy|Egy|és|És|pl\\.|kb\\.|ill\\.|ún\\.|\\d+(?:[,.]\\d+)?\\.?%?) $');
+  function crossPass(nodes) { for (let i = 0; i < nodes.length - 1; i++) { const a = nodes[i], b = nodes[i + 1]; const av = a.nodeValue, bv = b.nodeValue; if (!av || !bv) continue;
+    if (av.endsWith(' ') && /^\S/.test(bv) && SHORTEND.test(av)) a.nodeValue = av.slice(0, -1) + NB;
+    const ms = /^ ([=≤≥≈→←×±<>⇒+−/]) /.exec(b.nodeValue); if (ms && /\S$/.test(a.nodeValue)) b.nodeValue = NB + ms[1] + NB + b.nodeValue.slice(3);
+    const me = / ([=≤≥≈→←×±<>⇒+−/]) $/.exec(a.nodeValue); if (me && /^\S/.test(b.nodeValue)) a.nodeValue = a.nodeValue.slice(0, -3) + NB + me[1] + NB; } }
+  function bindPositions(full, cpl = 70) {
+    const bind = new Set(); const segMax = Math.max(14, Math.min(38, 0.42 * cpl)), parMax = Math.max(10, Math.min(24, 0.30 * cpl));
+    const mark = (a, b) => { for (let i = a; i < b; i++) if (full[i] === ' ') bind.add(i); };
+    const sepRx = / · |; | – /g; let last = 0, m, lastSep = ''; const segs = [];
+    while ((m = sepRx.exec(full))) { segs.push([last, m.index, lastSep, m[0]]); last = m.index + m[0].length; lastSep = m[0]; } segs.push([last, full.length, lastSep, '']);
+    if (segs.length > 1) for (const [a, b, before, after] of segs) { const t = full.slice(a, b).replace(/[\u2060\u00AD]/g, '').trim(); const dashOnly = (before === ' – ' || before === '') && (after === ' – ' || after === '') && (before || after); const lim = dashOnly ? Math.min(22, segMax) : segMax; if (t.length > 0 && t.length < lim) mark(a, b); }
+    const pr = /\(([^()]{1,30})\)/g; while ((m = pr.exec(full))) { if (m[0].replace(/[\u2060\u00AD]/g, '').length <= parMax) mark(m.index, m.index + m[0].length); }
+    termRx.lastIndex = 0; while ((m = termRx.exec(full))) mark(m.index, m.index + m[0].length);
+    return bind;
+  }
+  function textNodes(root) { const out = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(n) { let p = n.parentNode; while (p && p !== root) { if (SKIP.has(p.nodeName)) return NodeFilter.FILTER_REJECT; p = p.parentNode; } return NodeFilter.FILTER_ACCEPT; } }); let n; while ((n = w.nextNode())) out.push(n); return out; }
+  let hyph = null; const done = new WeakMap();
+  function processBlock(el) {
+    if (!el.isConnected) return; if (el.closest('svg')) return; const cur = el.textContent; if (done.get(el) === cur) return;
+    const nodes = textNodes(el); for (const n of nodes) { const v = textPass(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } crossPass(nodes);
+    const full = nodes.map(n => n.nodeValue).join(''); const fs = parseFloat(getComputedStyle(el).fontSize) || 16; const cpl = el.clientWidth > 40 ? el.clientWidth / (fs * 0.52) : 70;
+    const bind = bindPositions(full, cpl);
+    if (bind.size) { let off = 0; for (const n of nodes) { const v = n.nodeValue; let o = '', ch = false; for (let i = 0; i < v.length; i++) { if (v[i] === ' ' && bind.has(off + i)) { o += NB + WJ; ch = true; } else o += v[i]; } off += v.length; if (ch) n.nodeValue = o; } }
+    if (hyph && el.matches(HYPH)) { for (const n of textNodes(el)) { if (n.parentElement && n.parentElement.closest(NOHY) && n.parentElement.closest(NOHY) !== el) continue; const parts = n.nodeValue.split(/( )/); let ch = false;
+      for (let i = 0; i < parts.length; i += 2) { const t = parts[i]; if (!t || !/\p{L}{6,}/u.test(t)) continue; const clean = t.replace(/[\u00AD\u200B]/g, ''); let hh;
+        if (t.includes(WJ)) { const vis = clean.replace(/[\u2060]/g, ''); if (vis.length <= 16 || /^\(.*\)[.,;:!?]*$/.test(vis)) continue; const k = Math.max(clean.lastIndexOf('\u00A0'), clean.lastIndexOf(WJ)); const tail = clean.slice(k + 1); if (!/\p{L}{6,}/u.test(tail)) continue; hh = clean.slice(0, k + 1) + hyph(tail); } else hh = hyph(clean);
+        hh = hh.replace(/\u200B/g, ''); if (hh !== t) { parts[i] = hh; ch = true; } } if (ch) n.nodeValue = parts.join(''); } }
+    done.set(el, el.textContent);
+  }
+  let obs = null, pend = new Set(), sched = false;
+  function observe() { obs.observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  function run(root = document.body) { const set = new Set(); if (root.matches && root.matches(BLOCK)) set.add(root); $$(BLOCK, root).forEach(e => set.add(e)); if (obs) obs.disconnect(); set.forEach(processBlock); if (obs) { obs.takeRecords(); observe(); } }
+  function flush() { sched = false; const roots = Array.from(pend); pend.clear(); if (obs) obs.disconnect(); for (const r of roots) { if (!r.isConnected) continue; const blk = r.closest ? r.closest(BLOCK) : null; if (blk) processBlock(blk); if (r.querySelectorAll) $$(BLOCK, r).forEach(processBlock); } if (obs) { obs.takeRecords(); observe(); } }
+  function start() { run(); obs = new MutationObserver(recs => { for (const r of recs) { const t = r.type === 'characterData' ? r.target.parentElement : r.target; if (t && !(t.closest && t.closest('svg'))) pend.add(t); } if (pend.size && !sched) { sched = true; requestAnimationFrame(flush); } }); observe();
+    const H = window.Hyphenopoly, HK = EN ? 'en-gb' : 'hu'; if (H && H.hyphenators && H.hyphenators[HK]) H.hyphenators[HK].then(fn => { hyph = s => fn(s); $$(HYPH).forEach(e => done.delete(e)); run(); window.__fmtHyphReady = true; }).catch(() => {}); }
+  return { start, run };
+})();
+
+/* RAG3 – lyukas sorkizárt blokk tartaléka (formázás skill): (1) ha a szép tördelés (text-wrap: pretty) lyukas,
+   előbb sima tördeléssel (text-wrap: wrap, .twr) próbálja – a blokk sorkizárt marad; (2) csak ha így is lyukas,
+   balra zárt lesz (.rag). Az összetartozó egységek (NBSP/U+2060 kötések) érintetlenek maradnak.
+   Idempotens: a döntést szélesség + szöveg szerint megjegyzi, ismételt futáskor nem mér újra. */
+const RAG3 = (() => {
+  try { const st = document.createElement('style'); st.textContent = '.twr{text-wrap:wrap!important}'; document.head.appendChild(st); } catch (e) {}
+  const memo = new WeakMap();
+  const sig = (el) => el.textContent;   // a teljes szöveg (az elválasztás után is újramér)
+  function bad(el, strict) {
+    const fs = parseFloat(getComputedStyle(el).fontSize) || 16; const all = document.createRange(); all.selectNodeContents(el); const rs = all.getClientRects(); if (rs.length < 2) return false;
+    let lastTop = -1e9; for (const r of rs) if (r.width && r.top > lastTop) lastTop = r.top; let big = 0, mid = 0;
+    // sima tördelésnél (strict): egy nem utolsó, nagyon rövid sor (pl. hosszú, nem törhető képlet előtt) is rossz – a sorokat
+    // függőleges átfedés szerint vonjuk össze, így az alsó/felső index nem számít külön sornak; <br>-es blokknál nem vizsgáljuk
+    if (strict && !el.querySelector('br')) { const L = []; for (const r of rs) { if (!r.width || !r.height) continue; let l = L.find((q) => Math.min(q.b, r.bottom) - Math.max(q.t, r.top) > 0.5 * Math.min(q.b - q.t, r.height));
+      if (!l) L.push({ t: r.top, b: r.bottom, l: r.left, r: r.right }); else { l.t = Math.min(l.t, r.top); l.b = Math.max(l.b, r.bottom); l.l = Math.min(l.l, r.left); l.r = Math.max(l.r, r.right); } }
+      L.sort((a, b) => a.t - b.t); for (let i = 0; i < L.length - 1; i++) if (L[i].r - L[i].l < el.clientWidth * 0.35) return true; }
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const t = n.nodeValue; for (let i = 0; i < t.length; i++) { const c = t[i]; if (c !== ' ' && c !== '\u00A0') continue; const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); if (!b.width || b.top >= lastTop - 2) continue; if (b.width > fs * 1.15) big++; else if (b.width > fs * 0.9) mid++; } }
+    return big > 0 || mid >= 2;
+  }
+  function check(el) {
+    if (!el || !el.isConnected || !el.offsetParent) return;
+    const w = el.clientWidth, s = sig(el), m = memo.get(el);
+    if (m && m.w === w && m.s === s) { el.classList.toggle('twr', m.res === 'twr'); el.classList.toggle('rag', m.res === 'rag'); return; }
+    el.classList.remove('rag', 'twr'); let res = 'ok';
+    if (getComputedStyle(el).textAlign === 'justify' && bad(el)) { el.classList.add('twr'); res = 'twr'; if (bad(el, true)) { el.classList.remove('twr'); el.classList.add('rag'); res = 'rag'; } }
+    memo.set(el, { w, s, res });
+  }
+  return { check };
+})();
+
+/* a formázó őr indítása; dobozban az egy-két soros szöveg középre zárt (.few), a hosszabb sorkizárt, az utolsó sora középen */
+const RAG = (() => {
+  const SEL = 'main p, .plead, footer p';
+  const BOX = '.mz p, .pnote';
+  const lines = (e) => Math.round(e.getBoundingClientRect().height / (parseFloat(getComputedStyle(e).lineHeight) || 24));
+  const few = (e) => { if (!e.matches(BOX)) return; if (lines(e) > 2) return; e.classList.add('few'); if (lines(e) > 2) e.classList.remove('few'); };
+  const run = () => $$(SEL).forEach((e) => { if (!e.offsetParent) return; e.classList.remove('few'); RAG3.check(e); few(e); });
+  let tm = 0; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(run, 250); });
+  return { run };
+})();
+window.__kfmt = { rag: () => { RAG.run(); requestAnimationFrame(() => requestAnimationFrame(() => RAG.run())); } };
+GUARD.start();
+setTimeout(() => RAG.run(), 400);
+{ const iv = setInterval(() => { if (window.__fmtHyphReady) { clearInterval(iv); requestAnimationFrame(() => { RAG.run(); window.__ragDone = true; }); } }, 100); setTimeout(() => clearInterval(iv), 8000); }
+
+/* „Mi ez?” – képfelismerő kvíz. Nézetek: kezdő (témakör + indítás) → tíz kép → eredmény.
+   A kép mozaik alól tárul fel (CSS-animáció, T másodperc); minél előbb jó a válasz, annál több a pont (100 → 10).
+   Állapot: localStorage 'alap-miez-v1' = { v:1, best:{<témakör|all>:pont}, n:körök száma } – belépés nélkül. */
+const KEY = 'alap-miez-v1', T = 9, ROUND = 10;
+const load = () => { let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} return s && s.v === 1 && s.best ? s : { v: 1, best: {}, n: 0 }; };
+let S = load(); const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const view = $('#view'); let cat = ''; try { cat = sessionStorage.getItem('alap-miez-c') || ''; } catch (e) {}
+const setText = (e, t) => { if (e && e.textContent !== String(t)) e.textContent = t; };
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const catOf = (k) => D.cats.find((c) => c[0] === k);
+const bestAll = () => Math.max(0, ...Object.values(S.best));
+function hero() { const b = bestAll(); setText($('#okN'), b); const ring = $('#ring'), off = (282.74 * (1 - b / (ROUND * 100))).toFixed(2); if (ring.getAttribute('stroke-dashoffset') !== off) ring.setAttribute('stroke-dashoffset', off); }
+let key = null; document.addEventListener('keydown', (e) => { if (key && !e.altKey && !e.ctrlKey && !e.metaKey) key(e); });
+
+function start() {
+  key = (e) => { if (e.key === 'Enter') { play(); e.preventDefault(); } };
+  const n = (k) => D.items.filter((x) => !k || x.c === k).length;
+  view.innerHTML = '<div class="mcard"><h2>' + TX.sTitle + '</h2><p>' + TX.sLead + '</p><div class="mcats"><button type="button" class="mcat all" data-c=""><i>' + n('') + '</i>' + TX.all + '</button>'
+    + D.cats.map((c) => '<button type="button" class="mcat" data-c="' + c[0] + '" style="--c:var(--c' + c[1] + ')"><i>' + n(c[0]) + '</i>' + c[2] + '</button>').join('') + '</div>'
+    + '<div class="mhow"><div><b>1</b><span>' + TX.h1 + '</span></div><div><b>2</b><span>' + TX.h2 + '</span></div><div><b>3</b><span>' + TX.h3 + '</span></div></div>'
+    + '<button type="button" class="mstart" id="go">' + TX.go + '</button></div>';
+  const mark = () => $$('.mcat', view).forEach((b) => { const on = b.dataset.c === cat; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  $$('.mcat', view).forEach((b) => b.addEventListener('click', () => { cat = b.dataset.c; try { sessionStorage.setItem('alap-miez-c', cat); } catch (e) {} mark(); }));
+  if (cat && !catOf(cat)) cat = ''; mark(); $('#go').addEventListener('click', play); hero();
+  if (window.__kfmt) window.__kfmt.rag();
+}
+
+function play() {
+  const pool = D.items.filter((x) => !cat || x.c === cat), items = shuffle(pool.slice()).slice(0, ROUND);
+  let i = 0, score = 0, t0 = 0, iv = 0, open = false; const res = [];
+  const q = () => {
+    const it = items[i], c = catOf(it.c);
+    const names = []; shuffle(D.items.filter((x) => x.c === it.c && x.n !== it.n)).forEach((x) => { if (names.length < 3 && !names.includes(x.n)) names.push(x.n); });
+    const opts = shuffle(names.concat([it.n])), ord = shuffle(Array.from({ length: 40 }, (_, k) => k));
+    view.innerHTML = '<div class="mcard" style="--c:var(--c' + c[1] + ')"><div class="mtop"><span>' + (i + 1) + ' / ' + items.length + '</span><span class="mcatn">' + c[2] + '</span><span class="msc"><b id="sc">' + score + '</b> ' + TX.pts + '</span></div>'
+      + '<div class="mdots">' + items.map((_, k) => '<i class="' + (k < i ? (res[k] ? 'ok' : 'bad') : k === i ? 'on' : '') + '"></i>').join('') + '</div>'
+      + '<div class="mpic" id="pic" style="--T:' + T + 's"><img src="' + D.base + it.f + '" alt="" decoding="async"><div class="mmos">' + ord.map((o) => '<i style="--o:' + o + '"></i>').join('') + '</div><div class="mpts"><b id="pts">100</b><small>' + TX.pts + '</small></div></div>'
+      + '<div class="mbar" id="bar" style="--T:' + T + 's"><i></i></div><h2 class="mq">' + TX.q + '</h2>'
+      + '<div class="mopts">' + opts.map((o, k) => '<button type="button" class="mo" data-n="' + k + '"><kbd>' + (k + 1) + '</kbd><span>' + o + '</span></button>').join('') + '</div><div id="fb"></div></div>';
+    const pic = $('#pic'), img = $('img', pic), bs = $$('.mo', view); open = false;
+    const go = () => { if (open || !pic.isConnected) return; open = true; t0 = performance.now(); pic.classList.add('run'); $('#bar').classList.add('run');
+      iv = setInterval(() => { const p = pts(); setText($('#pts'), p); if (p <= 10) clearInterval(iv); }, 200); };
+    const pts = () => Math.max(10, Math.round(100 - 90 * Math.min(1, (performance.now() - t0) / (T * 1000))));
+    if (img.complete) go(); else { img.addEventListener('load', go); img.addEventListener('error', go); }
+    const ans = (k) => {
+      if (!open || bs[0].disabled) return; clearInterval(iv); const good = opts[k] === it.n, p = good ? pts() : 0;
+      bs.forEach((b, j) => { b.disabled = true; if (opts[j] === it.n) b.classList.add('ok'); else if (j === k) b.classList.add('no'); else b.classList.add('dim'); });
+      pic.classList.remove('run'); pic.classList.add('done'); if (!good) pic.classList.add('bad'); $('#bar').classList.add('stop'); img.alt = it.n;
+      setText($('#pts'), good ? '+' + p : '0'); score += p; res[i] = good; setText($('#sc'), score); $$('.mdots i', view)[i].className = good ? 'ok' : 'bad';
+      $('#fb').innerHTML = '<div class="mfb"><b>' + it.n + '</b><p>' + it.d + '</p><div class="mact"><a href="' + it.l + '" target="_blank" rel="noopener">' + TX.more + ' →</a><button type="button" class="pri" id="nx">' + (i + 1 < items.length ? TX.next : TX.result) + ' →</button></div></div>';
+      $('#nx').addEventListener('click', nextQ); $('#nx').focus({ preventScroll: true }); if (window.__kfmt) window.__kfmt.rag();
+      if (items[i + 1]) { const pre = new Image(); pre.src = D.base + items[i + 1].f; }
+    };
+    bs.forEach((b) => b.addEventListener('click', () => ans(+b.dataset.n)));
+    key = (e) => { if (/^[1-4]$/.test(e.key) && !bs[0].disabled) { ans(+e.key - 1); e.preventDefault(); } };
+  };
+  const nextQ = () => { i++; if (i < items.length) { q(); view.scrollIntoView({ block: 'start', behavior: 'instant' }); } else end(); };
+  const end = () => {
+    clearInterval(iv); const ck = cat || 'all', ok = res.filter(Boolean).length, rec = score > (S.best[ck] || 0); if (rec) S.best[ck] = score; S.n++; save(); hero();
+    const rank = TX.ranks[score >= 800 ? 3 : score >= 550 ? 2 : score >= 300 ? 1 : 0], miss = items.filter((_, k) => !res[k]);
+    view.innerHTML = '<div class="mcard mend"><div class="mtop" style="justify-content:center"><span>' + (cat ? catOf(cat)[2] : TX.all) + '</span></div><b class="big">' + score + '<small> / ' + items.length * 100 + '</small></b><span class="mrank">' + rank + '</span>'
+      + '<p>' + TX.endLine.replace('{k}', ok).replace('{n}', items.length) + (rec ? ' ' + TX.record : '') + '</p>'
+      + (miss.length ? '<h2 class="mq">' + TX.missed + '</h2><div class="mmiss">' + miss.map((x) => '<a href="' + x.l + '" target="_blank" rel="noopener"><img src="' + D.base + x.f + '" alt="" loading="lazy"><span>' + x.n + '</span></a>').join('') + '</div>' : '')
+      + '<div class="mact"><button type="button" class="pri" id="ag">' + TX.again + '</button><button type="button" id="bk">' + TX.other + '</button></div></div>';
+    $('#ag').addEventListener('click', play); $('#bk').addEventListener('click', start); key = (e) => { if (e.key === 'Enter') { play(); e.preventDefault(); } };
+    view.scrollIntoView({ block: 'start', behavior: 'instant' }); if (window.__kfmt) window.__kfmt.rag();
+  };
+  q(); view.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+$('#heroGo').addEventListener('click', (e) => { e.preventDefault(); cat = ''; play(); });
+$('#themeBtn').addEventListener('click', () => { const r = document.documentElement; const cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const nx = cur === 'dark' ? 'light' : 'dark'; r.dataset.theme = nx; try { localStorage.setItem('alap-theme', nx); } catch (e) {} });
+$('#langSw').addEventListener('click', () => { try { localStorage.setItem('alap-lang', EN ? 'hu' : 'en'); } catch (e) {} });
+start();
+
+})();
+</script>
+<script>
+/* fmtjust 2026-12-04: (1) a legalabb haromsoros szovegblokk mindig sorkizart, (2) a relaciojel az ertekehez tapad, (3) a szavak kozotti nyillanc a nyil elott torhet */
+(function () {
+  if (typeof window === 'undefined' || window.__fmtJust) return; window.__fmtJust = 1;
+  var NB = ' ', SHY = '­', doc = document;
+  var st = doc.createElement('style');
+  st.textContent = 'html body .fj.fj.fj.fj.fj{text-align:justify!important;hyphens:manual;-webkit-hyphens:manual}html body .fj.fj.fj.fj.fj-c{text-align-last:center!important}html body .fj.fj.fj.fj.fj-l{text-align-last:auto!important}html body .fj.fj.fj.fj>.fj-kc{text-align:center!important;text-align-last:center!important}html body .fj.fj.fj.fj>.fj-kl{text-align:left!important;text-align-last:auto!important}';
+  (doc.head || doc.documentElement).appendChild(st);
+  var SKIP = 'svg,math,.f,script,style,button,select,option,textarea,input,code,pre,table,nav,h1,h2,h3,h4,h5,h6,summary,label,.nojust,[contenteditable]';
+  var RE_REL = /(^|[\s( „])([≤≥≈<>~±]) (?=[\p{N}\p{L}(])/gu;
+  var RE_ARR = /([\p{L}­]{3}[)”]?)[  ]→[  ](?=[(„]?[\p{L}­]{3})/gu;
+  var RE_WORD = /^[(„]?[\p{L}]{6,}[.,;:!?)”]*$/u;
+  var hy = null, memo = new WeakMap(), busy = false, dirty = false, timer = 0, lastW = 0;
+  function root() { return doc.body; }
+  function fixText(n) {
+    var s = n.nodeValue, o = s;
+    if (/[≤≥≈<>~±] /.test(s)) s = s.replace(RE_REL, '$1$2' + NB);
+    if (s.indexOf('→') >= 0) s = s.replace(RE_ARR, '$1 →' + NB);
+    if (s !== o) n.nodeValue = s;
+  }
+  function lines(el, cap) {
+    var r = doc.createRange(); r.selectNodeContents(el); var rs = r.getClientRects(), tops = [];
+    for (var i = 0; i < rs.length; i++) { var q = rs[i]; if (!q.width || !q.height) continue; var f = false; for (var j = 0; j < tops.length; j++) if (Math.abs(tops[j] - q.top) < q.height * 0.6) { f = true; break; } if (!f) { tops.push(q.top); if (tops.length >= (cap || 3)) return tops.length; } }
+    return tops.length;
+  }
+  function glue(el) {
+    var w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var s = n.nodeValue, o = s; if (s.indexOf(' ') < 0) continue;
+      s = s.replace(/ ([=\u2264\u2265\u2248\u00D7\u00B1<>]) (?=\S)/g, NB + '$1' + NB).replace(/(\d) (?=[a-zA-Z\u00B5\u00B0%\u2030][\p{L}\u00B2\u00B3\/%]{0,4}(?![\p{L}]))/gu, '$1' + NB);
+      if (s !== o) n.nodeValue = s; }
+  }
+  function hyphenate(el) {
+    if (!hy || el.textContent.indexOf(SHY) >= 0) return;
+    var w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (n) {
+      var p = n.parentElement; if (!p || p.closest('sub,sup,code,.nb,.nw,.f,.formula') || getComputedStyle(p).whiteSpace.indexOf('nowrap') >= 0) return;
+      var parts = n.nodeValue.split(' '), ch = false;
+      for (var i = 0; i < parts.length; i++) if (RE_WORD.test(parts[i])) { var h = hy(parts[i]); if (h && h !== parts[i]) { parts[i] = h; ch = true; } }
+      if (ch) n.nodeValue = parts.join(' ');
+    });
+  }
+  function check(el) {
+    if (el.closest(SKIP) || !el.offsetParent) return;
+    if (el.closest('.formula,.eq') && /[=\u2264\u2265\u2248]/.test(el.textContent)) return;   /* keplet: marad kozepen */
+    var w = el.clientWidth, len = el.textContent.length, m = memo.get(el);
+    if (m && m[0] === w && m[1] === len) return; memo.set(el, [w, len]);
+    var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize) || 16, lh = parseFloat(cs.lineHeight) || fs * 1.4;
+    if (el.offsetHeight < lh * 2.5) { if (el.classList.contains('fj') && lines(el) < 2) el.classList.remove('fj', 'fj-c', 'fj-l'); return; }
+    if (el.classList.contains('fj')) return;
+    var ta = cs.textAlign; if (ta === 'justify' && !el.classList.contains('rag')) return;
+    if (parseInt(cs.fontWeight, 10) >= 600 || fs >= 22 || cs.whiteSpace.indexOf('pre') === 0 || cs.whiteSpace === 'nowrap') return;
+    var kids = [], kl = 0;
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) { if (c.tagName === 'BR') continue; var kc = getComputedStyle(c), d = kc.display; if (d.indexOf('inline') === 0 || d === 'contents' || d === 'none') continue; if (kc.position === 'absolute' || kc.position === 'fixed') continue; if (d !== 'block' && d !== 'list-item') return; var k = lines(c, 3); if (k >= 3) return; kl += k; kids.push([c, kc.textAlign]); }
+    if (kids.length > 3) return;
+    if (lines(el, 3 + kl) < 3 + kl) return;
+    kids.forEach(function (q) { q[0].classList.add(q[1].indexOf('center') >= 0 ? 'fj-kc' : q[1] === 'justify' ? 'fj-kj' : 'fj-kl'); });
+    el.classList.add('fj', ta.indexOf('center') >= 0 ? 'fj-c' : 'fj-l'); glue(el); hyphenate(el);
+  }
+  function scan() {
+    if (busy) { dirty = true; return; } busy = true; dirty = false; window.__fmtJustBusy = 1;
+    var W = doc.documentElement.clientWidth;
+    if (lastW && W !== lastW) { memo = new WeakMap(); doc.querySelectorAll('.fj').forEach(function (e) { e.classList.remove('fj', 'fj-c', 'fj-l'); }); }
+    lastW = W;
+    var w = doc.createTreeWalker(root(), NodeFilter.SHOW_TEXT), seen = new Set(), disp = new Map();
+    function isInline(e) { var d = disp.get(e); if (d === undefined) { d = getComputedStyle(e).display.indexOf('inline') === 0; disp.set(e, d); } return d; }
+    function step() {
+      var t0 = performance.now(), n;
+      while ((n = w.nextNode())) {
+        if (n.nodeValue.length > 2 && n.nodeValue.trim()) {
+          var el = n.parentElement;
+          if (el && !el.closest('svg,script,style,textarea,code,pre')) {
+            fixText(n);
+            while (el && el !== doc.body && isInline(el)) el = el.parentElement;
+            if (el && !seen.has(el)) { seen.add(el); check(el); }
+          }
+        }
+        if (performance.now() - t0 > 10) { setTimeout(step, 0); return; }
+      }
+      busy = false; window.__fmtJustBusy = 0; if (dirty) later(200);
+    }
+    step();
+  }
+  function later(ms) { clearTimeout(timer); timer = setTimeout(scan, ms || 250); }
+  function start() {
+    scan();
+    var H = window.Hyphenopoly;
+    if (H && H.hyphenators) { var en = (doc.documentElement.lang || 'hu').toLowerCase().indexOf('en') === 0; var pr = H.hyphenators[en ? 'en-gb' : 'hu'] || H.hyphenators[en ? 'en-us' : 'hu']; if (pr && pr.then) pr.then(function (f) { hy = function (s) { return f(s); }; doc.querySelectorAll('.fj').forEach(hyphenate); }).catch(function () {}); }
+    try { new MutationObserver(function (recs) {
+      var ch = false;
+      for (var a = 0; a < recs.length; a++) { var r0 = recs[a]; if (r0.type !== 'attributes') { ch = true; continue; } var t0 = r0.target; if (t0.classList && t0.classList.contains('rag') && !t0.classList.contains('fj')) { memo.delete(t0); check(t0); } }
+      if (!ch) return;
+      if (busy || recs.length > 40) { later(300); return; }
+      var seen = new Set(), k = 0;
+      for (var i = 0; i < recs.length; i++) {
+        if (recs[i].type === 'attributes') continue; var t = recs[i].target, e = t.nodeType === 1 ? t : t.parentElement; if (!e || !e.isConnected || e.closest('svg,script,style,textarea,code,pre')) continue;
+        var w = doc.createTreeWalker(t, NodeFilter.SHOW_TEXT), n = t.nodeType === 3 ? t : w.nextNode();
+        while (n) { if (++k > 300) { later(300); return; } if (n.nodeValue.length > 2 && n.nodeValue.trim()) { fixText(n); var el = n.parentElement; while (el && el !== doc.body && getComputedStyle(el).display.indexOf('inline') === 0) el = el.parentElement; if (el && !seen.has(el)) { seen.add(el); check(el); } } n = t.nodeType === 3 ? null : w.nextNode(); }
+      }
+    }).observe(root(), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    addEventListener('resize', function () { later(250); });
+    addEventListener('load', function () { later(300); });
+    doc.addEventListener('click', function () { later(450); }, true);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { memo = new WeakMap(); later(100); });
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
+})();
+/* /fmtjust */
+
+</script>
+</body>
+</html>

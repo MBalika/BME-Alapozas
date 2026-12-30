@@ -1,0 +1,66 @@
+/* ===== „Mi ez?” – képfelismerő kvíz (az alap, a fejléc és a hős a parok.css elejéből jön) ===== */
+.phero{background:radial-gradient(760px 420px at 6% -30%, rgba(232,149,42,.34), transparent 62%), radial-gradient(760px 420px at 96% 130%, rgba(21,142,156,.42), transparent 62%), var(--night)}
+.phero h1 em{background:linear-gradient(120deg, #e8952a, #158e9c); box-shadow:0 14px 34px -14px rgba(21,142,156,.9)}
+.pgo{background:linear-gradient(120deg, #e8952a, #158e9c); box-shadow:0 12px 30px -14px rgba(21,142,156,.95); border:0}
+.pring b{font-size:21px}
+.mz{padding-block:24px 70px}
+.mcard{position:relative; background:var(--card); border:1px solid var(--line); border-top:5px solid var(--c, var(--accent)); border-radius:26px; box-shadow:var(--shadow); padding:clamp(14px, 2.4vw, 28px); display:flex; flex-direction:column; align-items:center; text-align:center}
+@media (prefers-reduced-motion: no-preference){ .mcard{animation:mz-in .4s cubic-bezier(.2,.7,.2,1)} @keyframes mz-in{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}} }
+.mcard h2{margin:0; font:800 clamp(20px, 2.8vw, 32px)/1.15 var(--fd); letter-spacing:-.01em; text-wrap:balance}
+.mcard p{margin:10px 0 0; text-align:justify; text-align-last:center; width:100%}
+.mcats{display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:18px 0 0}
+.mcat{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:6px 16px 6px 8px; border-radius:999px; border:2px solid var(--line2); background:var(--card); cursor:pointer; font:700 14.5px/1.2 var(--fb); color:var(--ink2); transition:.18s}
+.mcat i{font:800 11px/1 var(--fd); font-style:normal; display:grid; place-items:center; min-width:28px; height:28px; padding:0 6px; border-radius:999px; background:var(--c, var(--ink)); color:#fff}
+.mcat:hover{border-color:var(--c, var(--ink)); color:var(--ink)}
+.mcat.on{background:var(--c, var(--ink)); border-color:transparent; color:#fff} .mcat.on i{background:rgba(255,255,255,.26)}
+.mcat.all.on{color:var(--paper)} .mcat.all.on i{color:var(--paper)}
+.mhow{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; width:100%; margin:20px 0 0}
+.mhow div{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:14px 12px; border-radius:16px; background:var(--paper2); min-height:96px}
+.mhow b{font:800 22px/1 var(--fd); color:var(--accent-ink)} .mhow span{font:600 14px/1.35 var(--fb); text-wrap:balance}
+.mstart{margin:22px 0 2px; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:58px; padding:10px 34px; border:0; border-radius:999px; cursor:pointer; font:800 18px/1.2 var(--fb); color:#fff; background:linear-gradient(120deg, #e8952a, #158e9c); box-shadow:0 16px 34px -14px rgba(21,142,156,.9); transition:transform .18s, filter .18s}
+.mstart:hover{transform:translateY(-2px) scale(1.02); filter:brightness(1.08)}
+/* kérdés */
+.mtop{display:flex; align-items:center; gap:10px; width:100%; font:700 12.5px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.mtop .mcatn{display:inline-flex; align-items:center; height:26px; padding:0 11px; border-radius:999px; background:color-mix(in srgb, var(--c) 16%, var(--card)); color:var(--ink); letter-spacing:.03em}
+.mtop .msc{margin-left:auto; color:var(--ink)} .mtop .msc b{font:800 17px/1 var(--fd); letter-spacing:0}
+.mdots{display:flex; gap:5px; width:100%; margin:10px 0 0} .mdots i{flex:1; height:6px; border-radius:6px; background:var(--line2)} .mdots i.on{background:var(--ink)} .mdots i.ok{background:var(--ok)} .mdots i.bad{background:var(--bad)}
+.mpic{position:relative; width:100%; max-width:860px; margin:14px 0 0; aspect-ratio:16 / 10; border-radius:20px; overflow:hidden; background:var(--night); box-shadow:0 20px 44px -22px rgba(0,0,0,.6)}
+.mpic img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(7px); transform:scale(1.12)}
+.mpic.run img{animation:mz-img var(--T) linear forwards} .mpic.done img{filter:none; transform:none; animation:none; transition:filter .35s, transform .5s}
+@keyframes mz-img{to{filter:blur(0); transform:scale(1)}}
+.mmos{position:absolute; inset:0; display:grid; grid-template-columns:repeat(8, 1fr); grid-template-rows:repeat(5, 1fr)}
+.mmos i{background:linear-gradient(135deg, #1b2530, #0f151c); box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mpic.run .mmos i{animation:mz-tile .55s cubic-bezier(.4,0,.2,1) forwards; animation-delay:calc(var(--o) * var(--T) / 44)}
+@keyframes mz-tile{to{opacity:0; transform:scale(.4) rotate(12deg)}}
+.mpic.done .mmos{opacity:0; transition:opacity .3s}
+.mpts{position:absolute; right:12px; top:12px; display:flex; align-items:baseline; gap:4px; padding:7px 12px; border-radius:999px; background:rgba(12,16,21,.82); color:#fff; font:800 20px/1 var(--fd)} .mpts small{font:600 11px/1 var(--fm); color:#cdd3da}
+.mpic.done .mpts{background:var(--ok)} .mpic.done.bad .mpts{background:var(--bad)}
+.mbar{width:100%; max-width:860px; height:7px; margin:10px 0 0; border-radius:7px; background:var(--line2); overflow:hidden} .mbar i{display:block; height:100%; width:100%; border-radius:7px; background:linear-gradient(90deg, #e8952a, #158e9c); transform-origin:0 50%}
+.mbar.run i{animation:mz-bar var(--T) linear forwards} .mbar.stop i{animation-play-state:paused} @keyframes mz-bar{to{transform:scaleX(0)}}
+.mq{margin:14px 0 0!important; font:800 clamp(17px, 2.1vw, 23px)/1.2 var(--fd)!important}
+.mopts{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; max-width:860px; margin:12px 0 0}
+.mo{display:flex; align-items:center; justify-content:center; gap:9px; min-height:60px; padding:9px 12px; border-radius:16px; border:2px solid var(--line2); background:var(--card); cursor:pointer; font:700 clamp(14px, 1.6vw, 17px)/1.25 var(--fb); color:var(--ink); text-align:center; transition:.15s}
+.mo span{text-wrap:balance; min-width:0}
+.mo kbd{flex:none; font:700 11px/1 var(--fm); padding:4px 7px; border-radius:6px; background:var(--paper2); color:var(--muted)} @media (hover: none){ .mo kbd{display:none} }
+.mo:hover:not(:disabled){border-color:var(--accent); transform:translateY(-2px); box-shadow:0 10px 22px -14px rgba(0,0,0,.5)}
+.mo:disabled{cursor:default} .mo.dim{opacity:.4}
+.mo.ok{border-color:var(--ok); background:color-mix(in srgb, var(--ok) 16%, var(--card))} .mo.no{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 14%, var(--card))}
+@media (prefers-reduced-motion: no-preference){ .mo.ok{animation:mz-pop .4s cubic-bezier(.3,1.6,.5,1)} .mo.no{animation:mz-shk .36s} @keyframes mz-pop{50%{transform:scale(1.05)}} @keyframes mz-shk{20%{transform:translateX(-7px)} 40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(4px)}} }
+.mfb{width:100%; max-width:860px; margin:14px 0 0; padding:14px 16px; border-radius:18px; background:var(--paper2); display:flex; flex-direction:column; align-items:center}
+.mfb b{font:800 17px/1.25 var(--fb)} .mfb p{margin:6px 0 0; font-size:15.5px; line-height:1.55}
+.mact{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:12px 0 0}
+.mact a, .mact button{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:8px 18px; border-radius:999px; border:1px solid var(--line2); background:var(--card); cursor:pointer; font:700 14.5px/1.2 var(--fb); color:var(--ink); text-decoration:none; text-align:center; transition:.18s}
+.mact .pri{border:0; color:#fff; background:linear-gradient(120deg, #e8952a, #158e9c)} .mact a:hover, .mact button:hover{filter:brightness(1.08); transform:translateY(-1px)}
+@media (prefers-reduced-motion: no-preference){ .mpic.done::after{content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 7px var(--ok); animation:mz-ring .9s ease-out forwards; pointer-events:none} .mpic.done.bad::after{box-shadow:inset 0 0 0 7px var(--bad)} @keyframes mz-ring{0%{opacity:1; transform:scale(1.04)} 100%{opacity:0; transform:scale(1)}} }
+/* eredmény */
+.mend b.big{font:800 clamp(44px, 8vw, 76px)/1 var(--fd); background:linear-gradient(120deg, #e8952a, #158e9c); -webkit-background-clip:text; background-clip:text; color:transparent}
+.mend b.big small{font:600 .3em/1 var(--fm); color:var(--muted); -webkit-text-fill-color:var(--muted)}
+.mrank{margin:8px 0 0; display:inline-flex; align-items:center; height:34px; padding:0 16px; border-radius:999px; background:var(--night); color:#fff; font:800 13px/1 var(--fd); letter-spacing:.02em}
+.mmiss{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; width:100%; margin:16px 0 0}
+.mmiss a{flex:0 1 220px; display:flex; flex-direction:column; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:var(--card); text-decoration:none; box-shadow:var(--shadow); transition:.2s}
+.mmiss a:hover{transform:translateY(-3px)} .mmiss img{display:block; width:100%; aspect-ratio:16 / 10; object-fit:cover} .mmiss span{display:grid; place-items:center; min-height:46px; padding:7px 8px; font:700 13.5px/1.25 var(--fb); text-align:center; text-wrap:balance}
+@media (max-width: 640px){ .mhow{grid-template-columns:1fr} .mhow div{min-height:0; flex-direction:row; justify-content:flex-start; gap:12px; text-align:left} .mopts{grid-template-columns:1fr} .mo{min-height:52px} .mpic{border-radius:14px} .mcard{border-radius:20px} .mmiss a{flex-basis:calc(50% - 6px)} .mtop .mcatn{display:none} }
+@media (max-width: 380px){ .mmiss span{font-size:12.5px} .mmiss a{flex-basis:100%} }
+html body .mz p.fj.fj.fj.fj.fj-l, html body .pnote.fj.fj.fj.fj.fj-l{text-align-last:center!important}
+.mz p.few.few, .pnote.few.few{text-align:center!important; text-wrap:balance!important; hyphens:none!important; -webkit-hyphens:none!important}
+.pnote{margin:22px 0 0; color:var(--muted); font-size:14.5px; text-align:justify; text-align-last:center}

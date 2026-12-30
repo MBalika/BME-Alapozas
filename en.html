@@ -1302,6 +1302,7 @@ $('#themeBtn').addEventListener('click', toggleTheme);
   el('a', { cls: 'd-k', href: EN ? 'napi10/en' : 'napi10' }, d, `<i>10</i>Daily 10 questions`);
   el('a', { cls: 'd-k', href: EN ? 'lapok/en' : 'lapok' }, d, `<i>A4</i>Summary sheets`);
   el('a', { cls: 'd-k', href: EN ? 'parok/en' : 'parok' }, d, `<i>↔</i>Don’t mix them up!`);
+  el('a', { cls: 'd-k', href: EN ? 'miez/en' : 'miez' }, d, `<i>?</i>What is this? – picture quiz`);
   items.forEach(([hh, t]) => el('a', { href: hh }, d, `<i style="background:#2b3440">→</i>${t}`));
   el('a', { cls: 'd-ar', href: U('bme-alapozas.vercel.app/ar-labor/en'), target: '_blank', rel: 'noopener' }, d, `<i>AR</i>Foundation Engineering AR lab ↗`);
   S.forEach(s => { const a = s.apps.find(x => !x.here); el('a', { href: a ? AU(a) : '#bevezetes', ...(a ? { target: '_blank', rel: 'noopener' } : {}) }, d, `<i style="background:${cv(s.n)}">${s.n}</i>${s.title}${a ? (a.en ? ' ↗' : ' <span class="inhu">HU</span> ↗') : ''}`); });
@@ -2226,6 +2227,7 @@ const XS = (() => {
     { t: 'Search and glossary', u: 'bme-alapozas.vercel.app/kereso', en: 'bme-alapozas.vercel.app/kereso/en', img: 'kereso-en', lab: '1–9', d: 'The whole course from a single search box: nearly five hundred terms, the full table of contents and the animated videos – a result takes you to the right spot in the module. It can be installed and works offline too.' },
     { t: 'One-page summary sheets', u: 'bme-alapozas.vercel.app/lapok', en: 'bme-alapozas.vercel.app/lapok/en', img: 'lapok-en', lab: '1–9', d: 'Each of the ten modules on one printable A4 sheet: the essentials, the key figure, the formulas, the numbers to know by heart, the terms and the common mistakes – for the final review before the tests and the exam.' },
     { t: 'Don’t mix them up!', u: 'bme-alapozas.vercel.app/parok', en: 'bme-alapozas.vercel.app/parok/en', img: 'parok-en', lab: '1–9', d: 'End-bearing or friction pile? Magnitude or intensity? Twenty-four easily confused pairs of concepts side by side: animated figures, the difference in one sentence, a comparison and a quick test.' },
+    { t: 'What is this? – picture quiz', u: 'bme-alapozas.vercel.app/miez', en: 'bme-alapozas.vercel.app/miez/en', img: 'miez-en', lab: '1–9', full: 1, d: 'Can you recognise the drilling rig, the probe, the shoring? A picture quiz with forty-two images: the image is revealed from under a mosaic, and the sooner you know the answer, the more points you get. Each image is followed by an explanation and a jump to the module.' },
   ];
   X.forEach(a => { el('a', { cls: 'ac wide' + (a.full ? ' full' : ''), href: AU(a), target: '_blank', rel: 'noopener', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/apps/${a.img}.jpg" alt="${a.t} – opening screen" loading="lazy" width="960" height="600"><i>${a.lab}</i></span><span class="tx"><b>${a.t}</b><span>${AT(a)}</span><p class="acd">${a.d}</p><em>${a.en ? 'Open' : 'Open · in Hungarian'} ↗</em></span>`);
     el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); });

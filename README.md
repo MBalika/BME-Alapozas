@@ -47,6 +47,15 @@ Az útvonaltérkép („Kilenc állomás, egy félév”) állomásai annyira te
 - Kód: `_src/app.js` „HALADÁSTÉRKÉP” blokk (`N10T`: állítások száma tananyagonként – a `python3 _src/napi10/build.py` hibával leáll, ha eltér az adatoktól; `N10S`: melyik állomáshoz mely tananyagok tartoznak), stílus: `_src/style.css` vége, szövegek angol párjai: `_src/i18n_en.py`.
 - A „Gyakorlás” hivatkozások a Napi 10-et a megadott tananyagokra szűkítve nyitják: `/napi10?t=tervezes,teherbiras` (a választó erre áll; ha a mai kör még nem indult el vagy már kész, új kör áll össze ezekből).
 
+## „Mi ez?” – képfelismerő kvíz (`miez/`, 2026-12-30, HU + EN)
+
+`/miez` és `/miez/en`: tízképes körök négy témakörből (fúrás és szondázás, geofizika, munkatérhatárolás, a valóságban) vagy vegyesen. A kép kilenc másodperc alatt, mozaik alól tárul fel; a pont a gyorsasággal csökken (100 → 10), négy válaszlehetőség ugyanabból a témakörből. Válasz után a magyarázat (a videó alcíme vagy a fogalom meghatározása a tananyagból) és ugrás a tananyagba; a végén pontszám, rang és az elrontott képek. Állapot: `localStorage` `alap-miez-v1` (legjobb eredmény témakörönként), belépés nélkül.
+
+- `_src/miez/miez.py` – a 42 kép válogatása: forrásfájl a testvér-repókban, témakör, forrás (videó vagy fogalom sorszáma), rövid név két nyelven. Csak olyan kép kerüljön be, amelyen nincs az eszközt megnevező felirat.
+- `python3 _src/miez/build.py` → `miez/index.html`, `miez/en.html`, `miez/img/k….webp` (960 × 600; az álló kép mögé a saját elmosott mása kerül). A testvér-repók csak új képhez kellenek.
+- `node _src/miez/tile.mjs` → `img/apps/miez.jpg`, `miez-en.jpg`.
+- Belépési pontok: a nyitóoldal lenyíló menüje, teljes szélességű kártya a tananyagrács végén, a közös lábléc, a kereső, a net nélküli fájllista.
+
 ## „Ne keverd össze!” – fogalompárok (`parok/`, 2026-12-30, HU + EN)
 
 Huszonnégy könnyen összekeverhető fogalompár egymás mellett: `/parok` és `/parok/en` (egy pár: `#<id>`, pl. `/parok#allo-lebego`; vegyes kör: `#vegyes`). Egy pár: a különbség egy mondatban, két saját rajzú, mozgó ábra, a két meghatározás (szó szerint a tananyagok fogalomtárából, ugrással a tananyagba), három összehasonlító sor, emlékeztető és a „Melyik melyik?” gyorspróba (hat állítás; hibátlanul megoldva a pár „megvan” – `localStorage` `alap-parok-v1`, belépés nélkül).
