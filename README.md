@@ -65,6 +65,18 @@ Huszonnégy könnyen összekeverhető fogalompár egymás mellett: `/parok` és 
 - `python3 _src/parok/build.py` → `parok/index.html`, `parok/en.html`; `node _src/parok/tile.mjs` → `img/apps/parok.jpg`, `parok-en.jpg`.
 - Belépési pontok: a nyitóoldal lenyíló menüje, kártya a tananyagrács végén, a közös lábléc, a kereső „Tananyagok” találatai, a net nélküli fájllista.
 
+## Vizsgakérdések válaszokkal (`kerdesek/`, 2026-12-30, egyelőre csak magyarul)
+
+A tárgy kérdésbankjának mind a 125 kérdése hét fejezetben (a bank sorrendjében és számozásával), kérdésenként: **a lényeg** egy-két mondatban, **a válasz pontjai**, és **„Hol van a tananyagban?”** gombok a megfelelő app megfelelő szakaszára. Fejezetszűrő, keresés a kérdésekben és a válaszokban, „Ezt már tudom” jelölés (`localStorage` `alap-kerdesek-v1` = `{ v:1, ok:{ '<fejezet>-<a bank kérdésszáma>': 1 } }`), „Még nem tudom” szűrő, haladás fejezetenként, **tételhúzás** („Húzz egy kérdést!”: kérdés → „Mutasd a választ” → „Tudtam / Még nem tudtam”). Közvetlen hivatkozás: `/kerdesek#k-<fejezet>-<szám>` (pl. `#k-6-18`), `#f<fejezet>`, `#huzas`.
+
+- **Tartalom:** `_src/kerdesek/k1.py … k7.py` – fejezetenként `Q(kérdés, a lényeg, [pontok], [(felirat, app, horgony), …])`. A kérdés szövege betűre a kérdésbanké; a válaszok tényei a tananyag-appok szövegéből valók (nem külső forrásból). A fejezetek adatai és a bank elírásainak javítása (`veselkedés`, `játszathatnak`, `fa-és`): `kerdesek.py`.
+- `python3 _src/kerdesek/build.py` → `kerdesek/index.html`. A build leáll, ha egy hivatkozás nem létező szakaszra mutat (a szakaszazonosítókat a kereső gyűjtéséből és – ha megvan – a testvér-repó oldalából veszi), vagy egy fejezet kérdésszáma nem a várt (28 + 25 + 24 + 5 + 4 + 22 + 17).
+- `node _src/kerdesek/tile.mjs` → `img/apps/kerdesek.jpg` (a nyitóoldal csempeképe).
+- Jelölés a szövegekben: `x_y`, `x_{yz}` alsó index · `[[…]]` hosszú képlet (nem törik, keskeny kijelzőn a dobozában görgethető) · a címekben `|` lágy elválasztási hely. A tulajdonnevek (Schneebeli, Rankine, Larssen …) nem törnek.
+- Belépési pontok: a nyitóoldal lenyíló menüje, teljes szélességű kártya a tananyagrács végén (`full: 1`), a közös lábléc, a kereső „Tananyagok” találata, a net nélküli fájllista.
+- **Angol változat még nincs** (az angol nyitóoldal kártyája is a magyar oldalra visz): a 125 válasz fordítása a tartalom jóváhagyása után készül.
+- Az `_src/app.js` `U()` függvénye nem éles címen (előnézet, helyi gép) a nyitóoldal saját aloldalait helyben nyitja – az élesen változatlanul teljes címmel.
+
 ## Összefoglaló lapok – törölve (2026-12-30)
 
 Az egyoldalas összefoglaló lapok (`/lapok`, készült 2026-12-26) a felhasználó kérésére **teljesen törölve**: az oldal, a képei, a csempeképek és a forrása (`_src/lapok`) is. Ne készüljön újra, és ne is ajánld fel. A régi cím (`/lapok`, `/lapok/en`) a nyitóoldalra irányít (`vercel.json`), a korábban elmentett példányt a service worker törli az eszközökről (`_src/pwa/sw.js` → `GONE`). Ha valaha mégis kellene: a git-előzményben megvan (az utolsó változat a `2ae760a` commitban).

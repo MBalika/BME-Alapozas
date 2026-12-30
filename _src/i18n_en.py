@@ -425,6 +425,11 @@ JS = [
     ("    aria: '{n}. állomás: {k} / {t} állítás megvan',",
      "    aria: 'Station {n}: {k} / {t} statements known',"),
     # Napi 10 kérdés és a kereső széles kártyája (2026-12-26)
+    # Vizsgakérdések válaszokkal (2026-12-30) – egyelőre csak magyarul, az angol kártya is a magyar oldalra visz
+    ('<i>✓</i>Vizsgakérdések`);',
+     '<i>✓</i>Exam questions`);'),
+    ("{ t: 'Vizsgakérdések válaszokkal', u: 'bme-alapozas.vercel.app/kerdesek', img: 'kerdesek', lab: '1–9', full: 1, d: 'A kérdésbank mind a 125 kérdése fejezetenként, válaszokkal: a lényeg egy-két mondatban, alatta a válasz pontjai, és gombok visznek a tananyag megfelelő részére. Jelöld be, amit már tudsz, szűrj arra, amit még nem – vagy húzz egy kérdést, mint a vizsgán.' },",
+     "{ t: 'Exam questions with answers', u: 'bme-alapozas.vercel.app/kerdesek', img: 'kerdesek', lab: '1–9', full: 1, d: 'All 125 questions of the question bank chapter by chapter, with answers: the essence in a sentence or two, the points of the answer below it, and buttons that take you to the right part of the modules. Mark what you already know, filter for what you do not – or draw a question, as in the exam. (For now in Hungarian.)' },"),
     # „Mi ez?” képfelismerő kvíz (2026-12-30)
     ('<i>?</i>Mi ez? – képkvíz`);',
      '<i>?</i>What is this? – picture quiz`);'),

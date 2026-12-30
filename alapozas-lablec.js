@@ -40,6 +40,7 @@
     ['napi10', '1–9', 'Napi 10 kérdés', 'Daily 10 questions', B + '/napi10', B + '/napi10/en'],
     ['parok', '1–9', 'Ne keverd össze!', 'Don’t mix them up!', B + '/parok', B + '/parok/en'],
     ['miez', '1–9', 'Mi ez? – képkvíz', 'What is this? – picture quiz', B + '/miez', B + '/miez/en'],
+    ['kerdesek', '1–9', 'Vizsgakérdések', 'Exam questions', B + '/kerdesek', B + '/kerdesek'],
     ['kereso', '1–9', 'Kereső és fogalomtár', 'Search and glossary', B + '/kereso', B + '/kereso/en']
   ];
   var CSS = [
