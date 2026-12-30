@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Kérdésbank – 1. Talajfelderítés (28 kérdés). Q(kérdés, a lényeg, [pontok], [(felirat, app, horgony), …])
+# Kérdésbank – 1. Talajfelderítés (27 kérdés). Q(kérdés, a lényeg, [pontok], [(felirat, app, horgony), …])
 # Jelölés: x_y / x_{yz} alsó index. A tények a Talajfelderítés tananyagból valók.
 def Q(q, a, p, l): return dict(q=q, a=a, p=p, l=l)
 T = 'talaj'
@@ -64,13 +64,6 @@ KERDESEK = [
     'Zavart mintán azonosító vizsgálatok végezhetők: talajazonosítás, víztartalom, Proctor- és szervesanyag-vizsgálat.',
     'Kohéziómentes szemcsés talajból (homok, kavics) sem fúrásból, sem kutatógödörből nem vehető zavartalan minta – a tömörségét helyszíni módszerekkel mérjük.'],
    [('Mintavétel és mintaminőség', T, 'mintaveter')]),
- Q('Ismertesse az elektromágneses geofizikai mérés lényegét!',
-   'Az elektromágneses (indukciós) mérés a talajban indukált örvényáramokból a felszín alatti rétegek elektromos vezetőképességét határozza meg – gyorsan, a felszínről, fúrás nélkül.',
-   ['Az adó- és a vevőtekercs egy rúdban van: az adó tere örvényáramokat kelt a talajban, ezek másodlagos terét méri a vevő.',
-    'Eredménye vezetőképesség-szelvény és -térkép.',
-    'Alkalmazása: falmaradványok, csővezetékek, üregek térképezése, talajtípusok elkülönítése.',
-    'Mint minden geofizikai mérés, közvetett módszer: a fúrásokat nem helyettesíti, azokkal kell kalibrálni.'],
-   [('Geofizikai módszerek', T, 'kozvetett'), ('Animáció: elektromágneses indukció', T, 'videotar')]),
  Q('Ismertesse az elektromágneses geofizikai mérés lényegét!',
    'Az elektromágneses (indukciós) mérés a talajban indukált örvényáramokból a felszín alatti rétegek elektromos vezetőképességét határozza meg – gyorsan, a felszínről, fúrás nélkül.',
    ['Az adó- és a vevőtekercs egy rúdban van: az adó tere örvényáramokat kelt a talajban, ezek másodlagos terét méri a vevő.',

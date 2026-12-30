@@ -37,11 +37,11 @@ const toggleTheme = () => {
 $('#themeBtn').addEventListener('click', toggleTheme);
 { const d = $('#drawer'), b = $('#menuBtn');
   const items = [['#top', 'Bevezetés'], ['#utvonal', 'A tárgy felépítése'], ['#temakorok', 'Minden tananyag']];
+  el('a', { cls: 'd-k d-v', href: 'kerdesek' }, d, `<i>✓</i>Vizsgakérdések`);
   el('a', { cls: 'd-k', href: EN ? 'kereso/en' : 'kereso' }, d, `<i>${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'}</i>Kereső és fogalomtár`);
   el('a', { cls: 'd-k', href: EN ? 'napi10/en' : 'napi10' }, d, `<i>10</i>Napi 10 kérdés`);
   el('a', { cls: 'd-k', href: EN ? 'parok/en' : 'parok' }, d, `<i>↔</i>Ne keverd össze!`);
   el('a', { cls: 'd-k', href: EN ? 'miez/en' : 'miez' }, d, `<i>?</i>Mi ez? – képkvíz`);
-  el('a', { cls: 'd-k', href: 'kerdesek' }, d, `<i>✓</i>Vizsgakérdések`);
   items.forEach(([hh, t]) => el('a', { href: hh }, d, `<i style="background:#2b3440">→</i>${t}`));
   el('a', { cls: 'd-ar', href: U('bme-alapozas.vercel.app/ar-labor/'), target: '_blank', rel: 'noopener' }, d, `<i>AR</i>Alapozás AR labor ↗`);
   S.forEach(s => { const a = s.apps.find(x => !x.here); el('a', { href: a ? AU(a) : '#bevezetes', ...(a ? { target: '_blank', rel: 'noopener' } : {}) }, d, `<i style="background:${cv(s.n)}">${s.n}</i>${s.title}${a ? ' ↗' : ''}`); });
@@ -389,7 +389,7 @@ $('#themeBtn').addEventListener('click', toggleTheme);
     { t: 'Kereső és fogalomtár', u: 'bme-alapozas.vercel.app/kereso', en: 'bme-alapozas.vercel.app/kereso/en', img: 'kereso', lab: '1–9', d: 'Egyetlen keresőből az egész tárgy: közel ötszáz fogalom, a teljes tartalomjegyzék és az animációs videók – a találatról a tananyag megfelelő helyére ugrasz. Telepíthető, és net nélkül is működik.' },
     { t: 'Ne keverd össze!', u: 'bme-alapozas.vercel.app/parok', en: 'bme-alapozas.vercel.app/parok/en', img: 'parok', lab: '1–9', d: 'Álló vagy lebegő cölöp? Magnitúdó vagy intenzitás? Huszonnégy könnyen összekeverhető fogalompár egymás mellett: mozgó ábrák, a különbség egy mondatban, összehasonlítás és gyorspróba.' },
     { t: 'Mi ez? – képfelismerő kvíz', u: 'bme-alapozas.vercel.app/miez', en: 'bme-alapozas.vercel.app/miez/en', img: 'miez', lab: '1–9', d: 'Felismered a fúrógépet, a szondát, a réselőgépet, a dúcolatot? Képfelismerő kvíz közel kilencven képpel az egész tananyagból: a kép mozaik alól tárul fel, és minél előbb tudod a választ, annál több pontot kapsz. Minden kép után ott a magyarázat és az ugrás a tananyagba.' },
-    { t: 'Vizsgakérdések válaszokkal', u: 'bme-alapozas.vercel.app/kerdesek', img: 'kerdesek', lab: '1–9', full: 1, d: 'A kérdésbank mind a 125 kérdése fejezetenként, válaszokkal: a lényeg egy-két mondatban, alatta a válasz pontjai, és gombok visznek a tananyag megfelelő részére. Jelöld be, amit már tudsz, szűrj arra, amit még nem – vagy húzz egy kérdést, mint a vizsgán.' },
+    { t: 'Vizsgakérdések válaszokkal', u: 'bme-alapozas.vercel.app/kerdesek', img: 'kerdesek', lab: '1–9', full: 1, d: 'A kérdésbank mind a 124 kérdése fejezetenként, válaszokkal: a lényeg egy-két mondatban, alatta a válasz pontjai, és gombok visznek a tananyag megfelelő részére. Jelöld be, amit már tudsz, szűrj arra, amit még nem – vagy húzz egy kérdést, mint a vizsgán.' },
   ];
   X.forEach(a => { el('a', { cls: 'ac wide' + (a.full ? ' full' : ''), href: AU(a), target: '_blank', rel: 'noopener', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/apps/${a.img}.jpg" alt="${a.t} – nyitókép" loading="lazy" width="960" height="600"><i>${a.lab}</i></span><span class="tx"><b>${a.t}</b><span>${AT(a)}</span><p class="acd">${a.d}</p><em>Megnyitás ↗</em></span>`);
     el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); });

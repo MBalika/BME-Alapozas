@@ -44,6 +44,7 @@ function paint() {
     all += n; const p = Math.round(100 * n / c.q.length), sec = document.getElementById('f' + c.no);
     sec.querySelector('.kchh').style.setProperty('--p', p); setText($('.kcnt b span', sec), n);
     const m = $('#mini a[data-ch="' + c.no + '"] i'); if (m) m.parentNode.style.setProperty('--p', p);
+    setText($('.pch[data-ch="' + c.no + '"] small'), n + '/' + c.q.length);
   });
   setText($('#okN'), all); setText($('.pch.all small'), all + '/' + D.n);
   $('#ring').style.strokeDashoffset = (282.74 * (1 - all / D.n)).toFixed(2);

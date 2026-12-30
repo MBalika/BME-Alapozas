@@ -31,15 +31,15 @@ KB = _load('kereso_build', os.path.join(ksrc, 'build.py'))
 APPS, ANCHOR_FIX = {a[0]: a for a in KB.APPS}, KB.ANCHOR_FIX
 META = _load('kerdesek_meta', os.path.join(here, 'kerdesek.py'))
 PAROK = {p['id'] for p in _load('parok_adat', os.path.join(here, '..', 'parok', 'parok.py')).PAROK}
-EXPECT = {1: 28, 2: 25, 3: 24, 4: 5, 5: 4, 6: 22, 7: 17}
+EXPECT = {1: 27, 2: 25, 3: 24, 4: 5, 5: 4, 6: 22, 7: 17}
 
 T = {
     'title': 'Vizsgakérdések válaszokkal – Alapozás',
-    'desc': 'Az Alapozás tárgy kérdésbankjának mind a 125 kérdése fejezetenként: a lényeg egy-két mondatban, a válasz pontjai, és ugrás a tananyag megfelelő részére – vizsga előtt.',
+    'desc': 'Az Alapozás tárgy kérdésbankjának mind a 124 kérdése fejezetenként: a lényeg egy-két mondatban, a válasz pontjai, és ugrás a tananyag megfelelő részére – vizsga előtt.',
     'name': 'Vizsgakérdések', 'course': 'Alapozás', 'home': 'Nyitóoldal', 'home_aria': 'Alapozás – nyitóoldal', 'skip': 'Ugrás a kérdésekhez',
     'kick': 'BME Alapozás · vizsgára készülve',
     'h1': 'Vizsgakérdések <em>válaszokkal</em>',
-    'lead': 'A kérdésbank 125 kérdése lefedi a teljes tananyagot, a vizsgán ezekből a kérdésekből fogtok kapni összesen ötöt – sokszor kombinálva több kérdést. Itt minden egyes kérdésről egy rövidebb összefoglalót, „emlékeztetőt” láthattok (ábrák és képek nélkül), a kérdésekhez csatolt linkeken keresztül a részletes válaszokat is megtaláljátok.',
+    'lead': 'A kérdésbank 124 kérdése lefedi a teljes tananyagot, a vizsgán ezekből a kérdésekből fogtok kapni összesen ötöt – sokszor kombinálva több kérdést. Itt minden egyes kérdésről egy rövidebb összefoglalót, „emlékeztetőt” láthattok (ábrák és képek nélkül), a kérdésekhez csatolt linkeken keresztül a részletes válaszokat is megtaláljátok.',
     'st_l': 'kérdést már tudok', 'mini_aria': 'Haladás fejezetenként', 'draw': 'Húzz egy kérdést!', 'pick': 'Melyik fejezet?',
     'search': 'Keresés a kérdésekben és a válaszokban', 'todo': 'Még nem tudom', 'theme': 'Világos vagy sötét téma',
     'empty': 'Nincs a szűrésnek megfelelő kérdés. Töröld a keresőszót, vagy kapcsold ki a „Még nem tudom” szűrőt.',
@@ -158,10 +158,10 @@ def page(data):
         'const TX = ' + json.dumps({k: nb(v) for k, v in TX.items()}, ensure_ascii=False) + ';',
         guard, read(ksrc, 'fmt', 'rag3.js'), read(here, 'start.js'), read(here, 'kerdesek.js'),
     ])
-    nav = ['<button type="button" class="pch all on" data-ch="" aria-pressed="true">Mind<small>0/%d</small></button>' % data['n']]
+    nav = ['<button type="button" class="pch kcb all on" data-ch="" aria-pressed="true"><i aria-hidden="true">∑</i><span>Minden fejezet</span><small>0/%d</small></button>' % data['n']]
     mini = []
     for c in data['ch']:
-        nav.append('<button type="button" class="pch" data-ch="%d" aria-pressed="false" style="--c:var(--c%d)" title="%s"><i>%d</i>%s</button>' % (c['no'], c['c'], re.sub(r'<[^>]+>|\u00ad', '', c['t']), c['no'], c['ts']))
+        nav.append('<button type="button" class="pch kcb" data-ch="%d" aria-pressed="false" style="--c:var(--c%d)"><i>%d</i><span>%s</span><small>0/%d</small></button>' % (c['no'], c['c'], c['no'], c['t'], len(c['q'])))
         mini.append('<a href="#f%d" data-ch="%d" style="--c:var(--c%d)" aria-label="%d. fejezet: %s"><span><i></i></span>%d</a>' % (c['no'], c['no'], c['c'], c['no'], c['ts'], c['no']))
     rep = {k: nb(v) for k, v in T.items()}
     rep.update({
@@ -181,7 +181,7 @@ def page(data):
 
 def main():
     data = collect()
-    assert data['n'] == 125, data['n']
+    assert data['n'] == 124, data['n']
     html = page(data)
     open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8').write(html)
     nl = sum(len(q['l']) for c in data['ch'] for q in c['q']); np_ = sum(len(q['p']) for c in data['ch'] for q in c['q'])

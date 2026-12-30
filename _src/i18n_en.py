@@ -217,6 +217,11 @@ HTML = [
     ('data-info="Amit egyszer megnyitottál, az ezen az eszközön kapcsolat nélkül is megnyílik. A nyitóoldal, a kereső és az extrák itt előre is elmenthetők; az állomások tananyagai a saját oldaluk láblécében, ugyanilyen gombbal."',
      'data-info="Whatever you have opened once also opens without a connection on this device. The home page, the search and the extras can be saved in advance here; the station modules in the footer of their own pages, with the same button."'),
     # Napi 10 kérdés (2026-12-26)
+    # Vizsgakérdések: gomb a fejlécben és kiemelt sáv a hős tetején (2026-12-30) – egyelőre a magyar oldalra visz
+    ('Vizsgakérdések</a>\n', 'Exam questions</a>\n'),
+    ('aria-label="Vizsgakérdések" title="Vizsgakérdések"', 'aria-label="Exam questions" title="Exam questions"'),
+    ('<b>Vizsgakérdések válaszokkal</b><small>A kérdésbank mind a 124 kérdése fejezetenként – a vizsgán ezekből kaptok</small></span><em>Megnyitom',
+     '<b>Exam questions with answers</b><small>All 124 questions of the question bank, chapter by chapter – for now in Hungarian</small></span><em>Open'),
     ('<a class="nav-k nav-n" href="napi10">', '<a class="nav-k nav-n" href="napi10/en">'),
     ('Napi 10</a>', 'Daily 10</a>'),
     ('<a class="hn10" href="napi10"><i aria-hidden="true">10</i><span><b>Napi 10 kérdés</b><small>Öt perc naponta</small></span>',
@@ -425,11 +430,11 @@ JS = [
     ("    aria: '{n}. állomás: {k} / {t} állítás megvan',",
      "    aria: 'Station {n}: {k} / {t} statements known',"),
     # Napi 10 kérdés és a kereső széles kártyája (2026-12-26)
-    # Vizsgakérdések válaszokkal (2026-12-30) – egyelőre csak magyarul, az angol kártya is a magyar oldalra visz
+    # Vizsgakérdések válaszokkal (2026-12-30) – egyelőre csak magyarul, az angol kártya, a fejléc gombja és a hős sávja is a magyar oldalra visz
     ('<i>✓</i>Vizsgakérdések`);',
      '<i>✓</i>Exam questions`);'),
-    ("{ t: 'Vizsgakérdések válaszokkal', u: 'bme-alapozas.vercel.app/kerdesek', img: 'kerdesek', lab: '1–9', full: 1, d: 'A kérdésbank mind a 125 kérdése fejezetenként, válaszokkal: a lényeg egy-két mondatban, alatta a válasz pontjai, és gombok visznek a tananyag megfelelő részére. Jelöld be, amit már tudsz, szűrj arra, amit még nem – vagy húzz egy kérdést, mint a vizsgán.' },",
-     "{ t: 'Exam questions with answers', u: 'bme-alapozas.vercel.app/kerdesek', img: 'kerdesek', lab: '1–9', full: 1, d: 'All 125 questions of the question bank chapter by chapter, with answers: the essence in a sentence or two, the points of the answer below it, and buttons that take you to the right part of the modules. Mark what you already know, filter for what you do not – or draw a question, as in the exam. (For now in Hungarian.)' },"),
+    ("{ t: 'Vizsgakérdések válaszokkal', u: 'bme-alapozas.vercel.app/kerdesek', img: 'kerdesek', lab: '1–9', full: 1, d: 'A kérdésbank mind a 124 kérdése fejezetenként, válaszokkal: a lényeg egy-két mondatban, alatta a válasz pontjai, és gombok visznek a tananyag megfelelő részére. Jelöld be, amit már tudsz, szűrj arra, amit még nem – vagy húzz egy kérdést, mint a vizsgán.' },",
+     "{ t: 'Exam questions with answers', u: 'bme-alapozas.vercel.app/kerdesek', img: 'kerdesek', lab: '1–9', full: 1, d: 'All 124 questions of the question bank chapter by chapter, with answers: the essence in a sentence or two, the points of the answer below it, and buttons that take you to the right part of the modules. Mark what you already know, filter for what you do not – or draw a question, as in the exam. (For now in Hungarian.)' },"),
     # „Mi ez?” képfelismerő kvíz (2026-12-30)
     ('<i>?</i>Mi ez? – képkvíz`);',
      '<i>?</i>What is this? – picture quiz`);'),

@@ -114,7 +114,7 @@ html[lang^=en] .brand b{display:block; font-size:13px; line-height:1.15; letter-
 .hero{position:relative; background:var(--night); color:var(--nink); overflow:hidden; isolation:isolate}
 .hero::before{content:""; position:absolute; inset:-20% -10% auto; height:120%; background:radial-gradient(60% 50% at 18% 30%, rgba(232,149,42,.22), transparent 70%), radial-gradient(50% 45% at 85% 25%, rgba(46,115,201,.22), transparent 70%), radial-gradient(40% 40% at 60% 90%, rgba(178,58,147,.16), transparent 70%); z-index:-1}
 .hero .strata{position:absolute; left:0; right:0; bottom:0; height:120px; z-index:-1; opacity:.9}
-.hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"t v" "x x" "s s" "c c"; column-gap:56px; row-gap:30px; align-items:center; padding-top:72px; padding-bottom:64px}
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"q q" "t v" "x x" "s s" "c c"; column-gap:56px; row-gap:30px; align-items:center; padding-top:34px; padding-bottom:64px}
 .h-t{grid-area:t} .h-v{grid-area:v} .h-txt{grid-area:x; columns:2; column-gap:56px} .h-cs{grid-area:c}
 .h-txt .hero-lead{margin:0 0 12px} .h-txt .hero-lead:last-child{margin-bottom:0}
 .h-cs{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:56px; align-items:center; padding-top:26px; border-top:1px solid var(--nline)}
@@ -476,7 +476,7 @@ footer .fb{max-width:46ch}
 @media (max-width: 1100px){
   :root{--pad:22px}
   .hero h1{font-size:clamp(44px, 12vw, 108px)}
-  .hero .wrap{grid-template-columns:1fr; grid-template-areas:"t" "s" "v" "x" "c"; row-gap:30px; padding-top:48px}
+  .hero .wrap{grid-template-columns:1fr; grid-template-areas:"q" "t" "s" "v" "x" "c"; row-gap:26px; padding-top:22px}
   .h-txt{columns:1}
   .h-cs{grid-template-columns:1fr; row-gap:24px}
   .h-cs .ctas{flex-wrap:wrap}
@@ -850,6 +850,27 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
 @media (max-width: 760px){ .rprog{flex-direction:column; padding:15px 14px} .rprog .rp-a{width:100%} .rp-b{flex:1 1 auto} .sp-b{flex-basis:100%} .sp-go{margin-left:auto} }
 @media (prefers-reduced-motion: reduce){ .stn.pr{transition:none} }
 
+/* ===== Vizsgakérdések: kiemelt sáv a hős tetején és gomb a fejlécben (2026-12-30) ===== */
+.hvq{grid-area:q; display:flex; align-items:center; gap:15px; min-height:66px; padding:10px 20px 10px 11px; border-radius:20px; text-decoration:none; color:#04231d; background:linear-gradient(115deg, #8ff0d8 0%, #35c7b0 48%, #12a396 100%); box-shadow:0 20px 50px -26px rgba(18,163,150,.95); transition:transform .15s, filter .2s; position:relative; z-index:1}
+.hvq:hover{transform:translateY(-1px); filter:brightness(1.05)}
+.hvq > i{flex:none; width:46px; height:46px; border-radius:14px; display:grid; place-items:center; background:#04231d; color:#8ff0d8; transform:rotate(-4deg)}
+.hvq > i svg{width:24px; height:24px}
+.hvq span{display:flex; flex-direction:column; gap:4px; min-width:0; flex:1}
+.hvq b{font:800 clamp(16px, 1.6vw, 19px)/1.15 var(--fd); letter-spacing:-.005em}
+.hvq small{font:600 13.5px/1.3 var(--fb); opacity:.86}
+.hvq em{flex:none; font:800 14px/1 var(--fb); font-style:normal; display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 15px 0 17px; border-radius:999px; background:#04231d; color:#c9fff1}
+.hvq em svg{width:16px; height:16px}
+.nav a.nav-v{color:#04231d; background:linear-gradient(135deg, #8ff0d8, #12a396); border-color:transparent; font-weight:800}
+.nav a.nav-v:hover{color:#04231d; background:linear-gradient(135deg, #a9f6e2, #20b8a9); border-color:transparent}
+.drawer a.d-v i{background:#12a396; color:#04231d}
+.nav a{white-space:nowrap}
+@media (max-width: 1010px){ .nav a[href="#utvonal"]{display:none} }   /* 881–1010 px: a keskeny fejlécben csak a legfontosabb gombok férnek el */
+.nav a[href="#top"]{display:none}   /* a „Bevezetés” helyét a Vizsgakérdések gombja kapta; a logó ugyanoda visz, a lenyíló menüben megmaradt */
+@media (max-width: 640px){ .hvq{gap:12px; padding:10px 12px 10px 10px; border-radius:17px} .hvq > i{width:42px; height:42px; border-radius:13px} .hvq small{font-size:12.5px} .hvq em{width:38px; height:38px; padding:0; justify-content:center; font-size:0; gap:0} }
+.vq-tb{display:none; width:40px; height:40px; margin-left:auto; border-radius:999px; place-items:center; flex:none; color:#04231d; background:linear-gradient(135deg, #8ff0d8, #12a396); text-decoration:none}
+.vq-tb svg{width:19px; height:19px}
+@media (max-width: 880px) and (min-width: 390px){ .vq-tb{display:grid} .vq-tb + .ar-tb{margin-left:0} }   /* 390 px alatt nem fér el: ott a hős tetején álló sáv viszi */
+
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -866,10 +887,12 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
       <a href="#top">Bevezetés</a>
       <a href="#utvonal">A tárgy felépítése</a>
       <a href="#temakorok">Tananyagok</a>
+      <a class="nav-k nav-v" href="kerdesek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>Vizsgakérdések</a>
       <a class="nav-k" href="kereso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Kereső</a>
       <a class="nav-k nav-n" href="napi10"><svg viewBox="0 0 24 30" fill="currentColor" aria-hidden="true"><path d="M12 0c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1-5 3-7 0 3 1 4 2 4 1-4 0-8 2-13z"/></svg>Napi 10</a>
       <a class="nav-ar" href="https://bme-alapozas.vercel.app/ar-labor/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>AR labor</a>
     </nav>
+    <a class="vq-tb" href="kerdesek" aria-label="Vizsgakérdések" title="Vizsgakérdések"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg></a>
     <a class="ar-tb" href="https://bme-alapozas.vercel.app/ar-labor/" target="_blank" rel="noopener" aria-label="Alapozás AR labor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>AR</a>
     <button class="tbtn menu-btn" id="menuBtn" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="lang" id="langSw" href="en" hreflang="en" lang="en" aria-label="English version"><b>HU</b><span>EN</span></a>
@@ -885,6 +908,7 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
   <div class="hero-grid" aria-hidden="true"></div>
   <svg class="strata" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 30 420 52 720 40 S1200 26 1440 38 V120 H0Z" fill="#141b22"/><path d="M0 66 C300 58 520 76 820 64 S1240 54 1440 64 V120 H0Z" fill="#18212b"/><path d="M0 92 C260 86 600 100 900 90 S1260 84 1440 92 V120 H0Z" fill="#0c1015"/></svg>
   <div class="wrap hgrid">
+    <a class="hvq" href="kerdesek"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg></i><span><b>Vizsgakérdések válaszokkal</b><small>A kérdésbank mind a 124 kérdése fejezetenként – a vizsgán ezekből kaptok</small></span><em>Megnyitom<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
     <div class="h-t">
       <div class="kick">BME Építőmérnöki Kar · Geotechnika és Mérnökgeológia Tanszék</div>
       <h1>Alapozás</h1>
@@ -1301,11 +1325,11 @@ const toggleTheme = () => {
 $('#themeBtn').addEventListener('click', toggleTheme);
 { const d = $('#drawer'), b = $('#menuBtn');
   const items = [['#top', 'Bevezetés'], ['#utvonal', 'A tárgy felépítése'], ['#temakorok', 'Minden tananyag']];
+  el('a', { cls: 'd-k d-v', href: 'kerdesek' }, d, `<i>✓</i>Vizsgakérdések`);
   el('a', { cls: 'd-k', href: EN ? 'kereso/en' : 'kereso' }, d, `<i>${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'}</i>Kereső és fogalomtár`);
   el('a', { cls: 'd-k', href: EN ? 'napi10/en' : 'napi10' }, d, `<i>10</i>Napi 10 kérdés`);
   el('a', { cls: 'd-k', href: EN ? 'parok/en' : 'parok' }, d, `<i>↔</i>Ne keverd össze!`);
   el('a', { cls: 'd-k', href: EN ? 'miez/en' : 'miez' }, d, `<i>?</i>Mi ez? – képkvíz`);
-  el('a', { cls: 'd-k', href: 'kerdesek' }, d, `<i>✓</i>Vizsgakérdések`);
   items.forEach(([hh, t]) => el('a', { href: hh }, d, `<i style="background:#2b3440">→</i>${t}`));
   el('a', { cls: 'd-ar', href: U('bme-alapozas.vercel.app/ar-labor/'), target: '_blank', rel: 'noopener' }, d, `<i>AR</i>Alapozás AR labor ↗`);
   S.forEach(s => { const a = s.apps.find(x => !x.here); el('a', { href: a ? AU(a) : '#bevezetes', ...(a ? { target: '_blank', rel: 'noopener' } : {}) }, d, `<i style="background:${cv(s.n)}">${s.n}</i>${s.title}${a ? ' ↗' : ''}`); });
@@ -2230,7 +2254,7 @@ const XS = (() => {
     { t: 'Kereső és fogalomtár', u: 'bme-alapozas.vercel.app/kereso', en: 'bme-alapozas.vercel.app/kereso/en', img: 'kereso', lab: '1–9', d: 'Egyetlen keresőből az egész tárgy: közel ötszáz fogalom, a teljes tartalomjegyzék és az animációs videók – a találatról a tananyag megfelelő helyére ugrasz. Telepíthető, és net nélkül is működik.' },
     { t: 'Ne keverd össze!', u: 'bme-alapozas.vercel.app/parok', en: 'bme-alapozas.vercel.app/parok/en', img: 'parok', lab: '1–9', d: 'Álló vagy lebegő cölöp? Magnitúdó vagy intenzitás? Huszonnégy könnyen összekeverhető fogalompár egymás mellett: mozgó ábrák, a különbség egy mondatban, összehasonlítás és gyorspróba.' },
     { t: 'Mi ez? – képfelismerő kvíz', u: 'bme-alapozas.vercel.app/miez', en: 'bme-alapozas.vercel.app/miez/en', img: 'miez', lab: '1–9', d: 'Felismered a fúrógépet, a szondát, a réselőgépet, a dúcolatot? Képfelismerő kvíz közel kilencven képpel az egész tananyagból: a kép mozaik alól tárul fel, és minél előbb tudod a választ, annál több pontot kapsz. Minden kép után ott a magyarázat és az ugrás a tananyagba.' },
-    { t: 'Vizsgakérdések válaszokkal', u: 'bme-alapozas.vercel.app/kerdesek', img: 'kerdesek', lab: '1–9', full: 1, d: 'A kérdésbank mind a 125 kérdése fejezetenként, válaszokkal: a lényeg egy-két mondatban, alatta a válasz pontjai, és gombok visznek a tananyag megfelelő részére. Jelöld be, amit már tudsz, szűrj arra, amit még nem – vagy húzz egy kérdést, mint a vizsgán.' },
+    { t: 'Vizsgakérdések válaszokkal', u: 'bme-alapozas.vercel.app/kerdesek', img: 'kerdesek', lab: '1–9', full: 1, d: 'A kérdésbank mind a 124 kérdése fejezetenként, válaszokkal: a lényeg egy-két mondatban, alatta a válasz pontjai, és gombok visznek a tananyag megfelelő részére. Jelöld be, amit már tudsz, szűrj arra, amit még nem – vagy húzz egy kérdést, mint a vizsgán.' },
   ];
   X.forEach(a => { el('a', { cls: 'ac wide' + (a.full ? ' full' : ''), href: AU(a), target: '_blank', rel: 'noopener', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/apps/${a.img}.jpg" alt="${a.t} – nyitókép" loading="lazy" width="960" height="600"><i>${a.lab}</i></span><span class="tx"><b>${a.t}</b><span>${AT(a)}</span><p class="acd">${a.d}</p><em>Megnyitás ↗</em></span>`);
     el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); });
