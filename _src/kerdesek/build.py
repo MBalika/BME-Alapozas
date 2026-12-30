@@ -39,7 +39,7 @@ T = {
     'name': 'Vizsgakérdések', 'course': 'Alapozás', 'home': 'Nyitóoldal', 'home_aria': 'Alapozás – nyitóoldal', 'skip': 'Ugrás a kérdésekhez',
     'kick': 'BME Alapozás · vizsgára készülve',
     'h1': 'Vizsgakérdések <em>válaszokkal</em>',
-    'lead': 'A kérdésbank mind a 125 kérdése, fejezetenként. Minden kérdésnél ott a lényeg egy-két mondatban, alatta a válasz pontjai, és gombok visznek a tananyag megfelelő részére. Jelöld be, amit már tudsz – vagy húzz egy kérdést, mint a vizsgán.',
+    'lead': 'A kérdésbank 125 kérdése lefedi a teljes tananyagot, a vizsgán ezekből a kérdésekből fogtok kapni összesen ötöt – sokszor kombinálva több kérdést. Itt minden egyes kérdésről egy rövidebb összefoglalót, „emlékeztetőt” láthattok (ábrák és képek nélkül), a kérdésekhez csatolt linkeken keresztül a részletes válaszokat is megtaláljátok.',
     'st_l': 'kérdést már tudok', 'mini_aria': 'Haladás fejezetenként', 'draw': 'Húzz egy kérdést!', 'pick': 'Melyik fejezet?',
     'search': 'Keresés a kérdésekben és a válaszokban', 'todo': 'Még nem tudom', 'theme': 'Világos vagy sötét téma',
     'empty': 'Nincs a szűrésnek megfelelő kérdés. Töröld a keresőszót, vagy kapcsold ki a „Még nem tudom” szűrőt.',
