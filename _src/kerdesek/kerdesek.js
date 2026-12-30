@@ -19,7 +19,9 @@ $('#themeBtn').addEventListener('click', () => { const r = document.documentElem
 function answer(q) {
   const d = document.createElement('div'); d.className = 'kans';
   d.innerHTML = '<div class="klead"><small>' + TX.lead + '</small><p>' + q.a + '</p></div>' +
-    '<div class="kh">' + TX.points + '</div><ul class="kpts">' + q.p.map((x) => '<li>' + x + '</li>').join('') + '</ul>' +
+    (q.p.length && Array.isArray(q.p[0])
+      ? '<div class="kblks">' + q.p.map((b) => '<section class="kblk"><h5 class="kbh">' + b[0] + '</h5><ul class="kpts">' + b[1].map((x) => '<li>' + x + '</li>').join('') + '</ul></section>').join('') + '</div>'
+      : '<div class="kh">' + TX.points + '</div><ul class="kpts">' + q.p.map((x) => '<li>' + x + '</li>').join('') + '</ul>') +
     '<div class="kwhere"><small>' + TX.where + '</small><div class="klnks">' + q.l.map((l) => '<a class="klnk" href="' + l[2] + '" target="_blank" rel="noopener" style="--a:var(--c' + l[3] + ')"><i>' + l[4] + '</i><span><b>' + l[0] + '</b><small>' + l[1] + '</small></span>' + ARROW + '</a>').join('') + '</div></div>';
   return d;
 }
@@ -59,7 +61,7 @@ function apply() {
     c.q.forEach((q) => {
       let ok = !st.ch || st.ch === c.no;
       if (ok && st.todo && S.ok[q.id]) ok = false;
-      if (ok && words.length) { if (!q.s) q.s = norm(q.q + ' ' + q.a + ' ' + q.p.join(' ') + ' ' + q.l.map((l) => l[0]).join(' ')); ok = words.every((w) => q.s.includes(w)); }
+      if (ok && words.length) { if (!q.s) q.s = norm(q.q + ' ' + q.a + ' ' + q.p.map((x) => (Array.isArray(x) ? x[0] + ' ' + x[1].join(' ') : x)).join(' ') + ' ' + q.l.map((l) => l[0]).join(' ')); ok = words.every((w) => q.s.includes(w)); }
       const li = document.getElementById('k-' + q.id); if (li.hidden === ok) li.hidden = !ok; if (ok) vis++;
     });
     if (sec.hidden === !!vis) sec.hidden = !vis; shown += vis;

@@ -101,6 +101,14 @@ html.nosc, html.nosc body{overflow:hidden}
 .kpts li::before{content:""; position:absolute; left:3px; top:.62em; width:8px; height:8px; border-radius:3px; background:var(--c); transform:rotate(45deg)}
 .fx{display:inline-block; max-width:100%; overflow-x:auto; white-space:nowrap; vertical-align:bottom; scrollbar-width:thin; hyphens:none}
 .klead .fx{display:block; margin:6px 0 4px; text-align:center; font-weight:700; padding-bottom:2px}
+/* bővített válasz: címes blokkok, PC-n két hasábban */
+.kblks{columns:2; column-gap:36px; margin-top:16px}
+.kblk{break-inside:avoid; margin:0 0 14px}
+.kbh{margin:0 0 7px; padding-left:22px; font:800 14px/1.3 var(--fb); color:var(--c); text-align:left; hyphens:none}
+.kblks .kpts{columns:1; margin-top:0}
+.kblks .kpts li{margin-bottom:6px}
+.kdans .kblks{columns:1}
+@media (max-width: 900px){ .kblks{columns:1} }
 .kwhere{margin-top:8px; padding-top:15px; border-top:1px dashed var(--line2)}
 .klnks{display:flex; flex-wrap:wrap; gap:9px; justify-content:center; margin-top:10px}
 .klnk{display:inline-flex; align-items:center; gap:10px; min-height:46px; max-width:100%; padding:6px 13px 6px 7px; border-radius:14px; text-decoration:none; background:color-mix(in srgb, var(--a) 10%, var(--card)); border:1px solid color-mix(in srgb, var(--a) 32%, transparent); color:var(--ink); transition:.18s}

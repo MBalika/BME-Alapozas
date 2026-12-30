@@ -12,7 +12,7 @@ Bemenet:
 Jelölés a szövegekben:  x_y, x_{yz} alsó index · ~ nem törő szóköz · [[…]] hosszú képlet: nem törik, keskeny kijelzőn a saját dobozában görgethető.
 A build hibával leáll, ha egy hivatkozás nem létező szakaszra mutat, vagy egy fejezet kérdésszáma eltér.
 """
-import importlib.util, json, os, re, html as _html
+import glob, importlib.util, json, os, re, html as _html
 
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.normpath(os.path.join(here, '..', '..'))
@@ -31,6 +31,7 @@ KB = _load('kereso_build', os.path.join(ksrc, 'build.py'))
 APPS, ANCHOR_FIX = {a[0]: a for a in KB.APPS}, KB.ANCHOR_FIX
 META = _load('kerdesek_meta', os.path.join(here, 'kerdesek.py'))
 PAROK = {p['id'] for p in _load('parok_adat', os.path.join(here, '..', 'parok', 'parok.py')).PAROK}
+WORDS = {}   # fejezetenként a bővített válaszok szószáma: [(szó, kérdésszám), …]
 EXPECT = {1: 27, 2: 25, 3: 24, 4: 5, 5: 4, 6: 22, 7: 17}
 
 T = {
@@ -108,12 +109,25 @@ def collect():
     chs, total = [], 0
     for no, title, short, col, apps, first in META.FEJEZETEK:
         K = _load('k%d' % no, os.path.join(here, 'k%d.py' % no)).KERDESEK
+        BOV = {}
+        for f in sorted(glob.glob(os.path.join(here, 'bov', 'b%d_*.py' % no))):
+            part = _load(os.path.basename(f)[:-3], f).B
+            assert not (set(part) & set(BOV)), 'kétszer bővített kérdés: %s %s' % (f, sorted(set(part) & set(BOV)))
+            BOV.update(part)
+        assert all(first <= n < first + len(K) for n in BOV), '%d. fejezet: nem létező kérdésszám a bővítésben: %s' % (no, sorted(BOV))
         assert len(K) == EXPECT[no], '%d. fejezet: %d kérdés a várt %d helyett' % (no, len(K), EXPECT[no])
         qs = []
         for i, q in enumerate(K):
             n = first + i; where = '%d/%d' % (no, n)
             assert q['q'].strip() and q['a'].strip() and len(q['p']) >= 3 and q['l'], where
-            qs.append({'id': '%d-%d' % (no, n), 'no': n, 'q': fmt(fix(q['q'])), 'a': fmt(q['a']), 'p': [fmt(x) for x in q['p']], 'l': [link(l, where) for l in q['l']]})
+            if n in BOV:
+                a, blocks = BOV[n]
+                assert a.strip() and len(blocks) >= 3 and all(t.strip() and len(pts) >= 1 for t, pts in blocks), where
+                p = [[fmt(t), [fmt(x) for x in pts]] for t, pts in blocks]
+                w = len(re.sub(r'<[^>]+>', ' ', fmt(a) + ' ' + ' '.join(x for b in p for x in b[1])).split()); WORDS.setdefault(no, []).append((w, n))
+            else:
+                a, p = q['a'], [fmt(x) for x in q['p']]
+            qs.append({'id': '%d-%d' % (no, n), 'no': n, 'q': fmt(fix(q['q'])), 'a': fmt(a), 'p': p, 'l': [link(l, where) for l in q['l']]})
         total += len(qs)
         chs.append({'no': no, 't': fmt(title), 'ts': short, 'c': col, 'apps': [[APPS[a][5], APPS[a][7], APPS[a][2], APPS[a][1]] for a in apps], 'q': qs})
     return {'n': total, 'ch': chs}
@@ -149,7 +163,7 @@ def page(data):
     guard = read(ksrc, 'fmt', 'guard.orig.js')
     for name, val in (('BLOCK', "main p, .plead, .kpts li, .kqh .kt, .kdq, footer p, footer li"),
                       ('HYPH', "main p, .plead, .kpts li, .kqh .kt, footer p"),
-                      ('NOHY', "sub, sup, code, label, output, td, th, .nw, .fx, h1, h2, h3, h4, h5, .kick, .mono, small, .pch, .kall, .kok, .kdb, .ktodo, .tbtn, .kn, .kk, .kh, .klnk, .kapps, .kdtag, .kdk, .kdsum, .kres, .pl, .pgo")):
+                      ('NOHY', "sub, sup, code, label, output, td, th, .nw, .fx, h1, h2, h3, h4, h5, .kick, .mono, small, .pch, .kall, .kok, .kdb, .ktodo, .tbtn, .kn, .kk, .kh, .klnk, .kapps, .kdtag, .kdk, .kdsum, .kres, .pl, .pgo, .kbh")):
         guard, n = re.subn(r"const %s = '[^']*';" % name, "const %s = '%s';" % (name, val), guard, count=1)
         assert n == 1, name
     js = '\n'.join([
@@ -184,8 +198,12 @@ def main():
     assert data['n'] == 124, data['n']
     html = page(data)
     open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8').write(html)
-    nl = sum(len(q['l']) for c in data['ch'] for q in c['q']); np_ = sum(len(q['p']) for c in data['ch'] for q in c['q'])
-    print('hu | fejezet', len(data['ch']), '| kérdés', data['n'], '| válaszpont', np_, '| hivatkozás', nl, '| oldal', len(html) // 1024, 'KB')
+    nl = sum(len(q['l']) for c in data['ch'] for q in c['q'])
+    print('hu | fejezet', len(data['ch']), '| kérdés', data['n'], '| hivatkozás', nl, '| oldal', len(html) // 1024, 'KB')
+    for c in data['ch']:
+        w = sorted(WORDS.get(c['no'], []))
+        print('  %d. fejezet: bővítve %d / %d' % (c['no'], len(w), len(c['q'])) + ('' if not w else ' | szó: min %d (%d.), átlag %d, max %d (%d.)' % (w[0][0], w[0][1], sum(x[0] for x in w) // len(w), w[-1][0], w[-1][1]))
+              + ('' if not [x for x in w if x[0] < 185] else ' | RÖVID (<185): ' + ', '.join('%d.' % x[1] for x in w if x[0] < 185)))
 
 
 if __name__ == '__main__':
