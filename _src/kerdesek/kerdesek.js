@@ -30,11 +30,11 @@ function rate(id) {
   d.innerHTML = '<button class="kok" type="button" data-ok="' + id + '" aria-pressed="' + (S.ok[id] ? 'true' : 'false') + '"><i aria-hidden="true"></i>' + TX.know + '</button>';
   return d;
 }
-function toggle(li, open) {
+function toggle(li, open, noFmt) {
   const btn = $('.kqh', li), pane = $('.kqa', li), will = open === undefined ? btn.getAttribute('aria-expanded') !== 'true' : open;
   if (will && !pane.firstChild) { pane.appendChild(answer(Q[li.dataset.id])); pane.appendChild(rate(li.dataset.id)); }
   setAttr(btn, 'aria-expanded', will); pane.hidden = !will; li.classList.toggle('open', will);
-  if (will && window.__kfmt) window.__kfmt.rag();
+  if (will && !noFmt && window.__kfmt) window.__kfmt.rag(li);
   return will;
 }
 
@@ -77,10 +77,22 @@ $('#todoBtn').addEventListener('click', (e) => { st.todo = !st.todo; setAttr(e.c
 $$('#mini a').forEach((a) => a.addEventListener('click', () => { st.ch = 0; apply(); }));
 
 /* ----- kattintások a listában ----- */
+// „Mindet kinyit”: a válaszok rövid szeletekben, felülről lefelé nyílnak, így az oldal közben is görgethető (telefonon sem fagy le)
+const allJob = new WeakMap();
+function setAll(items, open) {
+  const sec = items[0] && items[0].closest('.kch'); if (!sec) return; const job = (allJob.get(sec) || 0) + 1; allJob.set(sec, job);
+  if (!open) { items.forEach((li) => toggle(li, false, true)); return; }
+  let i = 0;
+  (function step() {
+    if (allJob.get(sec) !== job) return; const t0 = performance.now();
+    while (i < items.length && performance.now() - t0 < 20) { const li = items[i++]; if (!li.hidden && !li.classList.contains('open')) { toggle(li, true, true); if (window.__kfmt) window.__kfmt.later(li); } }
+    if (i < items.length) setTimeout(step, 40);
+  })();
+}
 $('#kerdesek').addEventListener('click', (e) => {
   const h = e.target.closest('.kqh'); if (h) { const li = h.parentNode, will = toggle(li); if (will && history.replaceState) history.replaceState(null, '', '#' + li.id); return; }
   const k = e.target.closest('.kok'); if (k) { mark(k.dataset.ok, k.getAttribute('aria-pressed') !== 'true'); return; }
-  const a = e.target.closest('.kall'); if (a) { const sec = a.closest('.kch'), items = $$('.kq', sec).filter((li) => !li.hidden), open = !items.every((li) => li.classList.contains('open')); items.forEach((li) => toggle(li, open)); setText(a, open ? TX.closeAll : TX.openAll); }
+  const a = e.target.closest('.kall'); if (a) { const sec = a.closest('.kch'), items = $$('.kq', sec).filter((li) => !li.hidden), open = !items.every((li) => li.classList.contains('open')); setAll(items, open); setText(a, open ? TX.closeAll : TX.openAll); }
 });
 
 /* ----- tételhúzás ----- */
@@ -106,7 +118,7 @@ $('#draw').addEventListener('click', (e) => {
   if (e.target.closest('[data-show]')) {
     const a = $('#drawA'); a.appendChild(answer(Q[draw.cur])); a.hidden = false;
     $('#drawAct').innerHTML = '<button class="kdb no" type="button" data-res="0">' + TX.notYet + '</button><button class="kdb yes" type="button" data-res="1">' + TX.knew + '</button>';
-    if (window.__kfmt) window.__kfmt.rag(); return;
+    if (window.__kfmt) window.__kfmt.rag($('#draw')); return;
   }
   const r = e.target.closest('[data-res]'); if (r) { const ok = r.dataset.res === '1'; draw.n++; if (ok) draw.ok++; mark(draw.cur, ok); drawShow(pick()); }
 });
