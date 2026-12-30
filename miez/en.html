@@ -469,7 +469,7 @@ setTimeout(() => RAG.run(), 400);
 /* „Mi ez?” – képfelismerő kvíz. Nézetek: kezdő (témakör + indítás) → tíz kép → eredmény.
    A kép mozaik alól tárul fel (CSS-animáció, T másodperc); minél előbb jó a válasz, annál több a pont (100 → 10).
    Állapot: localStorage 'alap-miez-v1' = { v:1, best:{'<témakör|all>:<képszám>':[pont, elérhető]}, n:körök száma } – belépés nélkül. */
-const KEY = 'alap-miez-v1', T = 9, LENS = [10, 25, 50];
+const KEY = 'alap-miez-v1', T = 9, LENS = [10, 25, 50, 75, 100];
 const load = () => { let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} return s && s.v === 1 && s.best ? s : { v: 1, best: {}, n: 0 }; };
 let S = load(); const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const view = $('#view'); let cat = '', ROUND = 10; try { cat = sessionStorage.getItem('alap-miez-c') || ''; ROUND = +sessionStorage.getItem('alap-miez-n') || 10; } catch (e) {}
