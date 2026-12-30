@@ -814,7 +814,7 @@ main .duo-p p, main .tile p, main .why .card p, main .harder .card, main .harder
 @media (max-width: 1240px){ .nav a.nav-n{display:none} }   /* keskenyebb fejlécben a hős gombja és a lenyíló menü viszi a Napi 10-et */
 @media (max-width: 640px){ .hrow{flex-direction:column; gap:10px} .hn10{height:56px; border-radius:16px; justify-content:center} }
 
-/* ===== Összefoglaló lapok (2026-12-26) ===== */
+/* ===== teljes szélességű kártya a tananyagrácsban (páratlan számú széles kártyánál az utolsó) ===== */
 /* a tananyagrács utolsó, páratlan széles kártyája teljes sort kap */
 @media (min-width: 1101px){ .ac.wide.full{grid-column:1 / -1} .ac.wide.full .im{flex-basis:calc(25% - 12px)} .ac.wide.full .tx{align-items:center; text-align:center} .ac.wide.full .acd{text-align:center; text-align-last:center} }
 
@@ -1300,7 +1300,6 @@ $('#themeBtn').addEventListener('click', toggleTheme);
   const items = [['#top', 'Introduction'], ['#utvonal', 'Course structure'], ['#temakorok', 'All modules']];
   el('a', { cls: 'd-k', href: EN ? 'kereso/en' : 'kereso' }, d, `<i>${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'}</i>Search and glossary`);
   el('a', { cls: 'd-k', href: EN ? 'napi10/en' : 'napi10' }, d, `<i>10</i>Daily 10 questions`);
-  el('a', { cls: 'd-k', href: EN ? 'lapok/en' : 'lapok' }, d, `<i>A4</i>Summary sheets`);
   el('a', { cls: 'd-k', href: EN ? 'parok/en' : 'parok' }, d, `<i>↔</i>Don’t mix them up!`);
   el('a', { cls: 'd-k', href: EN ? 'miez/en' : 'miez' }, d, `<i>?</i>What is this? – picture quiz`);
   items.forEach(([hh, t]) => el('a', { href: hh }, d, `<i style="background:#2b3440">→</i>${t}`));
@@ -2225,9 +2224,8 @@ const XS = (() => {
     { t: 'Foundation Engineering AR lab', u: 'bme-alapozas.vercel.app/ar-labor', en: 'bme-alapozas.vercel.app/ar-labor/en', img: 'ar-labor3-en', lab: '1–9', d: 'Eleven moving 3D models in augmented reality – bearing failure, the pressure bulb and the influence depth, the Leaning Tower of Pisa, a shaking table, a CFA pile, an excavation, the finished site and four real sites from MOL Campus to the Museum of Ethnography. On a phone you can place them on a table or the floor and walk around them.' },
     { t: 'Daily 10 questions', u: 'bme-alapozas.vercel.app/napi10', en: 'bme-alapozas.vercel.app/napi10/en', img: 'napi10-en', lab: '1–9', d: 'Ten true-or-false statements a day, mixed from all ten modules and made for your phone. What you get wrong comes back the next day, what you know comes back less and less often – five minutes a day before the tests and the exam.' },
     { t: 'Search and glossary', u: 'bme-alapozas.vercel.app/kereso', en: 'bme-alapozas.vercel.app/kereso/en', img: 'kereso-en', lab: '1–9', d: 'The whole course from a single search box: nearly five hundred terms, the full table of contents and the animated videos – a result takes you to the right spot in the module. It can be installed and works offline too.' },
-    { t: 'One-page summary sheets', u: 'bme-alapozas.vercel.app/lapok', en: 'bme-alapozas.vercel.app/lapok/en', img: 'lapok-en', lab: '1–9', d: 'Each of the ten modules on one printable A4 sheet: the essentials, the key figure, the formulas, the numbers to know by heart, the terms and the common mistakes – for the final review before the tests and the exam.' },
     { t: 'Don’t mix them up!', u: 'bme-alapozas.vercel.app/parok', en: 'bme-alapozas.vercel.app/parok/en', img: 'parok-en', lab: '1–9', d: 'End-bearing or friction pile? Magnitude or intensity? Twenty-four easily confused pairs of concepts side by side: animated figures, the difference in one sentence, a comparison and a quick test.' },
-    { t: 'What is this? – picture quiz', u: 'bme-alapozas.vercel.app/miez', en: 'bme-alapozas.vercel.app/miez/en', img: 'miez-en', lab: '1–9', full: 1, d: 'Can you recognise the drilling rig, the probe, the shoring? A picture quiz with forty-two images: the image is revealed from under a mosaic, and the sooner you know the answer, the more points you get. Each image is followed by an explanation and a jump to the module.' },
+    { t: 'What is this? – picture quiz', u: 'bme-alapozas.vercel.app/miez', en: 'bme-alapozas.vercel.app/miez/en', img: 'miez-en', lab: '1–9', d: 'Can you recognise the drilling rig, the probe, the shoring? A picture quiz with forty-two images: the image is revealed from under a mosaic, and the sooner you know the answer, the more points you get. Each image is followed by an explanation and a jump to the module.' },
   ];
   X.forEach(a => { el('a', { cls: 'ac wide' + (a.full ? ' full' : ''), href: AU(a), target: '_blank', rel: 'noopener', style: '--c:var(--accent)' }, box, `<span class="im"><img src="img/apps/${a.img}.jpg" alt="${a.t} – opening screen" loading="lazy" width="960" height="600"><i>${a.lab}</i></span><span class="tx"><b>${a.t}</b><span>${AT(a)}</span><p class="acd">${a.d}</p><em>${a.en ? 'Open' : 'Open · in Hungarian'} ↗</em></span>`);
     el('li', {}, fl, `<i>${a.lab}</i><a href="${AU(a)}" target="_blank" rel="noopener">${a.t}</a>${EN && !a.en ? ' <span class="inhu">HU</span>' : ''}`); });

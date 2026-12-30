@@ -17,7 +17,7 @@ Ha a lista elavult, az sem hiba: a hiányzó fájlt a böngésző az első megny
 import json, os, shutil, subprocess, sys, urllib.parse
 
 here = os.path.dirname(os.path.abspath(__file__))
-SKIP_DIRS = {'_src', 'src', '_i18n', 'i18n', 'tools', '_tools', 'node_modules', '.git', '.github', '_to_delete'}
+SKIP_DIRS = {'lapok', '_src', 'src', '_i18n', 'i18n', 'tools', '_tools', 'node_modules', '.git', '.github', '_to_delete'}
 SKIP_FILES = {'README.md', 'build.py', 'vercel.json', '.gitignore', '.vercelignore', 'artifact.html', 'package.json', 'package-lock.json', 'sw.js', 'offline.json', 'LICENSE'}
 SKIP_EXT = {'.md', '.py', '.tsv', '.glb', '.usdz', '.map', '.zip'}       # az AR-modellek (glb, usdz) net nélkül úgysem használhatók
 VIDEO_DIRS = ('video/', 'videok/')

@@ -38,7 +38,6 @@
     ['tippelj', '1–9', 'Tippelj, aztán számolj', 'Guess, then calculate', B + '/tippelj', B + '/tippelj/en'],
     ['arlabor', '1–9', 'Alapozás AR labor', 'Foundation Engineering AR lab', B + '/ar-labor', B + '/ar-labor/en'],
     ['napi10', '1–9', 'Napi 10 kérdés', 'Daily 10 questions', B + '/napi10', B + '/napi10/en'],
-    ['lapok', '1–9', 'Összefoglaló lapok', 'Summary sheets', B + '/lapok', B + '/lapok/en'],
     ['parok', '1–9', 'Ne keverd össze!', 'Don’t mix them up!', B + '/parok', B + '/parok/en'],
     ['miez', '1–9', 'Mi ez? – képkvíz', 'What is this? – picture quiz', B + '/miez', B + '/miez/en'],
     ['kereso', '1–9', 'Kereső és fogalomtár', 'Search and glossary', B + '/kereso', B + '/kereso/en']
