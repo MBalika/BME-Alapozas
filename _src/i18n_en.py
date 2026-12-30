@@ -425,10 +425,15 @@ JS = [
     ("    aria: '{n}. állomás: {k} / {t} állítás megvan',",
      "    aria: 'Station {n}: {k} / {t} statements known',"),
     # Napi 10 kérdés és a kereső széles kártyája (2026-12-26)
+    # „Ne keverd össze!” fogalompárok (2026-12-30)
+    ('<i>↔</i>Ne keverd össze!`);',
+     '<i>↔</i>Don’t mix them up!`);'),
+    ("{ t: 'Ne keverd össze!', u: 'bme-alapozas.vercel.app/parok', en: 'bme-alapozas.vercel.app/parok/en', img: 'parok', lab: '1–9', d: 'Álló vagy lebegő cölöp? Magnitúdó vagy intenzitás? Huszonnégy könnyen összekeverhető fogalompár egymás mellett: mozgó ábrák, a különbség egy mondatban, összehasonlítás és gyorspróba.' },",
+     "{ t: 'Don’t mix them up!', u: 'bme-alapozas.vercel.app/parok', en: 'bme-alapozas.vercel.app/parok/en', img: 'parok-en', lab: '1–9', d: 'End-bearing or friction pile? Magnitude or intensity? Twenty-four easily confused pairs of concepts side by side: animated figures, the difference in one sentence, a comparison and a quick test.' },"),
     ('<i>A4</i>Összefoglaló lapok`);',
      '<i>A4</i>Summary sheets`);'),
-    ("{ t: 'Egyoldalas összefoglaló lapok', u: 'bme-alapozas.vercel.app/lapok', en: 'bme-alapozas.vercel.app/lapok/en', img: 'lapok', lab: '1–9', full: 1, d: 'Mind a tíz tananyag egy-egy nyomtatható A4-es lapon: a lényeg, a kulcsábra, a képletek, a fejből tudandó számok, a fogalmak és a gyakori tévedések – a zárthelyi és a vizsga előtti utolsó átnézéshez.' },",
-     "{ t: 'One-page summary sheets', u: 'bme-alapozas.vercel.app/lapok', en: 'bme-alapozas.vercel.app/lapok/en', img: 'lapok-en', lab: '1–9', full: 1, d: 'Each of the ten modules on one printable A4 sheet: the essentials, the key figure, the formulas, the numbers to know by heart, the terms and the common mistakes – for the final review before the tests and the exam.' },"),
+    ("{ t: 'Egyoldalas összefoglaló lapok', u: 'bme-alapozas.vercel.app/lapok', en: 'bme-alapozas.vercel.app/lapok/en', img: 'lapok', lab: '1–9', d: 'Mind a tíz tananyag egy-egy nyomtatható A4-es lapon: a lényeg, a kulcsábra, a képletek, a fejből tudandó számok, a fogalmak és a gyakori tévedések – a zárthelyi és a vizsga előtti utolsó átnézéshez.' },",
+     "{ t: 'One-page summary sheets', u: 'bme-alapozas.vercel.app/lapok', en: 'bme-alapozas.vercel.app/lapok/en', img: 'lapok-en', lab: '1–9', d: 'Each of the ten modules on one printable A4 sheet: the essentials, the key figure, the formulas, the numbers to know by heart, the terms and the common mistakes – for the final review before the tests and the exam.' },"),
     ('<i>10</i>Napi 10 kérdés`);',
      '<i>10</i>Daily 10 questions`);'),
     ("{ t: 'Napi 10 kérdés', u: 'bme-alapozas.vercel.app/napi10', en: 'bme-alapozas.vercel.app/napi10/en', img: 'napi10', lab: '1–9', d: 'Naponta tíz igaz–hamis állítás mind a tíz tananyagból, vegyesen, telefonra szabva. Amit elrontasz, az másnap visszajön, amit tudsz, az egyre ritkábban – napi öt perc a zárthelyi és a vizsga előtt.' },",

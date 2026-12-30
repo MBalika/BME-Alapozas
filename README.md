@@ -47,6 +47,15 @@ Az útvonaltérkép („Kilenc állomás, egy félév”) állomásai annyira te
 - Kód: `_src/app.js` „HALADÁSTÉRKÉP” blokk (`N10T`: állítások száma tananyagonként – a `python3 _src/napi10/build.py` hibával leáll, ha eltér az adatoktól; `N10S`: melyik állomáshoz mely tananyagok tartoznak), stílus: `_src/style.css` vége, szövegek angol párjai: `_src/i18n_en.py`.
 - A „Gyakorlás” hivatkozások a Napi 10-et a megadott tananyagokra szűkítve nyitják: `/napi10?t=tervezes,teherbiras` (a választó erre áll; ha a mai kör még nem indult el vagy már kész, új kör áll össze ezekből).
 
+## „Ne keverd össze!” – fogalompárok (`parok/`, 2026-12-30, HU + EN)
+
+Huszonnégy könnyen összekeverhető fogalompár egymás mellett: `/parok` és `/parok/en` (egy pár: `#<id>`, pl. `/parok#allo-lebego`; vegyes kör: `#vegyes`). Egy pár: a különbség egy mondatban, két saját rajzú, mozgó ábra, a két meghatározás (szó szerint a tananyagok fogalomtárából, ugrással a tananyagba), három összehasonlító sor, emlékeztető és a „Melyik melyik?” gyorspróba (hat állítás; hibátlanul megoldva a pár „megvan” – `localStorage` `alap-parok-v1`, belépés nélkül).
+
+- `_src/parok/parok.py` – a párok válogatása és szövegei két nyelven (a fogalomtár sorszámaival; az angol címet a build ellenőrzi).
+- `_src/parok/abrak.py` – az ábrák: jelenetenként egy függvény (240 × 180 egységes SVG), közös rajzkészlettel; a színek CSS-változók (sötét téma), a mozgás CSS-animáció.
+- `python3 _src/parok/build.py` → `parok/index.html`, `parok/en.html`; `node _src/parok/tile.mjs` → `img/apps/parok.jpg`, `parok-en.jpg`.
+- Belépési pontok: a nyitóoldal lenyíló menüje, kártya a tananyagrács végén, a közös lábléc, a kereső „Tananyagok” találatai, a net nélküli fájllista.
+
 ## Egyoldalas összefoglaló lapok (`lapok/`, 2026-12-26, HU + EN)
 
 Mind a tíz állomás-apphoz egy nyomtatható A4-es lap: `/lapok` és `/lapok/en` (lapváltás: `#<app>`, pl. `/lapok#teherbiras`). Egy lap hat blokkja: a lényeg · kulcsábra · képletek (vagy szabályok) · fejből tudandó számok · fogalmak · gyakori tévedések; a fejben QR-kód a tananyaghoz. Képernyőn reszponzív kártya, nyomtatva laponként pontosan egy álló A4-es oldal („Nyomtatás vagy PDF”, illetve „Mind a tíz lap”).
