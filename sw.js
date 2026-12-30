@@ -8,7 +8,15 @@ const SHARED = 'https://bme-alapozas.vercel.app/alapozas-lablec.js';   // a köz
 const NAV_WAIT = 8000;                                                  // ennyi ms után a tárolt oldal jön, ha a hálózat nem válaszol
 
 self.addEventListener('install', () => { self.skipWaiting(); });
-self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+// megszűnt oldalak: a korábban elmentett példányuk se maradjon az eszközön (pontos cím vagy mappa)
+const GONE = ['/lapok', '/img/apps/lapok.jpg', '/img/apps/lapok-en.jpg'];
+async function purge() {
+  try {
+    const cache = await caches.open(CACHE), keys = await cache.keys();
+    await Promise.all(keys.filter((r) => { try { const u = new URL(r.url); return u.origin === self.location.origin && GONE.some((g) => u.pathname === g || u.pathname.startsWith(g + '/')); } catch (err) { return false; } }).map((r) => cache.delete(r)));
+  } catch (err) { /* a tároló nem érhető el: marad, ami volt */ }
+}
+self.addEventListener('activate', (e) => { e.waitUntil(Promise.all([self.clients.claim(), purge()])); });
 
 self.addEventListener('fetch', (e) => {
   const req = e.request; if (req.method !== 'GET') return;

@@ -65,18 +65,9 @@ Huszonnégy könnyen összekeverhető fogalompár egymás mellett: `/parok` és 
 - `python3 _src/parok/build.py` → `parok/index.html`, `parok/en.html`; `node _src/parok/tile.mjs` → `img/apps/parok.jpg`, `parok-en.jpg`.
 - Belépési pontok: a nyitóoldal lenyíló menüje, kártya a tananyagrács végén, a közös lábléc, a kereső „Tananyagok” találatai, a net nélküli fájllista.
 
-## Egyoldalas összefoglaló lapok (`lapok/`, 2026-12-26, HU + EN)
+## Összefoglaló lapok – törölve (2026-12-30)
 
-> **2026-12-30: a felhasználó kérésére mindenhonnan levéve** – nincs rá hivatkozás (nyitóoldali kártya és menü, közös lábléc, kereső, alkalmazás-parancsikon, net nélküli fájllista). Az oldal a címén megmaradt (`/lapok`), a forrása is; visszatételhez: `git log -S"lapok" -- _src/app.js _src/i18n_en.py alapozas-lablec.js _src/kereso/build.py manifest.webmanifest _src/pwa/offline.py`.
-
-Mind a tíz állomás-apphoz egy nyomtatható A4-es lap: `/lapok` és `/lapok/en` (lapváltás: `#<app>`, pl. `/lapok#teherbiras`). Egy lap hat blokkja: a lényeg · kulcsábra · képletek (vagy szabályok) · fejből tudandó számok · fogalmak · gyakori tévedések; a fejben QR-kód a tananyaghoz. Képernyőn reszponzív kártya, nyomtatva laponként pontosan egy álló A4-es oldal („Nyomtatás vagy PDF”, illetve „Mind a tíz lap”).
-
-- **A tartalom az appokból való, ide csak a válogatás kerül:** `_src/lapok/lapok.py` – laponként az igaz állítások (a lényeg, szabályok), a hamis állítások a magyarázatukkal (gyakori tévedések), a fogalomtár tételei, a képletek, a számok és a kulcsábra sorszáma. Az állítások és a fogalmak szövege a kereső adataiból jön (`_src/kereso/adat`), ezért a két nyelv magától párban áll; a képletek és a számok feliratai a `lapok.py`-ban két nyelven állnak (az angol képlet gépiesen készül: tizedespont, tan / cot).
-- `node _src/lapok/scrape.mjs <szülőmappa> [app]` – jelöltek a válogatáshoz (képletdobozok, tényszámok, ábrák: `_src/lapok/adat`).
-- `node _src/lapok/fig.mjs <szülőmappa> [app]` – a kulcsábrák képe az appok kész oldaláról (`_src/lapok/img/*.png`; a build WebP-t készít belőlük a `lapok/img` mappába).
-- `python3 _src/lapok/build.py` → `lapok/index.html`, `lapok/en.html`; `node _src/lapok/fit.mjs` megméri laponként a nyomtatási betűméret-szorzót (`fit.json`), utána újra `build.py`; `node _src/lapok/fit.mjs check` PDF-be nyomtatva ellenőrzi, hogy minden lap pontosan egy oldal.
-- A `build.py` hibával leáll, ha a „lényeg” közé hamis, a „tévedések” közé igaz állítás kerülne, vagy ha az angol fogalom neve nem az elvárt (a fogalomtár sorrendje több appban nyelvenként más).
-- Belépési pontok: a nyitóoldal lenyíló menüje, teljes szélességű kártya a tananyagrács végén, a közös lábléc, a kereső „Tananyagok” találatai, a telepített alkalmazás gyorsindítója. Csempekép: `node _src/lapok/tile.mjs`.
+Az egyoldalas összefoglaló lapok (`/lapok`, készült 2026-12-26) a felhasználó kérésére **teljesen törölve**: az oldal, a képei, a csempeképek és a forrása (`_src/lapok`) is. Ne készüljön újra, és ne is ajánld fel. A régi cím (`/lapok`, `/lapok/en`) a nyitóoldalra irányít (`vercel.json`), a korábban elmentett példányt a service worker törli az eszközökről (`_src/pwa/sw.js` → `GONE`). Ha valaha mégis kellene: a git-előzményben megvan (az utolsó változat a `2ae760a` commitban).
 
 ## Net nélküli használat és telepítés (2026-12-26)
 

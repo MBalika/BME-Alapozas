@@ -2,6 +2,23 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/lapok",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/lapok/en",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/lapok/:path*",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/fonts/(.*)",
